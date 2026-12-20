@@ -724,6 +724,13 @@ Q.push({ ch: 5, title: { ko: '나의 2026을\n한 단어로 하면?', en: 'Your 
     const cu = h(`<div class="custom ${S.word && S.word.text ? 'on' : ''}" style="margin-top:16px"><h4>✎ ${t('custom')}</h4><input class="field" maxlength="10" placeholder="${L({ ko: '한 단어', en: 'One word' })}" value="${esc((S.word && S.word.text) || '')}" style="margin-top:10px;height:46px;font-size:16px"></div>`);
     $('input', cu).oninput = e => { S.word = { text: e.target.value.trim() }; save(); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); };
     b.appendChild(cu);
+    if (!S.score) { S.score = 7; save(); }
+    const sc = h(`<div class="score"><h4>🏁 ${L({ ko: '2026 시즌 점수는?', en: 'Rate your 2026 season' })}</h4>
+      <div class="sctop"><b class="ab">${S.score}</b><span>/ 10</span></div>
+      <input type="range" min="1" max="10" step="1" value="${S.score}" style="--p:${(S.score - 1) / 9 * 100}%">
+      <div class="scticks">${Array.from({ length: 10 }, (_, i) => `<span>${i + 1}</span>`).join('')}</div></div>`);
+    $('input', sc).oninput = e => { const v = +e.target.value; S.score = v; save(); $('.sctop b', sc).textContent = v; e.target.style.setProperty('--p', (v - 1) / 9 * 100 + '%'); };
+    b.appendChild(sc);
   }
 });
 Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻', en: 'Send one radio message\nto the 2027 season 📻' }, sub: { ko: '리캡 마지막에 팀 라디오 카드로 나와요', en: 'It closes your recap as a radio card' },

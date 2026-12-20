@@ -213,7 +213,8 @@ function buildSlides() {
   out.push({ dur: 9500, html: () => `<div class="slide" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
-      <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
+      <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div>
+      ${S.score ? `<div class="scrow fadeup d3"><span>${ko ? '시즌 점수' : 'Season score'}</span><i><b style="--sc:${S.score * 10}%"></b></i><em class="ab">${S.score}<small>/10</small></em></div>` : ''}</div>
     <div class="abs y27pan" style="left:0;right:0;top:232px;bottom:0;background:#0B0B10;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%)">
       <div class="abs" style="inset:0;background:radial-gradient(circle at 25% 30%,${P.c1}55,transparent 55%)"></div>
       <div class="abs y27in" style="left:22px;top:44px;font:700 11px SM,PT;letter-spacing:.16em;opacity:.8;animation-delay:2.5s">NEXT SEASON</div>
@@ -230,6 +231,7 @@ function buildSlides() {
     const rd2 = radioData() || {}, rd2D = DRIVERS[rd2.d] || D;
     const b1 = S.best && S.best.length ? raceName(R(S.best[0])) : '-';
     const wt = w ? L(w) + ' ' + w.e : ((S.word && S.word.text) || '');
+    const wts = wt + (S.score ? ` · ${S.score}/10` : '');
     let k = 0; const dl = () => `style="transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"`;
     const tile = (cls, lab, val, extra = '') => `<div class="st fadeup ${cls}" ${dl()}${extra}><small>${lab}</small><b>${val}</b></div>`;
     return `<div class="slide" style="background:#0B0B10">
@@ -246,7 +248,7 @@ function buildSlides() {
       ${tile('w', ko ? '🏎 오버테이크' : '🏎 OVERTAKE', ov2 ? `${esc(DRIVERS[ov2.d].last)} · ${esc(ko ? ov2.tko : ov2.ten)}` : esc((S.overtake && S.overtake.text) || ''))}
       ${tile('w one', `📻 ${esc(rd2D.last)} RADIO`, `"${esc(ko && rd2.ko ? rd2.ko : (rd2.q || ''))}"`)}
       <div class="st fadeup" ${dl()}><small>TOP 5</small><div style="display:flex;gap:3px;margin-top:5px">${(S.top5 || []).map(c => { const d2 = DRIVERS[c], t2 = TEAMS[d2.team]; return `<span class="ab" style="flex:1;text-align:center;border-radius:5px;background:${t2.c1};color:${t2.on};font-size:12px;padding:4px 0">${d2.n}</span>`; }).join('')}</div></div>
-      ${tile('', ko ? '한 단어' : 'ONE WORD', esc(wt))}
+      ${tile('', ko ? '한 단어 · 점수' : 'WORD · SCORE', esc(wts))}
       ${tile('w', '📻 → 2027', esc(S.msg || ''), '')}
     </div></div>`; } });
   // 14 아웃트로

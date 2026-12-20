@@ -169,15 +169,17 @@ function progressOverlay(title) {
   const o = overlay(`<p style="font-size:15px;font-weight:800;color:#fff">${esc(title)}</p><div class="prog"><i></i></div><p class="pmsg"></p>`);
   return { set(f, msg) { $('.prog i', o).style.width = Math.round(f * 100) + '%'; if (msg != null) $('.pmsg', o).textContent = msg; }, close() { o.remove(); }, el: o };
 }
-function resultOverlay(files, kind) {
-  const ko = S.lang === 'ko', urls = files.map(f => URL.createObjectURL(f));
+async function resultOverlay(files, kind) {
+  const ko = S.lang === 'ko';
+  const urls = IN_APP && kind !== 'video' ? await Promise.all(files.map(f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }))) : files.map(f => URL.createObjectURL(f));
   const media = kind === 'video' ? `<video src="${urls[0]}" controls playsinline autoplay loop style="max-height:62%"></video>`
     : `<div class="pvlist">${urls.map(u => `<img src="${u}" alt="">`).join('')}</div>`;
   const o = overlay(`${media}
-    <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? '안 되면 이미지를 길게 눌러 저장하세요' : 'Or long-press an image to save'}</small>` : ''}</p>
+    <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? (IN_APP ? '이미지를 길게 눌러 저장해 보세요' : '안 되면 이미지를 길게 눌러 저장하세요') : 'Or long-press an image to save'}</small>` : ''}</p>${inAppBanner()}
     <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${isTouch() ? (ko ? '저장 / 공유' : 'Save / Share') : (ko ? '다운로드' : 'Download')}</button></div>`);
-  $('#pvx', o).onclick = () => { urls.forEach(u => URL.revokeObjectURL(u)); o.remove(); };
-  $('#pvs', o).onclick = () => shareOrDownload(files);
+  $('#pvx', o).onclick = () => { urls.forEach(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); o.remove(); };
+  $('#pvs', o).onclick = () => shareOrDownload(files); wireInApp(o);
+  if (IN_APP) $('#pvs', o).remove();
   sfx.chime();
 }
 
@@ -405,6 +407,7 @@ window.renderSave = function () {
     <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div style="flex:1;color:#fff;font:700 12px SM,PT;letter-spacing:.08em">SAVE &amp; SHARE</div></div>
     <div class="qhead"><h2>${ko ? '나의 2026,\n어떻게 남길까요?' : 'How do you want\nto keep your 2026?'}</h2></div>
     <div class="qbody">
+      ${inAppBanner()}
       <div class="savecard" style="background:var(--c1);color:var(--on)"><h4>🖼 ${ko ? '카드 이미지' : 'Card images'}</h4><p>${ko ? '1080×1920 PNG · 스토리에 바로 올리기 좋아요' : '1080×1920 PNG, story-ready'}</p>
         <div style="display:flex;gap:8px;margin-top:12px"><button class="cta" id="imgOne" style="background:#fff;color:#111;height:44px;font-size:14px">${ko ? `지금 카드 (${Math.min(S.card || 0, 2) + 1}번)` : `Current card (#${Math.min(S.card || 0, 2) + 1})`}</button><button class="cta" id="imgAll" style="background:var(--c3);color:#fff;height:44px;font-size:14px">${ko ? '3장 전부' : 'All 3'}</button></div></div>
       <div class="savecard" style="background:var(--c2);color:#111"><h4>🎬 ${ko ? '리캡 영상' : 'Recap video'}</h4><p>${ko ? '스토리 리캡을 세로 영상으로 · 약 40초' : 'Your story recap as a vertical video · ~40s'}</p>
@@ -415,7 +418,7 @@ window.renderSave = function () {
         <div style="display:flex;gap:8px;margin-top:10px"><button class="cta" id="copy" style="height:44px;font-size:14px">${ko ? '링크 복사' : 'Copy link'}</button><button class="cta" id="xpost" style="height:44px;font-size:14px;background:#000;color:#fff;border:1px solid #444">${ko ? 'X에 올리기' : 'Post on X'}</button></div></div>
       <p class="sm" style="text-align:center;font-size:9px;color:var(--dim);margin:6px 0 4px;line-height:1.6">${ko ? '사진·음악은 이 기기 안에서만 쓰이고 업로드되지 않아요.<br>불러온 음악의 저작권은 직접 확인해 주세요.' : 'Photos and music never leave this device.<br>Make sure you have the rights to your music.'}</p>
     </div></section>`);
-  app.appendChild(v);
+  app.appendChild(v); wireInApp(v);
   $('#back', v).onclick = () => go('summary');
   const segs = $$('.seg2 button', v), mname = $('#mname', v);
   const paint = () => { segs.forEach(b => b.classList.toggle('on', (b.dataset.m === '1') === withMusic)); mname.textContent = hasMusic ? (S.musicName || 'music') + (ko ? ' + 라디오 효과음' : ' + radio SFX') : (ko ? '탭해서 음악 파일 고르기' : 'Tap to pick a file'); };

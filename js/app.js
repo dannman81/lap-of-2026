@@ -16,6 +16,44 @@ let S = blank();
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
+/* ---------- 앱 안 브라우저(카톡·인스타 등): 파일 저장이 막혀 있어 외부 브라우저로 넘김 ---------- */
+const UA = navigator.userAgent || '';
+const IS_KAKAO = /KAKAOTALK/i.test(UA);
+const IN_APP = IS_KAKAO || /Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|everytimeApp|DaumApps|Twitter|; wv\)/i.test(UA);
+// 다른 브라우저로 넘어올 때 답변을 주소에 담아 옮김 (사진·음악은 기기 안 저장소라 옮겨지지 않음)
+(function importFromLink() {
+  const m = location.search.match(/[?&]import=([^&]+)/); if (!m) return;
+  try { const d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]).replace(/-/g, '+').replace(/_/g, '/'))))); if (d && typeof d === 'object') { Object.assign(S, d); save(); } } catch (e) {}
+  history.replaceState(null, '', location.pathname);
+})();
+function exportLink() {
+  const b = btoa(unescape(encodeURIComponent(JSON.stringify(S)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return location.origin + location.pathname + '?import=' + b;
+}
+// 성공하면 true, 링크 복사로 대신했으면 'copied'
+async function openExternal() {
+  const u = exportLink();
+  if (IS_KAKAO) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(u); return true; }
+  if (/Android/i.test(UA)) { location.href = 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;end'; return true; }
+  try { await navigator.clipboard.writeText(u); } catch (e) { const t = document.createElement('textarea'); t.value = u; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e2) {} t.remove(); }
+  return 'copied';
+}
+function inAppBanner() {
+  if (!IN_APP) return '';
+  const ko = S.lang === 'ko', ios = /iPhone|iPad|iPod/i.test(UA), can = IS_KAKAO || !ios;
+  const app = IS_KAKAO ? (ko ? '카카오톡' : 'KakaoTalk') : (ko ? '앱 안 브라우저' : 'this in-app browser');
+  return `<div class="iabwarn"><b>⚠️ ${ko ? `${app}에서는 파일 저장이 막혀 있어요` : `Saving files is blocked in ${app}`}</b>
+    <p>${ko ? `${ios ? 'Safari' : '크롬이나 삼성 인터넷'}에서 열면 답변 그대로 이어서 저장할 수 있어요. 첨부한 사진과 음악은 다시 넣어야 해요.` : `Open it in ${ios ? 'Safari' : 'Chrome'} and your answers come with you. Photos and music need to be added again.`}</p>
+    <button class="cta" data-ext>${can ? (ko ? `${ios ? 'Safari' : '다른 브라우저'}로 열기 ↗` : `Open in ${ios ? 'Safari' : 'browser'} ↗`) : (ko ? '링크 복사하기' : 'Copy link')}</button>
+    <small>${ko ? `안 열리면 오른쪽 위 메뉴(⋮ 또는 ···)에서 '다른 브라우저로 열기'를 눌러 주세요` : `If nothing happens, use the ⋮ / ··· menu → "Open in browser"`}</small></div>`;
+}
+function wireInApp(root) {
+  $$('[data-ext]', root).forEach(b => b.onclick = async () => {
+    const r = await openExternal();
+    if (r === 'copied') b.textContent = S.lang === 'ko' ? '복사했어요! Safari 주소창에 붙여넣어 주세요' : 'Copied! Paste it into Safari';
+  });
+}
+
 /* ---------- 사진·음악 저장 (IndexedDB) ---------- */
 const idb = (() => {
   let dbp;

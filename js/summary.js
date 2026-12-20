@@ -201,6 +201,7 @@ function resultOverlay(files, kind) {
     <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${isTouch() ? (ko ? '저장 / 공유' : 'Save / Share') : (ko ? '다운로드' : 'Download')}</button></div>`);
   $('#pvx', o).onclick = () => { urls.forEach(u => URL.revokeObjectURL(u)); o.remove(); };
   $('#pvs', o).onclick = () => shareOrDownload(files);
+  sfx.chime();
 }
 
 /* ---------- 영상 만들기 ---------- */

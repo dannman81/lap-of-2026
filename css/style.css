@@ -386,15 +386,13 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pcol{min-width:0}
 .podium.on .pblock{transform:none}
 .pchar{width:100%;max-width:92px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-120px);transition:opacity .4s,transform .7s cubic-bezier(.2,1.4,.4,1)}
-.pchar svg{width:100%;height:auto;aspect-ratio:120/150;overflow:visible}
-.pchar .pn{font:italic 900 11px TW;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin-top:-2px;margin-bottom:4px;background:var(--tc);color:var(--to);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.pchar svg{width:100%;height:auto;aspect-ratio:210/235;overflow:visible}
+.pchar .pn{font:italic 900 9.5px TW;letter-spacing:-.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin-top:-2px;margin-bottom:4px;background:var(--tc);color:var(--to);padding:2px 7px;border-radius:5px;white-space:nowrap}
 .podium.on .pchar{opacity:1;transform:none}
 .podium.on .r1{transition-delay:1.1s}.podium.on .r2{transition-delay:1.3s}.podium.on .r3{transition-delay:1.5s}.podium.on .r4{transition-delay:1.7s}.podium.on .r5{transition-delay:1.9s}
 .podium.on .pchar svg{animation:cheer .55s ease-in-out infinite alternate;animation-delay:2.2s}
 .podium.on .r2 svg{animation-delay:2.35s}.podium.on .r3 svg{animation-delay:2.5s}.podium.on .r4 svg{animation-delay:2.42s}.podium.on .r5 svg{animation-delay:2.28s}
 @keyframes cheer{from{transform:translateY(0)}to{transform:translateY(-14px)}}
-.pchar .arm{transform-box:fill-box;animation:wave .4s ease-in-out infinite alternate}
-.pchar .arm.l{transform-origin:100% 100%}.pchar .arm.r{transform-origin:0 100%;animation-delay:.2s}
 @keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .confetti i{position:absolute;top:-20px;display:block;border-radius:2px;opacity:0}

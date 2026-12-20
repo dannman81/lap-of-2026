@@ -5,7 +5,7 @@
 window.TEAMS = {
   mercedes: { ko: '메르세데스', en: 'Mercedes', c1: '#00D7B6', c2: '#C9D1D3', c3: '#071311', on: '#071311', logo: 'mercedes-w', pos: 1, pts: 736, fol: 15513758 },
   ferrari:  { ko: '페라리', en: 'Ferrari', c1: '#E8002D', c2: '#FFE14D', c3: '#1C0208', on: '#ffffff', logo: 'ferrari', pos: 2, pts: 545, fol: 20149571 },
-  redbull:  { ko: '레드불', en: 'Red Bull', c1: '#3671C6', c2: '#FFC906', c3: '#0A1230', on: '#ffffff', logo: 'redbull', pos: 3, pts: 485, fol: 15430596 },
+  redbull:  { ko: '레드불', en: 'Red Bull', c1: '#2547A6', c2: '#FFC906', c3: '#0A1230', on: '#ffffff', logo: 'redbull', pos: 3, pts: 485, fol: 15430596 },
   mclaren:  { ko: '맥라렌', en: 'McLaren', c1: '#FF8000', c2: '#47C7FC', c3: '#16141A', on: '#16141A', logo: 'mclaren-w', pos: 4, pts: 484, fol: 16573783 },
   rb:       { ko: '레이싱 불스', en: 'Racing Bulls', c1: '#6692FF', c2: '#FF5A8C', c3: '#0B1030', on: '#0B1030', logo: 'rb-w', pos: 5, pts: 116, fol: 3870909 },
   alpine:   { ko: '알핀', en: 'Alpine', c1: '#1E8FE1', c2: '#FF87BC', c3: '#08132A', on: '#ffffff', logo: 'alpine-w', pos: 6, pts: 89, fol: 4774467 },

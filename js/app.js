@@ -178,6 +178,7 @@ const folHTML = n => { const s = fmtFol(n), m = s.match(/^([\d,.]+)(.*)$/); retu
 let actx;
 function audioCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
 function radioSfx(dest, when = 0) {
+  if (S.mute && !dest) return;
   const ctx = audioCtx(); const out = dest || ctx.destination; const t0 = ctx.currentTime + when;
   // 잡음
   const len = ctx.sampleRate * 0.45, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
@@ -194,10 +195,32 @@ function radioSfx(dest, when = 0) {
   });
 }
 function beep(freq = 880, dur = 0.12, vol = 0.12, dest) {
+  if (S.mute && !dest) return;
   const ctx = audioCtx(), t0 = ctx.currentTime, os = ctx.createOscillator(), g = ctx.createGain();
   os.type = 'sine'; os.frequency.value = freq; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   os.connect(g).connect(dest || ctx.destination); os.start(t0); os.stop(t0 + dur);
 }
+
+/* ---------- 효과음 (전부 코드로 생성, 파일 없음) ---------- */
+const sfx = (() => {
+  const ok = () => actx && !S.mute;
+  const noise = (len) => { const ctx = audioCtx(), b = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * len | 0), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = ctx.createBufferSource(); n.buffer = b; return n; };
+  const env = (g, t0, a, peak, hold, rel) => { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.setValueAtTime(peak, t0 + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + hold + rel); };
+  let lastTap = 0, lastScrape = 0;
+  return {
+    tap() { if (!ok()) return; const now = performance.now(); if (now - lastTap < 40) return; lastTap = now; const ctx = audioCtx(), t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(1500, t0); o.frequency.exponentialRampToValueAtTime(900, t0 + .05); env(g, t0, .004, .06, 0, .06); o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + .08); },
+    whoosh(vol = .07) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, n = noise(.45), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'bandpass'; f.Q.value = 1.2; f.frequency.setValueAtTime(400, t0); f.frequency.exponentialRampToValueAtTime(3200, t0 + .3); env(g, t0, .08, vol, .05, .3); n.connect(f).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + .46); },
+    pop() { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(900, t0); o.frequency.exponentialRampToValueAtTime(220, t0 + .18); env(g, t0, .005, .12, 0, .2); o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + .22); },
+    ticks(total = 2.2, n = 22) { if (!ok()) return; const ctx = audioCtx(); let t = ctx.currentTime; for (let i = 0; i < n; i++) { const gap = .04 + Math.pow(i / n, 2.2) * (total / n) * 2.2; t += gap; const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'square'; o.frequency.value = 2200; env(g, t, .002, .025, 0, .02); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .03); } },
+    scrape() { if (!ok()) return; const now = performance.now(); if (now - lastScrape < 70) return; lastScrape = now; const ctx = audioCtx(), t0 = ctx.currentTime, n = noise(.09), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'highpass'; f.frequency.value = 2500 + Math.random() * 1500; env(g, t0, .01, .05, .02, .05); n.connect(f).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + .1); },
+    rev() { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, o = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'sawtooth'; o2.type = 'square'; [o, o2].forEach((x, k) => { x.frequency.setValueAtTime(70 * (k ? 1.01 : 1), t0); x.frequency.exponentialRampToValueAtTime(260 * (k ? 1.01 : 1), t0 + .55); x.frequency.exponentialRampToValueAtTime(150, t0 + 1.1); }); f.type = 'lowpass'; f.frequency.setValueAtTime(600, t0); f.frequency.linearRampToValueAtTime(2200, t0 + .55); f.frequency.linearRampToValueAtTime(900, t0 + 1.1); env(g, t0, .08, .07, .7, .45); o.connect(f); o2.connect(f); f.connect(g).connect(ctx.destination); o.start(t0); o2.start(t0); o.stop(t0 + 1.4); o2.stop(t0 + 1.4); },
+    cheer(dur = 2.6) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, n = noise(dur), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = 1100; f.Q.value = .6; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(.09, t0 + .4); g.gain.setValueAtTime(.09, t0 + dur - .9); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); n.connect(f).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + dur);
+      for (let i = 0; i < 4; i++) { const t = t0 + .2 + Math.random() * (dur - .8), o = ctx.createOscillator(), og = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1800 + Math.random() * 600, t); o.frequency.exponentialRampToValueAtTime(2600 + Math.random() * 600, t + .25); env(og, t, .03, .03, .15, .1); o.connect(og).connect(ctx.destination); o.start(t); o.stop(t + .35); } },
+    chime() { if (!ok()) return; [784, 1046, 1318].forEach((fq, k) => setTimeout(() => beep(fq, .25, .07), k * 90)); }
+  };
+})();
+// 버튼을 누를 때 짧은 클릭음
+document.addEventListener('pointerdown', e => { if (e.target.closest('button, .tcard, .dcard, .opt, .chip, .radio, .word')) { if (actx) sfx.tap(); } }, true);
 
 /* ---------- 음악 ---------- */
 const player = new Audio(); player.loop = true;
@@ -294,7 +317,7 @@ function renderLights() {
     else {
       clearInterval(tick);
       setTimeout(() => {
-        $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14);
+        $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14); sfx.rev();
         $('#lo', v).style.opacity = 1; $('#aw', v).style.opacity = 1; sp.style.opacity = 1;
         if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); }
         setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1800);
@@ -654,6 +677,7 @@ function updateFoot() {
 function advance() {
   if (!Q[S.q].ok()) return;
   if (editReturn) { editReturn = false; return go('summary'); }
+  sfx.whoosh(.04);
   if (S.q < Q.length - 1) go('q', S.q + 1);
   else { S.done = true; save(); go('ready'); }
 }
@@ -672,7 +696,7 @@ function renderReady() {
   app.appendChild(v);
   requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('play')));
   $('#rb', v).onclick = () => go('q', Q.length - 1);
-  $('#rg', v).onclick = () => { audioCtx(); go('story'); };
+  $('#rg', v).onclick = () => { audioCtx(); sfx.rev(); go('story'); };
 }
 window.editQ = i => { editReturn = true; go('q', i); };
 

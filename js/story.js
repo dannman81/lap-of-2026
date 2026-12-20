@@ -103,7 +103,7 @@ function buildSlides() {
         s.style.transition = 'none'; s.style.transform = 'translateY(0)';
         requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transition = `transform ${1.6 + i * .7}s cubic-bezier(.15,.85,.25,1)`; s.style.transform = `translateY(-${n * 172}px)`; }));
       });
-      if (!isStatic) setTimeout(() => beep(1046, .25, .12), 2400);
+      if (!isStatic) { sfx.ticks(2.2, 24); setTimeout(() => beep(1046, .25, .12), 2400); }
     } });
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
@@ -162,7 +162,10 @@ function buildSlides() {
       el._auto = setTimeout(open, 5000);
     } });
   // 9 카드팩 → 포디움 세리머니
-  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><svg viewBox="0 0 120 150"><g class="arm l"><path d="M34,72 L10,34" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="10" cy="32" r="7" fill="#111"/></g><g class="arm r"><path d="M86,72 L110,34" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="32" r="7" fill="#111"/></g><path d="M48,118 L44,144 M72,118 L76,144" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="80" r="44" fill="${tm.c1}" stroke="#111" stroke-width="3"/><ellipse cx="46" cy="66" rx="6" ry="8" fill="#111"/><ellipse cx="74" cy="66" rx="6" ry="8" fill="#111"/><path d="M44,84 Q60,104 76,84 Z" fill="#111"/><text x="60" y="114" text-anchor="middle" font-family="AB" font-size="20" fill="${tm.on}">${d.n}</text></svg><div class="pn">${esc(d.last)}</div></div>`; };
+  const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
+  const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
+  const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
+  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}">${charSVG(chFor(c, rank), tm.c1)}<div class="pn">${d.n} ${esc(d.last)}</div></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   out.push({ dur: 0, pack: true, html: () => `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:conic-gradient(from 200deg at 50% 60%,#ff80c0,#80e0ff,#b0ff80,#ffe080,#ff80c0);opacity:.22;filter:blur(30px)"></div>
@@ -170,7 +173,7 @@ function buildSlides() {
     <div class="tcards">${S.top5.map((c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div class="tcard5 ${i === 0 ? 'holo' : ''}" data-i="${i}"><div class="in"><div class="face back"><span>LAP OF 2026</span></div><div class="face front" style="background:${tm.c1};color:${tm.on}"><div style="font-size:10px;font-weight:800">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab n">${d.n}</div><div class="tw">${esc(d.en.split(' ')[0].toUpperCase())}<br>${esc(d.last)}</div><div class="stats"><div><b>P${s2.pos}</b><small>${ko ? '순위' : 'POS'}</small></div><div><b>${s2.pts}</b><small>PTS</small></div><div><b>${s2.pod}</b><small>${ko ? '포디움' : 'POD'}</small></div></div></div></div></div>`; }).join('')}</div>
     <div class="pack"><div class="ab">LAP OF<br>2026</div><div style="font-size:11px;margin-top:10px;font-weight:800">DRIVER PACK</div><div style="font-size:13px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
     <div class="podium">${confetti()}
-      <div class="ptitle2"><div class="ab" style="font-size:40px;color:var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
+      <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
       <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
     play(el, isStatic) {
       const cards = $$('.tcard5', el), pack = $('.pack', el), pod = $('.podium', el);
@@ -182,7 +185,7 @@ function buildSlides() {
         if (pack.classList.contains('open')) return; pack.classList.add('open'); beep(500, .2, .1);
         setTimeout(lay, 300);
         [4, 3, 2, 1, 0].forEach((i, k) => setTimeout(() => { cards[i].classList.add('flip'); beep(700 + k * 120, .08, .08); }, 900 + k * 450));
-        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); }, 900 + 5 * 450 + 2200);
+        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); setTimeout(() => sfx.cheer(3), 900); }, 900 + 5 * 450 + 2200);
         setTimeout(() => el._done && el._done(6000), 900 + 5 * 450 + 2200);
       };
       pack.onclick = e => { e.stopPropagation(); open(); };
@@ -221,7 +224,7 @@ function setupScratch(el, box, onDone, isStatic) {
   const pt = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * k, (e.clientY - b.top) * k]; };
   cv.onpointerdown = e => { e.stopPropagation(); last = pt(e); cv.setPointerCapture(e.pointerId); };
   cv.onpointermove = e => {
-    if (!last) return; e.stopPropagation(); const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p;
+    if (!last) return; e.stopPropagation(); sfx.scrape(); const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p;
     if (++cnt % 12 === 0 && !finished) { const d = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++; if (clear / (d.length / 64) > .5) { finished = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none'; beep(880, .2, .1); onDone(); } }
   };
   cv.onpointerup = cv.onpointercancel = e => { e.stopPropagation(); last = null; };
@@ -250,6 +253,7 @@ window.renderStory = function () {
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack));
+    if (idx > 0) sfx.whoosh(); if (el.querySelector('.popin')) setTimeout(() => sfx.pop(), 250);
     fillPhotos(el);
     $('#sp', v).disabled = idx === 0;
     el._done = ms => { if (S.step === 'story' && stage.firstElementChild === el) run(ms); };
@@ -276,7 +280,7 @@ window.renderStory = function () {
   $('#sn', v).onclick = () => idx < slides.length - 1 ? show(idx + 1) : finish();
   $('#pp', v).onclick = () => pause(!paused);
   $('#x', v).onclick = finish;
-  const mu = $('#mu', v); if (!hasMusic) mu.remove(); else mu.onclick = () => { player.muted = !player.muted; mu.style.opacity = player.muted ? .4 : 1; };
+  const mu = $('#mu', v); const paintMu = () => { mu.textContent = S.mute ? '🔇' : '🔊'; }; paintMu(); mu.onclick = () => { S.mute = !S.mute; player.muted = S.mute; save(); paintMu(); };
   let sx = 0, sy = 0; v.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   v.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('canvas')) { dx < 0 ? (idx < slides.length - 1 && show(idx + 1)) : show(idx - 1); } });
   const onKey = e => { if (S.step !== 'story') return removeEventListener('keydown', onKey); if (e.key === 'ArrowRight') $('#sn', v).click(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === ' ') pause(!paused); };

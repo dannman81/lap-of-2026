@@ -179,7 +179,7 @@ let actx;
 function audioCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
 function radioSfx(dest, when = 0) {
   if (S.mute && !dest) return;
-  const ctx = audioCtx(); const out = dest || ctx.destination; const t0 = ctx.currentTime + when;
+  const ctx = (dest && dest.context) || audioCtx(); const out = dest || ctx.destination; const t0 = ctx.currentTime + when;
   // 잡음
   const len = ctx.sampleRate * 0.45, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
   for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.sin(i / 300));

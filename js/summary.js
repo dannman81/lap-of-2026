@@ -204,6 +204,86 @@ function resultOverlay(files, kind) {
   sfx.chime();
 }
 
+/* ---------- 영상: WebCodecs로 표준 MP4(H.264 + AAC) 직접 만들기 ---------- */
+// 갤럭시 갤러리·아이폰 사진·X 업로드에서 모두 열리는 일반 MP4. 실시간 녹화가 아니라 빠름.
+async function canWebCodecs(withAudio) {
+  try {
+    if (!window.VideoEncoder || !window.VideoFrame || !window.Mp4Muxer) return false;
+    const v = await VideoEncoder.isConfigSupported({ codec: 'avc1.42002a', width: 720, height: 1280, bitrate: 5e6, framerate: 30 });
+    if (!v.supported) return false;
+    if (withAudio) { if (!window.AudioEncoder) return false; for (const [codec, mux, sr] of [['mp4a.40.2', 'aac', 44100], ['opus', 'opus', 48000]]) { const a = await AudioEncoder.isConfigSupported({ codec, sampleRate: sr, numberOfChannels: 2, bitrate: 128000 }); if (a.supported) return { codec, mux, sr }; } return false; }
+    return true;
+  } catch (e) { return false; }
+}
+async function renderAudio(total, frames, starts, sr = 44100) {
+  const oc = new OfflineAudioContext(2, Math.ceil(sr * total), sr);
+  const blob = await idb.get('music');
+  if (blob) {
+    try {
+      const buf = await oc.decodeAudioData(await blob.arrayBuffer());
+      const src = oc.createBufferSource(), g = oc.createGain(); src.buffer = buf; src.loop = true;
+      g.gain.setValueAtTime(.9, 0); g.gain.setValueAtTime(.9, Math.max(0, total - 1.6)); g.gain.linearRampToValueAtTime(0, total);
+      src.connect(g).connect(oc.destination); src.start(0);
+    } catch (e) { toast(S.lang === 'ko' ? '음악 파일을 읽지 못해 효과음만 넣을게요' : 'Could not read the music file'); }
+  }
+  const mix = oc.createGain(); mix.connect(oc.destination);
+  frames.forEach((f, k) => { if (f.radio) radioSfx(mix, starts[k] + .2); });
+  return oc.startRendering();
+}
+async function makeVideoWC(withMusic, frames, pr, ac) {
+  const ko = S.lang === 'ko', W = 720, H = 1280, FPS = 30;
+  const total = frames.reduce((a, f) => a + f.len, 0);
+  const starts = []; frames.reduce((a, f) => (starts.push(a), a + f.len), 0);
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const drawAt = videoDrawer(frames, starts, g, W, H);
+  const target = new Mp4Muxer.ArrayBufferTarget();
+  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: withMusic ? { codec: ac.mux, numberOfChannels: 2, sampleRate: ac.sr } : undefined, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+  let err = null;
+  const ve = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
+  ve.configure({ codec: 'avc1.42002a', width: W, height: H, bitrate: 5e6, framerate: FPS, avc: { format: 'avc' } });
+  const n = Math.ceil(total * FPS);
+  for (let i = 0; i < n; i++) {
+    if (err) throw err;
+    drawAt(Math.min(i / FPS, total - .001));
+    const fr = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+    ve.encode(fr, { keyFrame: i % 60 === 0 }); fr.close();
+    if (ve.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 0));
+    if (i % 15 === 0) { pr.set(.4 + .5 * i / n, ko ? `영상 만드는 중 ${Math.round(i / n * 100)}%` : `Encoding ${Math.round(i / n * 100)}%`); await new Promise(r => setTimeout(r, 0)); }
+  }
+  await ve.flush(); ve.close();
+  if (withMusic) {
+    pr.set(.92, ko ? '소리 넣는 중…' : 'Adding sound…');
+    const ab = await renderAudio(total, frames, starts, ac.sr);
+    const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { err = e; } });
+    ae.configure({ codec: ac.codec, sampleRate: ac.sr, numberOfChannels: 2, bitrate: 128000 });
+    const L0 = ab.getChannelData(0), R0 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : L0, CH = 1024;
+    for (let i = 0; i < ab.length; i += CH) {
+      const len = Math.min(CH, ab.length - i), data = new Float32Array(len * 2);
+      data.set(L0.subarray(i, i + len), 0); data.set(R0.subarray(i, i + len), len);
+      const ad = new AudioData({ format: 'f32-planar', sampleRate: ac.sr, numberOfFrames: len, numberOfChannels: 2, timestamp: Math.round(i / ac.sr * 1e6), data });
+      ae.encode(ad); ad.close();
+    }
+    await ae.flush(); ae.close();
+    if (err) throw err;
+  }
+  muxer.finalize();
+  return new File([target.buffer], `lap-of-2026${withMusic ? '' : '-nomusic'}.mp4`, { type: 'video/mp4' });
+}
+function videoDrawer(frames, starts, g, W, H) {
+  const fade = .35;
+  return tt => {
+    let i = starts.findIndex((s, k) => tt >= s && tt < s + frames[k].len); if (i < 0) i = frames.length - 1;
+    const f = frames[i], lt = tt - starts[i], z = 1 + .035 * (lt / f.len);
+    g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    const dr = (c, a, zz) => { g.globalAlpha = a; const w = W * zz, hh = H * zz; g.drawImage(c, (W - w) / 2, (H - hh) / 2, w, hh); };
+    dr(f.cv, 1, z);
+    if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1.035);
+    g.globalAlpha = 1;
+    const segW = (W - 40 - (frames.length - 1) * 4) / frames.length;
+    frames.forEach((_, k) => { g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(20 + k * (segW + 4), 18, segW, 4); g.fillStyle = '#fff'; const fr = k < i ? 1 : k === i ? lt / f.len : 0; if (fr) g.fillRect(20 + k * (segW + 4), 18, segW * fr, 4); });
+  };
+}
+
 /* ---------- 영상 만들기 ---------- */
 function pickMime(withAudio) {
   const list = withAudio ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
@@ -212,7 +292,7 @@ function pickMime(withAudio) {
 }
 async function makeVideo(withMusic) {
   const ko = S.lang === 'ko';
-  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(ko ? '이 브라우저는 영상 저장을 지원하지 않아요' : 'Video export not supported here'); return; }
+  if (!window.VideoEncoder && (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream)) { toast(ko ? '이 브라우저는 영상 저장을 지원하지 않아요' : 'Video export not supported here'); return; }
   const pr = progressOverlay(ko ? '영상 만드는 중… 🎬' : 'Making your video… 🎬');
   try {
     if (hasMusic) player.pause();
@@ -220,6 +300,11 @@ async function makeVideo(withMusic) {
     const frames = [];
     for (let i = 0; i < slides.length; i++) { pr.set(i / slides.length * .4, ko ? `장면 준비 ${i + 1}/${slides.length}` : `Preparing ${i + 1}/${slides.length}`); frames.push({ cv: await slideCanvas(slides[i], 2), radio: !!slides[i].radio, len: slides[i].radio || slides[i].pack ? 3.4 : 2.6 }); }
     $('#render-host') && ($('#render-host').innerHTML = '');
+    const wc = await canWebCodecs(withMusic);
+    if (wc) {
+      const file = await makeVideoWC(withMusic, frames, pr, wc);
+      pr.close(); resultOverlay([file], 'video'); return;
+    }
     const W = 720, H = 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
     const vstream = cv.captureStream(30);
     let ctx = null, dest = null, music = null, mg = null;

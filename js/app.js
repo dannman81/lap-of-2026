@@ -1,0 +1,623 @@
+/* Lap of 2026 — 핵심: 상태, 언어, 테마, 질문 화면 */
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const app = $('#app');
+const KEY = 'lap2026-v1';
+
+/* ---------- 상태 ---------- */
+const blank = () => ({
+  lang: 'ko', name: '', team: null, driver: null, status: null, watch: null, races: null, dawn: null,
+  best: [], live: [], liveNone: false,
+  happy: null, sad: null, overtake: null, radio: null, top5: [], word: null, msg: '',
+  step: 'cover', q: 0, done: false
+});
+let S = blank();
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+/* ---------- 사진·음악 저장 (IndexedDB) ---------- */
+const idb = (() => {
+  let dbp;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('lap2026', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('files');
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('files', mode); const q = fn(t.objectStore('files')); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  return {
+    get: k => tx('readonly', s => s.get(k)).catch(() => null),
+    set: (k, v) => tx('readwrite', s => s.put(v, k)).catch(() => null),
+    del: k => tx('readwrite', s => s.delete(k)).catch(() => null)
+  };
+})();
+const blobs = {}; // 캐시된 objectURL
+async function fileURL(k) {
+  if (blobs[k]) return blobs[k];
+  const b = await idb.get(k); if (!b) return null;
+  return (blobs[k] = URL.createObjectURL(b));
+}
+async function setFile(k, blob) {
+  if (blobs[k]) { URL.revokeObjectURL(blobs[k]); delete blobs[k]; }
+  if (blob) { await idb.set(k, blob); blobs[k] = URL.createObjectURL(blob); } else await idb.del(k);
+}
+
+/* ---------- 언어 ---------- */
+const L = o => (o == null ? '' : typeof o === 'string' ? o : (o[S.lang] ?? o.ko));
+const T = {
+  sub: { ko: '나의 2026 F1 시즌, 한 바퀴 돌아보기', en: 'Your 2026 F1 season, one lap at a time' },
+  yourName: { ko: '닉네임', en: 'YOUR NAME' },
+  namePh: { ko: '닉네임을 입력하세요', en: 'Enter a nickname' },
+  start: { ko: 'START ENGINE', en: 'START ENGINE' },
+  resume: { ko: '이어서 하기', en: 'Continue' },
+  restart: { ko: '처음부터 다시', en: 'Start over' },
+  music: { ko: '내 음악 불러오기', en: 'Load my music' },
+  musicOn: { ko: '음악 준비됨', en: 'Music ready' },
+  optional: { ko: '선택', en: 'optional' },
+  local: { ko: '기록·사진·음악은 이 기기에서만 쓰여요 · 업로드 없음', en: 'Everything stays on this device · nothing is uploaded' },
+  away: { ko: n => `AND AWAY WE GO, ${n}!`, en: n => `AND AWAY WE GO, ${n}!` },
+  next: { ko: '다음', en: 'Next' },
+  done: { ko: '완료', en: 'Done' },
+  skip: { ko: '건너뛰기', en: 'Skip' },
+  toRecap: { ko: '내 리캡 보기 🏁', en: 'Watch my recap 🏁' },
+  custom: { ko: '직접 입력하기', en: 'Write my own' },
+  customPh: { ko: '나만의 순간을 적어 주세요', en: 'Describe your moment' },
+  addPhoto: { ko: '📷 사진 첨부', en: '📷 Add photo' },
+  changePhoto: { ko: '사진 바꾸기', en: 'Change photo' },
+  removePhoto: { ko: '삭제', en: 'Remove' },
+  team: { ko: '팀', en: 'Team' },
+  rounds: { ko: 'ROUNDS', en: 'ROUNDS' }
+};
+const t = (k, ...a) => { const v = L(T[k]); return typeof v === 'function' ? v(...a) : v; };
+const nm = () => S.name || (S.lang === 'ko' ? '나' : 'You');
+const josa = (w, a, b) => { const c = (w || '').charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return w + b; return w + ((c - 0xAC00) % 28 ? a : b); };
+
+/* ---------- 테마 ---------- */
+function theme(k) {
+  const p = (k && TEAMS[k]) || NEUTRAL;
+  const st = app.style;
+  st.setProperty('--c1', p.c1); st.setProperty('--c2', p.c2); st.setProperty('--c3', p.c3); st.setProperty('--on', p.on);
+  $('meta[name=theme-color]').setAttribute('content', p.c3);
+}
+const pal = () => TEAMS[S.team] || NEUTRAL;
+
+/* ---------- 도우미 ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const h = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; };
+const logo = k => `assets/logos/${TEAMS[k].logo}.png`;
+const logoColor = k => `assets/logos/${k}.png`;
+const fmtFol = n => {
+  if (!n) return '';
+  if (S.lang === 'ko') { const m = Math.round(n / 10000); return m.toLocaleString('ko-KR') + '만'; }
+  return n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : Math.round(n / 1000) + 'K';
+};
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const wave = (n, c) => { let s = ''; for (let i = 0; i < n; i++) s += `<b style="height:${15 + rnd() * 85}%"></b>`; return `<div class="wave" style="color:${c}">${s}</div>`; };
+const raceName = r => S.lang === 'ko' ? `${r.ko} GP` : `${r.en} GP`;
+const R = n => RACES[n - 1];
+function toast(msg) { const el = h(`<div class="toast">${esc(msg)}</div>`); app.appendChild(el); setTimeout(() => el.remove(), 2200); }
+const drvTeamAt = (code, r) => (R(r).res[code] || [])[2];
+
+// 선택한 팀·드라이버의 그 경기 결과
+function raceLine(r) {
+  const race = R(r), out = [];
+  if (S.driver && race.res[S.driver]) {
+    const [p, pts] = race.res[S.driver];
+    out.push({ who: DRIVERS[S.driver].last.slice(0, 3), p: p === 'NC' ? (S.lang === 'ko' ? '완주 못함' : 'DNF') : 'P' + p, pts });
+  }
+  if (S.team) {
+    let tp = 0; for (const c in race.res) if (race.res[c][2] === S.team) tp += race.res[c][1];
+    out.push({ team: true, pts: tp });
+  }
+  return out;
+}
+// 드라이버 시즌 기록 (본선 기준 우승·포디움)
+function drvStats(code) {
+  let w = 0, pod = 0;
+  RACES.forEach(r => { const x = r.res[code]; if (x) { if (x[0] === '1') w++; if (['1', '2', '3'].includes(x[0])) pod++; } });
+  return { w, pod, pos: DRIVERS[code].pos, pts: DRIVERS[code].pts };
+}
+function fanType() {
+  if (!S.status || !S.watch || S.races == null || S.dawn == null) return null;
+  return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 5 ? 'N' : 'S');
+}
+
+// 팬 유형 비율: 이지선다 답을 기본으로 깔고, 다른 답변 수치로 세부 비율을 정함 (설문 답변 기준)
+function fanBars() {
+  const ft = fanType(); if (!ft) return [];
+  const clampSide = (v, left) => Math.round(left ? Math.max(55, Math.min(95, v)) : Math.max(5, Math.min(45, v)));
+  const myTeam = c => c && DRIVERS[c] && DRIVERS[c].team === S.team;
+  // ① 일편단심/여러 팀: 고른 선택지가 내 팀·내 드라이버에 얼마나 몰렸는지
+  let own = 0, tot = 0;
+  ['happy', 'sad'].forEach(k => { const v = S[k]; if (v && v.src !== 'C') { tot++; own++; } });
+  const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null; if (ov) { tot++; if (myTeam(ov.d)) own++; }
+  const rd = S.radio ? (S.radio.id ? RADIOS.find(r => r.id === S.radio.id).d : S.radio.d) : null; if (rd) { tot++; if (myTeam(rd)) own++; }
+  S.top5.slice(1).forEach(c => { tot++; if (myTeam(c)) own++; });
+  const conc = tot ? own / tot : .5;
+  const lf = clampSide((S.status === 'L' ? 70 : 30) * .6 + conc * 100 * .4, S.status === 'L');
+  // ② 생중계/하이라이트: 본 경기 수 + 직관 수
+  const rh = clampSide((S.watch === 'R' ? 70 : 30) * .6 + ((S.races / 23) * .75 + Math.min(S.live.length, 3) / 3 * .25) * 100 * .4, S.watch === 'R');
+  // ③ 거의 전 경기/골라보기: 본 경기 수
+  const ap = clampSide(S.races / 23 * 100, ft[2] === 'A');
+  // ④ 새벽 버팀/아침 확인: 새벽 경기 수 + 앞의 수치 종합
+  const nightShare = S.races ? Math.min(1, S.dawn / S.races) : 0;
+  const ns = clampSide((ft[3] === 'N' ? 65 : 35) * .5 + (nightShare * .6 + (S.dawn / 23) * .25 + (rh / 100) * .15) * 100 * .5, ft[3] === 'N');
+  const ko = S.lang === 'ko';
+  return [
+    [ko ? '일편단심' : 'One team', ko ? '여러 팀' : 'Many teams', lf, S.status === 'L'],
+    [ko ? '생중계' : 'Live', ko ? '하이라이트' : 'Highlights', rh, S.watch === 'R'],
+    [ko ? '거의 전 경기' : 'Nearly all', ko ? '골라보기' : 'Picky', ap, ft[2] === 'A'],
+    [ko ? '새벽 버팀' : 'Night owl', ko ? '아침 확인' : 'Morning', ns, ft[3] === 'N']
+  ];
+}
+function fanBarsHTML() {
+  return `<div class="fbars">${fanBars().map(([a, b, v, left]) => `<div class="fbar"><span class="${left ? 'on' : ''}">${esc(a)}</span><i><b style="${left ? `left:0;width:${v}%` : `right:0;width:${100 - v}%`}"></b></i><span class="${left ? '' : 'on'}">${esc(b)}</span></div>`).join('')}</div>`;
+}
+// 팔로워 숫자: '만'은 같은 굵기 한글 글꼴로 따로
+const folHTML = n => { const s = fmtFol(n), m = s.match(/^([\d,.]+)(.*)$/); return m ? `${m[1]}<span class="unit">${m[2]}</span>` : s; };
+
+/* ---------- 라디오 효과음 (Web Audio로 직접 생성) ---------- */
+let actx;
+function audioCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function radioSfx(dest, when = 0) {
+  const ctx = audioCtx(); const out = dest || ctx.destination; const t0 = ctx.currentTime + when;
+  // 잡음
+  const len = ctx.sampleRate * 0.45, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (0.6 + 0.4 * Math.sin(i / 300));
+  const n = ctx.createBufferSource(); n.buffer = buf;
+  const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.9;
+  const g = ctx.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(0.35, t0 + 0.02); g.gain.setValueAtTime(0.35, t0 + 0.3); g.gain.linearRampToValueAtTime(0, t0 + 0.45);
+  n.connect(bp).connect(g).connect(out); n.start(t0); n.stop(t0 + 0.46);
+  // 삑 두 번
+  [0.5, 0.64].forEach((o, i) => {
+    const os = ctx.createOscillator(); os.type = 'square'; os.frequency.value = i ? 1250 : 1000;
+    const og = ctx.createGain(); og.gain.setValueAtTime(0, t0 + o); og.gain.linearRampToValueAtTime(0.08, t0 + o + 0.01); og.gain.setValueAtTime(0.08, t0 + o + 0.09); og.gain.linearRampToValueAtTime(0, t0 + o + 0.11);
+    os.connect(og).connect(out); os.start(t0 + o); os.stop(t0 + o + 0.12);
+  });
+}
+function beep(freq = 880, dur = 0.12, vol = 0.12, dest) {
+  const ctx = audioCtx(), t0 = ctx.currentTime, os = ctx.createOscillator(), g = ctx.createGain();
+  os.type = 'sine'; os.frequency.value = freq; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  os.connect(g).connect(dest || ctx.destination); os.start(t0); os.stop(t0 + dur);
+}
+
+/* ---------- 음악 ---------- */
+const player = new Audio(); player.loop = true;
+let hasMusic = false;
+(async () => { const u = await fileURL('music'); if (u) { player.src = u; hasMusic = true; S.musicName = S.musicName || 'music'; } })();
+function pickMusic(after) {
+  const inp = $('#musicInput'); inp.value = '';
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    await setFile('music', f); player.src = blobs.music; hasMusic = true; S.musicName = f.name; save();
+    toast(S.lang === 'ko' ? `🎵 ${f.name}` : `🎵 ${f.name}`); after && after();
+  };
+  inp.click();
+}
+function pickPhoto(cb) {
+  const inp = $('#photoInput'); inp.value = '';
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; cb(await shrink(f)); };
+  inp.click();
+}
+function shrink(file, max = 1280) {
+  return new Promise(res => {
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.toBlob(b => { URL.revokeObjectURL(img.src); res(b); }, 'image/jpeg', 0.86);
+    }; img.src = URL.createObjectURL(file);
+  });
+}
+
+/* ---------- 화면 전환 ---------- */
+let editReturn = false; // 요약 카드에서 수정하러 왔을 때
+function go(step, q) {
+  S.step = step; if (q != null) S.q = q; save();
+  app.innerHTML = '';
+  if (step === 'cover') { theme(null); renderCover(); }
+  else if (step === 'lights') { theme(null); renderLights(); }
+  else if (step === 'q') { theme(S.q === 0 ? null : S.team); renderQ(); }
+  else if (step === 'story') { theme(S.team); window.renderStory(); }
+  else if (step === 'summary') { theme(S.team); window.renderSummary(); }
+  else if (step === 'save') { theme(S.team); window.renderSave(); }
+}
+
+/* ---------- 표지 ---------- */
+function renderCover() {
+  const started = S.team && S.step !== 'cover';
+  const v = h(`<section class="view cover">
+    <div class="abs" style="right:-70px;top:-60px;width:220px;height:220px;border-radius:50%;background:var(--c2)"></div>
+    <div class="abs checker" style="right:0;top:130px;width:96px;height:32px;transform:skewX(-20deg)"></div>
+    <svg class="abs" style="left:110px;top:200px;width:300px;height:196px" viewBox="0 0 460 300"><path d="M30,170 C30,90 120,60 190,90 S300,20 360,80 S420,220 330,240 S210,200 150,250 S30,250 30,170Z" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" opacity=".95"/><path d="M30,170 C30,90 120,60 190,90 S300,20 360,80 S420,220 330,240 S210,200 150,250 S30,250 30,170Z" fill="none" stroke="#121214" stroke-width="1.5" stroke-dasharray="6 8"/></svg>
+    <div class="lang" style="position:relative;z-index:3"><button class="chip ${S.lang === 'ko' ? 'on' : ''}" data-l="ko">KO</button><button class="chip ${S.lang === 'en' ? 'on' : ''}" data-l="en">EN</button></div>
+    <div class="lights on" style="margin-top:22px"></div>
+    <div class="ab" style="font-size:clamp(64px,20vw,84px);margin-top:20px;position:relative;z-index:2">LAP<br>OF<br>2026</div>
+    <div style="flex:1"></div>
+    <div style="font-weight:800;font-size:15px;letter-spacing:-.02em;margin-bottom:14px;position:relative">${t('sub')}</div>
+    <div class="sm" style="font-size:10px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px">${t('yourName')}</div>
+    <input class="field" id="name" maxlength="12" placeholder="${t('namePh')}" value="${esc(S.name)}" autocomplete="off">
+    <button class="cta ghost" id="music" style="flex:none;height:42px;margin-top:10px;font-size:13px">♪ ${hasMusic ? t('musicOn') + ' ✓' : t('music')} <span style="opacity:.55;font-weight:600;font-size:11px">${t('optional')}</span></button>
+    <button class="cta" id="go" style="flex:none;margin-top:10px">${started ? t('resume') : t('start')} <span style="font-size:18px">→</span></button>
+    ${started ? `<button id="reset" style="margin-top:8px;font-size:12px;color:var(--dim);font-weight:700;padding:6px">${t('restart')}</button>` : ''}
+    <div class="sm" style="text-align:center;font-size:8.5px;color:rgba(255,255,255,.4);margin-top:8px">${t('local')}</div>
+  </section>`);
+  const lg = $('.lights', v); for (let i = 0; i < 5; i++) lg.insertAdjacentHTML('beforeend', '<div><i></i><i></i></div>');
+  app.appendChild(v);
+  $$('[data-l]', v).forEach(b => b.onclick = () => { S.lang = b.dataset.l; document.documentElement.lang = S.lang; save(); go('cover'); });
+  const inp = $('#name', v); inp.oninput = () => { S.name = inp.value.trim(); save(); };
+  $('#music', v).onclick = () => pickMusic(() => go('cover'));
+  $('#go', v).onclick = () => {
+    S.name = inp.value.trim(); save(); audioCtx();
+    if (started) { S.done ? go('summary') : go('q'); } else { S.q = 0; go('lights'); }
+  };
+  const rs = $('#reset', v); if (rs) rs.onclick = () => {
+    if (!confirm(S.lang === 'ko' ? '기록을 지우고 처음부터 할까요?' : 'Erase everything and start over?')) return;
+    const lang = S.lang, name = S.name; S = blank(); S.lang = lang; S.name = name; setFile('happy', null); setFile('sad', null); save(); go('cover');
+  };
+}
+
+/* ---------- LIGHTS OUT ---------- */
+function renderLights() {
+  const v = h(`<section class="view" style="background:#050505;align-items:center;justify-content:center">
+    <div class="abs" style="inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.04) 22px 24px)"></div>
+    <div class="abs speed" style="inset:0;opacity:0;transition:opacity .3s"></div>
+    <div class="lights" style="position:relative"></div>
+    <div class="ab" id="lo" style="font-size:clamp(52px,17vw,64px);text-align:center;margin-top:60px;opacity:0;transition:opacity .2s;position:relative">LIGHTS<br>OUT</div>
+    <div id="aw" style="font-size:17px;font-weight:800;color:#fff;margin-top:20px;opacity:0;transition:opacity .4s .3s;position:relative">${esc(t('away', nm().toUpperCase()))}</div>
+  </section>`);
+  const lg = $('.lights', v); for (let i = 0; i < 5; i++) lg.insertAdjacentHTML('beforeend', '<div><i></i><i></i></div>');
+  const sp = $('.speed', v); for (let i = 0; i < 40; i++) sp.insertAdjacentHTML('beforeend', `<i style="position:absolute;display:block;left:${rnd() * 360 - 60}px;top:${rnd() * 100}%;width:${60 + rnd() * 220}px;height:${1 + rnd() * 2}px;background:#fff;opacity:${.1 + rnd() * .4}"></i>`);
+  app.appendChild(v);
+  const pods = $$('.lights > div', v);
+  let k = 0;
+  const tick = setInterval(() => {
+    if (k < 5) { $$('i', pods[k]).forEach(i => i.classList.add('lit')); beep(660, .15, .1); k++; }
+    else {
+      clearInterval(tick);
+      setTimeout(() => {
+        $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14);
+        $('#lo', v).style.opacity = 1; $('#aw', v).style.opacity = 1; sp.style.opacity = 1;
+        if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); }
+        setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1800);
+      }, 700 + Math.random() * 800);
+    }
+  }, 700);
+  v.onclick = () => { clearInterval(tick); go('q', 0); };
+}
+
+/* ---------- 질문 ---------- */
+const CH = { ko: ['나는 누구 팬?', '나의 팬 유형', '레이스', '순간', '하이라이트', '마무리'], en: ['Who I cheer for', 'My fan type', 'Races', 'Moments', 'Highlights', 'Finish'] };
+const chap = i => `CHAPTER ${i + 1} · ${L({ ko: CH.ko[i], en: CH.en[i] })}`;
+const Q = []; // {ch, title, sub, render(body), ok(), opt}
+
+Q.push({ ch: 0, title: { ko: '올해 응원한 팀은?', en: 'Which team did you cheer for?' },
+  ok: () => !!S.team,
+  render(b) {
+    const g = h('<div class="teamgrid"></div>');
+    TEAM_ORDER.forEach(k => {
+      const tm = TEAMS[k], col = ['ferrari', 'redbull', 'cadillac'].includes(k);
+      const c = h(`<button class="tcard ${S.team === k ? 'on' : ''}" style="background:${tm.c1};color:${tm.on}"><img src="assets/logos/${col ? k : tm.logo}.png" alt="" ${k === 'mercedes' || k === 'cadillac' ? '' : ''}><span>${L(tm)}</span>${S.team === k ? '<i class="check">✓</i>' : ''}</button>`);
+      if (k === 'mercedes') $('img', c).style.filter = 'brightness(0)';
+      if (k === 'cadillac') { c.style.border = '1px solid #444'; }
+      c.onclick = () => { if (S.team !== k) { S.team = k; if (S.driver && DRIVERS[S.driver].team !== k) { /* 유지 */ } save(); } rerenderQ(); };
+      g.appendChild(c);
+    });
+    b.appendChild(g);
+  },
+  cta: () => S.team ? (S.lang === 'ko' ? `${josa(L(TEAMS[S.team]), '으로', '로')} 할게요` : `Go with ${L(TEAMS[S.team])}`) : null
+});
+
+function driverCard(code, opts = {}) {
+  const d = DRIVERS[code], on = opts.on, tm = TEAMS[d.team];
+  const c = h(`<button class="dcard ${opts.big ? 'big' : ''} ${on ? 'on' : ''} ${opts.taken ? 'taken' : ''}" style="${on ? '' : `border-left:4px solid ${tm.c1}`}">
+    <div class="tw" style="position:static;font-size:10px;opacity:.7">${esc(tm.en.toUpperCase())}</div>
+    <div class="ab" style="${on ? '' : `color:${opts.big ? 'var(--c1)' : '#fff'}`}">${d.n}</div>
+    <div class="tw">${esc(d.last)}</div>${d.note ? `<small>${esc(L(d.note))}</small>` : ''}
+    ${opts.rank ? `<i class="rank">#${opts.rank}</i>` : on && !opts.rank ? '<i class="check">✓</i>' : ''}</button>`);
+  return c;
+}
+Q.push({ ch: 0, title: { ko: '올해 응원한 드라이버는?', en: 'Your driver of choice?' }, sub: { ko: '고른 팀 드라이버가 먼저 나와요', en: 'Your team comes first' },
+  ok: () => !!S.driver,
+  render(b) {
+    const order = [S.team, ...TEAM_ORDER.filter(k => k !== S.team)];
+    order.forEach((k, i) => {
+      b.insertAdjacentHTML('beforeend', `<div class="dgroup"><img src="${logo(k)}" alt="" style="${k === 'mercedes' ? '' : ''}">${esc(L(TEAMS[k]))}</div>`);
+      const g = h('<div class="dgrid"></div>');
+      Object.keys(DRIVERS).filter(c => DRIVERS[c].team === k).forEach(c => {
+        const el = driverCard(c, { on: S.driver === c, big: i === 0 });
+        el.onclick = () => { S.driver = c; if (!S.top5.length || S.top5[0] !== c) { S.top5 = [c, ...S.top5.filter(x => x !== c)].slice(0, 5); } save(); rerenderQ(); };
+        g.appendChild(el);
+      });
+      b.appendChild(g);
+    });
+  },
+  cta: () => S.driver ? (S.lang === 'ko' ? `${DRIVERS[S.driver].last} 선택 완료` : `${DRIVERS[S.driver].last} it is`) : null
+});
+
+function binary(key, a, b2) {
+  return (b) => {
+    [a, b2].forEach(o => {
+      const c = h(`<button class="choice ${S[key] === o.v ? 'on' : ''}"><div class="big">${o.v}</div><div class="emo">${o.e}</div><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span></button>`);
+      c.onclick = () => { S[key] = o.v; save(); rerenderQ(); };
+      b.appendChild(c);
+    });
+    b.insertAdjacentHTML('beforeend', `<p class="sm" style="font-size:10px;color:var(--dim);margin-top:6px">${L({ ko: '4개 질문으로 16가지 팬 유형을 찾아요', en: '4 questions → one of 16 fan types' })}</p>`);
+  };
+}
+Q.push({ ch: 1, title: { ko: '올해 나는\n어떤 팬이었나요?', en: 'What kind of fan\nwere you this year?' }, ok: () => !!S.status,
+  render: binary('status', { v: 'L', e: '🧡', t: { ko: '일편단심', en: 'One team only' }, d: { ko: '한 팀만 바라봤어요', en: 'Eyes on one team' } }, { v: 'F', e: '🌈', t: { ko: '여러 팀 응원', en: 'Many teams' }, d: { ko: '이 팀도 좋고 저 팀도 좋았어요', en: 'Love a bit of everyone' } }) });
+Q.push({ ch: 1, title: { ko: '주로 어떻게 봤나요?', en: 'How did you mostly watch?' }, ok: () => !!S.watch,
+  render: binary('watch', { v: 'R', e: '📺', t: { ko: '생중계', en: 'Live' }, d: { ko: '라이트 아웃을 실시간으로', en: 'Lights out, in real time' } }, { v: 'H', e: '⏩', t: { ko: '하이라이트', en: 'Highlights' }, d: { ko: '요약 영상으로 챙겨 봤어요', en: 'Caught up on highlights' } }) });
+
+function numberQ(key, max, def, unit) {
+  return (b) => {
+    if (S[key] == null) { S[key] = def; save(); }
+    const v = h(`<div class="numpick"><div class="ab" id="nv">${S[key]}</div><div class="sm">${unit()}</div>
+      <div class="ruler"><div class="track"></div></div><div class="rulermark"></div>
+      <div class="stepper"><button data-d="-1">−</button><button data-d="1">＋</button></div></div>`);
+    const tr = $('.track', v);
+    for (let i = 0; i <= max; i++) tr.insertAdjacentHTML('beforeend', `<div class="tick ${i % 5 === 0 ? 'big' : ''}"><i></i>${i % 5 === 0 ? `<span>${i}</span>` : ''}</div>`);
+    b.appendChild(v);
+    const ru = $('.ruler', v), nv = $('#nv', v);
+    const set = (n, scroll) => { n = Math.max(0, Math.min(max, n)); if (S[key] !== n) { S[key] = n; save(); } nv.textContent = n; if (scroll) ru.scrollTo({ left: n * 16, behavior: 'smooth' }); };
+    requestAnimationFrame(() => { ru.scrollLeft = S[key] * 16; });
+    let tmo; ru.onscroll = () => { clearTimeout(tmo); const n = Math.round(ru.scrollLeft / 16); nv.textContent = Math.max(0, Math.min(max, n)); tmo = setTimeout(() => set(n), 80); };
+    $$('.stepper button', v).forEach(x => x.onclick = () => set(S[key] + +x.dataset.d, true));
+  };
+}
+Q.push({ ch: 1, title: { ko: '올해 본 레이스는\n몇 경기?', en: 'How many races\ndid you watch?' }, sub: { ko: '생중계, 하이라이트 다 포함해서요', en: 'Live or highlights, all count' }, ok: () => S.races != null,
+  render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`) });
+Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' }, sub: { ko: '한국 시간 자정 넘어 시작한 경기를 끝까지 본 횟수', en: 'Races after midnight you watched to the flag' }, ok: () => S.dawn != null,
+  render: numberQ('dawn', 23, 3, () => L({ ko: '번 버텼어요 🌙', en: 'times 🌙' })) });
+
+/* 지구본 */
+function globe(container, { selected, onTap, label }) {
+  const wrap = h('<div class="globewrap"><canvas></canvas></div>'); container.appendChild(wrap);
+  const cv = $('canvas', wrap), g = cv.getContext('2d');
+  const land = topojson.feature(LAND, LAND.objects.land);
+  let rot = [-10, -25], W = 0, P, cells = null, cellsRot = null, tip = null;
+  const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (devicePixelRatio || 1)); cv.width = cv.height = W; };
+  const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45).translate([W / 2, W / 2]).clipAngle(90);
+  function draw() {
+    if (!W) size(); P = proj();
+    const c1 = getComputedStyle(app).getPropertyValue('--c1').trim();
+    g.clearRect(0, 0, W, W);
+    g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, W * 0.45, 0, 7); g.fill();
+    const s = Math.max(8, Math.round(W / 56)), R0 = W * 0.45;
+    for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {
+      const cx = x + s / 2, cy = y + s / 2, dd = Math.hypot(cx - W / 2, cy - W / 2); if (dd > R0) continue;
+      const ll = P.invert([cx, cy]); if (!ll) continue;
+      if (d3.geoContains(land, ll)) { g.globalAlpha = .5 + .5 * Math.cos(dd / R0 * 1.2); g.fillStyle = c1; g.fillRect(x + 1, y + 1, s - 2, s - 2); }
+      else { g.globalAlpha = .16; g.fillStyle = '#fff'; g.fillRect(cx - 1, cy - 1, 2, 2); }
+    }
+    g.globalAlpha = 1;
+    const sel = selected();
+    RACES.forEach(r => {
+      if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return;
+      const p = P([r.lon, r.lat]), k = sel.indexOf(r.r), u = W / 360;
+      if (k >= 0) {
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(p[0], p[1] - 14 * u, 11 * u, 0, 7); g.fill();
+        g.beginPath(); g.moveTo(p[0] - 6 * u, p[1] - 9 * u); g.lineTo(p[0], p[1]); g.lineTo(p[0] + 6 * u, p[1] - 9 * u); g.fill();
+        g.fillStyle = '#111'; g.font = `${13 * u}px AB`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label(k), p[0], p[1] - 13.5 * u);
+      } else {
+        g.fillStyle = '#fff'; g.fillRect(p[0] - 4 * u, p[1] - 4 * u, 8 * u, 8 * u); g.fillStyle = '#111'; g.fillRect(p[0] - 1.8 * u, p[1] - 1.8 * u, 3.6 * u, 3.6 * u);
+      }
+    });
+  }
+  let drag = null, moved = 0;
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, r: rot.slice() }; moved = 0; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    rot = [drag.r[0] + dx * 0.45, Math.max(-70, Math.min(70, drag.r[1] - dy * 0.45))]; schedule();
+  });
+  cv.addEventListener('pointerup', e => {
+    const was = drag; drag = null; if (!was || moved > 8) return;
+    const rc = cv.getBoundingClientRect(), k = W / rc.width, x = (e.clientX - rc.left) * k, y = (e.clientY - rc.top) * k;
+    let best = null, bd = 26 * k;
+    RACES.forEach(r => { if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return; const p = P([r.lon, r.lat]); const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = r; } });
+    if (best) { onTap(best.r); showTip(best); draw(); }
+  });
+  function showTip(r) {
+    tip && tip.remove(); const p = P([r.lon, r.lat]), k = wrap.getBoundingClientRect().width / W;
+    tip = h(`<div class="gptip" style="left:${p[0] * k}px;top:${p[1] * k}px">${esc(raceName(r))}<small>R${String(r.r).padStart(2, '0')} · ${esc(r.venue)}</small></div>`);
+    wrap.appendChild(tip); setTimeout(() => tip && tip.remove(), 1600);
+  }
+  let raf; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  const api = { draw, focus(rn) { const r = R(rn); rot = [-r.lon, -r.lat]; draw(); showTip(r); } };
+  document.fonts.load('13px AB').then(() => requestAnimationFrame(draw));
+  return api;
+}
+function gpChips(b, onPick, isOn) {
+  const row = h('<div class="gplist"></div>');
+  RACES.forEach(r => { const c = h(`<button class="chip ${isOn(r.r) ? 'on' : ''}">R${r.r} ${esc(S.lang === 'ko' ? r.ko : r.en)}</button>`); c.onclick = () => onPick(r.r); row.appendChild(c); });
+  b.appendChild(row);
+}
+Q.push({ ch: 2, title: { ko: '베스트 레이스 TOP 3', en: 'Your best races, TOP 3' }, sub: { ko: '지구본을 돌려서 GP 핀을 탭하세요 (순서대로 1·2·3위)', en: 'Spin the globe and tap a GP pin (1st, 2nd, 3rd)' },
+  ok: () => S.best.length === 3,
+  render(b) {
+    const tog = n => { const i = S.best.indexOf(n); if (i >= 0) S.best.splice(i, 1); else if (S.best.length < 3) S.best.push(n); else toast(L({ ko: '3개까지 고를 수 있어요. 뺄 경기를 먼저 탭하세요', en: 'Max 3 — tap one to remove it first' })); save(); slots(); updateFoot(); };
+    const gl = globe(b, { selected: () => S.best, onTap: tog, label: k => String(k + 1) });
+    const sl = h('<div class="slots"></div>'); b.appendChild(sl);
+    function slots() {
+      sl.innerHTML = ''; for (let i = 0; i < 3; i++) { const n = S.best[i]; const el = h(`<button class="slot ${n ? 'on' : ''}"><span class="ab">${i + 1}</span><div>${n ? esc(raceName(R(n))) : L({ ko: '비어 있음', en: 'Empty' })}</div></button>`); if (n) el.onclick = () => tog(n); sl.appendChild(el); }
+      gl.draw(); $$('.gplist .chip', b).forEach((c, i) => c.classList.toggle('on', S.best.includes(i + 1)));
+    }
+    gpChips(b, n => { gl.focus(n); tog(n); }, n => S.best.includes(n));
+    slots();
+  }
+});
+Q.push({ ch: 2, title: { ko: '직관 간 경기가 있나요?', en: 'Did you go to a race?' }, sub: { ko: '여러 개 골라도 돼요', en: 'Pick as many as you went to' },
+  ok: () => S.live.length > 0 || S.liveNone,
+  render(b) {
+    const tog = n => { const i = S.live.indexOf(n); i >= 0 ? S.live.splice(i, 1) : S.live.push(n); S.liveNone = false; save(); refresh(); };
+    const gl = globe(b, { selected: () => S.live, onTap: tog, label: () => '★' });
+    const none = h(`<button class="chip ${S.liveNone ? 'on' : ''}" style="margin-top:12px">🛋 ${L({ ko: '올해는 직관 안 갔어요', en: "Didn't go this year" })}</button>`);
+    none.onclick = () => { S.liveNone = !S.liveNone; if (S.liveNone) S.live = []; save(); refresh(); };
+    b.appendChild(none);
+    gpChips(b, n => { gl.focus(n); tog(n); }, n => S.live.includes(n));
+    function refresh() { none.classList.toggle('on', S.liveNone); gl.draw(); $$('.gplist .chip', b).forEach((c, i) => c.classList.toggle('on', S.live.includes(i + 1))); updateFoot(); }
+  }
+});
+
+function momentQ(key, emoji) {
+  return (b) => {
+    const cur = S[key] || {};
+    let tab = cur.src || 'D';
+    const chips = h(`<div class="chips"><button class="chip" data-s="T">${esc(L(TEAMS[S.team]))}</button><button class="chip" data-s="D">${DRIVERS[S.driver].n} ${esc(DRIVERS[S.driver].last)}</button></div>`);
+    b.appendChild(chips);
+    const list = h('<div></div>'); b.appendChild(list);
+    const cu = h(`<div class="custom ${cur.src === 'C' ? 'on' : ''}"><h4>✎ ${t('custom')}</h4>
+      <textarea class="field" rows="2" maxlength="60" placeholder="${t('customPh')}">${esc(cur.text || '')}</textarea>
+      <div class="photo"><label>${t('addPhoto')}</label><img class="hide" alt=""><button class="chip hide" data-x>${t('removePhoto')}</button></div></div>`);
+    b.appendChild(cu);
+    const ta = $('textarea', cu), img = $('img', cu), rm = $('[data-x]', cu);
+    fileURL(key).then(u => { if (u) { img.src = u; img.classList.remove('hide'); rm.classList.remove('hide'); } });
+    ta.oninput = () => { S[key] = { src: 'C', text: ta.value.trim() }; save(); cu.classList.add('on'); draw(); updateFoot(); };
+    $('label', cu).onclick = () => pickPhoto(async bl => { await setFile(key, bl); img.src = blobs[key]; img.classList.remove('hide'); rm.classList.remove('hide'); });
+    rm.onclick = async () => { await setFile(key, null); img.classList.add('hide'); rm.classList.add('hide'); };
+    function draw() {
+      $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.s === tab));
+      list.innerHTML = '';
+      const src = tab === 'T' ? MOMENTS['T:' + S.team] : MOMENTS['D:' + S.driver];
+      const arr = (src && src[key === 'happy' ? 'happy' : 'sad']) || [];
+      if (!arr.length) list.innerHTML = `<p class="empty">${L({ ko: '예시가 없어요. 직접 입력해 주세요', en: 'No examples here — write your own' })}</p>`;
+      arr.forEach((m, i) => {
+        const on = S[key] && S[key].src === tab && S[key].i === i;
+        const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${i + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);
+        el.onclick = () => { S[key] = { src: tab, i, text: '' }; ta.value = ''; cu.classList.remove('on'); save(); draw(); updateFoot(); };
+        list.appendChild(el);
+      });
+      if (S.lang === 'en') list.insertAdjacentHTML('afterbegin', '<p class="empty" style="padding-top:0">Examples are in Korean for now.</p>');
+    }
+    $$('.chip', chips).forEach(c => c.onclick = () => { tab = c.dataset.s; draw(); });
+    draw();
+  };
+}
+const momentOk = k => () => !!S[k] && (S[k].src !== 'C' || !!S[k].text);
+Q.push({ ch: 3, title: { ko: '소리 질렀던 순간은? 😆', en: 'The moment you screamed 😆' }, ok: momentOk('happy'), render: momentQ('happy') });
+Q.push({ ch: 3, title: { ko: '가장 마음 아팠던 순간은? 💔', en: 'The moment that hurt most 💔' }, ok: momentOk('sad'), render: momentQ('sad') });
+
+Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of your year 🏎' }, sub: { ko: 'F1 공식 "올해의 오버테이크" 후보 7개', en: "F1's Overtake of the Season nominees" },
+  ok: () => !!S.overtake && (S.overtake.id || S.overtake.text),
+  render(b) {
+    OVERTAKES.forEach((o, i) => {
+      const d = DRIVERS[o.d], on = S.overtake && S.overtake.id === o.id;
+      const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : TEAMS[d.team].c1}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b></span></button>`);
+      el.onclick = () => { S.overtake = { id: o.id }; save(); rerenderQ(); };
+      b.appendChild(el);
+    });
+    const cu = h(`<div class="custom ${S.overtake && S.overtake.text ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><textarea class="field" rows="2" maxlength="50" placeholder="${L({ ko: '예) 몬자 1랩, 내 최애가 3대 추월', en: 'e.g. Lap 1 at Monza, 3 cars at once' })}">${esc((S.overtake && S.overtake.text) || '')}</textarea><p class="empty" style="padding:6px 0 0;font-size:11px">${L({ ko: '직접 입력하면 레이싱 그래픽 카드로 만들어줘요', en: 'We turn it into a racing graphic card' })}</p></div>`);
+    $('textarea', cu).oninput = e => { S.overtake = { text: e.target.value.trim() }; save(); cu.classList.add('on'); $$('.opt', b).forEach(o => o.classList.remove('on')); updateFoot(); };
+    b.appendChild(cu);
+  }
+});
+
+function radioCard(r, opts = {}) {
+  const d = DRIVERS[r.d], tm = TEAMS[d.team], col = ['ferrari', 'redbull', 'cadillac'].includes(d.team);
+  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${tm.c1}">${esc(d.last)}</span> RADIO</span>${wave(30, tm.c1)}<span class="rnum" style="color:${tm.c1}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""></div>
+    <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
+}
+Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' },
+  ok: () => !!S.radio && (S.radio.id || (S.radio.text && S.radio.d && S.radio.gp)),
+  render(b) {
+    let cat = 'all';
+    const chips = h(`<div class="chips">${[['all', { ko: '전체 17', en: 'All 17' }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
+    b.appendChild(chips); const list = h('<div></div>'); b.appendChild(list);
+    const cr = S.radio && !S.radio.id ? S.radio : {};
+    const drvOpts = TEAM_ORDER.map(k => `<optgroup label="${esc(L(TEAMS[k]))}">${Object.keys(DRIVERS).filter(c => DRIVERS[c].team === k).map(c => `<option value="${c}" ${cr.d === c ? 'selected' : ''}>${DRIVERS[c].n} ${esc(L({ ko: DRIVERS[c].ko, en: DRIVERS[c].en }))}</option>`).join('')}</optgroup>`).join('');
+    const gpOpts = RACES.map(r => `<option value="${r.r}" ${+cr.gp === r.r ? 'selected' : ''}>R${r.r} ${esc(raceName(r))}</option>`).join('');
+    const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p class="sm" style="font-size:10px;color:var(--dim);margin-top:4px">${L({ ko: '세 칸을 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
+      <div class="rcustom"><label>${L({ ko: '① 드라이버', en: '① Driver' })}</label><select data-k="d"><option value="">${L({ ko: '누구의 무전인가요?', en: 'Whose radio?' })}</option>${drvOpts}</select>
+      <label>${L({ ko: '② 라디오 멘트', en: '② What was said' })}</label><textarea class="field" data-k="text" rows="2" maxlength="80" placeholder="${L({ ko: '기억나는 무전을 적어 주세요', en: 'Type the radio message' })}">${esc(cr.text || '')}</textarea>
+      <label>${L({ ko: '③ 그랑프리', en: '③ Grand Prix' })}</label><select data-k="gp"><option value="">${L({ ko: '어느 경기였나요?', en: 'Which race?' })}</option>${gpOpts}</select></div></div>`);
+    const upd = () => { const g = k => $(`[data-k="${k}"]`, cu).value; S.radio = { text: g('text').trim(), d: g('d'), gp: g('gp') ? +g('gp') : null }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
+    $$('[data-k]', cu).forEach(x => { x.oninput = upd; x.onchange = upd; });
+    b.appendChild(cu);
+    function draw() {
+      $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.c === cat)); list.innerHTML = '';
+      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $$('[data-k]', cu).forEach(x => x.value = ''); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
+    }
+    $$('.chip', chips).forEach(c => c.onclick = () => { cat = c.dataset.c; draw(); }); draw();
+  }
+});
+
+Q.push({ ch: 4, title: { ko: '올해의 드라이버 TOP 5', en: 'Your driver TOP 5' }, sub: { ko: '1번은 내 드라이버예요. 탭해서 2~5위를 채우세요', en: 'Your driver is #1. Tap to fill 2–5' },
+  ok: () => S.top5.length === 5,
+  render(b) {
+    if (S.driver && S.top5[0] !== S.driver) { S.top5 = [S.driver, ...S.top5.filter(x => x !== S.driver)].slice(0, 5); save(); }
+    const sl = h('<div class="t5slots"></div>'); b.appendChild(sl);
+    const grid = h('<div class="dgrid" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>'); b.appendChild(grid);
+    function draw() {
+      sl.innerHTML = '';
+      for (let i = 0; i < 5; i++) {
+        const c = S.top5[i];
+        if (c) { const d = DRIVERS[c], tm = TEAMS[d.team]; const el = h(`<button class="t5slot f" style="background:${tm.c1};color:${tm.on}"><div class="sm">#${i + 1}${i === 0 ? ' 🔒' : ''}</div><div class="ab">${d.n}</div><div class="tw">${esc(d.last)}</div></button>`); if (i) el.onclick = () => { S.top5.splice(i, 1); save(); draw(); updateFoot(); }; sl.appendChild(el); }
+        else sl.appendChild(h(`<div class="t5slot"><div class="sm" style="color:var(--c1)">#${i + 1}</div><div class="plus">＋</div></div>`));
+      }
+      grid.innerHTML = '';
+      Object.keys(DRIVERS).sort((a, b2) => DRIVERS[a].pos - DRIVERS[b2].pos).forEach(c => {
+        const k = S.top5.indexOf(c); const el = driverCard(c, { taken: k === 0, rank: k > 0 ? k + 1 : 0 });
+        el.style.height = '74px'; $('.ab', el).style.fontSize = '26px'; const sm = $('small', el); sm && sm.remove();
+        el.onclick = () => { if (k === 0) return; if (k > 0) S.top5.splice(k, 1); else if (S.top5.length < 5) S.top5.push(c); else return toast(L({ ko: '5명이 다 찼어요. 위에서 빼고 다시 골라요', en: 'Full — remove one above first' })); save(); draw(); updateFoot(); };
+        grid.appendChild(el);
+      });
+    }
+    draw();
+  },
+  cta: () => S.top5.length === 5 ? L({ ko: '카드팩 만들기 🎴', en: 'Make my card pack 🎴' }) : null
+});
+
+Q.push({ ch: 5, title: { ko: '나의 2026을\n한 단어로 하면?', en: 'Your 2026\nin one word?' },
+  ok: () => !!S.word && (S.word.i != null || S.word.text),
+  render(b) {
+    const w = h('<div class="words"></div>'); b.appendChild(w);
+    WORDS.forEach((x, i) => { const el = h(`<button class="word ${S.word && S.word.i === i ? 'on' : ''}">${esc(L(x))} ${x.e}</button>`); el.onclick = () => { S.word = { i }; save(); rerenderQ(); }; w.appendChild(el); });
+    const cu = h(`<div class="custom ${S.word && S.word.text ? 'on' : ''}" style="margin-top:16px"><h4>✎ ${t('custom')}</h4><input class="field" maxlength="10" placeholder="${L({ ko: '한 단어', en: 'One word' })}" value="${esc((S.word && S.word.text) || '')}" style="margin-top:10px;height:46px;font-size:16px"></div>`);
+    $('input', cu).oninput = e => { S.word = { text: e.target.value.trim() }; save(); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); };
+    b.appendChild(cu);
+  }
+});
+Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻', en: 'Send one radio message\nto the 2027 season 📻' }, sub: { ko: '리캡 마지막에 팀 라디오 카드로 나와요', en: 'It closes your recap as a radio card' },
+  ok: () => !!S.msg.trim(),
+  render(b) {
+    const c = h(`<div class="wradio"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${L({ ko: '2027 시즌', en: '2027 season' })}</b><small>TEAM RADIO · ${L({ ko: '2027 개막전', en: '2027 OPENER' })}</small></div></div>${wave(16, 'var(--c1)').replace('class="wave"', 'class="wave" style="max-width:60px;color:var(--c1)"')}</div><div class="l"></div>
+      <textarea maxlength="60" placeholder="${L({ ko: '예) 내년엔 첫 우승 가자!', en: 'e.g. First win next year, let’s go!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 60</div></div>`);
+    b.appendChild(c);
+    const ta = $('textarea', c); ta.oninput = () => { S.msg = ta.value; save(); $('#cnt', c).textContent = `${S.msg.length} / 60`; updateFoot(); };
+    const ex = h(`<div class="chips" style="margin-top:14px">${(S.lang === 'ko' ? ['첫 우승 가자!', '이번엔 직관 간다', '새벽 3시도 버틸게'] : ['First win, let’s go!', 'See you trackside', 'I’ll stay up till 3AM']).map(s => `<button class="chip">💡 ${esc(s)}</button>`).join('')}</div>`);
+    $$('.chip', ex).forEach(x => x.onclick = () => { ta.value = x.textContent.replace('💡 ', ''); ta.oninput(); });
+    b.appendChild(ex);
+  },
+  cta: () => S.msg.trim() ? t('toRecap') : null
+});
+
+/* 질문 화면 그리기 */
+let qview;
+function renderQ() {
+  const q = Q[S.q]; const n = Q.length;
+  qview = h(`<section class="view">
+    <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div class="qbar"><i style="width:${(S.q + 1) / n * 100}%"></i></div><span>${String(S.q + 1).padStart(2, '0')}/${n}</span><button class="rbtn" id="fwd" aria-label="forward">→</button></div>
+    <div class="qhead"><small>${esc(chap(q.ch))}</small><h2>${esc(L(q.title))}</h2>${q.sub ? `<p>${esc(L(q.sub))}</p>` : ''}</div>
+    <div class="qbody"></div>
+    <div class="qfoot"><button class="cta" id="next"></button></div></section>`);
+  app.appendChild(qview);
+  q.render($('.qbody', qview));
+  $('#back', qview).onclick = () => { if (editReturn) return go('summary'); S.q > 0 ? go('q', S.q - 1) : go('cover'); };
+  $('#fwd', qview).onclick = () => advance();
+  $('#next', qview).onclick = () => advance();
+  updateFoot();
+}
+function rerenderQ() { const st = $('.qbody', qview)?.scrollTop || 0; go('q'); const b = $('.qbody', qview); if (b) b.scrollTop = st; }
+function updateFoot() {
+  if (!qview) return; const q = Q[S.q], ok = q.ok(); const btn = $('#next', qview), fwd = $('#fwd', qview);
+  btn.disabled = !ok; fwd.disabled = !ok;
+  btn.textContent = editReturn ? t('done') + ' ✓' : (ok && q.cta && q.cta()) || t('next');
+}
+function advance() {
+  if (!Q[S.q].ok()) return;
+  if (editReturn) { editReturn = false; return go('summary'); }
+  if (S.q < Q.length - 1) go('q', S.q + 1);
+  else { S.done = true; save(); go('story'); }
+}
+window.editQ = i => { editReturn = true; go('q', i); };
+

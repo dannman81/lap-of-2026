@@ -1,0 +1,109 @@
+// 팀·드라이버·선택지 데이터
+// 팔로워 수: pitdebrief.com "F1 2026: Social media following stats" (2026년 3월 3일 기준 인스타그램)
+// 최종 순위·포인트: formula1.com 2026 Drivers/Teams standings, Yahoo Sports 최종 순위와 일치 확인
+
+window.TEAMS = {
+  mercedes: { ko: '메르세데스', en: 'Mercedes', c1: '#00D7B6', c2: '#C9D1D3', c3: '#071311', on: '#071311', logo: 'mercedes-w', pos: 1, pts: 736, fol: 15513758 },
+  ferrari:  { ko: '페라리', en: 'Ferrari', c1: '#E8002D', c2: '#FFE14D', c3: '#1C0208', on: '#ffffff', logo: 'ferrari', pos: 2, pts: 545, fol: 20149571 },
+  redbull:  { ko: '레드불', en: 'Red Bull', c1: '#3671C6', c2: '#FFC906', c3: '#0A1230', on: '#ffffff', logo: 'redbull', pos: 3, pts: 485, fol: 15430596 },
+  mclaren:  { ko: '맥라렌', en: 'McLaren', c1: '#FF8000', c2: '#47C7FC', c3: '#16141A', on: '#16141A', logo: 'mclaren-w', pos: 4, pts: 484, fol: 16573783 },
+  rb:       { ko: '레이싱 불스', en: 'Racing Bulls', c1: '#6692FF', c2: '#FF5A8C', c3: '#0B1030', on: '#0B1030', logo: 'rb-w', pos: 5, pts: 116, fol: 3870909 },
+  alpine:   { ko: '알핀', en: 'Alpine', c1: '#1E8FE1', c2: '#FF87BC', c3: '#08132A', on: '#ffffff', logo: 'alpine-w', pos: 6, pts: 89, fol: 4774467 },
+  haas:     { ko: '하스', en: 'Haas', c1: '#E6002B', c2: '#C8CBCF', c3: '#121214', on: '#ffffff', logo: 'haas-w', pos: 7, pts: 32, fol: 3602980 },
+  audi:     { ko: '아우디', en: 'Audi', c1: '#F5333F', c2: '#C9CDD2', c3: '#0E0E10', on: '#ffffff', logo: 'audi-w', pos: 8, pts: 29, fol: 3594048 },
+  williams: { ko: '윌리엄스', en: 'Williams', c1: '#1868DB', c2: '#64C4FF', c3: '#04122B', on: '#ffffff', logo: 'williams-w', pos: 9, pts: 16, fol: 5148120 },
+  aston:    { ko: '애스턴 마틴', en: 'Aston Martin', c1: '#1F9E74', c2: '#CEDC00', c3: '#04201B', on: '#ffffff', logo: 'aston-w', pos: 10, pts: 7, fol: 5374701 },
+  cadillac: { ko: '캐딜락', en: 'Cadillac', c1: '#EDEDED', c2: '#B89B5E', c3: '#0A0A0A', on: '#111111', logo: 'cadillac', pos: 11, pts: 0, fol: 3547782 }
+};
+window.TEAM_ORDER = ['mercedes','ferrari','redbull','mclaren','rb','alpine','haas','audi','williams','aston','cadillac'];
+window.NEUTRAL = { c1: '#FFFFFF', c2: '#6A6A72', c3: '#121214', on: '#111111' };
+
+// team: 주 소속(대타는 note). pos/pts: 최종 드라이버 순위
+window.DRIVERS = {
+  ANT: { n: 12, ko: '키미 안토넬리', en: 'Kimi Antonelli', last: 'ANTONELLI', team: 'mercedes', pos: 1, pts: 442, fol: 4660897 },
+  RUS: { n: 63, ko: '조지 러셀', en: 'George Russell', last: 'RUSSELL', team: 'mercedes', pos: 3, pts: 294, fol: 8262602 },
+  HAM: { n: 44, ko: '루이스 해밀턴', en: 'Lewis Hamilton', last: 'HAMILTON', team: 'ferrari', pos: 5, pts: 283, fol: 42329633 },
+  LEC: { n: 16, ko: '샤를 르클레르', en: 'Charles Leclerc', last: 'LECLERC', team: 'ferrari', pos: 6, pts: 262, fol: 22911361 },
+  VER: { n: 3, ko: '막스 베르스타펜', en: 'Max Verstappen', last: 'VERSTAPPEN', team: 'redbull', pos: 2, pts: 341, fol: 18045348 },
+  HAD: { n: 6, ko: '이삭 하자르', en: 'Isack Hadjar', last: 'HADJAR', team: 'redbull', pos: 8, pts: 130, fol: 1770948 },
+  NOR: { n: 1, ko: '랜도 노리스', en: 'Lando Norris', last: 'NORRIS', team: 'mclaren', pos: 4, pts: 284, fol: 11673833 },
+  PIA: { n: 81, ko: '오스카 피아스트리', en: 'Oscar Piastri', last: 'PIASTRI', team: 'mclaren', pos: 7, pts: 200, fol: 6173982 },
+  LAW: { n: 30, ko: '리암 로슨', en: 'Liam Lawson', last: 'LAWSON', team: 'rb', pos: 9, pts: 91, fol: 1393468, note: { ko: '네덜란드·이탈리아·스페인 GP는 레드불 대타', en: 'Red Bull stand-in for 3 rounds' } },
+  LIN: { n: 41, ko: '아르비드 린드블라드', en: 'Arvid Lindblad', last: 'LINDBLAD', team: 'rb', pos: 11, pts: 38, fol: 675885 },
+  TSU: { n: 22, ko: '유키 츠노다', en: 'Yuki Tsunoda', last: 'TSUNODA', team: 'rb', pos: 20, pts: 1, fol: 0, note: { ko: '대타 3경기', en: '3 races as stand-in' } },
+  GAS: { n: 10, ko: '피에르 가슬리', en: 'Pierre Gasly', last: 'GASLY', team: 'alpine', pos: 10, pts: 54, fol: 6057230 },
+  COL: { n: 43, ko: '프랑코 콜라핀토', en: 'Franco Colapinto', last: 'COLAPINTO', team: 'alpine', pos: 12, pts: 35, fol: 5314968 },
+  BEA: { n: 87, ko: '올리 베어먼', en: 'Oliver Bearman', last: 'BEARMAN', team: 'haas', pos: 13, pts: 24, fol: 3596812 },
+  OCO: { n: 31, ko: '에스테반 오콘', en: 'Esteban Ocon', last: 'OCON', team: 'haas', pos: 17, pts: 7, fol: 2976802, note: { ko: '미국 GP까지', en: 'Until US GP' } },
+  HIR: { n: 50, ko: '료 히라카와', en: 'Ryo Hirakawa', last: 'HIRAKAWA', team: 'haas', pos: 21, pts: 1, fol: 0, note: { ko: '멕시코시티 GP 1경기', en: 'Mexico City GP only' } },
+  CAM: { n: 51, ko: '하파엘 카마라', en: 'Rafael Câmara', last: 'CÂMARA', team: 'haas', pos: 25, pts: 0, fol: 0, note: { ko: '상파울루 GP부터', en: 'From São Paulo GP' } },
+  BOR: { n: 5, ko: '가브리엘 보르톨레토', en: 'Gabriel Bortoleto', last: 'BORTOLETO', team: 'audi', pos: 14, pts: 15, fol: 2240660 },
+  HUL: { n: 27, ko: '니코 휠켄베르크', en: 'Nico Hülkenberg', last: 'HÜLKENBERG', team: 'audi', pos: 15, pts: 14, fol: 2914780 },
+  SAI: { n: 55, ko: '카를로스 사인츠', en: 'Carlos Sainz', last: 'SAINZ', team: 'williams', pos: 16, pts: 11, fol: 12449133 },
+  ALB: { n: 23, ko: '알렉스 알본', en: 'Alex Albon', last: 'ALBON', team: 'williams', pos: 19, pts: 5, fol: 4212786 },
+  ALO: { n: 14, ko: '페르난도 알론소', en: 'Fernando Alonso', last: 'ALONSO', team: 'aston', pos: 18, pts: 7, fol: 7947725 },
+  STR: { n: 18, ko: '랜스 스트롤', en: 'Lance Stroll', last: 'STROLL', team: 'aston', pos: 22, pts: 0, fol: 1745220 },
+  PER: { n: 11, ko: '세르히오 페레즈', en: 'Sergio Pérez', last: 'PÉREZ', team: 'cadillac', pos: 24, pts: 0, fol: 8399706 },
+  BOT: { n: 77, ko: '발테리 보타스', en: 'Valtteri Bottas', last: 'BOTTAS', team: 'cadillac', pos: 23, pts: 0, fol: 5571799 }
+};
+
+// 11번 올해의 오버테이크: F1 Overtake of the Season 2026 후보 7개
+window.OVERTAKES = [
+  { id: 'o1', d: 'LEC', ko: '3월 · 일본 GP', en: 'March · Japanese GP', tko: '러셀을 추월', ten: 'Passes Russell' },
+  { id: 'o2', d: 'PIA', ko: '5월 · 캐나다 GP 스프린트', en: 'May · Canadian GP Sprint', tko: '해밀턴을 바깥쪽으로 돌아 추월', ten: 'Around the outside of Hamilton' },
+  { id: 'o3', d: 'VER', ko: '6월 · 오스트리아 GP', en: 'June · Austrian GP', tko: '해밀턴을 추월', ten: 'Passes Hamilton' },
+  { id: 'o4', d: 'VER', ko: '7월 · 헝가리 GP', en: 'July · Hungarian GP', tko: '해밀턴을 추월', ten: 'Passes Hamilton' },
+  { id: 'o5', d: 'TSU', ko: '네덜란드 GP', en: 'Dutch GP', tko: '가슬리를 추월, FIA 올해의 액션상', ten: 'Passes Gasly, FIA Action of the Year' },
+  { id: 'o6', d: 'VER', ko: '10월 · 바레인 GP (세팡)', en: 'October · Bahrain GP (Sepang)', tko: '세이프티카 재출발, 1번 코너 바깥쪽으로 안토넬리 추월', ten: 'SC restart, round the outside of Antonelli at T1' },
+  { id: 'o7', d: 'CAM', ko: '시즌 우승 · 아부다비 GP', en: 'Season winner · Abu Dhabi GP', tko: '마지막 랩, 알론소와 알본을 연달아 추월', ten: 'Last lap, Alonso then Albon', winner: true }
+];
+
+// 12번 팀 라디오 17개 (cat: joy/fun/rage)
+window.RADIOS = [
+  { id: 'r1', d: 'VER', cat: 'joy', q: 'What a beautiful fairytale, mate, you have just summed up the last 11 years.', ko: '정말 아름다운 동화 같아. 지난 11년을 한 번에 담아냈네.', who: { ko: '람비아세 → 페르스타펜 · 아부다비 GP', en: 'Lambiase → Verstappen · Abu Dhabi GP' } },
+  { id: 'r2', d: 'ANT', cat: 'joy', q: 'Yes Kimi! Come on, my son.', ko: '그래 키미! 가자, 내 아들!', who: { ko: '보노 → 안토넬리 · 중국 GP 첫 우승', en: 'Bono → Antonelli · Chinese GP, first win' } },
+  { id: 'r3', d: 'ANT', cat: 'joy', q: 'Ah! Oh my god. It feels like a dream!', ko: '아! 세상에. 꿈만 같아!', who: { ko: '안토넬리 · 이탈리아 GP 우승', en: 'Antonelli · Italian GP win' } },
+  { id: 'r4', d: 'ANT', cat: 'joy', q: 'Get in there Kimi! Champion of the world!', ko: '해냈어 키미! 월드 챔피언이야!', who: { ko: '보노 → 안토넬리 · 멕시코시티 GP', en: 'Bono → Antonelli · Mexico City GP' } },
+  { id: 'r5', d: 'ANT', cat: 'joy', q: 'Another small step, another small step.', ko: '또 한 걸음, 또 한 걸음.', who: { ko: '볼프 → 안토넬리 · 미국 GP', en: 'Wolff → Antonelli · US GP' } },
+  { id: 'r6', d: 'LEC', cat: 'fun', q: 'It is like a mushroom in Mario Kart.', ko: '마리오카트 버섯 같네.', who: { ko: '르클레르 · 호주 GP', en: 'Leclerc · Australian GP' } },
+  { id: 'r7', d: 'RUS', cat: 'fun', q: "Ciao, ciao! He's called Giorgio!", ko: '차오 차오! 내 이름은 조르조야!', who: { ko: '러셀 · 싱가포르 스프린트', en: 'Russell · Singapore Sprint' } },
+  { id: 'r8', d: 'ANT', cat: 'fun', q: 'Kimi, concentrate on the driving, please, and not on the radio moaning.', ko: '키미, 무전으로 투덜대지 말고 운전에 집중해.', who: { ko: '볼프 → 안토넬리 · 캐나다 GP 주말', en: 'Wolff → Antonelli · Canadian GP weekend' } },
+  { id: 'r9', d: 'ANT', cat: 'fun', q: 'I can try! I can try to get the point, at least one point.', ko: '해볼게! 포인트라도, 1점이라도 따볼게.', who: { ko: '안토넬리 · 영국 GP', en: 'Antonelli · British GP' } },
+  { id: 'r10', d: 'HAM', cat: 'fun', q: 'Damn, I wish you had given me that information.', ko: '아, 그 얘기를 미리 해줬으면 좋았잖아.', who: { ko: '해밀턴 · 라스베이거스 FP2', en: 'Hamilton · Las Vegas FP2' } },
+  { id: 'r11', d: 'STR', cat: 'rage', q: "I'm just completing the race for the mechanics. That's it.", ko: '그냥 미캐닉들을 위해 완주하는 거야. 그게 다야.', who: { ko: '스트롤 · 캐나다 GP', en: 'Stroll · Canadian GP' } },
+  { id: 'r12', d: 'HAM', cat: 'rage', q: 'Great way of wasting time guys, good job.', ko: '시간 낭비 참 잘하네, 잘했어.', who: { ko: '해밀턴 · 네덜란드 GP', en: 'Hamilton · Dutch GP' } },
+  { id: 'r13', d: 'ANT', cat: 'rage', q: 'Sainz, what an idiot!', ko: '사인츠, 진짜 바보 아냐!', who: { ko: '안토넬리 · 벨기에 FP1', en: 'Antonelli · Belgian FP1' } },
+  { id: 'r14', d: 'VER', cat: 'rage', q: 'Mate, f**k this car. Unbelievable.', ko: '아 진짜 이 차 X같네. 말도 안 돼.', who: { ko: '페르스타펜 · 영국 GP', en: 'Verstappen · British GP' } },
+  { id: 'r15', d: 'PIA', cat: 'rage', q: 'Get out of the f**king way, you idiot! Oh my God.', ko: '좀 비켜, 이 바보야! 세상에.', who: { ko: '피아스트리 · 헝가리 GP', en: 'Piastri · Hungarian GP' } },
+  { id: 'r16', d: 'HAD', cat: 'rage', q: 'What happened to that idiot? Ha!', ko: '그 바보 어떻게 됐어? 하!', who: { ko: '하자르 · 일본 GP', en: 'Hadjar · Japanese GP' } },
+  { id: 'r17', d: 'STR', cat: 'rage', q: 'What the f*** are we doing man?!', ko: '우리 대체 뭐 하는 거야?!', who: { ko: '스트롤 · 카타르 FP1', en: 'Stroll · Qatar FP1' } }
+];
+
+// 16가지 팬 유형: L/F · R/H · A/P · N/S
+window.FAN_TYPES = {
+  LRAN: { ko: '피트월 상주러', en: 'Pit Wall Resident', dko: '새벽 3시에도 팀 라디오를 받아 적는 사람', den: 'Taking notes on team radio at 3AM', ch: 'headset' },
+  LRAS: { ko: '아침형 순정파', en: 'Morning Loyalist', dko: '생중계 보다 잠들어도 마음은 늘 그 팀', den: 'Falls asleep live, but the heart never leaves', ch: 'sun' },
+  LRPN: { ko: '결승전 수호천사', en: 'Race Day Guardian Angel', dko: '중요한 경기엔 반드시 밤을 새우는 사람', den: 'Pulls an all-nighter for the big ones', ch: 'halo' },
+  LRPS: { ko: '마음만은 그리드', en: 'On the Grid at Heart', dko: '자주는 못 봐도 볼 땐 진심', den: "Doesn't watch every race, but means it", ch: 'cloud' },
+  LHAN: { ko: '올빼미 아카이버', en: 'Night Owl Archivist', dko: '새벽에 하이라이트를 정주행하는 사람', den: 'Binges highlights before dawn', ch: 'owl' },
+  LHAS: { ko: '스포 차단 장인', en: 'Spoiler Dodger', dko: '결과를 모른 채 하이라이트로 직행', den: 'Straight to highlights, zero spoilers', ch: 'blind' },
+  LHPN: { ko: '밤샘 팬보이·팬걸', en: 'All-nighter Superfan', dko: '응원 팀 경기만 골라 밤을 새우는 사람', den: "Stays up only for their team's races", ch: 'moon' },
+  LHPS: { ko: '조용한 수호자', en: 'Quiet Guardian', dko: '티는 안 내도 은근 다 알고 있는 사람', den: 'Low-key, but knows everything', ch: 'shield' },
+  FRAN: { ko: '패독 마당발', en: 'Paddock Socialite', dko: '모든 팀, 모든 경기를 다 챙기는 사람', den: 'Every team, every race', ch: 'cape' },
+  FRAS: { ko: '브런치 레이서', en: 'Brunch Racer', dko: '생중계 감성은 아침에 즐기는 사람', den: 'Live-race vibes, served with breakfast', ch: 'croissant' },
+  FRPN: { ko: '드라마 헌터', en: 'Drama Hunter', dko: '재밌을 것 같은 경기만 골라 밤새는 사람', den: 'Stays up for the spicy ones', ch: 'popcorn' },
+  FRPS: { ko: '주말 드라이버', en: 'Weekend Driver', dko: '여유될 때 생중계를 즐기는 사람', den: 'Live when life allows', ch: 'car' },
+  FHAN: { ko: '데이터 덕후', en: 'Data Nerd', dko: '새벽에 전 경기 분석 영상까지 보는 사람', den: 'Analysis videos for every race, at night', ch: 'graph' },
+  FHAS: { ko: '출근길 요약러', en: 'Commute Recapper', dko: '아침 지하철에서 하이라이트를 챙기는 사람', den: 'Highlights on the morning commute', ch: 'earbuds' },
+  FHPN: { ko: '밈 수집가', en: 'Meme Collector', dko: '새벽에 클립과 밈을 모으는 사람', den: 'Collects clips and memes at night', ch: 'laugh' },
+  FHPS: { ko: '자유로운 관람객', en: 'Free Spirit', dko: '내키는 대로 가볍게 즐기는 사람', den: 'Enjoys it however, whenever', ch: 'balloon' }
+};
+
+window.WORDS = [
+  { ko: '롤러코스터', en: 'Rollercoaster', e: '🎢' }, { ko: '성장통', en: 'Growing pains', e: '🌱' },
+  { ko: '기다림', en: 'Waiting', e: '⏳' }, { ko: '반전', en: 'Plot twist', e: '🔄' },
+  { ko: '새벽', en: 'Dawn', e: '🌙' }, { ko: '설렘', en: 'Butterflies', e: '💓' },
+  { ko: '눈물', en: 'Tears', e: '😭' }, { ko: '도파민', en: 'Dopamine', e: '⚡' },
+  { ko: '해피엔딩', en: 'Happy ending', e: '🏆' }, { ko: '인내심', en: 'Patience', e: '🧘' },
+  { ko: '짝사랑', en: 'Unrequited love', e: '💔' }, { ko: '레전드', en: 'Legendary', e: '✨' }
+];

@@ -1,0 +1,311 @@
+/* Lap of 2026 — 요약 카드, 저장(이미지·영상), 공유 */
+'use strict';
+
+/* ---------- 요약 카드 6장 (360×640 기준) ---------- */
+const SUM_EDIT = [
+  [[2, { ko: '팬 성향', en: 'Fan style' }], [3, { ko: '시청 방식', en: 'Watching' }], [4, { ko: '본 경기 수', en: 'Races' }], [5, { ko: '새벽 경기', en: 'Late nights' }]],
+  [[0, { ko: '응원 팀', en: 'Team' }], [1, { ko: '응원 드라이버', en: 'Driver' }]],
+  [[4, { ko: '본 경기 수', en: 'Races' }], [6, { ko: '베스트 레이스', en: 'Best races' }], [7, { ko: '직관', en: 'Live' }]],
+  [[8, { ko: '기쁜 순간', en: 'Happy' }], [9, { ko: '슬픈 순간', en: 'Sad' }], [10, { ko: '오버테이크', en: 'Overtake' }], [11, { ko: '팀 라디오', en: 'Radio' }]],
+  [[12, { ko: 'TOP 5', en: 'TOP 5' }]],
+  [[13, { ko: '한 단어', en: 'One word' }], [14, { ko: '2027 무전', en: '2027 radio' }]]
+];
+
+function cardFoot(dark) {
+  return `<div class="abs" style="left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font:700 9px SM;letter-spacing:.08em;opacity:.7;color:${dark ? '#111' : '#fff'}"><span>LAP OF 2026</span><span>${esc(nm().toUpperCase())}</span></div>`;
+}
+
+function buildCards() {
+  const P = pal(), D = DRIVERS[S.driver], TM = TEAMS[S.team], ko = S.lang === 'ko';
+  const ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN, st = drvStats(S.driver);
+  const cards = [];
+
+  // 1 팬 유형 캐릭터 카드
+  cards.push(`<div class="scard" style="background:var(--c1);color:var(--on)">
+    <div class="abs" style="left:-60px;top:-40px;width:240px;height:240px;border-radius:50%;background:var(--c2);opacity:.9"></div>
+    <div class="abs checker" style="right:0;top:26px;width:90px;height:24px;transform:skewX(-20deg)"></div>
+    <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 팬 유형' : 'MY FAN TYPE'}</div>
+    <div class="abs" style="left:22px;right:22px;top:64px;bottom:86px;border-radius:24px;background:#fff;color:#111;box-shadow:0 12px 0 rgba(0,0,0,.18);overflow:hidden">
+      <div class="abs" style="left:0;right:0;top:0;height:250px;background:var(--c3)"></div>
+      <div class="abs" style="left:50%;top:22px;width:200px;height:224px;margin-left:-100px">${charSVG(F.ch, P.c1)}</div>
+      <div class="abs ab" style="right:14px;top:14px;font-size:22px;color:#fff;letter-spacing:.04em">${ft || ''}</div>
+      <div class="abs" style="left:18px;right:18px;top:266px"><div style="font-size:26px;font-weight:900;letter-spacing:-.05em;line-height:1.15;word-break:keep-all">${esc(L(F))}</div>
+        <div style="font-size:12.5px;font-weight:600;color:#555;margin-top:8px;line-height:1.45;word-break:keep-all">${esc(ko ? F.dko : F.den)}</div></div>
+      <div class="abs" style="left:18px;right:18px;bottom:30px">${fanBarsHTML()}</div><div class="abs" style="left:0;right:0;bottom:10px;text-align:center;font-size:8.5px;font-weight:600;color:#999">${ko ? '설문 답변 기준으로 계산했어요' : 'Calculated from your answers'}</div></div>
+    ${cardFoot(P.on !== '#ffffff')}</div>`);
+
+  // 2 팀 + 드라이버
+  const lightLogo = ['mercedes', 'mclaren', 'rb', 'cadillac'].includes(S.team);
+  cards.push(`<div class="scard" style="background:var(--c3)">
+    <div class="abs" style="left:0;right:0;top:0;height:300px;background:var(--c1)"></div>
+    <div class="abs ab" style="right:-8px;top:206px;font-size:150px;line-height:.8;color:var(--c3)">${D.n}</div>
+    <div class="abs clab" style="left:20px;top:24px;color:var(--on)">${ko ? '나의 그리드' : 'MY GRID'}</div>
+    <img src="${logo(S.team)}" alt="" style="position:absolute;left:20px;top:56px;height:64px;max-width:150px;object-fit:contain;${lightLogo ? 'filter:brightness(0)' : ''}">
+    <div class="abs ab" style="left:20px;top:132px;font-size:30px;color:var(--on);max-width:200px">${esc(TM.en.toUpperCase())}</div>
+    <div class="abs" style="left:20px;top:172px;color:var(--on);font-size:11px;font-weight:800;line-height:1.5">${ko ? `컨스트럭터 ${TM.pos}위 · ${TM.pts}점` : `Constructors P${TM.pos} · ${TM.pts} pts`}<br>${ko ? `팬 ${fmtFol(TM.fol)}명과 함께` : `with ${fmtFol(TM.fol)} fans`}</div>
+    <div class="abs" style="left:20px;top:330px"><div class="tw" style="font-weight:900;font-style:italic;font-size:36px;line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br><span style="color:var(--c1)">${esc(D.last)}</span></div>
+      <div style="font-size:12px;font-weight:700;opacity:.7;margin-top:8px">${esc(L({ ko: D.ko, en: D.en }))}${D.fol ? ` · ${ko ? '팔로워' : 'followers'} ${fmtFol(D.fol)}` : ''}</div></div>
+    <div class="abs" style="left:20px;right:20px;top:458px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
+      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:12px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:5px">${b}</div></div>`).join('')}</div>
+    <div class="abs sm" style="left:20px;right:20px;top:540px;font-size:8px;opacity:.45">${ko ? '팔로워: 인스타그램 2026년 3월 기준 · 우승·포디움: GP 본선' : 'Followers: Instagram, Mar 2026 · Wins/podiums: GP races'}</div>
+    ${cardFoot()}</div>`);
+
+  // 3 레이스
+  const bestRow = (rn, i) => { const r = R(rn), ln = raceLine(rn); return `<div style="display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(0,0,0,.15)"><b class="ab" style="font-size:26px;width:22px">${i + 1}</b><div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:900;letter-spacing:-.03em">${esc(raceName(r))}</div><div class="sm" style="font-size:9px;opacity:.7;margin-top:2px">${ln.map(x => x.team ? `${esc(TM.en.toUpperCase())} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ' +' + x.pts : ''}`).join(' · ')}</div></div></div>`; };
+  cards.push(`<div class="scard" style="background:var(--c2);color:#111">
+    <div class="abs" style="right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:var(--c1)"></div>
+    <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 레이스' : 'MY RACES'}</div>
+    <div class="abs" style="left:20px;top:52px"><div class="ab" style="font-size:96px;line-height:.85">${S.races}<span style="font-size:28px">/23</span></div><div style="font-size:13px;font-weight:800;margin-top:6px">${ko ? `경기를 챙겨 봤어요 · 새벽 ${S.dawn}번 버팀 🌙` : `races watched · ${S.dawn} late nights 🌙`}</div></div>
+    <div class="abs" style="left:20px;right:20px;top:190px"><div style="font:700 10px SM;letter-spacing:.1em;margin-bottom:6px">${ko ? '베스트 레이스 TOP 3' : 'BEST RACES'}</div>${S.best.map(bestRow).join('')}</div>
+    <div class="abs" style="left:14px;right:14px;top:420px;border-radius:16px;background:var(--c3);color:#fff;padding:14px 16px;min-height:120px">
+      <div style="font:700 10px SM;letter-spacing:.1em;opacity:.7">🎟 ${ko ? '직관' : 'TRACKSIDE'}</div>
+      ${S.live.length ? `<div style="font-size:16px;font-weight:900;margin-top:8px;line-height:1.45;letter-spacing:-.03em">${S.live.slice(0, 4).map(rn => esc(raceName(R(rn)))).join('<br>')}${S.live.length > 4 ? ` <span style="opacity:.6">+${S.live.length - 4}</span>` : ''}</div>` : `<div style="font-size:16px;font-weight:900;margin-top:8px">${ko ? '올해는 소파에서 🛋' : 'From the sofa this year 🛋'}</div><div style="font-size:12px;opacity:.6;margin-top:4px;font-weight:600">${ko ? '내년엔 직관 가자!' : 'Trackside next year!'}</div>`}</div>
+    ${cardFoot(true)}</div>`);
+
+  // 4 순간
+  const hm = momentData('happy') || {}, sm = momentData('sad') || {};
+  const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
+  const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D;
+  const mBox = (k, m, em, bg) => `<div style="flex:1;border-radius:14px;background:${bg};overflow:hidden;display:flex;flex-direction:column;min-width:0"><div data-photo="${k}" style="height:96px;display:grid;place-items:center;font-size:36px;background:rgba(0,0,0,.12)">${em}</div><div style="padding:9px 10px"><div class="sm" style="font-size:8px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.when || '')}</div><div style="font-size:12px;font-weight:800;line-height:1.35;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(m.what || '')}</div></div></div>`;
+  cards.push(`<div class="scard" style="background:#141418">
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 90% 10%,${P.c1}55,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
+    <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 순간들' : 'MY MOMENTS'}</div>
+    <div class="abs" style="left:14px;right:14px;top:52px;height:236px;display:flex;gap:8px">${mBox('happy', hm, '😆', P.c1 + ';color:' + P.on)}${mBox('sad', sm, '💔', '#fff;color:#111')}</div>
+    <div class="abs" style="left:14px;right:14px;top:298px;border-radius:14px;background:rgba(255,255,255,.08);padding:12px 14px">
+      <div class="sm" style="font-size:9px;opacity:.6">🏎 ${ko ? '올해의 오버테이크' : 'OVERTAKE OF MY YEAR'}</div>
+      <div style="font-size:15px;font-weight:900;margin-top:5px;line-height:1.35;letter-spacing:-.02em">${ov ? `${esc(DRIVERS[ov.d].last)} · ${esc(L(ov))}` : esc(S.overtake ? S.overtake.text : '')}</div>${ov ? `<div style="font-size:11.5px;font-weight:600;opacity:.7;margin-top:3px">${esc(ko ? ov.tko : ov.ten)}</div>` : ''}</div>
+    <div class="abs" style="left:14px;right:14px;top:400px;bottom:46px;background:rgba(10,10,12,.95);border-top:4px solid ${TEAMS[rdD.team].c1};padding:12px 14px;display:flex;flex-direction:column">
+      <div style="display:flex;justify-content:space-between;font-family:TW;font-weight:900;font-style:italic;font-size:20px;line-height:.9"><span style="color:${TEAMS[rdD.team].c1}">${rdD.n}</span><span><span style="color:${TEAMS[rdD.team].c1}">${esc(rdD.last)}</span> RADIO</span></div>
+      <div class="${/[가-힣]/.test(rd.q || '') ? '' : 'tw'}" style="font-size:${(rd.q || '').length > 60 ? 15 : 18}px;font-weight:900;margin-top:10px;line-height:1.2;${/[가-힣]/.test(rd.q || '') ? '' : 'text-transform:uppercase;'}flex:1;overflow:hidden">"${esc(rd.q || '')}"</div>
+      <div class="sm" style="font-size:8.5px;opacity:.55">${esc(L(rd.who))}</div></div>
+    ${cardFoot()}</div>`);
+
+  // 5 TOP 5
+  const mini = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div style="border-radius:12px;border:3px solid #fff;background:${tm.c1};color:${tm.on};padding:8px;position:relative;overflow:hidden;${i === 0 ? 'grid-column:1/3;display:flex;gap:14px;align-items:center;height:170px' : 'height:150px'}">
+      ${i === 0 ? '<div class="abs" style="inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,120,220,.45) 35%,rgba(120,230,255,.45) 48%,rgba(180,255,140,.4) 60%,rgba(255,240,120,.4) 72%,transparent 85%);mix-blend-mode:screen"></div>' : ''}
+      <div style="position:relative"><div class="sm" style="font-size:9px;font-weight:700">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab" style="font-size:${i === 0 ? 76 : 44}px;margin-top:6px">${d.n}</div></div>
+      <div style="position:relative;${i === 0 ? 'flex:1' : 'margin-top:6px'}"><div class="tw" style="font-weight:900;font-style:italic;font-size:${i === 0 ? 22 : 13}px;line-height:1">${i === 0 ? esc(d.en.split(' ')[0].toUpperCase()) + '<br>' : ''}${esc(d.last)}</div>
+      <div class="sm" style="font-size:${i === 0 ? 10 : 8.5}px;font-weight:700;margin-top:6px;opacity:.85">P${s2.pos} · ${s2.pts}PTS${s2.pod ? ` · ${s2.pod}POD` : ''}</div></div></div>`; };
+  cards.push(`<div class="scard" style="background:#0B0B10">
+    <div class="abs" style="inset:0;background:conic-gradient(from 200deg at 50% 60%,#ff80c0,#80e0ff,#b0ff80,#ffe080,#ff80c0);opacity:.2"></div>
+    <div class="abs clab" style="left:20px;top:24px;color:var(--c1)">DRIVER PACK · 2026</div>
+    <div class="abs" style="left:20px;top:44px;font-size:22px;font-weight:900;letter-spacing:-.04em">${ko ? '올해의 드라이버 TOP 5' : 'My driver TOP 5'}</div>
+    <div class="abs" style="left:16px;right:16px;top:92px;display:grid;grid-template-columns:1fr 1fr;gap:10px">${S.top5.map(mini).join('')}</div>
+    ${cardFoot()}</div>`);
+
+  // 6 한 단어 + 2027
+  const w = wordText();
+  cards.push(`<div class="scard" style="background:#fff;color:#111">
+    <div class="abs checker" style="left:-20px;right:-20px;bottom:40px;height:70px;background-size:24px 24px;transform:skewY(-6deg)"></div>
+    <div class="abs" style="left:-30px;top:40px;width:420px;height:230px;background:var(--c1);transform:rotate(-5deg)"></div>
+    <div class="abs" style="left:24px;right:24px;top:70px;color:var(--on)"><div style="font:700 10px SM;letter-spacing:.14em">${ko ? '나의 2026을 한 단어로' : 'MY 2026 IN ONE WORD'}</div>
+      <div style="font-size:${(w ? L(w) : (S.word && S.word.text) || '').length > 6 ? 44 : 60}px;font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
+    <div class="abs" style="left:18px;right:18px;top:300px"><div class="wradio" style="box-shadow:0 10px 24px rgba(0,0,0,.18);border:1.5px solid #e5e5e8"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(14, P.c1).replace('class="wave"', 'class="wave" style="max-width:54px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:17px">${esc(S.msg)}</div></div></div>
+    <div class="abs ab" style="left:24px;bottom:130px;font-size:30px;line-height:.9">SEASON<br>COMPLETE 🏁</div>
+    ${cardFoot(true)}</div>`);
+  return cards;
+}
+window.buildCards = buildCards;
+
+/* ---------- 요약 화면 ---------- */
+window.renderSummary = function () {
+  const ko = S.lang === 'ko', cards = buildCards();
+  const v = h(`<section class="view" id="summary">
+    <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay recap'}</button><b>${ko ? '나의 2026 카드' : 'My 2026 cards'}</b><button id="home" aria-label="home">⌂</button></div>
+    <div class="cards">${cards.map(c => `<div class="cardwrap"><div class="cardbox">${c}</div></div>`).join('')}</div>
+    <div class="cardnav"><button class="rbtn" id="cp" aria-label="previous">←</button><div class="dots">${cards.map(() => '<i></i>').join('')}</div><button class="rbtn" id="cn" aria-label="next">→</button></div>
+    <div class="editbar"></div>
+    <div class="qfoot" style="padding-top:6px"><button class="cta" id="toSave">${ko ? '저장하고 공유하기 ↓' : 'Save & share ↓'}</button></div></section>`);
+  app.appendChild(v);
+  const box = $('.cards', v), wraps = $$('.cardwrap', v), dots = $$('.dots i', v), eb = $('.editbar', v);
+  fillPhotos(v);
+  function fit() {
+    const r = box.getBoundingClientRect(), s = Math.min((r.width - 28) / 360, (r.height - 8) / 640);
+    $$('.cardbox', v).forEach(b => { b.style.width = 360 * s + 'px'; b.style.height = 640 * s + 'px'; b.firstElementChild.style.transform = `scale(${s})`; });
+  }
+  let cur = Math.min(S.card || 0, cards.length - 1);
+  function mark(i) {
+    cur = i; S.card = i; save();
+    dots.forEach((d, k) => d.classList.toggle('d', k === i));
+    $('#cp', v).disabled = i === 0; $('#cn', v).disabled = i === cards.length - 1;
+    eb.innerHTML = `<span>✎ ${ko ? '수정' : 'Edit'}</span>` + SUM_EDIT[i].map(([q, lb]) => `<button class="chip" data-q="${q}">${esc(L(lb))}</button>`).join('');
+    $$('[data-q]', eb).forEach(b => b.onclick = () => window.editQ(+b.dataset.q));
+  }
+  const goCard = (i, smooth = true) => { i = Math.max(0, Math.min(cards.length - 1, i)); box.scrollTo({ left: i * box.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); mark(i); };
+  let tmo; box.onscroll = () => { clearTimeout(tmo); tmo = setTimeout(() => { const i = Math.round(box.scrollLeft / box.clientWidth); if (i !== cur) mark(i); }, 60); };
+  $('#cp', v).onclick = () => goCard(cur - 1); $('#cn', v).onclick = () => goCard(cur + 1);
+  $('#replay', v).onclick = () => go('story');
+  $('#home', v).onclick = () => go('cover');
+  $('#toSave', v).onclick = () => go('save');
+  fit(); requestAnimationFrame(() => goCard(cur, false));
+  const onR = () => { if (S.step !== 'summary') return removeEventListener('resize', onR); fit(); goCard(cur, false); };
+  addEventListener('resize', onR);
+};
+
+/* ---------- 이미지 만들기 ---------- */
+let fontCSS = null;
+async function fontEmbed(node) {
+  if (fontCSS == null) { try { fontCSS = await htmlToImage.getFontEmbedCSS(node); } catch (e) { fontCSS = ''; } }
+  return fontCSS;
+}
+function stageHost() {
+  let host = $('#render-host');
+  if (!host) { host = h('<div id="render-host" style="position:fixed;left:-10000px;top:0;width:360px;height:640px;overflow:hidden;pointer-events:none"></div>'); app.appendChild(host); }
+  host.innerHTML = ''; return host;
+}
+const waitImgs = el => Promise.all($$('img', el).map(i => i.complete && i.naturalWidth ? 0 : (i.decode ? i.decode().catch(() => 0) : new Promise(r => { i.onload = i.onerror = r; }))));
+async function snap(node, ratio) {
+  const opt = { pixelRatio: ratio, width: 360, height: 640, cacheBust: false, fontEmbedCSS: await fontEmbed(node), skipAutoScale: true };
+  await htmlToImage.toCanvas(node, opt).catch(() => 0); // iOS Safari는 첫 번째 렌더에서 이미지가 빠지는 경우가 있어 한 번 더 그림
+  return htmlToImage.toCanvas(node, opt);
+}
+async function cardCanvas(i, ratio = 3) {
+  const host = stageHost(); host.innerHTML = buildCards()[i]; const el = host.firstElementChild;
+  await fillPhotos(host); await waitImgs(host); await document.fonts.ready;
+  return snap(el, ratio);
+}
+async function slideCanvas(sd, ratio = 2) {
+  const host = stageHost(); const el = h(sd.html()); el.classList.add('play', 'still'); host.appendChild(el);
+  if (sd.play) sd.play(el, true);
+  if (sd.scratch) setupScratch(el, () => {}, true);
+  const ts = $('#toSum', el); if (ts) ts.remove();
+  $$('.hint', el).forEach(x => x.remove());
+  await fillPhotos(el); await waitImgs(el); await document.fonts.ready;
+  return snap(el, ratio);
+}
+const toBlob = (cv, type = 'image/png', q) => new Promise(r => cv.toBlob(r, type, q));
+
+/* ---------- 저장·공유 도우미 ---------- */
+const isTouch = () => matchMedia('(pointer:coarse)').matches;
+async function shareOrDownload(files) {
+  if (isTouch() && navigator.canShare && navigator.canShare({ files })) {
+    try { await navigator.share({ files }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
+  }
+  for (const f of files) {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 350));
+  }
+  return true;
+}
+function overlay(html) { const o = h(`<div class="preview">${html}</div>`); app.appendChild(o); return o; }
+function progressOverlay(title) {
+  const o = overlay(`<p style="font-size:15px;font-weight:800;color:#fff">${esc(title)}</p><div class="prog"><i></i></div><p class="pmsg"></p>`);
+  return { set(f, msg) { $('.prog i', o).style.width = Math.round(f * 100) + '%'; if (msg != null) $('.pmsg', o).textContent = msg; }, close() { o.remove(); }, el: o };
+}
+function resultOverlay(files, kind) {
+  const ko = S.lang === 'ko', urls = files.map(f => URL.createObjectURL(f));
+  const media = kind === 'video' ? `<video src="${urls[0]}" controls playsinline autoplay loop style="max-height:62%"></video>`
+    : `<div class="pvlist">${urls.map(u => `<img src="${u}" alt="">`).join('')}</div>`;
+  const o = overlay(`${media}
+    <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? '안 되면 이미지를 길게 눌러 저장하세요' : 'Or long-press an image to save'}</small>` : ''}</p>
+    <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${isTouch() ? (ko ? '저장 / 공유' : 'Save / Share') : (ko ? '다운로드' : 'Download')}</button></div>`);
+  $('#pvx', o).onclick = () => { urls.forEach(u => URL.revokeObjectURL(u)); o.remove(); };
+  $('#pvs', o).onclick = () => shareOrDownload(files);
+}
+
+/* ---------- 영상 만들기 ---------- */
+function pickMime(withAudio) {
+  const list = withAudio ? ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
+    : ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  return list.find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || '';
+}
+async function makeVideo(withMusic) {
+  const ko = S.lang === 'ko';
+  if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) { toast(ko ? '이 브라우저는 영상 저장을 지원하지 않아요' : 'Video export not supported here'); return; }
+  const pr = progressOverlay(ko ? '영상 만드는 중… 🎬' : 'Making your video… 🎬');
+  try {
+    if (hasMusic) player.pause();
+    const slides = buildSlides();
+    const frames = [];
+    for (let i = 0; i < slides.length; i++) { pr.set(i / slides.length * .4, ko ? `장면 준비 ${i + 1}/${slides.length}` : `Preparing ${i + 1}/${slides.length}`); frames.push({ cv: await slideCanvas(slides[i], 2), radio: !!slides[i].radio, len: slides[i].radio || slides[i].pack ? 3.4 : 2.6 }); }
+    $('#render-host') && ($('#render-host').innerHTML = '');
+    const W = 720, H = 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+    const vstream = cv.captureStream(30);
+    let ctx = null, dest = null, music = null, mg = null;
+    if (withMusic) {
+      ctx = audioCtx(); dest = ctx.createMediaStreamDestination();
+      const blob = await idb.get('music');
+      if (blob) { try { const buf = await ctx.decodeAudioData(await blob.arrayBuffer()); music = ctx.createBufferSource(); music.buffer = buf; music.loop = true; mg = ctx.createGain(); mg.gain.value = .9; music.connect(mg).connect(dest); } catch (e) { toast(ko ? '음악 파일을 읽지 못해 효과음만 넣을게요' : 'Could not read the music file'); } }
+      dest.stream.getAudioTracks().forEach(t => vstream.addTrack(t));
+    }
+    const mime = pickMime(withMusic);
+    const rec = new MediaRecorder(vstream, mime ? { mimeType: mime, videoBitsPerSecond: 6e6 } : undefined);
+    const chunks = []; rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const stopped = new Promise(r => rec.onstop = r);
+    const total = frames.reduce((a, f) => a + f.len, 0), fade = .35;
+    const starts = []; frames.reduce((a, f) => (starts.push(a), a + f.len), 0);
+    const drawAt = tt => {
+      let i = starts.findIndex((s, k) => tt >= s && tt < s + frames[k].len); if (i < 0) i = frames.length - 1;
+      const f = frames[i], lt = tt - starts[i], z = 1 + .035 * (lt / f.len);
+      g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      const dr = (c, a, zz) => { g.globalAlpha = a; const w = W * zz, hh = H * zz; g.drawImage(c, (W - w) / 2, (H - hh) / 2, w, hh); };
+      dr(f.cv, 1, z);
+      if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1.035);
+      g.globalAlpha = 1;
+      // 진행 바
+      g.fillStyle = 'rgba(255,255,255,.3)'; const segW = (W - 40 - (frames.length - 1) * 4) / frames.length;
+      frames.forEach((_, k) => { g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(20 + k * (segW + 4), 18, segW, 4); g.fillStyle = '#fff'; const fr = k < i ? 1 : k === i ? lt / f.len : 0; if (fr) g.fillRect(20 + k * (segW + 4), 18, segW * fr, 4); });
+    };
+    drawAt(0);
+    rec.start(250);
+    const t0 = performance.now() / 1000;
+    if (music) { music.start(ctx.currentTime); mg.gain.setValueAtTime(.9, ctx.currentTime + total - 1.6); mg.gain.linearRampToValueAtTime(0, ctx.currentTime + total); }
+    if (withMusic && ctx) frames.forEach((f, k) => { if (f.radio) radioSfx(dest, starts[k] + .2); });
+    await new Promise(res => {
+      const loop = () => {
+        const tt = performance.now() / 1000 - t0; drawAt(Math.min(tt, total - .001)); pr.set(.4 + .6 * Math.min(1, tt / total), ko ? `녹화 중 ${Math.min(total, tt).toFixed(0)}초 / ${total.toFixed(0)}초 · 화면을 켜 두세요` : `Recording ${Math.min(total, tt).toFixed(0)}s / ${total.toFixed(0)}s · keep this screen on`);
+        if (tt >= total) return res(); requestAnimationFrame(loop);
+      }; loop();
+    });
+    rec.stop(); await stopped; if (music) try { music.stop(); } catch (e) {}
+    vstream.getTracks().forEach(t => t.stop());
+    const type = (rec.mimeType || mime || 'video/webm').split(';')[0], ext = type.includes('mp4') ? 'mp4' : 'webm';
+    const file = new File([new Blob(chunks, { type })], `lap-of-2026${withMusic ? '' : '-nomusic'}.${ext}`, { type });
+    pr.close(); resultOverlay([file], 'video');
+    if (ext === 'webm') toast(ko ? 'webm 형식이에요. X에 올리려면 mp4로 바꿔야 할 수 있어요' : 'Saved as webm; X may need mp4');
+  } catch (e) { console.error(e); pr.close(); toast(ko ? '영상 만들기에 실패했어요. 다시 시도해 주세요' : 'Video failed, please retry'); }
+}
+
+/* ---------- 저장 화면 ---------- */
+window.renderSave = function () {
+  const ko = S.lang === 'ko', url = location.href.split('#')[0].split('?')[0];
+  let withMusic = hasMusic;
+  const v = h(`<section class="view" id="save">
+    <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div style="flex:1;color:#fff;font:700 12px SM;letter-spacing:.08em">SAVE &amp; SHARE</div></div>
+    <div class="qhead"><h2>${ko ? '나의 2026,\n어떻게 남길까요?' : 'How do you want\nto keep your 2026?'}</h2></div>
+    <div class="qbody">
+      <div class="savecard" style="background:var(--c1);color:var(--on)"><h4>🖼 ${ko ? '카드 이미지' : 'Card images'}</h4><p>${ko ? '1080×1920 PNG · 스토리에 바로 올리기 좋아요' : '1080×1920 PNG, story-ready'}</p>
+        <div style="display:flex;gap:8px;margin-top:12px"><button class="cta" id="imgOne" style="background:#fff;color:#111;height:44px;font-size:14px">${ko ? `지금 카드 (${(S.card || 0) + 1}번)` : `Current card (#${(S.card || 0) + 1})`}</button><button class="cta" id="imgAll" style="background:var(--c3);color:#fff;height:44px;font-size:14px">${ko ? '6장 전부' : 'All 6'}</button></div></div>
+      <div class="savecard" style="background:var(--c2);color:#111"><h4>🎬 ${ko ? '리캡 영상' : 'Recap video'}</h4><p>${ko ? '스토리 리캡을 세로 영상으로 · 약 40초' : 'Your story recap as a vertical video · ~40s'}</p>
+        <div class="seg2"><button data-m="1"><b>♪ ${ko ? '내 음악 넣기' : 'With my music'}</b><small id="mname"></small></button><button data-m="0"><b>🔇 ${ko ? '음악 없이' : 'No music'}</b><small>${ko ? '조용한 영상' : 'Silent video'}</small></button></div>
+        <button class="cta" id="vid" style="width:100%;flex:none;margin-top:12px;background:#111;color:#fff;height:46px;font-size:14px">${ko ? '영상 만들기' : 'Make video'}</button></div>
+      <div class="savecard" style="background:rgba(255,255,255,.08);color:#fff"><h4>🔗 ${ko ? '친구에게 사이트 공유' : 'Share the site'}</h4><p>${ko ? '친구도 자기만의 리캡을 만들 수 있어요' : 'Friends can make their own recap'}</p>
+        <div class="field" style="margin-top:12px;height:auto;padding:10px 12px;font:400 11px SM;word-break:break-all;opacity:.85">${esc(url)}</div>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="cta" id="copy" style="height:44px;font-size:14px">${ko ? '링크 복사' : 'Copy link'}</button><button class="cta" id="xpost" style="height:44px;font-size:14px;background:#000;color:#fff;border:1px solid #444">${ko ? 'X에 올리기' : 'Post on X'}</button></div></div>
+      <p class="sm" style="text-align:center;font-size:9px;color:var(--dim);margin:6px 0 4px;line-height:1.6">${ko ? '사진·음악은 이 기기 안에서만 쓰이고 업로드되지 않아요.<br>불러온 음악의 저작권은 직접 확인해 주세요.' : 'Photos and music never leave this device.<br>Make sure you have the rights to your music.'}</p>
+    </div></section>`);
+  app.appendChild(v);
+  $('#back', v).onclick = () => go('summary');
+  const segs = $$('.seg2 button', v), mname = $('#mname', v);
+  const paint = () => { segs.forEach(b => b.classList.toggle('on', (b.dataset.m === '1') === withMusic)); mname.textContent = hasMusic ? (S.musicName || 'music') + (ko ? ' + 라디오 효과음' : ' + radio SFX') : (ko ? '탭해서 음악 파일 고르기' : 'Tap to pick a file'); };
+  segs.forEach(b => b.onclick = () => { if (b.dataset.m === '1' && !hasMusic) return pickMusic(() => { withMusic = true; paint(); }); withMusic = b.dataset.m === '1'; paint(); });
+  paint();
+  let busy = false;
+  const guard = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
+  $('#imgOne', v).onclick = guard(async () => {
+    const pr = progressOverlay(ko ? '카드 만드는 중…' : 'Rendering…'); pr.set(.3);
+    try { const i = S.card || 0, cv = await cardCanvas(i, 3); const b = await toBlob(cv); pr.close(); resultOverlay([new File([b], `lap-of-2026-card${i + 1}.png`, { type: 'image/png' })], 'img'); }
+    catch (e) { console.error(e); pr.close(); toast(ko ? '이미지 만들기에 실패했어요' : 'Image failed'); }
+  });
+  $('#imgAll', v).onclick = guard(async () => {
+    const pr = progressOverlay(ko ? '카드 6장 만드는 중…' : 'Rendering 6 cards…'), files = [];
+    try { for (let i = 0; i < 6; i++) { pr.set(i / 6, `${i + 1} / 6`); const b = await toBlob(await cardCanvas(i, 3)); files.push(new File([b], `lap-of-2026-card${i + 1}.png`, { type: 'image/png' })); } pr.close(); resultOverlay(files, 'img'); }
+    catch (e) { console.error(e); pr.close(); toast(ko ? '이미지 만들기에 실패했어요' : 'Image failed'); }
+  });
+  $('#vid', v).onclick = guard(() => makeVideo(withMusic && hasMusic));
+  $('#copy', v).onclick = async () => { try { await navigator.clipboard.writeText(url); toast(ko ? '링크를 복사했어요 🔗' : 'Link copied 🔗'); } catch (e) { prompt(ko ? '이 링크를 복사하세요' : 'Copy this link', url); } };
+  $('#xpost', v).onclick = () => {
+    const txt = ko ? `나의 2026 F1 시즌 리캡 🏁 ${S.team ? L(TEAMS[S.team]) + ' · ' : ''}#LapOf2026` : `My 2026 F1 season recap 🏁 #LapOf2026`;
+    open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(txt)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener');
+  };
+};

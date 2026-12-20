@@ -722,7 +722,12 @@ Q.push({ ch: 5, title: { ko: '나의 2026을\n한 단어로 하면?', en: 'Your 
     const w = h('<div class="words"></div>'); b.appendChild(w);
     WORDS.forEach((x, i) => { const el = h(`<button class="word ${S.word && S.word.i === i ? 'on' : ''}">${esc(L(x))} ${x.e}</button>`); el.onclick = () => { S.word = { i }; save(); rerenderQ(); }; w.appendChild(el); });
     const cu = h(`<div class="custom ${S.word && S.word.text ? 'on' : ''}" style="margin-top:16px"><h4>✎ ${t('custom')}</h4><input class="field" maxlength="10" placeholder="${L({ ko: '한 단어', en: 'One word' })}" value="${esc((S.word && S.word.text) || '')}" style="margin-top:10px;height:46px;font-size:16px"></div>`);
-    $('input', cu).oninput = e => { S.word = { text: e.target.value.trim() }; save(); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); };
+    const EMO = ['🏁', '🔥', '😭', '🎉', '💪', '😱', '🤯', '❤️', '🍀', '⭐', '🏆', '😤'];
+    const curE = (S.word && S.word.e) || '🏁';
+    cu.insertAdjacentHTML('beforeend', `<div class="emopick"><small>${L({ ko: '리캡에서 쏟아질 이모지', en: 'Emoji for your recap' })}</small><div>${EMO.map(x => `<button class="${S.word && S.word.text && x === curE ? 'on' : ''}" data-e="${x}">${x}</button>`).join('')}</div></div>`);
+    const setE = x => { $$('[data-e]', cu).forEach(o => o.classList.toggle('on', o.dataset.e === x)); };
+    $$('[data-e]', cu).forEach(btn => btn.onclick = () => { const txt = $('input', cu).value.trim(); S.word = { text: txt, e: btn.dataset.e }; save(); setE(btn.dataset.e); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); });
+    $('input', cu).oninput = e => { const em = (S.word && S.word.e) || '🏁'; S.word = { text: e.target.value.trim(), e: em }; save(); setE(em); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); };
     b.appendChild(cu);
     if (!S.score) { S.score = 7; save(); }
     const sc = h(`<div class="score"><h4>🏁 ${L({ ko: '2026 시즌 점수는?', en: 'Rate your 2026 season' })}</h4>

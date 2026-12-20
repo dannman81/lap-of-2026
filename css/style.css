@@ -477,10 +477,10 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .y27chk{transform-origin:left center;animation:y27chk .7s cubic-bezier(.2,.8,.2,1) .7s both}
 @keyframes y27chk{0%{transform:skewY(-6deg) scaleX(0)}100%{transform:skewY(-6deg) scaleX(1)}}
 .y27pan{transform:translateY(105%)}
-.slide.play .y27pan{animation:y27pan .65s cubic-bezier(.2,.9,.2,1) 2.1s both}
+.slide.play .y27pan{animation:y27pan .65s cubic-bezier(.2,.9,.2,1) 2.6s both}
 @keyframes y27pan{0%{transform:translateY(105%)}100%{transform:none}}
-.slide .y27{animation-delay:2.6s}
-.slide .y27chk{animation-delay:3.1s}
+.slide .y27{animation-delay:3.1s}
+.slide .y27chk{animation-delay:3.6s}
 .y27in{opacity:0;animation:y27in .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes y27in{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
 /* 한눈에 요약 */
@@ -523,3 +523,15 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes scfill{to{width:var(--sc)}}
 .scrow em{font-style:normal;font-size:24px;line-height:1;flex:none}
 .scrow em small{font-size:11px;opacity:.7;margin-left:1px}
+
+/* 한 단어 이모지 */
+.emopick{margin-top:12px}
+.emopick small{display:block;font-size:11.5px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.emopick div{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.emopick button{height:40px;border-radius:10px;border:1.5px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);font-size:20px;cursor:pointer}
+.emopick button.on{border-color:var(--c1);background:rgba(255,255,255,.14);box-shadow:0 0 0 2px var(--c1) inset}
+.erain{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.erain span{position:absolute;top:-60px;opacity:0;line-height:1}
+.slide.play .erain span{animation-name:erain;animation-timing-function:cubic-bezier(.4,.1,.7,1);animation-fill-mode:both}
+@keyframes erain{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translateY(calc(100vh + 80px)) rotate(var(--rot))}}
+.slide.still .erain{display:none}

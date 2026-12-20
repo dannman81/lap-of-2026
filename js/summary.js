@@ -16,7 +16,7 @@ function buildCards() {
   const P = pal(), D = DRIVERS[S.driver], TM = TEAMS[S.team], ko = S.lang === 'ko';
   const ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN, st = drvStats(S.driver);
   const cards = [];
-  const w = wordText(), wTxt = w ? L(w) + ' ' + w.e : ((S.word && S.word.text) || '');
+  const w = wordText(), wTxt = wordFull();
 
   // 1 나의 2026: 팀 · 드라이버 · 팬 유형(비율 포함)
   const lightLogo = ['mercedes', 'mclaren', 'rb', 'cadillac'].includes(S.team);

@@ -107,3 +107,7 @@ window.WORDS = [
   { ko: '해피엔딩', en: 'Happy ending', e: '🏆' }, { ko: '인내심', en: 'Patience', e: '🧘' },
   { ko: '짝사랑', en: 'Unrequited love', e: '💔' }, { ko: '레전드', en: 'Legendary', e: '✨' }
 ];
+
+// 한국 시간 자정 이후 출발한 경기 (라운드 번호). F1 공식 2026 출발 시간 + The Race 영국 시간 교차 확인
+// 마이애미·캐나다·미국·멕시코시티 05:00, 상파울루 02:00, 카타르 01:00 (KST). 라스베이거스는 일요일 13:00 KST라 제외
+window.DAWN = [4, 5, 18, 19, 20, 22];

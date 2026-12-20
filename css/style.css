@@ -89,7 +89,8 @@ textarea.field{height:auto;padding:14px 16px;font-size:16px;resize:none;line-hei
 .numpick .sm{font-size:13px;color:var(--dim);margin-top:10px}
 .ruler{position:relative;height:64px;margin:28px -16px 0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory}
 .ruler::-webkit-scrollbar{display:none}
-.ruler .track{display:flex;align-items:flex-start;padding:0 calc(50% - 8px)}
+.ruler .track{display:flex;align-items:flex-start;width:max-content;padding:0 calc(50% - 8px)}
+.ruler .pad{flex:none}
 .ruler .tick{flex:none;width:16px;display:flex;flex-direction:column;align-items:center;gap:4px;scroll-snap-align:center}
 .ruler .tick i{display:block;width:2px;height:18px;background:rgba(255,255,255,.4)}
 .ruler .tick.big i{height:30px}

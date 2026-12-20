@@ -119,7 +119,7 @@ function drvStats(code) {
 }
 function fanType() {
   if (!S.status || !S.watch || S.races == null || S.dawn == null) return null;
-  return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 5 ? 'N' : 'S');
+  return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 3 ? 'N' : 'S');
 }
 
 // 팬 유형 비율: 이지선다 답을 기본으로 깔고, 다른 답변 수치로 세부 비율을 정함 (설문 답변 기준)
@@ -140,8 +140,8 @@ function fanBars() {
   // ③ 거의 전 경기/골라보기: 본 경기 수
   const ap = clampSide(S.races / 23 * 100, ft[2] === 'A');
   // ④ 새벽 버팀/아침 확인: 새벽 경기 수 + 앞의 수치 종합
-  const nightShare = S.races ? Math.min(1, S.dawn / S.races) : 0;
-  const ns = clampSide((ft[3] === 'N' ? 65 : 35) * .5 + (nightShare * .6 + (S.dawn / 23) * .25 + (rh / 100) * .15) * 100 * .5, ft[3] === 'N');
+  const nightShare = Math.min(1, S.dawn / DAWN.length);
+  const ns = clampSide((ft[3] === 'N' ? 65 : 35) * .5 + (nightShare * .7 + (rh / 100) * .15 + (S.races / 23) * .15) * 100 * .5, ft[3] === 'N');
   const ko = S.lang === 'ko';
   return [
     [ko ? '일편단심' : 'One team', ko ? '여러 팀' : 'Many teams', lf, S.status === 'L'],
@@ -351,12 +351,12 @@ Q.push({ ch: 1, title: { ko: '주로 어떻게 봤나요?', en: 'How did you mos
 
 function numberQ(key, max, def, unit) {
   return (b) => {
-    if (S[key] == null) { S[key] = def; save(); }
+    if (S[key] == null) { S[key] = def; save(); } if (S[key] > max) { S[key] = max; save(); }
     const v = h(`<div class="numpick"><div class="ab" id="nv">${S[key]}</div><div class="sm">${unit()}</div>
       <div class="ruler"><div class="track"></div></div><div class="rulermark"></div>
       <div class="stepper"><button data-d="-1">−</button><button data-d="1">＋</button></div></div>`);
     const tr = $('.track', v);
-    for (let i = 0; i <= max; i++) tr.insertAdjacentHTML('beforeend', `<div class="tick ${i % 5 === 0 ? 'big' : ''}"><i></i>${i % 5 === 0 ? `<span>${i}</span>` : ''}</div>`);
+    for (let i = 0; i <= max; i++) { const big = max <= 10 || i % 5 === 0; tr.insertAdjacentHTML('beforeend', `<div class="tick ${big ? 'big' : ''}"><i></i>${big ? `<span>${i}</span>` : ''}</div>`); }
     b.appendChild(v);
     const ru = $('.ruler', v), nv = $('#nv', v);
     const set = (n, scroll) => { n = Math.max(0, Math.min(max, n)); if (S[key] !== n) { S[key] = n; save(); } nv.textContent = n; if (scroll) ru.scrollTo({ left: n * 16, behavior: 'smooth' }); };
@@ -367,15 +367,27 @@ function numberQ(key, max, def, unit) {
 }
 Q.push({ ch: 1, title: { ko: '올해 본 레이스는\n몇 경기?', en: 'How many races\ndid you watch?' }, sub: { ko: '생중계, 하이라이트 다 포함해서요', en: 'Live or highlights, all count' }, ok: () => S.races != null,
   render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`) });
-Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' }, sub: { ko: '한국 시간 자정 넘어 시작한 경기를 끝까지 본 횟수', en: 'Races after midnight you watched to the flag' }, ok: () => S.dawn != null,
-  render: numberQ('dawn', 23, 3, () => L({ ko: '번 버텼어요 🌙', en: 'times 🌙' })) });
+Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' },
+  sub: () => L({ ko: `올해 한국 시간 자정 넘어 시작한 경기는 ${DAWN.length}번이에요: ${DAWN.map(n => R(n).ko).join('·')}`, en: `${DAWN.length} races started after midnight in Korea: ${DAWN.map(n => R(n).en).join(', ')}` }), ok: () => S.dawn != null,
+  render: numberQ('dawn', DAWN.length, 2, () => L({ ko: `번 버텼어요 🌙 (새벽 경기 총 ${DAWN.length}번)`, en: `of ${DAWN.length} late-night races 🌙` })) });
 
 /* 지구본 */
+// 육지 판별: 처음 한 번만 정방형 지도로 그려서 마스크로 저장 (매 프레임 geoContains 대신)
+const MW = 1440, MH = 720; let LANDMASK = null;
+function landMask() {
+  if (LANDMASK) return LANDMASK;
+  const c = document.createElement('canvas'); c.width = MW; c.height = MH; const g = c.getContext('2d');
+  const pr = d3.geoEquirectangular().scale(MW / (2 * Math.PI)).translate([MW / 2, MH / 2]);
+  g.beginPath(); d3.geoPath(pr, g)(topojson.feature(LAND, LAND.objects.land)); g.fill();
+  const d = g.getImageData(0, 0, MW, MH).data; LANDMASK = new Uint8Array(MW * MH);
+  for (let i = 0; i < LANDMASK.length; i++) LANDMASK[i] = d[i * 4 + 3] > 100 ? 1 : 0;
+  return LANDMASK;
+}
+const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 180) / 360 * MW) % MW; if (x < 0) x += MW; const y = Math.min(MH - 1, Math.max(0, Math.floor((90 - lat) / 180 * MH))); return m[y * MW + x] === 1; };
 function globe(container, { selected, onTap, label }) {
   const wrap = h('<div class="globewrap"><canvas></canvas></div>'); container.appendChild(wrap);
   const cv = $('canvas', wrap), g = cv.getContext('2d');
-  const land = topojson.feature(LAND, LAND.objects.land);
-  let rot = [-10, -25], W = 0, P, cells = null, cellsRot = null, tip = null;
+    let rot = [-10, -25], W = 0, P, cells = null, cellsRot = null, tip = null;
   const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (devicePixelRatio || 1)); cv.width = cv.height = W; };
   const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45).translate([W / 2, W / 2]).clipAngle(90);
   function draw() {
@@ -387,7 +399,7 @@ function globe(container, { selected, onTap, label }) {
     for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {
       const cx = x + s / 2, cy = y + s / 2, dd = Math.hypot(cx - W / 2, cy - W / 2); if (dd > R0) continue;
       const ll = P.invert([cx, cy]); if (!ll) continue;
-      if (d3.geoContains(land, ll)) { g.globalAlpha = .5 + .5 * Math.cos(dd / R0 * 1.2); g.fillStyle = c1; g.fillRect(x + 1, y + 1, s - 2, s - 2); }
+      if (isLand(ll[0], ll[1])) { g.globalAlpha = .5 + .5 * Math.cos(dd / R0 * 1.2); g.fillStyle = c1; g.fillRect(x + 1, y + 1, s - 2, s - 2); }
       else { g.globalAlpha = .16; g.fillStyle = '#fff'; g.fillRect(cx - 1, cy - 1, 2, 2); }
     }
     g.globalAlpha = 1;
@@ -597,7 +609,7 @@ function renderQ() {
   const q = Q[S.q]; const n = Q.length;
   qview = h(`<section class="view">
     <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div class="qbar"><i style="width:${(S.q + 1) / n * 100}%"></i></div><span>${String(S.q + 1).padStart(2, '0')}/${n}</span><button class="rbtn" id="fwd" aria-label="forward">→</button></div>
-    <div class="qhead"><small>${esc(chap(q.ch))}</small><h2>${esc(L(q.title))}</h2>${q.sub ? `<p>${esc(L(q.sub))}</p>` : ''}</div>
+    <div class="qhead"><small>${esc(chap(q.ch))}</small><h2>${esc(L(q.title))}</h2>${q.sub ? `<p>${esc(typeof q.sub === 'function' ? q.sub() : L(q.sub))}</p>` : ''}</div>
     <div class="qbody"></div>
     <div class="qfoot"><button class="cta" id="next"></button></div></section>`);
   app.appendChild(qview);

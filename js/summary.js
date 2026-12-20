@@ -55,7 +55,7 @@ function buildCards() {
   cards.push(`<div class="scard" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:var(--c1)"></div>
     <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 레이스' : 'MY RACES'}</div>
-    <div class="abs" style="left:20px;top:52px"><div class="ab" style="font-size:96px;line-height:.85">${S.races}<span style="font-size:28px">/23</span></div><div style="font-size:13px;font-weight:800;margin-top:6px">${ko ? `경기를 챙겨 봤어요 · 새벽 ${S.dawn}번 버팀 🌙` : `races watched · ${S.dawn} late nights 🌙`}</div></div>
+    <div class="abs" style="left:20px;top:52px"><div class="ab" style="font-size:96px;line-height:.85">${S.races}<span style="font-size:28px">/23</span></div><div style="font-size:13px;font-weight:800;margin-top:6px">${ko ? `경기를 챙겨 봤어요 · 새벽 ${S.dawn}/${DAWN.length}번 버팀 🌙` : `races watched · ${S.dawn} late nights 🌙`}</div></div>
     <div class="abs" style="left:20px;right:20px;top:190px"><div style="font:700 10px SM;letter-spacing:.1em;margin-bottom:6px">${ko ? '베스트 레이스 TOP 3' : 'BEST RACES'}</div>${S.best.map(bestRow).join('')}</div>
     <div class="abs" style="left:14px;right:14px;top:420px;border-radius:16px;background:var(--c3);color:#fff;padding:14px 16px;min-height:120px">
       <div style="font:700 10px SM;letter-spacing:.1em;opacity:.7">🎟 ${ko ? '직관' : 'TRACKSIDE'}</div>

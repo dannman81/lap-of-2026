@@ -476,3 +476,19 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes y27{0%{opacity:0;transform:translateX(60px) skewX(-14deg) scale(1.15)}60%{opacity:1}100%{opacity:1;transform:none}}
 .y27chk{transform-origin:left center;animation:y27chk .7s cubic-bezier(.2,.8,.2,1) .7s both}
 @keyframes y27chk{0%{transform:skewY(-6deg) scaleX(0)}100%{transform:skewY(-6deg) scaleX(1)}}
+.y27pan{transform:translateY(105%)}
+.slide.play .y27pan{animation:y27pan .65s cubic-bezier(.2,.9,.2,1) 2.1s both}
+@keyframes y27pan{0%{transform:translateY(105%)}100%{transform:none}}
+.slide .y27{animation-delay:2.6s}
+.slide .y27chk{animation-delay:3.1s}
+.y27in{opacity:0;animation:y27in .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes y27in{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+/* 한눈에 요약 */
+.sumg{position:absolute;left:14px;right:14px;top:clamp(104px,calc(50% - 250px),170px);display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.st{border-radius:11px;background:rgba(255,255,255,.08);padding:7px 10px 8px;min-width:0}
+.st.one b{-webkit-line-clamp:1}
+.st.w{grid-column:1/3}
+.st small{display:block;font:700 8.5px SM,PT;letter-spacing:.06em;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st b{font-size:12.5px;font-weight:900;letter-spacing:-.03em;line-height:1.28;margin-top:2px;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.slide.still .y27,.slide.still .y27in{opacity:1}
+.slide.still .y27pan{transform:none}

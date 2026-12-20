@@ -208,22 +208,47 @@ function buildSlides() {
       pack.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 1200 : 2200);
     } });
-  // 10 한 단어 (2026)
+  // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
-  out.push({ dur: 5000, html: () => `<div class="slide" style="background:var(--c3)">
-    <div class="abs" style="left:-40px;top:40px;width:calc(100% + 80px);height:260px;background:var(--c1);transform:rotate(-6deg)"></div>
-    <div class="abs" style="left:24px;right:24px;top:84px;color:var(--on)"><div class="fadeup" style="font-size:15px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
-      <div class="popin" style="font-size:clamp(46px,15vw,62px);font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
-    <div class="abs ab y26" style="left:16px;right:0;bottom:70px;font-size:clamp(110px,36vw,150px);line-height:.85">2026</div></div>` });
-  // 11 2027 무전 (따로 강조)
-  out.push({ dur: 7500, html: () => `<div class="slide" style="background:#0B0B10">
-    <div class="abs" style="inset:0;background:radial-gradient(circle at 30% 22%,${P.c1}66,transparent 55%)"></div>
-    <div class="abs checker y27chk" style="left:-30px;right:-30px;top:262px;height:34px;transform:skewY(-6deg)"></div>
-    <div class="abs fadeup" style="left:24px;top:70px;font:700 12px SM,PT;letter-spacing:.16em;opacity:.8">${ko ? 'NEXT SEASON · 다음 시즌' : 'NEXT SEASON'}</div>
-    <div class="abs ab y27" style="left:18px;right:0;top:100px;font-size:clamp(96px,30vw,128px);line-height:.85;color:var(--c1)">2027</div>
-    <div class="abs fadeup d5" style="left:22px;right:22px;top:330px"><div style="font-size:15px;font-weight:900;margin-bottom:10px">${ko ? '2027에게 보내는 무전 📻' : 'A radio message to 2027 📻'}</div>
-      <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 18)}px">${esc(S.msg)}</div></div>
-      <div style="text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:14px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>` });
+  out.push({ dur: 9500, html: () => `<div class="slide" style="background:var(--c3)">
+    <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
+    <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
+      <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
+    <div class="abs y27pan" style="left:0;right:0;top:232px;bottom:0;background:#0B0B10;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%)">
+      <div class="abs" style="inset:0;background:radial-gradient(circle at 25% 30%,${P.c1}55,transparent 55%)"></div>
+      <div class="abs y27in" style="left:22px;top:44px;font:700 11px SM,PT;letter-spacing:.16em;opacity:.8;animation-delay:2.5s">NEXT SEASON</div>
+      <div class="abs ab y27" style="left:18px;right:0;top:60px;font-size:clamp(84px,27vw,116px);line-height:.85;color:var(--c1)">2027</div>
+      <div class="abs checker y27chk" style="left:-30px;right:-30px;top:162px;height:20px;transform:skewY(-4deg)"></div>
+      <div class="abs y27in" style="left:20px;right:20px;top:196px;animation-delay:3.4s">
+        <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
+        <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div></div>` });
+  // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
+  out.push({ dur: 9000, html: () => {
+    const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
+    const hm = momentData('happy') || {}, sm = momentData('sad') || {};
+    const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
+    const rd2 = radioData() || {}, rd2D = DRIVERS[rd2.d] || D;
+    const b1 = S.best && S.best.length ? raceName(R(S.best[0])) : '-';
+    const wt = w ? L(w) + ' ' + w.e : ((S.word && S.word.text) || '');
+    let k = 0; const dl = () => `style="transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"`;
+    const tile = (cls, lab, val, extra = '') => `<div class="st fadeup ${cls}" ${dl()}${extra}><small>${lab}</small><b>${val}</b></div>`;
+    return `<div class="slide" style="background:#0B0B10">
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
+    <div class="abs fadeup" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7">${ko ? '한눈에 보는' : 'AT A GLANCE'}</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px">${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</div></div>
+    <div class="sumg">
+      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1">${esc(D.en.toUpperCase())}</b></div></div>
+      ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--c1)">${ft}</span> ${esc(L(F))}`)}
+      ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번` : `${S.races}/23 · ${S.dawn} nights`)}
+      ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
+      ${tile('', ko ? '직관' : 'TRACKSIDE', S.live.length ? (ko ? `${S.live.length}경기 · ${esc(raceName(R(S.live[0])))}` : `${S.live.length} · ${esc(raceName(R(S.live[0])))}`) : (ko ? '소파에서 🛋' : 'Sofa 🛋'))}
+      ${tile('', ko ? '😆 기쁜 순간' : '😆 HAPPY', esc(hm.what || ''))}
+      ${tile('', ko ? '💔 슬픈 순간' : '💔 SAD', esc(sm.what || ''))}
+      ${tile('w', ko ? '🏎 오버테이크' : '🏎 OVERTAKE', ov2 ? `${esc(DRIVERS[ov2.d].last)} · ${esc(ko ? ov2.tko : ov2.ten)}` : esc((S.overtake && S.overtake.text) || ''))}
+      ${tile('w one', `📻 ${esc(rd2D.last)} RADIO`, `"${esc(ko && rd2.ko ? rd2.ko : (rd2.q || ''))}"`)}
+      <div class="st fadeup" ${dl()}><small>TOP 5</small><div style="display:flex;gap:3px;margin-top:5px">${(S.top5 || []).map(c => { const d2 = DRIVERS[c], t2 = TEAMS[d2.team]; return `<span class="ab" style="flex:1;text-align:center;border-radius:5px;background:${t2.c1};color:${t2.on};font-size:12px;padding:4px 0">${d2.n}</span>`; }).join('')}</div></div>
+      ${tile('', ko ? '한 단어' : 'ONE WORD', esc(wt))}
+      ${tile('w', '📻 → 2027', esc(S.msg || ''), '')}
+    </div></div>`; } });
   // 14 아웃트로
   out.push({ dur: 0, outro: true, play(el, isStatic) {
       if (isStatic) return;

@@ -50,9 +50,9 @@ const wordText = () => S.word ? (S.word.i != null ? WORDS[S.word.i] : null) : nu
 const wordEmoji = () => { const w = wordText(); return w ? w.e : ((S.word && S.word.e) || '🏁'); };
 const wordFull = () => { const w = wordText(); return w ? L(w) + ' ' + w.e : (S.word && S.word.text ? S.word.text + ' ' + wordEmoji() : ''); };
 // 한 단어 이모지 비 (위에서 우수수)
-function emojiRain(e, n = 26) {
+function emojiRain(e, n = 64) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(22 + rnd() * 26).toFixed(0)}px;animation-delay:${(.3 + rnd() * .9).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
+  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(.2 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
 }
 
 /* ---------- 슬라이드 정의 ---------- */

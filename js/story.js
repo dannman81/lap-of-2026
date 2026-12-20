@@ -185,7 +185,7 @@ function buildSlides() {
     <div class="pack"><div class="ab">LAP OF<br>2026</div><div style="font-size:11px;margin-top:10px;font-weight:800">DRIVER PACK</div><div style="font-size:13px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
     <div class="podium">${confetti()}
       <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
-      <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
+      <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}" style="${S.top5[k] ? (t => `--bc:${t.c1};--bo:${t.on}`)(TEAMS[DRIVERS[S.top5[k]].team]) : ''}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
     play(el, isStatic) {
       const cards = $$('.tcard5', el), pack = $('.pack', el), pod = $('.podium', el);
       const lay = () => cards.forEach((c, i) => { const pos = [0, -1, 1, -2, 2][i]; c.style.transform = `translateX(${pos * 58}px) translateY(${Math.abs(pos) * 22 + (i ? 30 : 0)}px) rotate(${pos * 9}deg) scale(${i ? .78 : 1})`; c.style.zIndex = 10 - Math.abs(pos); });
@@ -212,9 +212,17 @@ function buildSlides() {
       <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 18)}px">${esc(S.msg)}</div></div>
       <div style="text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:14px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>` });
   // 14 아웃트로
-  out.push({ dur: 0, outro: true, html: () => `<div class="slide" style="background:#fff;color:#111">
-    <div class="abs checker" style="left:-20px;right:-20px;top:-10px;height:46%;background-size:40px 40px;transform:skewY(-8deg)"></div>
-    <div class="abs fadeup" style="left:22px;top:50%"><div class="ab" style="font-size:clamp(44px,14vw,58px)">SEASON<br>COMPLETE</div><div style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
+  out.push({ dur: 0, outro: true, play(el, isStatic) {
+      if (isStatic) return;
+      setTimeout(() => { sfx.rev && sfx.rev(); }, 150);
+      setTimeout(() => { [523, 659, 784, 1046, 1318].forEach((f, k) => setTimeout(() => beep(f, .16, .08), k * 90)); sfx.cheer && sfx.cheer(2.5); }, 1250);
+    }, html: () => `<div class="slide outro" style="background:#fff;color:#111">
+    <div class="abs checker oflag" style="left:-20px;right:-20px;top:-10px;height:46%;background-size:40px 40px"></div>
+    <div class="ofin"></div>
+    <div class="ocar">${f1car(P.c1, P.c2 || '#111')}</div>
+    <div class="oflash"></div>
+    ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 40; i++) { const side = i % 2, ang = (side ? 180 + 20 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 160 + rnd() * 220; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d * (side ? 1 : 1))}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.2 + rnd() * .3).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
+    <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
     <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '요약 카드 보기 →' : 'See my cards →'}</button></div>` });
   return out;
 }
@@ -242,7 +250,20 @@ function setupScratch(el, box, onDone, isStatic) {
   cv.onclick = e => e.stopPropagation();
 }
 async function fillPhotos(el) {
-  for (const ph of $$('[data-photo]', el)) { const u = await fileURL(ph.dataset.photo); if (u) ph.innerHTML = `<img src="${u}" alt="">`; }
+  // 원본 사진에서 칸 비율에 맞춰 가운데를 잘라 넣음 (리캡·저장 카드 모두 원본 기준)
+  for (const ph of $$('[data-photo]', el)) {
+    const u = await fileURL(ph.dataset.photo); if (!u) continue;
+    let src = u;
+    try {
+      const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = u; });
+      const bw = ph.offsetWidth || 300, bh = ph.offsetHeight || 200, ar = bw / bh, iw = im.naturalWidth, ih = im.naturalHeight;
+      let sw = iw, sh = iw / ar; if (sh > ih) { sh = ih; sw = ih * ar; }
+      const sx = (iw - sw) / 2, sy = (ih - sh) / 2, k = Math.min(1, 1400 / sw);
+      const cv = document.createElement('canvas'); cv.width = Math.round(sw * k); cv.height = Math.round(sh * k);
+      cv.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); src = cv.toDataURL('image/jpeg', .9);
+    } catch (e) { }
+    ph.classList.add('hasph'); ph.innerHTML = `<img src="${src}" alt="">`;
+  }
 }
 window.fillPhotos = fillPhotos;
 

@@ -385,7 +385,7 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pcol{flex:1;display:flex;flex-direction:column;align-items:center}
 .pblock{width:100%;border-radius:10px 10px 0 0;background:linear-gradient(#fff,#d9d9df);color:#111;display:flex;justify-content:center;padding-top:8px;transform-origin:bottom;transform:scaleY(0);transition:transform .6s cubic-bezier(.2,1.3,.4,1)}
 .pblock .ab{font-size:34px}
-.p1 .pblock{height:150px;transition-delay:.5s}.p2 .pblock{height:105px;transition-delay:.3s}.p3 .pblock{height:76px;transition-delay:.7s}.p4 .pblock,.p5 .pblock{height:34px;transition-delay:.8s;background:linear-gradient(#bbb,#888)}.p4 .pblock .ab,.p5 .pblock .ab{font-size:18px}
+.p1 .pblock{height:150px;transition-delay:.5s}.p2 .pblock{height:105px;transition-delay:.3s}.p3 .pblock{height:76px;transition-delay:.7s}.p4 .pblock,.p5 .pblock{height:34px;transition-delay:.8s}.p4 .pblock .ab,.p5 .pblock .ab{font-size:18px}
 .pcol{min-width:0}
 .podium.on .pblock{transform:none}
 .pchar{width:100%;max-width:92px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(-120px);transition:opacity .4s,transform .7s cubic-bezier(.2,1.4,.4,1)}
@@ -434,3 +434,34 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .livglobe .globewrap{max-width:none;pointer-events:none}
 .globewrap.still canvas{border-radius:50%}
 .globewrap.still .gptip{font-size:11px;padding:5px 8px}
+
+/* 첨부 사진: 칸을 꽉 채우고 가운데 기준 */
+[data-photo].hasph{position:relative;overflow:hidden}
+[data-photo].hasph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+/* 포디움 단상: 드라이버 팀 색 */
+.pcol[style*="--bc"] .pblock{background:linear-gradient(180deg,color-mix(in srgb,var(--bc) 82%,#fff),var(--bc) 45%,color-mix(in srgb,var(--bc) 70%,#000));color:var(--bo);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
+.p4[style*="--bc"] .pblock,.p5[style*="--bc"] .pblock{filter:saturate(.75) brightness(.85)}
+/* 엔딩: 체커기 펄럭 + 차가 결승선 통과 + 번쩍 + 꽃가루 + 글자 쾅쾅 */
+.slide.play .oflag{animation:oWave 1.6s ease-in-out infinite alternate}
+.oflag{transform:skewY(-8deg)}
+@keyframes oWave{0%{transform:skewY(-8deg)}50%{transform:skewY(-5deg) scaleY(1.03)}100%{transform:skewY(-10deg) scaleY(.98)}}
+.ofin{position:absolute;left:0;right:0;top:calc(50% - 26px);height:10px;background:repeating-linear-gradient(90deg,#111 0 10px,#fff 10px 20px);opacity:.9}
+.ocar{position:absolute;top:calc(50% - 70px);left:-200px;z-index:3;opacity:0}
+.ocar svg{width:170px;height:auto}
+.slide.play .ocar{animation:oCar 1.3s .15s cubic-bezier(.5,0,.75,.4) forwards}
+@keyframes oCar{0%{opacity:1;left:-200px}100%{opacity:1;left:110%}}
+.oflash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:5}
+.slide.play .oflash{animation:oFlash .5s 1.15s ease-out}
+@keyframes oFlash{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+.oburst{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.oburst i{position:absolute;top:58%;width:9px;height:14px;border-radius:2px;opacity:0}
+.slide.play .oburst i{animation:oBurst 1.8s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes oBurst{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 260px)) rotate(var(--r))}}
+.otitle span{display:inline-block}
+.slide.play .otitle span{opacity:0;animation:oPop .45s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes oPop{0%{opacity:0;transform:translateY(30px) scale(1.8)}100%{opacity:1;transform:none}}
+.slide.play .osub{opacity:0;animation:oSub .5s 2.05s ease-out forwards}
+@keyframes oSub{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+.slide.still .ocar,.slide.still .oburst,.slide.still .oflash{display:none}
+.slide.still .otitle span,.slide.still .osub{opacity:1}

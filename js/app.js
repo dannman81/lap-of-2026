@@ -613,7 +613,7 @@ function radioCard(r, opts = {}) {
     <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
 }
 Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' },
-  ok: () => !!S.radio && (S.radio.id || (S.radio.text && S.radio.d && S.radio.gp)),
+  ok: () => !!S.radio && (S.radio.id ? RADIOS.some(r => r.id === S.radio.id) : !!(S.radio.text && S.radio.d && S.radio.gp)),
   render(b) {
     let cat = 'all';
     const chips = h(`<div class="chips">${[['all', { ko: '전체 17', en: 'All 17' }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);

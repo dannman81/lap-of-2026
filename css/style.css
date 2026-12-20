@@ -413,7 +413,7 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .rcustom textarea{overflow:hidden;min-height:64px;line-height:1.45}
 
 /* 올해의 오버테이크: 차 두 대가 지나가며 추월 → 번호 쾅 */
-.ovcar{position:absolute;bottom:6px;left:0;transform:skewY(6deg);opacity:0;z-index:2}
+.ovcar{position:absolute;bottom:6px;left:0;transform:skewY(6deg);opacity:0;z-index:4}
 .ovcar.them{bottom:10px}
 .slide.play .ovcar.them{animation:ovThem 2.2s .1s linear forwards}
 .slide.play .ovcar.me{animation:ovMe 2.2s .1s cubic-bezier(.55,.05,.7,.6) forwards}
@@ -423,8 +423,14 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .ovlines i{position:absolute;right:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.55);opacity:0}
 .slide.play .ovlines i{animation:ovLine .7s ease-out forwards}
 @keyframes ovLine{0%{opacity:0;right:100%}30%{opacity:.9}100%{opacity:0;right:-60%}}
-.ovnum{opacity:0;position:relative;z-index:3}
-.slide.play .ovnum{animation:ovSlam .55s 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes ovSlam{0%{opacity:0;transform:skewY(6deg) skewX(-10deg) translateX(-60px) scale(1.6)}100%{opacity:1;transform:skewY(6deg) skewX(-10deg)}}
+.ovnum{position:relative;z-index:3}
+.slide.play .ovnum{animation:ovShake .35s 1.05s ease-out}
+@keyframes ovShake{0%,100%{transform:skewY(6deg) skewX(-10deg)}30%{transform:skewY(6deg) skewX(-16deg) translateX(6px)}60%{transform:skewY(6deg) skewX(-6deg) translateX(-3px)}}
 .slide.still .ovnum{opacity:1}
 .slide.still .ovcar,.slide.still .ovlines{display:none}
+
+/* 직관 리캡 지구본 */
+.livglobe{right:-34px;top:86px;width:236px;height:236px}
+.livglobe .globewrap{max-width:none;pointer-events:none}
+.globewrap.still canvas{border-radius:50%}
+.globewrap.still .gptip{font-size:11px;padding:5px 8px}

@@ -77,7 +77,7 @@ function buildCards() {
     <div class="abs" style="left:14px;right:14px;top:400px;bottom:46px;background:rgba(10,10,12,.95);border-top:4px solid ${TEAMS[rdD.team].c1};padding:12px 14px;display:flex;flex-direction:column">
       <div style="display:flex;justify-content:space-between;font-family:TW;font-weight:900;font-style:italic;font-size:20px;line-height:.9"><span style="color:${TEAMS[rdD.team].c1}">${rdD.n}</span><span><span style="color:${TEAMS[rdD.team].c1}">${esc(rdD.last)}</span> RADIO</span></div>
       <div class="${/[가-힣]/.test(rd.q || '') ? '' : 'tw'}" style="font-size:${(rd.q || '').length > 110 ? 12 : (rd.q || '').length > 60 ? 14 : 18}px;font-weight:900;margin-top:10px;line-height:1.2;${/[가-힣]/.test(rd.q || '') ? '' : 'text-transform:uppercase;'}flex:1;overflow:hidden">"${esc(rd.q || '')}"</div>
-      <div class="sm" style="font-size:8.5px;opacity:.55">${esc(L(rd.who))}</div></div>
+      ${ko && rd.ko ? `<div style="font-size:11.5px;font-weight:700;opacity:.8;margin:6px 0 4px;line-height:1.35">"${esc(rd.ko)}"</div>` : ''}<div class="sm" style="font-size:8.5px;opacity:.55">${esc(L(rd.who))}</div></div>
     ${cardFoot()}</div>`);
 
   // 5 TOP 5
@@ -183,7 +183,8 @@ async function shareOrDownload(files) {
   }
   for (const f of files) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000); await new Promise(r => setTimeout(r, 350));
+    // 폰에서 '데이터로 다운로드할까요?' 창을 늦게 눌러도 파일이 깨지지 않게 주소를 바로 지우지 않음
+    setTimeout(() => URL.revokeObjectURL(a.href), 600000); await new Promise(r => setTimeout(r, 350));
   }
   return true;
 }

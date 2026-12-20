@@ -111,10 +111,18 @@ function raceLine(r) {
   }
   return out;
 }
+// 영어 모드면 '순간' 문장과 시점을 영어로
+function whenEn(w) {
+  if (!w) return w; if (WHEN_EN[w]) return WHEN_EN[w];
+  const wk = / 주간$/.test(w); let b = w.replace(/ 주간$/, '').replace(/ GP$/, '');
+  const parts = b.split('·').map(x => { const r = RACES.find(r => r.ko === x.trim()); return r ? r.en : x; });
+  return parts.join(' & ') + ' GP' + (wk ? ' week' : '');
+}
+function locM(m) { if (!m || S.lang === 'ko' || m.custom) return m; return Object.assign({}, m, { when: whenEn(m.when), what: MOMENT_EN[m.what] || m.what }); }
 // 베스트 레이스·직관 설명: 내 드라이버·팀의 '순간' 기록이 있으면 그 문장, 없으면 결과로 만든 문장
 function raceDesc(rn) {
   const race = R(rn), ko = S.lang === 'ko';
-  const pick = key => { const m = MOMENTS[key]; if (!m || !ko) return null; for (const k of ['happy', 'sad']) for (const x of (m[k] || [])) if (x.when && x.when.startsWith(race.ko)) return x.what; return null; };
+  const pick = key => { const m = MOMENTS[key]; if (!m) return null; for (const k of ['happy', 'sad']) for (const x of (m[k] || [])) if (x.when && x.when.startsWith(race.ko)) return ko ? x.what : (MOMENT_EN[x.what] || null); return null; };
   const fromMoments = pick('D:' + S.driver) || pick('T:' + S.team);
   if (fromMoments) return fromMoments;
   const nmOf = c => ko ? DRIVERS[c].ko.split(' ').slice(-1)[0] : DRIVERS[c].last.charAt(0) + DRIVERS[c].last.slice(1).toLowerCase();
@@ -429,8 +437,9 @@ const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 1
 // 글자가 길어지면 글씨 크기를 줄여서 카드 안에 다 들어가게
 function fitPx(txt, base) { const n = (txt || '').length; return n <= 30 ? base : n <= 60 ? base - 2 : n <= 90 ? base - 4 : base - 5; }
 function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
-function globe(container, { selected, onTap, label }) {
-  const wrap = h('<div class="globewrap"><canvas></canvas><div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div></div>'); container.appendChild(wrap);
+function globe(container, { selected, onTap, label, still }) {
+  const wrap = h('<div class="globewrap"><canvas></canvas>' + (still ? '' : '<div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div>') + '</div>'); container.appendChild(wrap);
+  if (still) wrap.classList.add('still');
   const cv = $('canvas', wrap), g = cv.getContext('2d');
   let rot = [-10, -25], W = 0, P, tip = null, zoom = 1;
   const ZMAX = 3;
@@ -462,6 +471,7 @@ function globe(container, { selected, onTap, label }) {
       }
     });
   }
+  if (still) return stillApi();
   // 드래그로 돌리기 + 두 손가락 벌리기/휠/버튼으로 확대 (유럽처럼 핀이 몰린 곳을 고르기 쉽게)
   let drag = null, moved = 0; const pts = new Map(); let pinch = null;
   // 손가락(또는 마우스) 아래 있는 곳 쪽으로 다가가며 확대
@@ -497,9 +507,18 @@ function globe(container, { selected, onTap, label }) {
     tip && tip.remove(); const p = P([r.lon, r.lat]), k = wrap.getBoundingClientRect().width / W;
     if (p[0] < 0 || p[1] < 0 || p[0] > W || p[1] > W) return;
     tip = h(`<div class="gptip" style="left:${p[0] * k}px;top:${p[1] * k}px">${esc(raceName(r))}<small>R${String(r.r).padStart(2, '0')} · ${esc(r.venue)}</small></div>`);
-    wrap.appendChild(tip); setTimeout(() => tip && tip.remove(), 1600);
+    wrap.appendChild(tip); if (!still) setTimeout(() => tip && tip.remove(), 1600);
   }
   let raf; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  // 리캡용: 손으로는 못 돌리고, 직관 경기 쪽으로 천천히 돌아가서 멈춤
+  function stillApi() {
+    return { draw, spinTo(rn, ms = 1800) {
+      const r = R(rn), to = [-r.lon, -r.lat], from = [to[0] + 70, to[1] + 8]; rot = from.slice(); let t0 = null;
+      const step = t => { if (t0 == null) t0 = t; const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+        rot = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; draw(); if (k < 1) requestAnimationFrame(step); else showTip(r); };
+      document.fonts.load('13px AB').then(() => requestAnimationFrame(step), () => requestAnimationFrame(step));
+    }, show(rn) { const r = R(rn); rot = [-r.lon, -r.lat]; draw(); showTip(r); } };
+  }
   const api = { draw, focus(rn) { const r = R(rn); rot = [-r.lon, -r.lat]; draw(); showTip(r); } };
   document.fonts.load('13px AB').then(() => requestAnimationFrame(draw));
   return api;
@@ -558,13 +577,12 @@ function momentQ(key, emoji) {
       const src = tab === 'T' ? MOMENTS['T:' + S.team] : MOMENTS['D:' + S.driver];
       const arr = (src && src[key === 'happy' ? 'happy' : 'sad']) || [];
       if (!arr.length) list.innerHTML = `<p class="empty">${L({ ko: '예시가 없어요. 직접 입력해 주세요', en: 'No examples here — write your own' })}</p>`;
-      arr.forEach((m, i) => {
+      arr.forEach((m0, i) => { const m = locM(m0);
         const on = S[key] && S[key].src === tab && S[key].i === i;
         const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${i + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);
         el.onclick = () => { S[key] = { src: tab, i, text: '' }; ta.value = ''; cu.classList.remove('on'); save(); draw(); updateFoot(); };
         list.appendChild(el);
       });
-      if (S.lang === 'en') list.insertAdjacentHTML('afterbegin', '<p class="empty" style="padding-top:0">Examples are in Korean for now.</p>');
     }
     $$('.chip', chips).forEach(c => c.onclick = () => { tab = c.dataset.s; draw(); });
     draw();
@@ -604,9 +622,10 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
     const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p style="font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:600">${L({ ko: '세 가지를 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
       <div class="rcustom"><label>${L({ ko: '① 누구의 무전인가요?', en: '① Whose radio?' })}</label><div class="rdrv"></div>
       <label>${L({ ko: '② 라디오 멘트', en: '② What was said' })}</label><textarea class="field" data-k="text" rows="2" maxlength="150" placeholder="${L({ ko: '기억나는 무전을 적어 주세요', en: 'Type the radio message' })}">${esc(cr.text || '')}</textarea>
-      <label>${L({ ko: '③ 어느 그랑프리였나요?', en: '③ Which Grand Prix?' })}</label><div class="rgp"></div></div></div>`);
+      <label>${L({ ko: '③ 어느 그랑프리였나요?', en: '③ Which Grand Prix?' })}</label><div class="rgp"></div>
+      ${S.lang === 'ko' ? `<label>④ 한국어 해석 <span style="opacity:.6;font-weight:600">(선택 · 영어로 적었다면 리캡에서 아래에 같이 보여줘요)</span></label><textarea class="field" data-k="ko" rows="1" maxlength="150" placeholder="예) 타이어가 다 끝났어!">${esc(cr.ko || '')}</textarea>` : ''}</div></div>`);
     let selD = cr.d || '', selG = cr.gp || null;
-    const upd = () => { S.radio = { text: $('[data-k="text"]', cu).value.trim(), d: selD, gp: selG }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
+    const upd = () => { const kt = $('[data-k="ko"]', cu); S.radio = { text: $('[data-k="text"]', cu).value.trim(), d: selD, gp: selG, ko: kt ? kt.value.trim() : (cr.ko || '') }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
     const rdrv = $('.rdrv', cu), rgp = $('.rgp', cu);
     function drawPick() {
       rdrv.innerHTML = Object.keys(DRIVERS).sort((a, b2) => TEAM_ORDER.indexOf(DRIVERS[a].team) - TEAM_ORDER.indexOf(DRIVERS[b2].team)).map(c => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<button data-d="${c}" class="${selD === c ? 'on' : ''}" style="--tc:${tm.c1};--to:${tm.on}"><b>${d.n}</b><span>${esc(d.last)}</span></button>`; }).join('');
@@ -615,11 +634,11 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
       $$('[data-g]', rgp).forEach(x => x.onclick = () => { selG = +x.dataset.g; drawPick(); upd(); });
     }
     drawPick();
-    { const ta = $('[data-k="text"]', cu); ta.oninput = () => { autoGrow(ta); upd(); }; requestAnimationFrame(() => autoGrow(ta)); }
+    $$('textarea', cu).forEach(ta => { ta.oninput = () => { autoGrow(ta); upd(); }; requestAnimationFrame(() => autoGrow(ta)); });
     b.appendChild(cu);
     function draw() {
       $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.c === cat)); list.innerHTML = '';
-      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $('[data-k="text"]', cu).value = ''; selD = ''; selG = null; drawPick(); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
+      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $$('textarea', cu).forEach(x => x.value = ''); selD = ''; selG = null; drawPick(); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
     }
     $$('.chip', chips).forEach(c => c.onclick = () => { cat = c.dataset.c; draw(); }); draw();
   }

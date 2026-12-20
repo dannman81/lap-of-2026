@@ -577,7 +577,7 @@ function momentQ(key, emoji) {
       const src = tab === 'T' ? MOMENTS['T:' + S.team] : MOMENTS['D:' + S.driver];
       const arr = (src && src[key === 'happy' ? 'happy' : 'sad']) || [];
       if (!arr.length) list.innerHTML = `<p class="empty">${L({ ko: '예시가 없어요. 직접 입력해 주세요', en: 'No examples here — write your own' })}</p>`;
-      if (arr.length) list.insertAdjacentHTML('beforeend', `<p class="ainote">${L({ ko: '✨ AI가 기사들을 확인해서 추천한 예시예요. 나만의 순간이 있다면 아래에 직접 적고 사진도 첨부할 수 있어요', en: '✨ These examples were suggested by AI from news reports. Got your own moment? Write it below and add a photo too' })}</p>`);
+      if (arr.length) list.insertAdjacentHTML('beforeend', `<p class="ainote">${L({ ko: '✨ AI가 기사들을 확인해서 추천한 예시예요.<br>나만의 순간이 있다면 아래에 직접 적고 사진도 첨부할 수 있어요', en: '✨ These examples were suggested by AI from news reports.<br>Got your own moment? Write it below and add a photo too' })}</p>`);
       arr.forEach((m0, i) => { const m = locM(m0);
         const on = S[key] && S[key].src === tab && S[key].i === i;
         const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${i + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);
@@ -619,7 +619,7 @@ function radioCard(r, opts = {}) {
   return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${tm.c1}">${esc(d.last)}</span> RADIO</span>${wave(30, tm.c1)}<span class="rnum" style="color:${tm.c1}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""${d.team === 'ferrari' ? ' class="lgsm"' : ''}></div>
     <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
 }
-Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' },
+Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' }, sub: { ko: '올해 팬들 사이에서 가장 화제가 됐던 팀 라디오를 모아봤어요', en: 'The team radio messages fans talked about most this year' },
   ok: () => !!S.radio && (S.radio.id ? RADIOS.some(r => r.id === S.radio.id) : !!(S.radio.text && S.radio.d && S.radio.gp)),
   render(b) {
     let cat = 'all';

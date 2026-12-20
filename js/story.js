@@ -217,7 +217,7 @@ function buildSlides() {
     } });
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
-  out.push({ dur: 9500, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 11000, html: () => `<div class="slide" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
       <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
@@ -227,9 +227,10 @@ function buildSlides() {
       <div class="abs y27in" style="left:22px;top:44px;font:700 11px SM,PT;letter-spacing:.16em;opacity:.8;animation-delay:3s">NEXT SEASON</div>
       <div class="abs ab y27" style="left:18px;right:0;top:60px;font-size:clamp(84px,27vw,116px);line-height:.85;color:var(--c1)">2027</div>
       <div class="abs checker y27chk" style="left:-30px;right:-30px;top:162px;height:20px;transform:skewY(-4deg)"></div>
-      <div class="abs y27in" style="left:20px;right:20px;top:196px;animation-delay:3.9s">
+      <div class="abs y27in" style="left:20px;right:20px;top:196px;animation-delay:6.1s">
         <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
-        <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>${emojiRain(wordEmoji())}</div>` });
+        <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
+    <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${esc(S.msg || '')}</b></div></div>${emojiRain(wordEmoji())}</div>` });
   // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
   out.push({ dur: 9000, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';

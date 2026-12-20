@@ -535,3 +535,14 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .erain span{animation-name:erain;animation-timing-function:cubic-bezier(.4,.1,.7,1);animation-fill-mode:both}
 @keyframes erain{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translateY(calc(100vh + 80px)) rotate(var(--rot))}}
 .slide.still .erain{display:none}
+
+/* 2027 무전: 화면 가득 크게 → 카드 자리로 */
+.msgbig{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;padding:28px;background:rgba(11,11,16,.88);opacity:0;pointer-events:none}
+.msgbig>div{text-align:center;max-width:100%}
+.msgbig small{display:block;font:700 12px SM,PT;letter-spacing:.1em;color:var(--c1);margin-bottom:14px}
+.msgbig b{display:block;font-weight:900;letter-spacing:-.04em;line-height:1.25;color:#fff;word-break:keep-all}
+.slide.play .msgbig{animation:msgbg 2.6s ease 3.9s both}
+.slide.play .msgbig>div{animation:msgfly 2.6s cubic-bezier(.6,0,.3,1) 3.9s both}
+@keyframes msgbg{0%{opacity:0}10%{opacity:1}72%{opacity:1}100%{opacity:0}}
+@keyframes msgfly{0%{transform:scale(.85)}12%{transform:scale(1)}72%{transform:scale(1)}100%{transform:translateY(120px) scale(.45)}}
+.slide.still .msgbig{display:none}

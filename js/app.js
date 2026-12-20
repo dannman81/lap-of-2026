@@ -616,7 +616,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
   ok: () => !!S.radio && (S.radio.id ? RADIOS.some(r => r.id === S.radio.id) : !!(S.radio.text && S.radio.d && S.radio.gp)),
   render(b) {
     let cat = 'all';
-    const chips = h(`<div class="chips">${[['all', { ko: '전체 17', en: 'All 17' }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
+    const chips = h(`<div class="chips">${[['all', { ko: `전체 ${RADIOS.length}`, en: `All ${RADIOS.length}` }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
     b.appendChild(chips); const list = h('<div></div>'); b.appendChild(list);
     const cr = S.radio && !S.radio.id ? S.radio : {};
     const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p style="font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:600">${L({ ko: '세 가지를 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>

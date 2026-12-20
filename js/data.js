@@ -75,6 +75,8 @@ window.RADIOS = [
   { id: 'r19', d: 'ALO', cat: 'joy', q: 'Well done, Fernando. That was a great drive.', ko: '잘했어 페르난도. 정말 멋진 주행이었어.', who: { ko: '뉴이 → 알론소 · 네덜란드 GP 9위', en: 'Newey → Alonso · Dutch GP, P9' } },
   { id: 'r20', d: 'VER', cat: 'rage', q: 'Oh, they should get a penalty. This is f**king ridiculous, these morons. My God!', ko: '페널티 받아야지. 진짜 말도 안 돼, 이 멍청이들. 세상에!', who: { ko: '페르스타펜 · 헝가리 GP, 레이싱 불스 두 대에게', en: 'Verstappen · Hungarian GP, at both Racing Bulls' } },
   { id: 'r21', d: 'BEA', cat: 'rage', q: 'What an idiot, man. That was so stupid from Esteban.', ko: '진짜 바보네. 에스테반 방금 너무 멍청했어.', who: { ko: '베어먼 · 모나코 FP1, 팀메이트 오콘에게', en: 'Bearman · Monaco FP1, at teammate Ocon' } },
+  { id: 'r22', d: 'PIA', cat: 'rage', q: 'Stop telling me to f**king be careful.', ko: '조심하라는 소리 좀 그만해.', who: { ko: '피아스트리 · 라스베이거스 GP, 노리스와 배틀 중', en: 'Piastri · Las Vegas GP, battling Norris' } },
+  { id: 'r23', d: 'PIA', cat: 'rage', q: 'Stop telling me useless s**t and get me in front! I\'ll pull away if I get in front.', ko: '쓸데없는 소리 그만하고 나 앞으로 보내줘! 앞에 가면 내가 알아서 벌려.', who: { ko: '피아스트리 · 아부다비 GP, 노리스 뒤에 막혀서', en: 'Piastri · Abu Dhabi GP, stuck behind Norris' } },
   { id: 'r6', d: 'LEC', cat: 'fun', q: 'It is like a mushroom in Mario Kart.', ko: '마리오카트 버섯 같네.', who: { ko: '르클레르 · 호주 GP', en: 'Leclerc · Australian GP' } },
   { id: 'r7', d: 'RUS', cat: 'fun', q: "Ciao, ciao! He's called Giorgio!", ko: '차오 차오! 내 이름은 조르조야!', who: { ko: '러셀 · 싱가포르 스프린트', en: 'Russell · Singapore Sprint' } },
   { id: 'r8', d: 'ANT', cat: 'fun', q: 'Kimi, concentrate on the driving, please, and not on the radio moaning.', ko: '키미, 무전으로 투덜대지 말고 운전에 집중해.', who: { ko: '볼프 → 안토넬리 · 캐나다 GP 주말', en: 'Wolff → Antonelli · Canadian GP weekend' } },

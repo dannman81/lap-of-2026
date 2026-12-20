@@ -188,16 +188,22 @@ function buildSlides() {
       <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}" style="${S.top5[k] ? (t => `--bc:${t.c1};--bo:${t.on}`)(TEAMS[DRIVERS[S.top5[k]].team]) : ''}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
     play(el, isStatic) {
       const cards = $$('.tcard5', el), pack = $('.pack', el), pod = $('.podium', el);
-      const lay = () => cards.forEach((c, i) => { const pos = [0, -1, 1, -2, 2][i]; c.style.transform = `translateX(${pos * 58}px) translateY(${Math.abs(pos) * 22 + (i ? 30 : 0)}px) rotate(${pos * 9}deg) scale(${i ? .78 : 1})`; c.style.zIndex = 10 - Math.abs(pos); });
+      const layOne = (c, i) => { const pos = [0, -1, 1, -2, 2][i]; c.style.transform = `translateX(${pos * 58}px) translateY(${Math.abs(pos) * 22 + (i ? 30 : 0)}px) rotate(${pos * 9}deg) scale(${i ? .78 : 1})`; c.style.zIndex = 10 - Math.abs(pos); };
+      const lay = () => cards.forEach(layOne);
+      // 한 장씩 맨 앞 가운데로 꺼내서 뒤집어 보여주고, 다시 제자리로
+      const STEP = 1400;
+      const showCard = (i, k) => { const c = cards[i]; c.style.zIndex = 60; c.style.transform = 'translateY(-6px) scale(1.18)';
+        setTimeout(() => { c.classList.add('flip'); beep(700 + k * 120, .08, .08); }, 220);
+        if (i !== 0) setTimeout(() => layOne(c, i), 1300); };
       const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
       if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); toPodium(); return; }
       cards.forEach(c => { c.style.transform = 'translateY(40px) scale(.7)'; c.style.zIndex = 1; });
       const open = () => {
         if (pack.classList.contains('open')) return; pack.classList.add('open'); beep(500, .2, .1);
         setTimeout(lay, 300);
-        [4, 3, 2, 1, 0].forEach((i, k) => setTimeout(() => { cards[i].classList.add('flip'); beep(700 + k * 120, .08, .08); }, 900 + k * 450));
-        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); setTimeout(() => sfx.cheer(3), 900); }, 900 + 5 * 450 + 2200);
-        setTimeout(() => el._done && el._done(6000), 900 + 5 * 450 + 2200);
+        [4, 3, 2, 1, 0].forEach((i, k) => setTimeout(() => showCard(i, k), 900 + k * STEP));
+        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); setTimeout(() => sfx.cheer(3), 900); }, 900 + 5 * STEP + 1600);
+        setTimeout(() => el._done && el._done(6000), 900 + 5 * STEP + 1600);
       };
       pack.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 1200 : 2200);

@@ -211,7 +211,7 @@ const VFPS = 15;
 function slideVideoLen(sd) {
   if (sd.scratch) return 5.6;
   if (sd.radio) { const rd = radioData() || {}; return Math.min(14, 2.6 + 1.1 + ((rd.q || '').length + 2) * .045 + 2.8); }
-  if (sd.pack) return 1.2 + .3 + .9 + 5 * .45 + 2.2 + 4.2;
+  if (sd.pack) return 1.2 + .9 + 5 * 1.4 + 1.6 + 4.2;
   if (sd.outro) return 4.4;
   return Math.max(3.2, (sd.dur || 4000) / 1000 * .8);
 }

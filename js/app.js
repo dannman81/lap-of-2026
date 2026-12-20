@@ -589,6 +589,11 @@ function momentQ(key, emoji) {
     draw();
   };
 }
+function customHint(b) {
+  const el = h(`<button class="chint">${L({ ko: '👇 원하는 게 없다면 맨 아래에서 직접 입력할 수 있어요', en: "👇 Can't find yours? Write your own at the bottom" })}</button>`);
+  el.onclick = () => { const c = $('.custom', b); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  b.appendChild(el);
+}
 const momentOk = k => () => !!S[k] && (S[k].src !== 'C' || !!S[k].text);
 Q.push({ ch: 3, title: { ko: '소리 질렀던 순간은? 😆', en: 'The moment you screamed 😆' }, ok: momentOk('happy'), render: momentQ('happy') });
 Q.push({ ch: 3, title: { ko: '가장 마음 아팠던 순간은? 💔', en: 'The moment that hurt most 💔' }, ok: momentOk('sad'), render: momentQ('sad') });
@@ -596,6 +601,7 @@ Q.push({ ch: 3, title: { ko: '가장 마음 아팠던 순간은? 💔', en: 'The
 Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of your year 🏎' }, sub: { ko: 'F1 공식 팬 투표 \'이달의 오버테이크\' 수상작 6개와, 시즌 최고 추월로 뽑힌 \'올해의 오버테이크\' 우승작을 모았어요', en: "F1's fan-voted Overtake of the Month winners, plus the Overtake of the Season" },
   ok: () => !!S.overtake && (S.overtake.id || S.overtake.text),
   render(b) {
+    customHint(b);
     OVERTAKES.forEach((o, i) => {
       const d = DRIVERS[o.d], on = S.overtake && S.overtake.id === o.id;
       const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : TEAMS[d.team].c1}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b><em class="od">${esc(S.lang === 'ko' ? o.dko : o.den)}</em></span></button>`);
@@ -617,6 +623,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
   ok: () => !!S.radio && (S.radio.id ? RADIOS.some(r => r.id === S.radio.id) : !!(S.radio.text && S.radio.d && S.radio.gp)),
   render(b) {
     let cat = 'all';
+    customHint(b);
     const chips = h(`<div class="chips">${[['all', { ko: `전체 ${RADIOS.length}`, en: `All ${RADIOS.length}` }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
     b.appendChild(chips); const list = h('<div></div>'); b.appendChild(list);
     const cr = S.radio && !S.radio.id ? S.radio : {};

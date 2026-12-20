@@ -76,7 +76,7 @@ function buildCards() {
       <div style="font-size:15px;font-weight:900;margin-top:5px;line-height:1.35;letter-spacing:-.02em">${ov ? `${esc(DRIVERS[ov.d].last)} · ${esc(L(ov))}` : esc(S.overtake ? S.overtake.text : '')}</div>${ov ? `<div style="font-size:11.5px;font-weight:600;opacity:.7;margin-top:3px">${esc(ko ? ov.tko : ov.ten)}</div>` : ''}</div>
     <div class="abs" style="left:14px;right:14px;top:400px;bottom:46px;background:rgba(10,10,12,.95);border-top:4px solid ${TEAMS[rdD.team].c1};padding:12px 14px;display:flex;flex-direction:column">
       <div style="display:flex;justify-content:space-between;font-family:TW;font-weight:900;font-style:italic;font-size:20px;line-height:.9"><span style="color:${TEAMS[rdD.team].c1}">${rdD.n}</span><span><span style="color:${TEAMS[rdD.team].c1}">${esc(rdD.last)}</span> RADIO</span></div>
-      <div class="${/[가-힣]/.test(rd.q || '') ? '' : 'tw'}" style="font-size:${(rd.q || '').length > 60 ? 15 : 18}px;font-weight:900;margin-top:10px;line-height:1.2;${/[가-힣]/.test(rd.q || '') ? '' : 'text-transform:uppercase;'}flex:1;overflow:hidden">"${esc(rd.q || '')}"</div>
+      <div class="${/[가-힣]/.test(rd.q || '') ? '' : 'tw'}" style="font-size:${(rd.q || '').length > 110 ? 12 : (rd.q || '').length > 60 ? 14 : 18}px;font-weight:900;margin-top:10px;line-height:1.2;${/[가-힣]/.test(rd.q || '') ? '' : 'text-transform:uppercase;'}flex:1;overflow:hidden">"${esc(rd.q || '')}"</div>
       <div class="sm" style="font-size:8.5px;opacity:.55">${esc(L(rd.who))}</div></div>
     ${cardFoot()}</div>`);
 
@@ -100,7 +100,7 @@ function buildCards() {
     <div class="abs" style="left:-30px;top:40px;width:420px;height:230px;background:var(--c1);transform:rotate(-5deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:70px;color:var(--on)"><div style="font:700 10px SM,PT;letter-spacing:.14em">${ko ? '나의 2026을 한 단어로' : 'MY 2026 IN ONE WORD'}</div>
       <div style="font-size:${(w ? L(w) : (S.word && S.word.text) || '').length > 6 ? 44 : 60}px;font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
-    <div class="abs" style="left:18px;right:18px;top:300px"><div class="wradio" style="box-shadow:0 10px 24px rgba(0,0,0,.18);border:1.5px solid #e5e5e8"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(14, P.c1).replace('class="wave"', 'class="wave" style="max-width:54px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:17px">${esc(S.msg)}</div></div></div>
+    <div class="abs" style="left:18px;right:18px;top:300px"><div class="wradio" style="box-shadow:0 10px 24px rgba(0,0,0,.18);border:1.5px solid #e5e5e8"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(14, P.c1).replace('class="wave"', 'class="wave" style="max-width:54px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div></div>
     <div class="abs ab" style="left:24px;bottom:130px;font-size:30px;line-height:.9">SEASON<br>COMPLETE 🏁</div>
     ${cardFoot(true)}</div>`);
   return cards;
@@ -204,6 +204,79 @@ function resultOverlay(files, kind) {
   sfx.chime();
 }
 
+/* ---------- 영상: 리캡 애니메이션을 그대로 한 장면씩 찍기 ---------- */
+// 가상 시계로 타이머·CSS 애니메이션을 정확한 시점에 멈춰 세우고 찍어서, 폰 성능과 상관없이 매끄럽게 나옴
+const VFPS = 15;
+function slideVideoLen(sd) {
+  if (sd.scratch) return 5.6;
+  if (sd.radio) { const rd = radioData() || {}; return Math.min(14, 2.6 + 1.1 + ((rd.q || '').length + 2) * .045 + 2.8); }
+  if (sd.pack) return 1.2 + .3 + .9 + 5 * .45 + 2.2 + 4.2;
+  if (sd.outro) return 3.4;
+  return Math.max(3.2, (sd.dur || 4000) / 1000 * .8);
+}
+async function captureStory(pr, onFrame) {
+  const slides = buildSlides(), lens = slides.map(slideVideoLen), total = lens.reduce((a, b) => a + b, 0);
+  const host = stageHost(); const fcss = (await fontEmbed(app)) + '\n*{animation:none!important;transition:none!important;caret-color:transparent}';
+  const opt = { pixelRatio: 2, width: 360, height: 640, cacheBust: false, fontEmbedCSS: fcss, skipAutoScale: true,
+    // 안 보이는(투명) 요소는 통째로 건너뛰어서 찍는 시간을 줄임
+    filter: n => { if (n.nodeType !== 1) return true; const cs = getComputedStyle(n); return !(cs.opacity === '0' || cs.display === 'none' || cs.visibility === 'hidden'); } };
+  const real = { st: window.setTimeout, ct: window.clearTimeout, si: window.setInterval, ci: window.clearInterval, raf: window.requestAnimationFrame, caf: window.cancelAnimationFrame };
+  let vt = 0, tid = 1; const timers = new Map(); let fired = false;
+  const fake = {
+    setTimeout: (fn, ms = 0) => { const id = tid++; timers.set(id, { t: vt + Math.max(0, +ms || 0), fn }); return id; },
+    clearTimeout: id => { timers.delete(id); },
+    setInterval: (fn, ms = 0) => { const id = tid++; const iv = Math.max(10, +ms || 0); timers.set(id, { t: vt + iv, fn, iv }); return id; },
+    clearInterval: id => { timers.delete(id); },
+    requestAnimationFrame: fn => fake.setTimeout(() => fn(vt), 16),
+    cancelAnimationFrame: id => { timers.delete(id); }
+  };
+  const install = () => Object.assign(window, fake);
+  const restore = () => { window.setTimeout = real.st; window.clearTimeout = real.ct; window.setInterval = real.si; window.clearInterval = real.ci; window.requestAnimationFrame = real.raf; window.cancelAnimationFrame = real.caf; };
+  const seen = new Map();
+  const scan = () => { for (const a of host.getAnimations({ subtree: true })) if (!seen.has(a)) { seen.set(a, vt); a.pause(); } };
+  const advance = to => {
+    for (;;) {
+      let best = null; for (const [id, x] of timers) if (x.t <= to && (!best || x.t < best[1].t)) best = [id, x];
+      if (!best) break; const [id, x] = best; vt = x.t; if (x.iv) x.t += x.iv; else timers.delete(id);
+      fired = true; try { x.fn(); } catch (e) { console.error(e); } scan();
+    }
+    vt = to; scan();
+    let moving = 0;
+    for (const [a, st] of seen) { if (!a.effect) continue; const tl = a.effect.getComputedTiming(); const local = Math.max(0, vt - st); a.currentTime = local; if (tl.endTime === Infinity) moving = moving || 1; else if (local < tl.endTime + 40) moving = 2; }
+    return moving;
+  };
+  const wasMute = S.mute; S.mute = true; window.VIDEO_MODE = true;
+  let base = 0, frameNo = 0, last = null;
+  try {
+    for (let k = 0; k < slides.length; k++) {
+      const sd = slides[k], len = lens[k] * 1000;
+      timers.clear(); seen.clear(); vt = 0; host.innerHTML = '';
+      install();
+      const el = h(sd.html()); host.appendChild(el);
+      $$('.hint', el).forEach(x => x.remove()); const ts = $('#toSum', el); if (ts) ts.remove();
+      getComputedStyle(el).opacity; el.classList.add('play');
+      if (sd.play) sd.play(el, false);
+      if (sd.scratch) {
+        const cards = $$('.scratch', el);
+        cards.forEach(c => { const cv = $('canvas', c); if (cv) cv.remove(); c.insertAdjacentHTML('beforeend', '<div class="vcover"><span>SCRATCH ★ SCRATCH</span></div>'); });
+        setTimeout(() => $('.vcover', cards[0]).classList.add('off'), 1300);
+        if (cards[1]) { setTimeout(() => cards[1].classList.add('in'), 2300); setTimeout(() => $('.vcover', cards[1]).classList.add('off'), 3500); }
+      }
+      restore();
+      await fillPhotos(el); await waitImgs(el);
+      install(); scan(); restore();
+      const n = Math.round(len / 1000 * VFPS);
+      for (let i = 0; i < n; i++) {
+        fired = false; install(); const moving = advance(i * 1000 / VFPS); restore();
+        if (!last || moving === 2 || fired || i === 0 || (moving === 1 && i % 3 === 0)) last = await htmlToImage.toCanvas(el, opt);
+        await onFrame(last, frameNo++, k, slides.length, base + i / VFPS, total);
+      }
+      base += len / 1000;
+    }
+  } finally { restore(); S.mute = wasMute; window.VIDEO_MODE = false; host.innerHTML = ''; }
+  return { total: base, slides, lens };
+}
+
 /* ---------- 영상: WebCodecs로 표준 MP4(H.264 + AAC) 직접 만들기 ---------- */
 // 갤럭시 갤러리·아이폰 사진·X 업로드에서 모두 열리는 일반 MP4. 실시간 녹화가 아니라 빠름.
 async function canWebCodecs(withAudio) {
@@ -215,7 +288,7 @@ async function canWebCodecs(withAudio) {
     return true;
   } catch (e) { return false; }
 }
-async function renderAudio(total, frames, starts, sr = 44100) {
+async function renderAudio(total, radioAt, sr = 44100) {
   const oc = new OfflineAudioContext(2, Math.ceil(sr * total), sr);
   const blob = await idb.get('music');
   if (blob) {
@@ -227,33 +300,31 @@ async function renderAudio(total, frames, starts, sr = 44100) {
     } catch (e) { toast(S.lang === 'ko' ? '음악 파일을 읽지 못해 효과음만 넣을게요' : 'Could not read the music file'); }
   }
   const mix = oc.createGain(); mix.connect(oc.destination);
-  frames.forEach((f, k) => { if (f.radio) radioSfx(mix, starts[k] + .2); });
+  radioAt.forEach(t => radioSfx(mix, t));
   return oc.startRendering();
 }
-async function makeVideoWC(withMusic, frames, pr, ac) {
-  const ko = S.lang === 'ko', W = 720, H = 1280, FPS = 30;
-  const total = frames.reduce((a, f) => a + f.len, 0);
-  const starts = []; frames.reduce((a, f) => (starts.push(a), a + f.len), 0);
-  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
-  const drawAt = videoDrawer(frames, starts, g, W, H);
+async function makeVideoWC(withMusic, pr, ac) {
+  const ko = S.lang === 'ko', W = 720, H = 1280;
   const target = new Mp4Muxer.ArrayBufferTarget();
-  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: FPS }, audio: withMusic ? { codec: ac.mux, numberOfChannels: 2, sampleRate: ac.sr } : undefined, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
+  const muxer = new Mp4Muxer.Muxer({ target, video: { codec: 'avc', width: W, height: H, frameRate: VFPS }, audio: withMusic ? { codec: ac.mux, numberOfChannels: 2, sampleRate: ac.sr } : undefined, fastStart: 'in-memory', firstTimestampBehavior: 'offset' });
   let err = null;
   const ve = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { err = e; } });
-  ve.configure({ codec: 'avc1.42002a', width: W, height: H, bitrate: 5e6, framerate: FPS, avc: { format: 'avc' } });
-  const n = Math.ceil(total * FPS);
-  for (let i = 0; i < n; i++) {
+  ve.configure({ codec: 'avc1.42002a', width: W, height: H, bitrate: 5e6, framerate: VFPS, avc: { format: 'avc' } });
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+  const radioAt = [];
+  const res = await captureStory(pr, async (src, i, k, nSlides, t, total) => {
     if (err) throw err;
-    drawAt(Math.min(i / FPS, total - .001));
-    const fr = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
-    ve.encode(fr, { keyFrame: i % 60 === 0 }); fr.close();
-    if (ve.encodeQueueSize > 8) await new Promise(r => setTimeout(r, 0));
-    if (i % 15 === 0) { pr.set(.4 + .5 * i / n, ko ? `영상 만드는 중 ${Math.round(i / n * 100)}%` : `Encoding ${Math.round(i / n * 100)}%`); await new Promise(r => setTimeout(r, 0)); }
-  }
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H); g.drawImage(src, 0, 0, W, H);
+    const fr = new VideoFrame(cv, { timestamp: Math.round(i * 1e6 / VFPS), duration: Math.round(1e6 / VFPS) });
+    ve.encode(fr, { keyFrame: i % (VFPS * 2) === 0 }); fr.close();
+    if (ve.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 0));
+    if (i % 5 === 0) pr.set(Math.min(.9, t / total * .9), ko ? `리캡 장면 찍는 중 ${k + 1}/${nSlides} · 화면을 켜 두세요` : `Capturing scene ${k + 1}/${nSlides} · keep the screen on`);
+  });
   await ve.flush(); ve.close();
   if (withMusic) {
-    pr.set(.92, ko ? '소리 넣는 중…' : 'Adding sound…');
-    const ab = await renderAudio(total, frames, starts, ac.sr);
+    pr.set(.93, ko ? '소리 넣는 중…' : 'Adding sound…');
+    let acc = 0; res.slides.forEach((sd, k) => { if (sd.radio) radioAt.push(acc + 2.6 + .05); acc += res.lens[k]; });
+    const ab = await renderAudio(res.total, radioAt, ac.sr);
     const ae = new AudioEncoder({ output: (c, m) => muxer.addAudioChunk(c, m), error: e => { err = e; } });
     ae.configure({ codec: ac.codec, sampleRate: ac.sr, numberOfChannels: 2, bitrate: 128000 });
     const L0 = ab.getChannelData(0), R0 = ab.numberOfChannels > 1 ? ab.getChannelData(1) : L0, CH = 1024;
@@ -264,8 +335,8 @@ async function makeVideoWC(withMusic, frames, pr, ac) {
       ae.encode(ad); ad.close();
     }
     await ae.flush(); ae.close();
-    if (err) throw err;
   }
+  if (err) throw err;
   muxer.finalize();
   return new File([target.buffer], `lap-of-2026${withMusic ? '' : '-nomusic'}.mp4`, { type: 'video/mp4' });
 }
@@ -273,11 +344,11 @@ function videoDrawer(frames, starts, g, W, H) {
   const fade = .35;
   return tt => {
     let i = starts.findIndex((s, k) => tt >= s && tt < s + frames[k].len); if (i < 0) i = frames.length - 1;
-    const f = frames[i], lt = tt - starts[i], z = 1 + .035 * (lt / f.len);
+    const f = frames[i], lt = tt - starts[i], z = 1;
     g.globalAlpha = 1; g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
     const dr = (c, a, zz) => { g.globalAlpha = a; const w = W * zz, hh = H * zz; g.drawImage(c, (W - w) / 2, (H - hh) / 2, w, hh); };
     dr(f.cv, 1, z);
-    if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1.035);
+    if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1);
     g.globalAlpha = 1;
     const segW = (W - 40 - (frames.length - 1) * 4) / frames.length;
     frames.forEach((_, k) => { g.fillStyle = 'rgba(255,255,255,.3)'; g.fillRect(20 + k * (segW + 4), 18, segW, 4); g.fillStyle = '#fff'; const fr = k < i ? 1 : k === i ? lt / f.len : 0; if (fr) g.fillRect(20 + k * (segW + 4), 18, segW * fr, 4); });
@@ -296,15 +367,12 @@ async function makeVideo(withMusic) {
   const pr = progressOverlay(ko ? '영상 만드는 중… 🎬' : 'Making your video… 🎬');
   try {
     if (hasMusic) player.pause();
+    const wc = await canWebCodecs(withMusic);
+    if (wc) { const file = await makeVideoWC(withMusic, pr, wc); pr.close(); resultOverlay([file], 'video'); return; }
     const slides = buildSlides();
     const frames = [];
     for (let i = 0; i < slides.length; i++) { pr.set(i / slides.length * .4, ko ? `장면 준비 ${i + 1}/${slides.length}` : `Preparing ${i + 1}/${slides.length}`); frames.push({ cv: await slideCanvas(slides[i], 2), radio: !!slides[i].radio, len: slides[i].radio || slides[i].pack ? 3.4 : 2.6 }); }
     $('#render-host') && ($('#render-host').innerHTML = '');
-    const wc = await canWebCodecs(withMusic);
-    if (wc) {
-      const file = await makeVideoWC(withMusic, frames, pr, wc);
-      pr.close(); resultOverlay([file], 'video'); return;
-    }
     const W = 720, H = 1280, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
     const vstream = cv.captureStream(30);
     let ctx = null, dest = null, music = null, mg = null;
@@ -322,11 +390,11 @@ async function makeVideo(withMusic) {
     const starts = []; frames.reduce((a, f) => (starts.push(a), a + f.len), 0);
     const drawAt = tt => {
       let i = starts.findIndex((s, k) => tt >= s && tt < s + frames[k].len); if (i < 0) i = frames.length - 1;
-      const f = frames[i], lt = tt - starts[i], z = 1 + .035 * (lt / f.len);
+      const f = frames[i], lt = tt - starts[i], z = 1;
       g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
       const dr = (c, a, zz) => { g.globalAlpha = a; const w = W * zz, hh = H * zz; g.drawImage(c, (W - w) / 2, (H - hh) / 2, w, hh); };
       dr(f.cv, 1, z);
-      if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1.035);
+      if (lt < fade && i > 0) dr(frames[i - 1].cv, 1 - lt / fade, 1);
       g.globalAlpha = 1;
       // 진행 바
       g.fillStyle = 'rgba(255,255,255,.3)'; const segW = (W - 40 - (frames.length - 1) * 4) / frames.length;

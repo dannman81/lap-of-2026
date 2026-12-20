@@ -107,7 +107,10 @@ textarea.field{height:auto;padding:14px 16px;font-size:16px;resize:none;line-hei
 
 /* globe */
 .globewrap{position:relative;width:100%;aspect-ratio:1;max-width:360px;margin:0 auto;touch-action:none}
-.globewrap canvas{width:100%;height:100%;display:block}
+.globewrap canvas{width:100%;height:100%;display:block;border-radius:50%}
+.globewrap.zoomed canvas{border-radius:22px}
+.gzoom{position:absolute;right:2px;bottom:2px;display:flex;flex-direction:column;gap:6px;z-index:3}
+.gzoom button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,26,.75);color:#fff;font:800 18px/1 PT,sans-serif;backdrop-filter:blur(6px)}
 .gptip{position:absolute;background:#fff;color:#111;border-radius:10px;padding:7px 10px;font-size:12px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;transform:translate(-50%,calc(-100% - 14px));white-space:nowrap}
 .gptip small{display:block;font:400 9px SM,PT;color:#666;margin-top:2px}
 .slots{display:flex;gap:8px;margin-top:12px}
@@ -400,3 +403,28 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(700px) rotate(540deg)}}
 .slide.still .podium .pblock,.slide.still .podium .pchar{transition:none}
 .notap .tapzone{display:none}
+.vcover{position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,#cfd3d8,#9aa0a8 50%,#e2e5e8);display:grid;place-items:center;transition:opacity .7s,clip-path .9s cubic-bezier(.4,0,.2,1);clip-path:inset(0 0 0 0)}
+.vcover span{font:400 18px AB;color:rgba(0,0,0,.2)}
+.vcover.off{clip-path:inset(0 0 0 100%);opacity:.2}
+
+.bradio .txt.long{font-size:clamp(18px,6vw,24px)!important}
+.bradio .txt.xlong{font-size:clamp(15px,4.8vw,19px)!important}
+.wradio textarea{overflow:hidden;min-height:96px}
+.rcustom textarea{overflow:hidden;min-height:64px;line-height:1.45}
+
+/* 올해의 오버테이크: 차 두 대가 지나가며 추월 → 번호 쾅 */
+.ovcar{position:absolute;bottom:6px;left:0;transform:skewY(6deg);opacity:0;z-index:2}
+.ovcar.them{bottom:10px}
+.slide.play .ovcar.them{animation:ovThem 2.2s .1s linear forwards}
+.slide.play .ovcar.me{animation:ovMe 2.2s .1s cubic-bezier(.55,.05,.7,.6) forwards}
+@keyframes ovThem{0%{opacity:1;left:8%}100%{opacity:1;left:110%}}
+@keyframes ovMe{0%{opacity:1;left:-45%}60%{left:45%}100%{opacity:1;left:150%}}
+.ovlines{position:absolute;inset:0;z-index:1;pointer-events:none}
+.ovlines i{position:absolute;right:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.55);opacity:0}
+.slide.play .ovlines i{animation:ovLine .7s ease-out forwards}
+@keyframes ovLine{0%{opacity:0;right:100%}30%{opacity:.9}100%{opacity:0;right:-60%}}
+.ovnum{opacity:0;position:relative;z-index:3}
+.slide.play .ovnum{animation:ovSlam .55s 1.5s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes ovSlam{0%{opacity:0;transform:skewY(6deg) skewX(-10deg) translateX(-60px) scale(1.6)}100%{opacity:1;transform:skewY(6deg) skewX(-10deg)}}
+.slide.still .ovnum{opacity:1}
+.slide.still .ovcar,.slide.still .ovlines{display:none}

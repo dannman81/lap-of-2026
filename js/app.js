@@ -426,18 +426,22 @@ function landMask() {
   return LANDMASK;
 }
 const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 180) / 360 * MW) % MW; if (x < 0) x += MW; const y = Math.min(MH - 1, Math.max(0, Math.floor((90 - lat) / 180 * MH))); return m[y * MW + x] === 1; };
+// 글자가 길어지면 글씨 크기를 줄여서 카드 안에 다 들어가게
+function fitPx(txt, base) { const n = (txt || '').length; return n <= 30 ? base : n <= 60 ? base - 2 : n <= 90 ? base - 4 : base - 5; }
+function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
 function globe(container, { selected, onTap, label }) {
-  const wrap = h('<div class="globewrap"><canvas></canvas></div>'); container.appendChild(wrap);
+  const wrap = h('<div class="globewrap"><canvas></canvas><div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div></div>'); container.appendChild(wrap);
   const cv = $('canvas', wrap), g = cv.getContext('2d');
-    let rot = [-10, -25], W = 0, P, cells = null, cellsRot = null, tip = null;
+  let rot = [-10, -25], W = 0, P, tip = null, zoom = 1;
+  const ZMAX = 3;
   const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (devicePixelRatio || 1)); cv.width = cv.height = W; };
-  const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45).translate([W / 2, W / 2]).clipAngle(90);
+  const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45 * zoom).translate([W / 2, W / 2]).clipAngle(90);
   function draw() {
     if (!W) size(); P = proj();
     const c1 = getComputedStyle(app).getPropertyValue('--c1').trim();
     g.clearRect(0, 0, W, W);
-    g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, W * 0.45, 0, 7); g.fill();
-    const s = Math.max(8, Math.round(W / 56)), R0 = W * 0.45;
+    const R0 = W * 0.45 * zoom; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, R0, 0, 7); g.fill();
+    const s = Math.max(8, Math.round(W / 56));
     for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {
       const cx = x + s / 2, cy = y + s / 2, dd = Math.hypot(cx - W / 2, cy - W / 2); if (dd > R0) continue;
       const ll = P.invert([cx, cy]); if (!ll) continue;
@@ -458,21 +462,40 @@ function globe(container, { selected, onTap, label }) {
       }
     });
   }
-  let drag = null, moved = 0;
-  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, r: rot.slice() }; moved = 0; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', e => {
-    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
-    rot = [drag.r[0] + dx * 0.45, Math.max(-70, Math.min(70, drag.r[1] - dy * 0.45))]; schedule();
+  // 드래그로 돌리기 + 두 손가락 벌리기/휠/버튼으로 확대 (유럽처럼 핀이 몰린 곳을 고르기 쉽게)
+  let drag = null, moved = 0; const pts = new Map(); let pinch = null;
+  // 손가락(또는 마우스) 아래 있는 곳 쪽으로 다가가며 확대
+  const setZoom = (z, cx, cy) => {
+    const z0 = zoom; zoom = Math.max(1, Math.min(ZMAX, z)); if (zoom === z0) return;
+    if (cx != null && P && zoom > z0) { const rc = cv.getBoundingClientRect(), k = W / rc.width; const ll = P.invert([(cx - rc.left) * k, (cy - rc.top) * k]);
+      if (ll && d3.geoDistance(ll, [-rot[0], -rot[1]]) < Math.PI / 2) { const f = 1 - z0 / zoom; let dl = ll[0] + rot[0]; dl = ((dl + 540) % 360) - 180; rot = [rot[0] - dl * f, Math.max(-70, Math.min(70, rot[1] - (ll[1] + rot[1]) * f))]; } }
+    wrap.classList.toggle('zoomed', zoom > 1.05); tip && tip.remove(); schedule(); };
+  cv.addEventListener('pointerdown', e => {
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); cv.setPointerCapture(e.pointerId);
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), z: zoom }; drag = null; moved = 99; return; }
+    drag = { x: e.clientX, y: e.clientY, r: rot.slice() }; moved = 0;
   });
+  cv.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()]; setZoom(pinch.z * Math.hypot(a.x - b.x, a.y - b.y) / Math.max(10, pinch.d), (a.x + b.x) / 2, (a.y + b.y) / 2); return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; moved = Math.max(moved, Math.abs(dx) + Math.abs(dy));
+    const sp = 0.45 / zoom; rot = [drag.r[0] + dx * sp, Math.max(-70, Math.min(70, drag.r[1] - dy * sp))]; schedule();
+  });
+  const lift = e => { pts.delete(e.pointerId); if (pts.size < 2 && pinch) { pinch = null; const o = [...pts.values()][0]; drag = o ? { x: o.x, y: o.y, r: rot.slice() } : null; return true; } return false; };
+  cv.addEventListener('pointercancel', e => { lift(e); drag = null; });
   cv.addEventListener('pointerup', e => {
+    if (lift(e)) return;
     const was = drag; drag = null; if (!was || moved > 8) return;
     const rc = cv.getBoundingClientRect(), k = W / rc.width, x = (e.clientX - rc.left) * k, y = (e.clientY - rc.top) * k;
     let best = null, bd = 26 * k;
     RACES.forEach(r => { if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return; const p = P([r.lon, r.lat]); const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = r; } });
     if (best) { onTap(best.r); showTip(best); draw(); }
   });
+  cv.addEventListener('wheel', e => { e.preventDefault(); setZoom(zoom * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  $$('.gzoom button', wrap).forEach(b => b.onclick = () => setZoom(zoom * (+b.dataset.z > 0 ? 1.6 : 1 / 1.6)));
   function showTip(r) {
     tip && tip.remove(); const p = P([r.lon, r.lat]), k = wrap.getBoundingClientRect().width / W;
+    if (p[0] < 0 || p[1] < 0 || p[0] > W || p[1] > W) return;
     tip = h(`<div class="gptip" style="left:${p[0] * k}px;top:${p[1] * k}px">${esc(raceName(r))}<small>R${String(r.r).padStart(2, '0')} · ${esc(r.venue)}</small></div>`);
     wrap.appendChild(tip); setTimeout(() => tip && tip.remove(), 1600);
   }
@@ -580,7 +603,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
     const cr = S.radio && !S.radio.id ? S.radio : {};
     const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p style="font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:600">${L({ ko: '세 가지를 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
       <div class="rcustom"><label>${L({ ko: '① 누구의 무전인가요?', en: '① Whose radio?' })}</label><div class="rdrv"></div>
-      <label>${L({ ko: '② 라디오 멘트', en: '② What was said' })}</label><textarea class="field" data-k="text" rows="2" maxlength="80" placeholder="${L({ ko: '기억나는 무전을 적어 주세요', en: 'Type the radio message' })}">${esc(cr.text || '')}</textarea>
+      <label>${L({ ko: '② 라디오 멘트', en: '② What was said' })}</label><textarea class="field" data-k="text" rows="2" maxlength="150" placeholder="${L({ ko: '기억나는 무전을 적어 주세요', en: 'Type the radio message' })}">${esc(cr.text || '')}</textarea>
       <label>${L({ ko: '③ 어느 그랑프리였나요?', en: '③ Which Grand Prix?' })}</label><div class="rgp"></div></div></div>`);
     let selD = cr.d || '', selG = cr.gp || null;
     const upd = () => { S.radio = { text: $('[data-k="text"]', cu).value.trim(), d: selD, gp: selG }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
@@ -592,7 +615,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
       $$('[data-g]', rgp).forEach(x => x.onclick = () => { selG = +x.dataset.g; drawPick(); upd(); });
     }
     drawPick();
-    $('[data-k="text"]', cu).oninput = upd;
+    { const ta = $('[data-k="text"]', cu); ta.oninput = () => { autoGrow(ta); upd(); }; requestAnimationFrame(() => autoGrow(ta)); }
     b.appendChild(cu);
     function draw() {
       $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.c === cat)); list.innerHTML = '';
@@ -642,9 +665,9 @@ Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻',
   ok: () => !!S.msg.trim(),
   render(b) {
     const c = h(`<div class="wradio"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${L({ ko: '2027 시즌', en: '2027 season' })}</b><small>TEAM RADIO · ${L({ ko: '2027 개막전', en: '2027 OPENER' })}</small></div></div>${wave(16, 'var(--c1)').replace('class="wave"', 'class="wave" style="max-width:60px;color:var(--c1)"')}</div><div class="l"></div>
-      <textarea maxlength="60" placeholder="${L({ ko: '예) 내년엔 첫 우승 가자!', en: 'e.g. First win next year, let’s go!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 60</div></div>`);
+      <textarea maxlength="120" style="font-size:${fitPx(S.msg, 18)}px" placeholder="${L({ ko: '예) 내년엔 첫 우승 가자!', en: 'e.g. First win next year, let’s go!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 120</div></div>`);
     b.appendChild(c);
-    const ta = $('textarea', c); ta.oninput = () => { S.msg = ta.value; save(); $('#cnt', c).textContent = `${S.msg.length} / 60`; updateFoot(); };
+    const ta = $('textarea', c); ta.oninput = () => { S.msg = ta.value; save(); ta.style.fontSize = fitPx(S.msg, 18) + 'px'; autoGrow(ta); $('#cnt', c).textContent = `${S.msg.length} / 120`; updateFoot(); }; requestAnimationFrame(() => autoGrow(ta));
     const ex = h(`<div class="chips" style="margin-top:14px">${(S.lang === 'ko' ? ['첫 우승 가자!', '이번엔 직관 간다', '새벽 3시도 버틸게'] : ['First win, let’s go!', 'See you trackside', 'I’ll stay up till 3AM']).map(s => `<button class="chip">💡 ${esc(s)}</button>`).join('')}</div>`);
     $$('.chip', ex).forEach(x => x.onclick = () => { ta.value = x.textContent.replace('💡 ', ''); ta.oninput(); });
     b.appendChild(ex);

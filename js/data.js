@@ -1,11 +1,12 @@
 // 팀·드라이버·선택지 데이터
-// 팔로워 수: pitdebrief.com "F1 2026: Social media following stats" (2026년 3월 3일 기준 인스타그램)
+// 팔로워 수: 인스타그램, 2026년 12월 16~20일 기준 (instastatistics.com 일별 기록, 안토넬리는 dolphinradar와 교차 확인, 해밀턴은 dolphinradar)
+// 아직 12월 값을 못 구한 계정(맥라렌·레이싱불스·알핀·하스·아우디·윌리엄스·애스턴·캐딜락, 노리스·린드블라드·오콘·보르톨레토·휠켄베르크)은 2026년 3월 3일 pitdebrief 값
 // 최종 순위·포인트: formula1.com 2026 Drivers/Teams standings, Yahoo Sports 최종 순위와 일치 확인
 
 window.TEAMS = {
-  mercedes: { ko: '메르세데스', en: 'Mercedes', c1: '#00D7B6', c2: '#C9D1D3', c3: '#071311', on: '#071311', logo: 'mercedes-w', pos: 1, pts: 736, fol: 15513758 },
-  ferrari:  { ko: '페라리', en: 'Ferrari', c1: '#E8002D', c2: '#FFE14D', c3: '#1C0208', on: '#ffffff', logo: 'ferrari', pos: 2, pts: 545, fol: 20149571 },
-  redbull:  { ko: '레드불', en: 'Red Bull', c1: '#2547A6', c2: '#FFC906', c3: '#0A1230', on: '#ffffff', logo: 'redbull', pos: 3, pts: 485, fol: 15430596 },
+  mercedes: { ko: '메르세데스', en: 'Mercedes', c1: '#00D7B6', c2: '#C9D1D3', c3: '#071311', on: '#071311', logo: 'mercedes-w', pos: 1, pts: 736, fol: 17489344 },
+  ferrari:  { ko: '페라리', en: 'Ferrari', c1: '#E8002D', c2: '#FFE14D', c3: '#1C0208', on: '#ffffff', logo: 'ferrari', pos: 2, pts: 545, fol: 21080923 },
+  redbull:  { ko: '레드불', en: 'Red Bull', c1: '#2547A6', c2: '#FFC906', c3: '#0A1230', on: '#ffffff', logo: 'redbull', pos: 3, pts: 485, fol: 16083242 },
   mclaren:  { ko: '맥라렌', en: 'McLaren', c1: '#FF8000', c2: '#47C7FC', c3: '#16141A', on: '#16141A', logo: 'mclaren-w', pos: 4, pts: 484, fol: 16573783 },
   rb:       { ko: '레이싱 불스', en: 'Racing Bulls', c1: '#6692FF', c2: '#FF5A8C', c3: '#0B1030', on: '#0B1030', logo: 'rb-w', pos: 5, pts: 116, fol: 3870909 },
   alpine:   { ko: '알핀', en: 'Alpine', c1: '#1E8FE1', c2: '#FF87BC', c3: '#08132A', on: '#ffffff', logo: 'alpine-w', pos: 6, pts: 89, fol: 4774467 },
@@ -20,31 +21,31 @@ window.NEUTRAL = { c1: '#FFFFFF', c2: '#6A6A72', c3: '#121214', on: '#111111' };
 
 // team: 주 소속(대타는 note). pos/pts: 최종 드라이버 순위
 window.DRIVERS = {
-  ANT: { n: 12, ko: '키미 안토넬리', en: 'Kimi Antonelli', last: 'ANTONELLI', team: 'mercedes', pos: 1, pts: 442, fol: 4660897 },
-  RUS: { n: 63, ko: '조지 러셀', en: 'George Russell', last: 'RUSSELL', team: 'mercedes', pos: 3, pts: 294, fol: 8262602 },
-  HAM: { n: 44, ko: '루이스 해밀턴', en: 'Lewis Hamilton', last: 'HAMILTON', team: 'ferrari', pos: 5, pts: 283, fol: 42329633 },
-  LEC: { n: 16, ko: '샤를 르클레르', en: 'Charles Leclerc', last: 'LECLERC', team: 'ferrari', pos: 6, pts: 262, fol: 22911361 },
-  VER: { n: 3, ko: '막스 베르스타펜', en: 'Max Verstappen', last: 'VERSTAPPEN', team: 'redbull', pos: 2, pts: 341, fol: 18045348 },
-  HAD: { n: 6, ko: '이삭 하자르', en: 'Isack Hadjar', last: 'HADJAR', team: 'redbull', pos: 8, pts: 130, fol: 1770948 },
+  ANT: { n: 12, ko: '키미 안토넬리', en: 'Kimi Antonelli', last: 'ANTONELLI', team: 'mercedes', pos: 1, pts: 442, fol: 11273454 },
+  RUS: { n: 63, ko: '조지 러셀', en: 'George Russell', last: 'RUSSELL', team: 'mercedes', pos: 3, pts: 294, fol: 9691449 },
+  HAM: { n: 44, ko: '루이스 해밀턴', en: 'Lewis Hamilton', last: 'HAMILTON', team: 'ferrari', pos: 5, pts: 283, fol: 44627140 },
+  LEC: { n: 16, ko: '샤를 르클레르', en: 'Charles Leclerc', last: 'LECLERC', team: 'ferrari', pos: 6, pts: 262, fol: 24365158 },
+  VER: { n: 3, ko: '막스 베르스타펜', en: 'Max Verstappen', last: 'VERSTAPPEN', team: 'redbull', pos: 2, pts: 341, fol: 19770297 },
+  HAD: { n: 6, ko: '이삭 하자르', en: 'Isack Hadjar', last: 'HADJAR', team: 'redbull', pos: 8, pts: 130, fol: 2120569 },
   NOR: { n: 1, ko: '랜도 노리스', en: 'Lando Norris', last: 'NORRIS', team: 'mclaren', pos: 4, pts: 284, fol: 11673833 },
-  PIA: { n: 81, ko: '오스카 피아스트리', en: 'Oscar Piastri', last: 'PIASTRI', team: 'mclaren', pos: 7, pts: 200, fol: 6173982 },
-  LAW: { n: 30, ko: '리암 로슨', en: 'Liam Lawson', last: 'LAWSON', team: 'rb', pos: 9, pts: 91, fol: 1393468, note: { ko: '네덜란드·이탈리아·스페인 GP는 레드불 대타', en: 'Red Bull stand-in for 3 rounds' } },
+  PIA: { n: 81, ko: '오스카 피아스트리', en: 'Oscar Piastri', last: 'PIASTRI', team: 'mclaren', pos: 7, pts: 200, fol: 6825425 },
+  LAW: { n: 30, ko: '리암 로슨', en: 'Liam Lawson', last: 'LAWSON', team: 'rb', pos: 9, pts: 91, fol: 1687344, note: { ko: '네덜란드·이탈리아·스페인 GP는 레드불 대타', en: 'Red Bull stand-in for 3 rounds' } },
   LIN: { n: 41, ko: '아르비드 린드블라드', en: 'Arvid Lindblad', last: 'LINDBLAD', team: 'rb', pos: 11, pts: 38, fol: 675885 },
   TSU: { n: 22, ko: '유키 츠노다', en: 'Yuki Tsunoda', last: 'TSUNODA', team: 'rb', pos: 20, pts: 1, fol: 0, note: { ko: '대타 3경기', en: '3 races as stand-in' } },
-  GAS: { n: 10, ko: '피에르 가슬리', en: 'Pierre Gasly', last: 'GASLY', team: 'alpine', pos: 10, pts: 54, fol: 6057230 },
-  COL: { n: 43, ko: '프랑코 콜라핀토', en: 'Franco Colapinto', last: 'COLAPINTO', team: 'alpine', pos: 12, pts: 35, fol: 5314968 },
-  BEA: { n: 87, ko: '올리 베어먼', en: 'Oliver Bearman', last: 'BEARMAN', team: 'haas', pos: 13, pts: 24, fol: 3596812 },
+  GAS: { n: 10, ko: '피에르 가슬리', en: 'Pierre Gasly', last: 'GASLY', team: 'alpine', pos: 10, pts: 54, fol: 6207256 },
+  COL: { n: 43, ko: '프랑코 콜라핀토', en: 'Franco Colapinto', last: 'COLAPINTO', team: 'alpine', pos: 12, pts: 35, fol: 6305386 },
+  BEA: { n: 87, ko: '올리 베어먼', en: 'Oliver Bearman', last: 'BEARMAN', team: 'haas', pos: 13, pts: 24, fol: 4195192 },
   OCO: { n: 31, ko: '에스테반 오콘', en: 'Esteban Ocon', last: 'OCON', team: 'haas', pos: 17, pts: 7, fol: 2976802, note: { ko: '미국 GP까지', en: 'Until US GP' } },
   HIR: { n: 50, ko: '료 히라카와', en: 'Ryo Hirakawa', last: 'HIRAKAWA', team: 'haas', pos: 21, pts: 1, fol: 0, note: { ko: '멕시코시티 GP 1경기', en: 'Mexico City GP only' } },
   CAM: { n: 51, ko: '하파엘 카마라', en: 'Rafael Câmara', last: 'CÂMARA', team: 'haas', pos: 25, pts: 0, fol: 0, note: { ko: '상파울루 GP부터', en: 'From São Paulo GP' } },
   BOR: { n: 5, ko: '가브리엘 보르톨레토', en: 'Gabriel Bortoleto', last: 'BORTOLETO', team: 'audi', pos: 14, pts: 15, fol: 2240660 },
   HUL: { n: 27, ko: '니코 휠켄베르크', en: 'Nico Hülkenberg', last: 'HÜLKENBERG', team: 'audi', pos: 15, pts: 14, fol: 2914780 },
-  SAI: { n: 55, ko: '카를로스 사인츠', en: 'Carlos Sainz', last: 'SAINZ', team: 'williams', pos: 16, pts: 11, fol: 12449133 },
-  ALB: { n: 23, ko: '알렉스 알본', en: 'Alex Albon', last: 'ALBON', team: 'williams', pos: 19, pts: 5, fol: 4212786 },
-  ALO: { n: 14, ko: '페르난도 알론소', en: 'Fernando Alonso', last: 'ALONSO', team: 'aston', pos: 18, pts: 7, fol: 7947725 },
-  STR: { n: 18, ko: '랜스 스트롤', en: 'Lance Stroll', last: 'STROLL', team: 'aston', pos: 22, pts: 0, fol: 1745220 },
-  PER: { n: 11, ko: '세르히오 페레즈', en: 'Sergio Pérez', last: 'PÉREZ', team: 'cadillac', pos: 24, pts: 0, fol: 8399706 },
-  BOT: { n: 77, ko: '발테리 보타스', en: 'Valtteri Bottas', last: 'BOTTAS', team: 'cadillac', pos: 23, pts: 0, fol: 5571799 }
+  SAI: { n: 55, ko: '카를로스 사인츠', en: 'Carlos Sainz', last: 'SAINZ', team: 'williams', pos: 16, pts: 11, fol: 12418822 },
+  ALB: { n: 23, ko: '알렉스 알본', en: 'Alex Albon', last: 'ALBON', team: 'williams', pos: 19, pts: 5, fol: 4618872 },
+  ALO: { n: 14, ko: '페르난도 알론소', en: 'Fernando Alonso', last: 'ALONSO', team: 'aston', pos: 18, pts: 7, fol: 7883825 },
+  STR: { n: 18, ko: '랜스 스트롤', en: 'Lance Stroll', last: 'STROLL', team: 'aston', pos: 22, pts: 0, fol: 1746752 },
+  PER: { n: 11, ko: '세르히오 페레즈', en: 'Sergio Pérez', last: 'PÉREZ', team: 'cadillac', pos: 24, pts: 0, fol: 8526553 },
+  BOT: { n: 77, ko: '발테리 보타스', en: 'Valtteri Bottas', last: 'BOTTAS', team: 'cadillac', pos: 23, pts: 0, fol: 5725400 }
 };
 
 // 11번 올해의 오버테이크: F1 팬 투표 '이달의 오버테이크' 수상작 6개 + '올해의 오버테이크' 우승작

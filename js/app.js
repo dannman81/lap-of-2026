@@ -564,7 +564,7 @@ function momentQ(key, emoji) {
     const list = h('<div></div>'); b.appendChild(list);
     const cu = h(`<div class="custom ${cur.src === 'C' ? 'on' : ''}"><h4>✎ ${t('custom')}</h4>
       <textarea class="field" rows="2" maxlength="60" placeholder="${t('customPh')}">${esc(cur.text || '')}</textarea>
-      <div class="photo"><label>${t('addPhoto')}</label><img class="hide" alt=""><button class="chip hide" data-x>${t('removePhoto')}</button></div></div>`);
+      <div class="photo"><label>${t('addPhoto')}</label><img class="hide" alt=""><button class="chip hide" data-x>${t('removePhoto')}</button></div><p class="phint">${L({ ko: '💡 가로로 긴 사진이 잘 어울려요. 가운데를 기준으로 잘려요', en: '💡 Landscape photos work best. They are cropped from the center' })}</p></div>`);
     b.appendChild(cu);
     const ta = $('textarea', cu), img = $('img', cu), rm = $('[data-x]', cu);
     fileURL(key).then(u => { if (u) { img.src = u; img.classList.remove('hide'); rm.classList.remove('hide'); } });

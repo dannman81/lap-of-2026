@@ -463,3 +463,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes oSub{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 .slide.still .ocar,.slide.still .oburst,.slide.still .oflash{display:none}
 .slide.still .otitle span,.slide.still .osub{opacity:1}
+.phint{font-size:11.5px;font-weight:600;color:var(--dim);margin-top:8px;line-height:1.4}

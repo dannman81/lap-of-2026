@@ -47,7 +47,7 @@ function buildCards() {
       <div style="font-size:12px;font-weight:700;opacity:.7;margin-top:8px">${esc(L({ ko: D.ko, en: D.en }))}${D.fol ? ` · ${ko ? '팔로워' : 'followers'} ${fmtFol(D.fol)}` : ''}</div></div>
     <div class="abs" style="left:20px;right:20px;top:458px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:12px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:5px">${b}</div></div>`).join('')}</div>
-    <div class="abs sm" style="left:20px;right:20px;top:540px;font-size:8px;opacity:.45">${ko ? '팔로워: 인스타그램 2026년 3월 기준 · 우승·포디움: GP 본선' : 'Followers: Instagram, Mar 2026 · Wins/podiums: GP races'}</div>
+    <div class="abs sm" style="left:20px;right:20px;top:540px;font-size:8px;opacity:.45">${ko ? '팔로워: 인스타그램 2026년 12월 기준 · 우승·포디움: GP 본선' : 'Followers: Instagram, Dec 2026 · Wins/podiums: GP races'}</div>
     ${cardFoot()}</div>`);
 
   // 3 레이스

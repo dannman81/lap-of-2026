@@ -153,8 +153,9 @@ const toBlob = (cv, type = 'image/png', q) => new Promise(r => cv.toBlob(r, type
 
 /* ---------- 저장·공유 도우미 ---------- */
 const isTouch = () => matchMedia('(pointer:coarse)').matches;
-async function shareOrDownload(files) {
-  if (isTouch() && navigator.canShare && navigator.canShare({ files })) {
+const canShareFiles = files => { try { return isTouch() && !!navigator.canShare && navigator.canShare({ files }); } catch (e) { return false; } };
+async function shareOrDownload(files, mode = 'save') {
+  if (mode === 'share' && canShareFiles(files)) {
     try { await navigator.share({ files }); return true; } catch (e) { if (e.name === 'AbortError') return false; }
   }
   for (const f of files) {
@@ -176,10 +177,12 @@ async function resultOverlay(files, kind) {
     : `<div class="pvlist">${urls.map(u => `<img src="${u}" alt="">`).join('')}</div>`;
   const o = overlay(`${media}
     <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? (IN_APP ? '이미지를 길게 눌러 저장해 보세요' : '안 되면 이미지를 길게 눌러 저장하세요') : 'Or long-press an image to save'}</small>` : ''}</p>${inAppBanner()}
-    <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${isTouch() ? (ko ? '저장 / 공유' : 'Save / Share') : (ko ? '다운로드' : 'Download')}</button></div>`);
+    <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${ko ? '저장 ↓' : 'Save ↓'}</button>${canShareFiles(files) ? `<button class="cta ghost" id="pvsh" style="flex:none;width:96px">${ko ? '공유' : 'Share'}</button>` : ''}</div>`);
   $('#pvx', o).onclick = () => { urls.forEach(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); o.remove(); };
-  $('#pvs', o).onclick = () => shareOrDownload(files); wireInApp(o);
-  if (IN_APP) $('#pvs', o).remove();
+  $('#pvs', o).onclick = async () => { await shareOrDownload(files, 'save'); if (isTouch()) { const t = $('p', o); if (t && !$('.dlnote', o)) t.insertAdjacentHTML('beforeend', `<br><small class="dlnote" style="opacity:.8">${ko ? '📥 다운로드 폴더에 저장돼요. 갤러리 앱에서도 볼 수 있어요' : '📥 Saved to Downloads'}</small>`); } };
+  const sh = $('#pvsh', o); if (sh) sh.onclick = () => shareOrDownload(files, 'share');
+  wireInApp(o);
+  if (IN_APP) { $('#pvs', o).remove(); if (sh) sh.remove(); }
   sfx.chime();
 }
 

@@ -616,7 +616,7 @@ Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of 
 
 function radioCard(r, opts = {}) {
   const d = DRIVERS[r.d], tm = TEAMS[d.team], col = ['ferrari', 'redbull', 'cadillac'].includes(d.team);
-  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${tm.c1}">${esc(d.last)}</span> RADIO</span>${wave(30, tm.c1)}<span class="rnum" style="color:${tm.c1}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""></div>
+  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${tm.c1}">${esc(d.last)}</span> RADIO</span>${wave(30, tm.c1)}<span class="rnum" style="color:${tm.c1}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""${d.team === 'ferrari' ? ' class="lgsm"' : ''}></div>
     <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
 }
 Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' },

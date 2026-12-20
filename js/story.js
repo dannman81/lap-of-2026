@@ -156,7 +156,7 @@ function buildSlides() {
       : `<div style="font-size:11.5px;font-weight:700;opacity:.65">${ko ? '내가 기억하는 추월' : 'From my memory'}</div><div style="font-size:21px;font-weight:900;margin-top:8px;line-height:1.4">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
     <button class="abs rnext" style="left:22px;right:22px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
     <div class="bradio rup"><div class="top"><div class="num" style="color:${rdT.c1}">${rdD.n}</div><div class="nm"><span style="color:${rdT.c1}">${esc(rdD.last)}</span><br>RADIO</div></div>
-      <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:34px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""></div><div style="height:4px;background:${rdT.c1}"></div>
+      <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:34px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""${rdD.team === 'ferrari' ? ' class="lgsm"' : ''}></div><div style="height:4px;background:${rdT.c1}"></div>
       <div class="txt ${/[가-힣]/.test(rd.q || '') ? 'ko' : ''} ${(rd.q || '').length > 110 ? 'xlong' : (rd.q || '').length > 65 ? 'long' : ''}" data-full="${esc('"' + (rd.q || '') + '"')}"></div>
       <div class="sub">${ko && rd.ko ? `<b>"${esc(rd.ko)}"</b>` : ''}<small>${esc(L(rd.who))}</small></div></div></div>`,
     play(el, isStatic) {

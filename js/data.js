@@ -47,15 +47,23 @@ window.DRIVERS = {
   BOT: { n: 77, ko: '발테리 보타스', en: 'Valtteri Bottas', last: 'BOTTAS', team: 'cadillac', pos: 23, pts: 0, fol: 5571799 }
 };
 
-// 11번 올해의 오버테이크: F1 Overtake of the Season 2026 후보 7개
+// 11번 올해의 오버테이크: F1 팬 투표 '이달의 오버테이크' 수상작 6개 + '올해의 오버테이크' 우승작
+// 상황 설명은 2개 이상 출처로 교차 확인 (F1 공식 리포트·영상, Motorsport.com, PlanetF1, GPblog, RacingNews365, GP33, Bahia.ba 등)
 window.OVERTAKES = [
-  { id: 'o1', d: 'LEC', ko: '3월 · 일본 GP', en: 'March · Japanese GP', tko: '러셀을 추월', ten: 'Passes Russell' },
-  { id: 'o2', d: 'PIA', ko: '5월 · 캐나다 GP 스프린트', en: 'May · Canadian GP Sprint', tko: '해밀턴을 바깥쪽으로 돌아 추월', ten: 'Around the outside of Hamilton' },
-  { id: 'o3', d: 'VER', ko: '6월 · 오스트리아 GP', en: 'June · Austrian GP', tko: '해밀턴을 추월', ten: 'Passes Hamilton' },
-  { id: 'o4', d: 'VER', ko: '7월 · 헝가리 GP', en: 'July · Hungarian GP', tko: '해밀턴을 추월', ten: 'Passes Hamilton' },
-  { id: 'o5', d: 'TSU', ko: '네덜란드 GP', en: 'Dutch GP', tko: '가슬리를 추월, FIA 올해의 액션상', ten: 'Passes Gasly, FIA Action of the Year' },
-  { id: 'o6', d: 'VER', ko: '10월 · 바레인 GP (세팡)', en: 'October · Bahrain GP (Sepang)', tko: '세이프티카 재출발, 1번 코너 바깥쪽으로 안토넬리 추월', ten: 'SC restart, round the outside of Antonelli at T1' },
-  { id: 'o7', d: 'CAM', ko: '시즌 우승 · 아부다비 GP', en: 'Season winner · Abu Dhabi GP', tko: '마지막 랩, 알론소와 알본을 연달아 추월', ten: 'Last lap, Alonso then Albon', winner: true }
+  { id: 'o1', d: 'LEC', ko: '3월 수상 · 일본 GP', en: 'March winner · Japanese GP', tko: '러셀을 1번 코너 바깥쪽으로', ten: 'Around the outside of Russell',
+    dko: '경기 막판 3위 싸움. 러셀에게 자리를 내준 뒤 1번 코너 바깥쪽으로 다시 돌아 나가 포디움을 지켜냈어요 (최종 3위)', den: 'Late fight for P3: retook the place from Russell around the outside of Turn 1 to seal the podium' },
+  { id: 'o2', d: 'PIA', ko: '5월 수상 · 캐나다 GP 스프린트', en: 'May winner · Canadian GP Sprint', tko: '마지막 랩에 해밀턴 추월', ten: 'Last-lap pass on Hamilton',
+    dko: '첫 랩에 해밀턴에게 4위를 뺏겼다가, 스프린트 마지막 랩 마지막 시케인에서 과감하게 파고들어 4위를 되찾았어요', den: 'Lost P4 to Hamilton on lap 1, then took it back with a forceful move at the final chicane on the very last lap' },
+  { id: 'o3', d: 'VER', ko: '6월 수상 · 오스트리아 GP', en: 'June winner · Austrian GP', tko: '해밀턴과 2위 싸움', ten: 'P2 battle with Hamilton',
+    dko: '해밀턴과 나란히 고속 구간을 몇 번이나 달린 접전. 한 번은 그래블로 밀려났지만 다시 붙어 끝내 해밀턴을 넘어섰고, 우승자 러셀 바로 뒤 2위로 마무리', den: 'Wheel-to-wheel with Hamilton through the sweeps, pushed onto the gravel once, then made it stick. Finished P2 behind Russell' },
+  { id: 'o4', d: 'VER', ko: '7월 수상 · 헝가리 GP', en: 'July winner · Hungarian GP', tko: '해밀턴을 늦은 브레이킹으로', ten: 'Late-braking Hamilton',
+    dko: '해밀턴이 먼저 피트인해 언더컷으로 앞섰지만, 바로 1번 코너 안쪽으로 늦게 브레이크를 밟아 3위를 되찾았어요. 둘 다 하드 타이어, 최종 2위', den: 'Hamilton undercut him in the stops, but Max dived down the inside at Turn 1 under late braking to retake P3. Finished P2' },
+  { id: 'o5', d: 'TSU', ko: '9월 수상 · 네덜란드 GP', en: 'September winner · Dutch GP', tko: '가슬리와 나란히 달린 추월', ten: 'Side by side with Gasly',
+    dko: '레이싱 불스 대타로 나선 경기, 좁은 잔드보르트에서 가슬리 바깥쪽으로 붙은 뒤 4·5번 코너에서 안쪽으로 파고들었어요. FIA 올해의 액션상도 받음', den: 'Racing Bulls stand-in: went round the outside of Gasly then cut back inside through Turns 4-5. Also won the FIA Action of the Year' },
+  { id: 'o6', d: 'VER', ko: '10월 수상 · 바레인 GP (세팡)', en: 'October winner · Bahrain GP (Sepang)', tko: '재출발에서 안토넬리 추월', ten: 'Restart move on Antonelli',
+    dko: '초반 세이프티카 재출발 때 1번 코너 바깥쪽으로 안토넬리를 돌아 나갔고, 이 경기가 페르스타펜의 시즌 첫 우승이 됐어요', den: 'At the early safety car restart he swept round the outside of Antonelli at Turn 1 on his way to his first win of 2026' },
+  { id: 'o7', d: 'CAM', ko: '올해의 오버테이크 우승 · 아부다비 GP', en: 'Overtake of the Season · Abu Dhabi GP', tko: '마지막 랩 더블 추월', ten: 'Final-lap double pass', winner: true,
+    dko: '마지막 랩 15위 싸움. 알론소가 6번 코너에서 밀려난 틈에 알본과 알론소를 9번 코너 전까지 한 번에 제쳤어요. 중계에는 안 잡혀 SNS 영상으로 알려진 추월', den: 'Final lap, fighting for P15: after Alonso ran wide at Turn 6, he passed Albon and Alonso before Turn 9. Missed by the TV feed, found later on social media' }
 ];
 
 // 12번 팀 라디오 17개 (cat: joy/fun/rage)

@@ -111,6 +111,24 @@ function raceLine(r) {
   }
   return out;
 }
+// 베스트 레이스·직관 설명: 내 드라이버·팀의 '순간' 기록이 있으면 그 문장, 없으면 결과로 만든 문장
+function raceDesc(rn) {
+  const race = R(rn), ko = S.lang === 'ko';
+  const pick = key => { const m = MOMENTS[key]; if (!m || !ko) return null; for (const k of ['happy', 'sad']) for (const x of (m[k] || [])) if (x.when && x.when.startsWith(race.ko)) return x.what; return null; };
+  const fromMoments = pick('D:' + S.driver) || pick('T:' + S.team);
+  if (fromMoments) return fromMoments;
+  const nmOf = c => ko ? DRIVERS[c].ko.split(' ').slice(-1)[0] : DRIVERS[c].last.charAt(0) + DRIVERS[c].last.slice(1).toLowerCase();
+  const posTxt = p => p === 'NC' ? (ko ? '완주 못함' : 'DNF') : (ko ? `${p}위` : `P${p}`);
+  const team = Object.keys(race.res).filter(c => race.res[c][2] === S.team).sort((a, b) => (+race.res[a][0] || 99) - (+race.res[b][0] || 99));
+  if (S.driver && race.res[S.driver] && DRIVERS[S.driver].team !== S.team) team.unshift(S.driver);
+  if (!team.length) return '';
+  const parts = team.slice(0, 3).map(c => `${nmOf(c)} ${posTxt(race.res[c][0])}`);
+  const pods = team.filter(c => ['1', '2', '3'].includes(race.res[c][0]) && race.res[c][2] === S.team);
+  let tail = '';
+  if (pods.length >= 2) tail = race.res[pods[0]][0] === '1' && race.res[pods[1]][0] === '2' ? (ko ? ' · 원투 피니시' : ' · one-two finish') : (ko ? ' · 더블 포디움' : ' · double podium');
+  else if (pods.length === 1) tail = race.res[pods[0]][0] === '1' ? (ko ? ' · 우승' : ' · victory') : (ko ? ' · 포디움' : ' · podium');
+  return parts.join(', ') + tail;
+}
 // 드라이버 시즌 기록 (본선 기준 우승·포디움)
 function drvStats(code) {
   let w = 0, pod = 0;
@@ -217,6 +235,7 @@ function go(step, q) {
   if (step === 'cover') { theme(null); renderCover(); }
   else if (step === 'lights') { theme(null); renderLights(); }
   else if (step === 'q') { theme(S.q === 0 ? null : S.team); renderQ(); }
+  else if (step === 'ready') { theme(S.team); renderReady(); }
   else if (step === 'story') { theme(S.team); window.renderStory(); }
   else if (step === 'summary') { theme(S.team); window.renderSummary(); }
   else if (step === 'save') { theme(S.team); window.renderSave(); }
@@ -368,7 +387,7 @@ function numberQ(key, max, def, unit) {
 Q.push({ ch: 1, title: { ko: '올해 본 레이스는\n몇 경기?', en: 'How many races\ndid you watch?' }, sub: { ko: '생중계, 하이라이트 다 포함해서요', en: 'Live or highlights, all count' }, ok: () => S.races != null,
   render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`) });
 Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' },
-  sub: () => L({ ko: `올해 한국 시간 자정 넘어 시작한 경기는 ${DAWN.length}번이에요: ${DAWN.map(n => R(n).ko).join('·')}`, en: `${DAWN.length} races started after midnight in Korea: ${DAWN.map(n => R(n).en).join(', ')}` }), ok: () => S.dawn != null,
+  sub: () => L({ ko: `올해 한국 시간 자정 넘어 시작한 경기는 ${DAWN.length}번이에요:\n${DAWN.map(n => R(n).ko).join('·')}`, en: `${DAWN.length} races started after midnight in Korea: ${DAWN.map(n => R(n).en).join(', ')}` }), ok: () => S.dawn != null,
   render: numberQ('dawn', DAWN.length, 2, () => L({ ko: `번 버텼어요 🌙 (새벽 경기 총 ${DAWN.length}번)`, en: `of ${DAWN.length} late-night races 🌙` })) });
 
 /* 지구본 */
@@ -509,12 +528,12 @@ const momentOk = k => () => !!S[k] && (S[k].src !== 'C' || !!S[k].text);
 Q.push({ ch: 3, title: { ko: '소리 질렀던 순간은? 😆', en: 'The moment you screamed 😆' }, ok: momentOk('happy'), render: momentQ('happy') });
 Q.push({ ch: 3, title: { ko: '가장 마음 아팠던 순간은? 💔', en: 'The moment that hurt most 💔' }, ok: momentOk('sad'), render: momentQ('sad') });
 
-Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of your year 🏎' }, sub: { ko: 'F1 공식 "올해의 오버테이크" 후보 7개', en: "F1's Overtake of the Season nominees" },
+Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of your year 🏎' }, sub: { ko: 'F1 공식 팬 투표 \'이달의 오버테이크\' 수상작 6개와, 시즌 최고 추월로 뽑힌 \'올해의 오버테이크\' 우승작을 모았어요', en: "F1's fan-voted Overtake of the Month winners, plus the Overtake of the Season" },
   ok: () => !!S.overtake && (S.overtake.id || S.overtake.text),
   render(b) {
     OVERTAKES.forEach((o, i) => {
       const d = DRIVERS[o.d], on = S.overtake && S.overtake.id === o.id;
-      const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : TEAMS[d.team].c1}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b></span></button>`);
+      const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : TEAMS[d.team].c1}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b><em class="od">${esc(S.lang === 'ko' ? o.dko : o.den)}</em></span></button>`);
       el.onclick = () => { S.overtake = { id: o.id }; save(); rerenderQ(); };
       b.appendChild(el);
     });
@@ -536,18 +555,25 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
     const chips = h(`<div class="chips">${[['all', { ko: '전체 17', en: 'All 17' }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
     b.appendChild(chips); const list = h('<div></div>'); b.appendChild(list);
     const cr = S.radio && !S.radio.id ? S.radio : {};
-    const drvOpts = TEAM_ORDER.map(k => `<optgroup label="${esc(L(TEAMS[k]))}">${Object.keys(DRIVERS).filter(c => DRIVERS[c].team === k).map(c => `<option value="${c}" ${cr.d === c ? 'selected' : ''}>${DRIVERS[c].n} ${esc(L({ ko: DRIVERS[c].ko, en: DRIVERS[c].en }))}</option>`).join('')}</optgroup>`).join('');
-    const gpOpts = RACES.map(r => `<option value="${r.r}" ${+cr.gp === r.r ? 'selected' : ''}>R${r.r} ${esc(raceName(r))}</option>`).join('');
-    const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p class="sm" style="font-size:10px;color:var(--dim);margin-top:4px">${L({ ko: '세 칸을 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
-      <div class="rcustom"><label>${L({ ko: '① 드라이버', en: '① Driver' })}</label><select data-k="d"><option value="">${L({ ko: '누구의 무전인가요?', en: 'Whose radio?' })}</option>${drvOpts}</select>
+    const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p style="font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:600">${L({ ko: '세 가지를 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
+      <div class="rcustom"><label>${L({ ko: '① 누구의 무전인가요?', en: '① Whose radio?' })}</label><div class="rdrv"></div>
       <label>${L({ ko: '② 라디오 멘트', en: '② What was said' })}</label><textarea class="field" data-k="text" rows="2" maxlength="80" placeholder="${L({ ko: '기억나는 무전을 적어 주세요', en: 'Type the radio message' })}">${esc(cr.text || '')}</textarea>
-      <label>${L({ ko: '③ 그랑프리', en: '③ Grand Prix' })}</label><select data-k="gp"><option value="">${L({ ko: '어느 경기였나요?', en: 'Which race?' })}</option>${gpOpts}</select></div></div>`);
-    const upd = () => { const g = k => $(`[data-k="${k}"]`, cu).value; S.radio = { text: g('text').trim(), d: g('d'), gp: g('gp') ? +g('gp') : null }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
-    $$('[data-k]', cu).forEach(x => { x.oninput = upd; x.onchange = upd; });
+      <label>${L({ ko: '③ 어느 그랑프리였나요?', en: '③ Which Grand Prix?' })}</label><div class="rgp"></div></div></div>`);
+    let selD = cr.d || '', selG = cr.gp || null;
+    const upd = () => { S.radio = { text: $('[data-k="text"]', cu).value.trim(), d: selD, gp: selG }; save(); cu.classList.add('on'); $$('.radio', list).forEach(o => o.classList.remove('on')); updateFoot(); };
+    const rdrv = $('.rdrv', cu), rgp = $('.rgp', cu);
+    function drawPick() {
+      rdrv.innerHTML = Object.keys(DRIVERS).sort((a, b2) => TEAM_ORDER.indexOf(DRIVERS[a].team) - TEAM_ORDER.indexOf(DRIVERS[b2].team)).map(c => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<button data-d="${c}" class="${selD === c ? 'on' : ''}" style="--tc:${tm.c1};--to:${tm.on}"><b>${d.n}</b><span>${esc(d.last)}</span></button>`; }).join('');
+      rgp.innerHTML = RACES.map(r => `<button data-g="${r.r}" class="chip ${selG === r.r ? 'on' : ''}">R${r.r} ${esc(S.lang === 'ko' ? r.ko : r.en)}</button>`).join('');
+      $$('[data-d]', rdrv).forEach(x => x.onclick = () => { selD = x.dataset.d; drawPick(); upd(); });
+      $$('[data-g]', rgp).forEach(x => x.onclick = () => { selG = +x.dataset.g; drawPick(); upd(); });
+    }
+    drawPick();
+    $('[data-k="text"]', cu).oninput = upd;
     b.appendChild(cu);
     function draw() {
       $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.c === cat)); list.innerHTML = '';
-      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $$('[data-k]', cu).forEach(x => x.value = ''); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
+      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $('[data-k="text"]', cu).value = ''; selD = ''; selG = null; drawPick(); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
     }
     $$('.chip', chips).forEach(c => c.onclick = () => { cat = c.dataset.c; draw(); }); draw();
   }
@@ -569,7 +595,7 @@ Q.push({ ch: 4, title: { ko: '올해의 드라이버 TOP 5', en: 'Your driver TO
       grid.innerHTML = '';
       Object.keys(DRIVERS).sort((a, b2) => DRIVERS[a].pos - DRIVERS[b2].pos).forEach(c => {
         const k = S.top5.indexOf(c); const el = driverCard(c, { taken: k === 0, rank: k > 0 ? k + 1 : 0 });
-        el.style.height = '74px'; $('.ab', el).style.fontSize = '26px'; const sm = $('small', el); sm && sm.remove();
+        el.style.height = '84px'; el.classList.add('mini'); const sm = $('small', el); sm && sm.remove();
         el.onclick = () => { if (k === 0) return; if (k > 0) S.top5.splice(k, 1); else if (S.top5.length < 5) S.top5.push(c); else return toast(L({ ko: '5명이 다 찼어요. 위에서 빼고 다시 골라요', en: 'Full — remove one above first' })); save(); draw(); updateFoot(); };
         grid.appendChild(el);
       });
@@ -629,7 +655,24 @@ function advance() {
   if (!Q[S.q].ok()) return;
   if (editReturn) { editReturn = false; return go('summary'); }
   if (S.q < Q.length - 1) go('q', S.q + 1);
-  else { S.done = true; save(); go('story'); }
+  else { S.done = true; save(); go('ready'); }
+}
+function renderReady() {
+  const ko = S.lang === 'ko';
+  const v = h(`<section class="view ready">
+    <div class="abs checker" style="left:-20px;right:-20px;top:0;height:120px;background-size:30px 30px;transform:skewY(-6deg) translateY(-40px)"></div>
+    <div class="abs" style="right:-90px;bottom:120px;width:280px;height:280px;border-radius:50%;background:var(--c1)"></div>
+    <div class="abs" style="left:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:24px solid var(--c2)"></div>
+    <div style="flex:1"></div>
+    <div class="ab fadeup" style="font-size:clamp(40px,12.4vw,54px);padding:0 22px;position:relative">CHEQUERED<br><span style="color:var(--c1)">FLAG!</span> 🏁</div>
+    <div class="fadeup d1" style="padding:16px 22px 0;font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.35;position:relative">${ko ? `${esc(nm())}, 드디어 다 했어요!<br>이제 나의 2026을 돌아볼까요?` : `That's every question, ${esc(nm())}!<br>Ready to look back on your 2026?`}</div>
+    <div class="fadeup d2" style="padding:10px 22px 0;font-size:13.5px;color:var(--dim);font-weight:600;position:relative">${ko ? (hasMusic ? '소리를 켜고 보면 더 좋아요 🔊' : '화면을 탭하면 넘어가요 · 언제든 뒤로 갈 수 있어요') : (hasMusic ? 'Turn your sound on 🔊' : 'Tap to move on · go back anytime')}</div>
+    <div style="flex:1.2"></div>
+    <div class="qfoot" style="position:relative"><button class="cta ghost sq" id="rb" aria-label="back">←</button><button class="cta" id="rg">${ko ? '리캡 시작하기 ▶' : 'Start my recap ▶'}</button></div></section>`);
+  app.appendChild(v);
+  requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('play')));
+  $('#rb', v).onclick = () => go('q', Q.length - 1);
+  $('#rg', v).onclick = () => { audioCtx(); go('story'); };
 }
 window.editQ = i => { editReturn = true; go('q', i); };
 

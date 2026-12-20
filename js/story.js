@@ -69,8 +69,7 @@ function buildSlides() {
     <div class="abs fadeup d3" style="left:0;right:0;top:calc(52% + 80px);text-align:center;color:#fff">
       <div style="font-size:14px;font-weight:700;opacity:.8">${ko ? '전 세계' : 'Together with'}</div>
       <div class="ab" style="font-size:clamp(48px,16vw,64px);color:var(--c1);margin:6px 0 8px">${folHTML(TM.fol)}</div>
-      <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div>
-      <div class="sm" style="font-size:9px;opacity:.5;margin-top:10px">${ko ? '* 팀 인스타그램 팔로워 · 2026년 3월 기준' : '* Team Instagram followers · as of March 2026'}</div></div></div>` });
+      <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div></div></div>` });
   // 2 드라이버
   const st = drvStats(S.driver);
   out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
@@ -79,8 +78,7 @@ function buildSlides() {
     <div class="abs fadeup d2" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:clamp(30px,10vw,40px);line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `인스타 팔로워 ${fmtFol(D.fol)}명과 함께` : `with ${fmtFol(D.fol)} Instagram followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div>
-    <div class="abs sm" style="left:0;right:0;bottom:70px;text-align:center;font-size:8.5px;opacity:.45">${ko ? '우승·포디움은 그랑프리 본선 기준' : 'Wins & podiums: Grand Prix races'}</div></div>` });
+      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 3 팬 유형
   const ft = fanType(), F = FAN_TYPES[ft];
   out.push({ dur: 6000, html: () => `<div class="slide" style="background:#0B0B0D">
@@ -107,98 +105,98 @@ function buildSlides() {
       });
       if (!isStatic) setTimeout(() => beep(1046, .25, .12), 2400);
     } });
-  // 5 베스트 레이스
+  // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
-    const r = R(rn), ln = raceLine(rn);
-    return `<div class="fadeup d${i + 1}" style="border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;background:${big ? 'var(--c3)' : 'rgba(0,0,0,.1)'};color:${big ? '#fff' : 'inherit'};margin-bottom:10px">
-      <div class="ab" style="font-size:${big ? 56 : 40}px;width:${big ? 44 : 32}px;flex:none">${i + 1}</div>
-      <div style="flex:1;min-width:0"><div class="sm" style="font-size:9px;opacity:.6">R${String(rn).padStart(2, '0')} · ${esc(r.venue.toUpperCase())} · ${r.date}</div><div style="font-size:${big ? 19 : 16}px;font-weight:900;letter-spacing:-.03em">${esc(raceName(r))}</div>
-      <div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap">${ln.map(x => `<span class="sm" style="background:${x.team ? '#fff' : (big ? 'var(--c1)' : 'var(--c3)')};color:${x.team ? '#111' : (big ? 'var(--on)' : '#fff')};padding:3px 7px;border-radius:5px;font-size:10px;font-weight:700">${x.team ? `${esc(TM.en.toUpperCase())} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
+    const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);
+    return `<div class="brow fadeup d${i + 1} ${big ? 'big' : ''}">
+      <div class="ab n">${i + 1}</div>
+      <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
+      ${desc ? `<div class="bd">${esc(desc)}</div>` : ''}
+      <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
-  out.push({ dur: 6500, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
-    ${deco.track('right:-70px;bottom:-40px;width:300px;opacity:.5')}
+  out.push({ dur: 8000, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
+    ${deco.track('right:-70px;bottom:-40px;width:300px;opacity:.35')}
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
-    <div class="abs" style="left:16px;right:16px;top:162px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>
-    <div class="abs sm" style="left:0;right:0;bottom:72px;text-align:center;font-size:9px;opacity:.5">${ko ? '포인트는 그랑프리 본선 기준 · F1 공식 결과' : 'Grand Prix points · official F1 results'}</div></div>` });
+    <div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div></div>` });
   // 6 직관
   if (S.live.length) out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
     <div class="abs" style="left:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--c2);opacity:.9"></div>
     <div class="sl-title fadeup">${ko ? `그리고 직접 가서\n본 경기 🎟` : `And you were\nthere 🎟`}</div>
     <div class="abs ab popin" style="right:20px;top:150px;font-size:110px;color:var(--c1)">${S.live.length}</div>
-    <div class="abs" style="left:16px;right:16px;top:300px">${S.live.slice(0, 4).map((rn, i) => { const r = R(rn), ln = raceLine(rn); return `<div class="fadeup d${i + 1}" style="background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px"><div class="sm" style="font-size:9px;opacity:.6">R${rn} · ${esc(r.venue.toUpperCase())}</div><div style="font-size:17px;font-weight:900">${esc(raceName(r))}</div><div style="font-size:12px;font-weight:700;margin-top:4px;color:var(--c1)">${ln.map(x => x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · ')}</div></div>`; }).join('')}</div></div>` });
-  // 7·8 스크래치
-  const scratchSlide = (k, title, em) => ({ dur: 0, scratch: true, html: () => { const m = momentData(k) || {}; return `<div class="slide" style="background:#18181d">
+    <div class="abs" style="left:16px;right:16px;top:290px">${S.live.slice(0, 4).map((rn, i) => { const r = R(rn), ln = raceLine(rn), dsc = raceDesc(rn); return `<div class="fadeup d${i + 1}" style="background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;opacity:.6">R${rn} · ${esc(r.venue)}</div><div style="font-size:18px;font-weight:900;margin-top:2px">${esc(raceName(r))}</div>${dsc ? `<div style="font-size:13px;font-weight:600;opacity:.85;margin-top:4px;line-height:1.4;word-break:keep-all">${esc(dsc)}</div>` : ''}<div style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--c1)">${ln.map(x => x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · ')}</div></div>`; }).join('')}</div></div>` });
+  // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
+  const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
+  out.push({ dur: 0, scratch: true, html: () => `<div class="slide" style="background:#18181d">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 20%,${P.c2}66,transparent 50%),radial-gradient(circle at 10% 90%,${P.c1}88,transparent 55%)"></div>
-    <div class="sl-title fadeup">${title}</div>
-    <div class="scratch"><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>
-    <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:14px;font-weight:700;opacity:.75">👆 ${ko ? '손가락으로 긁어서 확인하세요' : 'Scratch to reveal'}</div></div>`; } });
-  out.push(scratchSlide('happy', ko ? '소리 질렀던\n그 순간 😆' : 'The moment\nyou screamed 😆', '😆'));
-  out.push(scratchSlide('sad', ko ? '가장 마음 아팠던\n순간 💔' : 'The moment\nthat hurt 💔', '💔'));
-  // 9 오버테이크
+    <div class="sl-title fadeup">${ko ? '올해 가장\n기뻤고, 아팠던 순간' : 'The moments that\nlifted & broke you'}</div>
+    <div class="mstack">${mCard('happy', '😆', ko ? '😆 소리 질렀던 순간' : '😆 You screamed')}${mCard('sad', '💔', ko ? '💔 마음 아팠던 순간' : '💔 It hurt')}</div>
+    <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:14px;font-weight:700;opacity:.8">👆 ${ko ? '손가락으로 긁어서 확인하세요' : 'Scratch to reveal'}</div></div>` });
+  // 8 오버테이크 + 팀 라디오 (탭하면 라디오가 올라옴)
   const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
   const ovD = ov ? DRIVERS[ov.d] : D, ovT = TEAMS[ovD.team];
-  out.push({ dur: 5600, html: () => `<div class="slide" style="background:${ovT.c3 || '#111'}">
-    <div class="abs" style="inset:0;background:repeating-linear-gradient(-12deg,transparent 0 30px,rgba(255,255,255,.04) 30px 34px)"></div>${deco.speed(40, ovT.c1)}
-    <div class="sl-title fadeup">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
-    <div class="abs popin" style="left:-10px;right:-10px;top:170px;height:220px;transform:skewY(-6deg);background:${ovT.c1};display:flex;align-items:center;justify-content:center;overflow:hidden">
-      <div class="ab" style="font-size:180px;color:${ovT.on};opacity:.95;transform:skewY(6deg) skewX(-10deg)">${ov ? ovD.n : '»'}</div>
-      <div class="abs" style="left:0;top:0;bottom:0;width:40%;background:linear-gradient(90deg,${ovT.c1},transparent)"></div></div>
-    <div class="abs fadeup d2" style="left:22px;right:22px;top:420px">
-      ${ov ? `<div class="sm" style="font-size:10px;opacity:.6">${esc(L(ov))}${ov.winner ? ' · 🏆' : ''}</div><div class="tw" style="font-weight:900;font-style:italic;font-size:30px;margin-top:6px;color:${ovT.c1}">${esc(ovD.last)}</div><div style="font-size:16px;font-weight:800;margin-top:6px;line-height:1.35">${esc(ko ? ov.tko : ov.ten)}</div>`
-      : `<div class="sm" style="font-size:10px;opacity:.6">${ko ? '내가 기억하는 추월' : 'From my memory'}</div><div style="font-size:22px;font-weight:900;margin-top:8px;line-height:1.35">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div></div>` });
-  // 10 팀 라디오
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, rdT = TEAMS[rdD.team], rcol = ['ferrari', 'redbull', 'cadillac'].includes(rdD.team);
-  out.push({ dur: 0, radio: true, html: () => `<div class="slide" style="background:var(--c3)">
-    <div class="abs" style="right:-120px;top:120px;width:340px;height:340px;border-radius:50%;background:var(--c1)"></div>
-    <div class="abs" style="left:-60px;bottom:-40px;width:220px;height:220px;border-radius:50%;border:26px solid var(--c2)"></div>
-    <div class="abs" style="inset:0;background:repeating-linear-gradient(-20deg,transparent 0 26px,rgba(255,255,255,.035) 26px 28px)"></div>
-    <div class="abs" style="left:22px;top:58px;font-size:15px;font-weight:800">${ko ? `${esc(nm())}의 올해의 팀 라디오 📻` : `${esc(nm())}'s team radio of the year 📻`}</div>
-    <div class="bradio"><div class="top"><div class="num" style="color:${rdT.c1}">${rdD.n}</div><div class="nm"><span style="color:${rdT.c1}">${esc(rdD.last)}</span><br>RADIO</div></div>
-      <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:38px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""></div><div style="height:4px;background:${rdT.c1}"></div>
+  out.push({ dur: 0, radio: true, html: () => `<div class="slide" style="background:${ovT.c3 || '#111'}">
+    <div class="abs" style="inset:0;background:repeating-linear-gradient(-12deg,transparent 0 30px,rgba(255,255,255,.04) 30px 34px)"></div>${deco.speed(30, ovT.c1)}
+    <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
+    <div class="abs popin" style="left:-10px;right:-10px;top:112px;height:130px;transform:skewY(-6deg);background:${ovT.c1};display:flex;align-items:center;justify-content:center;overflow:hidden">
+      <div class="ab" style="font-size:120px;color:${ovT.on};transform:skewY(6deg) skewX(-10deg)">${ov ? ovD.n : '»'}</div></div>
+    <div class="abs fadeup d2" style="left:22px;right:22px;top:262px">
+      ${ov ? `<div style="font-size:11.5px;font-weight:700;opacity:.65">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div><div class="tw" style="font-weight:900;font-style:italic;font-size:26px;margin-top:4px;color:${ovT.c1}">${esc(ovD.last)}</div><div style="font-size:14px;font-weight:700;margin-top:6px;line-height:1.5;word-break:keep-all;opacity:.92">${esc(ko ? ov.dko : ov.den)}</div>`
+      : `<div style="font-size:11.5px;font-weight:700;opacity:.65">${ko ? '내가 기억하는 추월' : 'From my memory'}</div><div style="font-size:21px;font-weight:900;margin-top:8px;line-height:1.4">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
+    <button class="abs rnext" style="left:22px;right:22px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
+    <div class="bradio rup"><div class="top"><div class="num" style="color:${rdT.c1}">${rdD.n}</div><div class="nm"><span style="color:${rdT.c1}">${esc(rdD.last)}</span><br>RADIO</div></div>
+      <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:34px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""></div><div style="height:4px;background:${rdT.c1}"></div>
       <div class="txt ${/[가-힣]/.test(rd.q || '') ? 'ko' : ''}" data-full="${esc('"' + (rd.q || '') + '"')}"></div>
       <div class="sub">${rd.ko ? `<b>"${esc(rd.ko)}"</b>` : ''}<small>${esc(L(rd.who))}</small></div></div></div>`,
     play(el, isStatic) {
-      const tx = $('.txt', el), full = tx.dataset.full;
-      if (isStatic) { tx.textContent = full; return; }
-      tx.innerHTML = '<span></span><i class="caret"></i>'; const sp = $('span', tx); let i = 0;
-      radioSfx();
-      setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(iv); el._done && el._done(3200); } }, 45); el._iv = iv; }, 900);
+      const panel = $('.rup', el), btn = $('.rnext', el), tx = $('.txt', el), full = tx.dataset.full;
+      if (isStatic) { panel.classList.add('in', 'half'); btn.remove(); tx.textContent = full; return; }
+      let opened = false;
+      const open = () => {
+        if (opened) return; opened = true; clearTimeout(el._auto); btn.style.opacity = 0; panel.classList.add('in');
+        radioSfx();
+        tx.innerHTML = '<span></span><i class="caret"></i>'; const sp = $('span', tx); let i = 0;
+        setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(iv); el._done && el._done(3200); } }, 45); el._iv = iv; }, 1100);
+      };
+      btn.onclick = e => { e.stopPropagation(); open(); };
+      el._auto = setTimeout(open, 5000);
     } });
-  // 11 카드팩
+  // 9 카드팩 → 포디움 세리머니
+  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><svg viewBox="0 0 120 150"><g class="arm l"><path d="M34,72 L10,34" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="10" cy="32" r="7" fill="#111"/></g><g class="arm r"><path d="M86,72 L110,34" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="110" cy="32" r="7" fill="#111"/></g><path d="M48,118 L44,144 M72,118 L76,144" stroke="#111" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="80" r="44" fill="${tm.c1}" stroke="#111" stroke-width="3"/><ellipse cx="46" cy="66" rx="6" ry="8" fill="#111"/><ellipse cx="74" cy="66" rx="6" ry="8" fill="#111"/><path d="M44,84 Q60,104 76,84 Z" fill="#111"/><text x="60" y="114" text-anchor="middle" font-family="AB" font-size="20" fill="${tm.on}">${d.n}</text></svg><div class="pn">${esc(d.last)}</div></div>`; };
+  const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   out.push({ dur: 0, pack: true, html: () => `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:conic-gradient(from 200deg at 50% 60%,#ff80c0,#80e0ff,#b0ff80,#ffe080,#ff80c0);opacity:.22;filter:blur(30px)"></div>
-    <div class="abs" style="left:0;right:0;top:62px;text-align:center"><div class="sm" style="font-size:10px;letter-spacing:.2em;color:var(--c1)">DRIVER PACK · 2026</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
-    <div class="tcards">${S.top5.map((c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div class="tcard5 ${i === 0 ? 'holo' : ''}" data-i="${i}"><div class="in"><div class="face back"><span>LAP OF 2026</span></div><div class="face front" style="background:${tm.c1};color:${tm.on}"><div class="sm" style="font-size:9px;font-weight:700">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab n">${d.n}</div><div class="tw">${esc(d.en.split(' ')[0].toUpperCase())}<br>${esc(d.last)}</div><div class="stats"><div><b>P${s2.pos}</b><small>${ko ? '순위' : 'POS'}</small></div><div><b>${s2.pts}</b><small>PTS</small></div><div><b>${s2.pod}</b><small>${ko ? '포디움' : 'POD'}</small></div></div></div></div></div>`; }).join('')}</div>
-    <div class="pack"><div class="ab">LAP OF<br>2026</div><div class="sm" style="font-size:10px;margin-top:10px;font-weight:700">DRIVER PACK</div><div style="font-size:12px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
-    <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:12px;font-weight:700;opacity:.7">${ko ? '1번 카드는 홀로그램 ✨' : 'Card #1 is holographic ✨'}</div>
-    <div class="abs sm" style="left:0;right:0;bottom:70px;text-align:center;font-size:8.5px;opacity:.45">${ko ? '최종 순위·포인트·GP 포디움' : 'Final position · points · GP podiums'}</div></div>`,
+    <div class="abs ptitle" style="left:0;right:0;top:62px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--c1)">DRIVER PACK · 2026</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
+    <div class="tcards">${S.top5.map((c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div class="tcard5 ${i === 0 ? 'holo' : ''}" data-i="${i}"><div class="in"><div class="face back"><span>LAP OF 2026</span></div><div class="face front" style="background:${tm.c1};color:${tm.on}"><div style="font-size:10px;font-weight:800">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab n">${d.n}</div><div class="tw">${esc(d.en.split(' ')[0].toUpperCase())}<br>${esc(d.last)}</div><div class="stats"><div><b>P${s2.pos}</b><small>${ko ? '순위' : 'POS'}</small></div><div><b>${s2.pts}</b><small>PTS</small></div><div><b>${s2.pod}</b><small>${ko ? '포디움' : 'POD'}</small></div></div></div></div></div>`; }).join('')}</div>
+    <div class="pack"><div class="ab">LAP OF<br>2026</div><div style="font-size:11px;margin-top:10px;font-weight:800">DRIVER PACK</div><div style="font-size:13px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
+    <div class="podium">${confetti()}
+      <div class="ptitle2"><div class="ab" style="font-size:40px;color:var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
+      <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
     play(el, isStatic) {
-      const cards = $$('.tcard5', el), pack = $('.pack', el);
+      const cards = $$('.tcard5', el), pack = $('.pack', el), pod = $('.podium', el);
       const lay = () => cards.forEach((c, i) => { const pos = [0, -1, 1, -2, 2][i]; c.style.transform = `translateX(${pos * 58}px) translateY(${Math.abs(pos) * 22 + (i ? 30 : 0)}px) rotate(${pos * 9}deg) scale(${i ? .78 : 1})`; c.style.zIndex = 10 - Math.abs(pos); });
-      if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); return; }
+      const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
+      if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); toPodium(); return; }
       cards.forEach(c => { c.style.transform = 'translateY(40px) scale(.7)'; c.style.zIndex = 1; });
       const open = () => {
         if (pack.classList.contains('open')) return; pack.classList.add('open'); beep(500, .2, .1);
         setTimeout(lay, 300);
         [4, 3, 2, 1, 0].forEach((i, k) => setTimeout(() => { cards[i].classList.add('flip'); beep(700 + k * 120, .08, .08); }, 900 + k * 450));
-        setTimeout(() => el._done && el._done(3500), 900 + 5 * 450);
+        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); }, 900 + 5 * 450 + 2200);
+        setTimeout(() => el._done && el._done(6000), 900 + 5 * 450 + 2200);
       };
       pack.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, 2200);
     } });
-  // 12 한 단어
+  // 10 한 단어 + 2027 무전
   const w = wordText();
-  out.push({ dur: 5000, html: () => `<div class="slide" style="background:var(--c3)">
-    <div class="abs" style="left:-40px;top:60px;width:calc(100% + 80px);height:330px;background:var(--c1);transform:rotate(-6deg)"></div>
-    <div class="abs" style="left:24px;right:24px;top:110px;color:var(--on)"><div class="fadeup" style="font-size:15px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
-      <div class="popin" style="font-size:clamp(52px,17vw,70px);font-weight:900;letter-spacing:-.06em;margin-top:18px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : S.word.text)}${w ? ' ' + w.e : ''}</div></div>
-    ${deco.track('left:-40px;bottom:30px;width:340px;opacity:.25', 'var(--c1)')}</div>` });
-  // 13 2027 무전
-  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
-    ${deco.speed(30)}<div class="abs" style="right:-90px;top:90px;width:260px;height:260px;border-radius:50%;background:var(--c2);opacity:.85"></div>
-    <div class="sl-title fadeup">${ko ? '그리고 2027에게\n보내는 무전' : 'And a radio message\nto 2027'}</div>
-    <div class="abs popin" style="left:22px;right:22px;top:230px"><div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m">${esc(S.msg)}</div></div></div>
-    <div class="abs fadeup d4" style="left:0;right:0;bottom:90px;text-align:center;font-size:13px;opacity:.7">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div>` });
+  out.push({ dur: 8000, html: () => `<div class="slide" style="background:var(--c3)">
+    <div class="abs" style="left:-40px;top:40px;width:calc(100% + 80px);height:260px;background:var(--c1);transform:rotate(-6deg)"></div>
+    <div class="abs" style="left:24px;right:24px;top:84px;color:var(--on)"><div class="fadeup" style="font-size:15px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
+      <div class="popin" style="font-size:clamp(46px,15vw,62px);font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
+    <div class="abs fadeup d5" style="left:22px;right:22px;top:340px"><div style="font-size:14px;font-weight:800;margin-bottom:10px;opacity:.85">${ko ? '그리고 2027에게 보내는 무전 📻' : 'And a radio message to 2027 📻'}</div>
+      <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m">${esc(S.msg)}</div></div>
+      <div style="text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:14px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>` });
   // 14 아웃트로
   out.push({ dur: 0, outro: true, html: () => `<div class="slide" style="background:#fff;color:#111">
     <div class="abs checker" style="left:-20px;right:-20px;top:-10px;height:46%;background-size:40px 40px;transform:skewY(-8deg)"></div>
@@ -209,9 +207,9 @@ function buildSlides() {
 window.buildSlides = buildSlides;
 
 /* 스크래치 */
-function setupScratch(el, onDone, isStatic) {
-  const box = $('.scratch', el), cv = $('canvas', box);
-  if (isStatic) { cv.remove(); return; }
+function setupScratch(el, box, onDone, isStatic) {
+  const cv = $('canvas', box);
+  if (isStatic) { cv.remove(); box.classList.add('in'); return; }
   const r = box.getBoundingClientRect(), k = devicePixelRatio || 1; cv.width = r.width * k; cv.height = r.height * k;
   const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 0, cv.width, cv.height); gr.addColorStop(0, '#cfd3d8'); gr.addColorStop(.5, '#9aa0a8'); gr.addColorStop(1, '#e2e5e8');
   g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
@@ -224,7 +222,7 @@ function setupScratch(el, onDone, isStatic) {
   cv.onpointerdown = e => { e.stopPropagation(); last = pt(e); cv.setPointerCapture(e.pointerId); };
   cv.onpointermove = e => {
     if (!last) return; e.stopPropagation(); const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p;
-    if (++cnt % 12 === 0 && !finished) { const d = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++; if (clear / (d.length / 64) > .5) { finished = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; $('.hint', el) && ($('.hint', el).style.opacity = 0); beep(880, .2, .1); onDone(); } }
+    if (++cnt % 12 === 0 && !finished) { const d = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++; if (clear / (d.length / 64) > .5) { finished = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none'; beep(880, .2, .1); onDone(); } }
   };
   cv.onpointerup = cv.onpointercancel = e => { e.stopPropagation(); last = null; };
   cv.onclick = e => e.stopPropagation();
@@ -246,17 +244,21 @@ window.renderStory = function () {
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
   if (hasMusic && player.paused) { player.play().catch(() => {}); }
-  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); } }
+  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); } }
   function show(i) {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
+    v.classList.toggle('notap', !!(sd.scratch || sd.pack));
     fillPhotos(el);
     $('#sp', v).disabled = idx === 0;
     el._done = ms => { if (S.step === 'story' && stage.firstElementChild === el) run(ms); };
     requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('play')));
     if (sd.play) sd.play(el, false);
-    if (sd.scratch) setupScratch(el, () => el._done(2600), false);
+    if (sd.scratch) {
+      const cardsS = $$('.scratch', el); let n = 0;
+      cardsS.forEach((c, k) => setupScratch(el, c, () => { n++; if (k === 0 && cardsS[1]) cardsS[1].classList.add('in'); if (n >= cardsS.length) { const ht = $('.hint', el); if (ht) ht.style.opacity = 0; el._done(3000); } }, false));
+    }
     const ts = $('#toSum', el); if (ts) ts.onclick = e => { e.stopPropagation(); finish(); };
     elapsed = 0; if (sd.dur) run(sd.dur); else { dur = 0; }
   }

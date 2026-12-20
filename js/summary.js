@@ -12,7 +12,7 @@ const SUM_EDIT = [
 ];
 
 function cardFoot(dark) {
-  return `<div class="abs" style="left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font:700 9px SM;letter-spacing:.08em;opacity:.7;color:${dark ? '#111' : '#fff'}"><span>LAP OF 2026</span><span>${esc(nm().toUpperCase())}</span></div>`;
+  return `<div class="abs" style="left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:center;font:700 9px SM,PT;letter-spacing:.08em;opacity:.7;color:${dark ? '#111' : '#fff'}"><span>LAP OF 2026</span><span>${esc(nm().toUpperCase())}</span></div>`;
 }
 
 function buildCards() {
@@ -56,9 +56,9 @@ function buildCards() {
     <div class="abs" style="right:-50px;top:-50px;width:220px;height:220px;border-radius:50%;background:var(--c1)"></div>
     <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 레이스' : 'MY RACES'}</div>
     <div class="abs" style="left:20px;top:52px"><div class="ab" style="font-size:96px;line-height:.85">${S.races}<span style="font-size:28px">/23</span></div><div style="font-size:13px;font-weight:800;margin-top:6px">${ko ? `경기를 챙겨 봤어요 · 새벽 ${S.dawn}/${DAWN.length}번 버팀 🌙` : `races watched · ${S.dawn} late nights 🌙`}</div></div>
-    <div class="abs" style="left:20px;right:20px;top:190px"><div style="font:700 10px SM;letter-spacing:.1em;margin-bottom:6px">${ko ? '베스트 레이스 TOP 3' : 'BEST RACES'}</div>${S.best.map(bestRow).join('')}</div>
+    <div class="abs" style="left:20px;right:20px;top:190px"><div style="font:700 10px SM,PT;letter-spacing:.1em;margin-bottom:6px">${ko ? '베스트 레이스 TOP 3' : 'BEST RACES'}</div>${S.best.map(bestRow).join('')}</div>
     <div class="abs" style="left:14px;right:14px;top:420px;border-radius:16px;background:var(--c3);color:#fff;padding:14px 16px;min-height:120px">
-      <div style="font:700 10px SM;letter-spacing:.1em;opacity:.7">🎟 ${ko ? '직관' : 'TRACKSIDE'}</div>
+      <div style="font:700 10px SM,PT;letter-spacing:.1em;opacity:.7">🎟 ${ko ? '직관' : 'TRACKSIDE'}</div>
       ${S.live.length ? `<div style="font-size:16px;font-weight:900;margin-top:8px;line-height:1.45;letter-spacing:-.03em">${S.live.slice(0, 4).map(rn => esc(raceName(R(rn)))).join('<br>')}${S.live.length > 4 ? ` <span style="opacity:.6">+${S.live.length - 4}</span>` : ''}</div>` : `<div style="font-size:16px;font-weight:900;margin-top:8px">${ko ? '올해는 소파에서 🛋' : 'From the sofa this year 🛋'}</div><div style="font-size:12px;opacity:.6;margin-top:4px;font-weight:600">${ko ? '내년엔 직관 가자!' : 'Trackside next year!'}</div>`}</div>
     ${cardFoot(true)}</div>`);
 
@@ -98,7 +98,7 @@ function buildCards() {
   cards.push(`<div class="scard" style="background:#fff;color:#111">
     <div class="abs checker" style="left:-20px;right:-20px;bottom:40px;height:70px;background-size:24px 24px;transform:skewY(-6deg)"></div>
     <div class="abs" style="left:-30px;top:40px;width:420px;height:230px;background:var(--c1);transform:rotate(-5deg)"></div>
-    <div class="abs" style="left:24px;right:24px;top:70px;color:var(--on)"><div style="font:700 10px SM;letter-spacing:.14em">${ko ? '나의 2026을 한 단어로' : 'MY 2026 IN ONE WORD'}</div>
+    <div class="abs" style="left:24px;right:24px;top:70px;color:var(--on)"><div style="font:700 10px SM,PT;letter-spacing:.14em">${ko ? '나의 2026을 한 단어로' : 'MY 2026 IN ONE WORD'}</div>
       <div style="font-size:${(w ? L(w) : (S.word && S.word.text) || '').length > 6 ? 44 : 60}px;font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
     <div class="abs" style="left:18px;right:18px;top:300px"><div class="wradio" style="box-shadow:0 10px 24px rgba(0,0,0,.18);border:1.5px solid #e5e5e8"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(14, P.c1).replace('class="wave"', 'class="wave" style="max-width:54px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:17px">${esc(S.msg)}</div></div></div>
     <div class="abs ab" style="left:24px;bottom:130px;font-size:30px;line-height:.9">SEASON<br>COMPLETE 🏁</div>
@@ -167,7 +167,7 @@ async function cardCanvas(i, ratio = 3) {
 async function slideCanvas(sd, ratio = 2) {
   const host = stageHost(); const el = h(sd.html()); el.classList.add('play', 'still'); host.appendChild(el);
   if (sd.play) sd.play(el, true);
-  if (sd.scratch) setupScratch(el, () => {}, true);
+  if (sd.scratch) $$('.scratch', el).forEach(c => setupScratch(el, c, () => {}, true));
   const ts = $('#toSum', el); if (ts) ts.remove();
   $$('.hint', el).forEach(x => x.remove());
   await fillPhotos(el); await waitImgs(el); await document.fonts.ready;
@@ -271,7 +271,7 @@ window.renderSave = function () {
   const ko = S.lang === 'ko', url = location.href.split('#')[0].split('?')[0];
   let withMusic = hasMusic;
   const v = h(`<section class="view" id="save">
-    <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div style="flex:1;color:#fff;font:700 12px SM;letter-spacing:.08em">SAVE &amp; SHARE</div></div>
+    <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div style="flex:1;color:#fff;font:700 12px SM,PT;letter-spacing:.08em">SAVE &amp; SHARE</div></div>
     <div class="qhead"><h2>${ko ? '나의 2026,\n어떻게 남길까요?' : 'How do you want\nto keep your 2026?'}</h2></div>
     <div class="qbody">
       <div class="savecard" style="background:var(--c1);color:var(--on)"><h4>🖼 ${ko ? '카드 이미지' : 'Card images'}</h4><p>${ko ? '1080×1920 PNG · 스토리에 바로 올리기 좋아요' : '1080×1920 PNG, story-ready'}</p>
@@ -280,7 +280,7 @@ window.renderSave = function () {
         <div class="seg2"><button data-m="1"><b>♪ ${ko ? '내 음악 넣기' : 'With my music'}</b><small id="mname"></small></button><button data-m="0"><b>🔇 ${ko ? '음악 없이' : 'No music'}</b><small>${ko ? '조용한 영상' : 'Silent video'}</small></button></div>
         <button class="cta" id="vid" style="width:100%;flex:none;margin-top:12px;background:#111;color:#fff;height:46px;font-size:14px">${ko ? '영상 만들기' : 'Make video'}</button></div>
       <div class="savecard" style="background:rgba(255,255,255,.08);color:#fff"><h4>🔗 ${ko ? '친구에게 사이트 공유' : 'Share the site'}</h4><p>${ko ? '친구도 자기만의 리캡을 만들 수 있어요' : 'Friends can make their own recap'}</p>
-        <div class="field" style="margin-top:12px;height:auto;padding:10px 12px;font:400 11px SM;word-break:break-all;opacity:.85">${esc(url)}</div>
+        <div class="field" style="margin-top:12px;height:auto;padding:10px 12px;font:400 11px SM,PT;word-break:break-all;opacity:.85">${esc(url)}</div>
         <div style="display:flex;gap:8px;margin-top:10px"><button class="cta" id="copy" style="height:44px;font-size:14px">${ko ? '링크 복사' : 'Copy link'}</button><button class="cta" id="xpost" style="height:44px;font-size:14px;background:#000;color:#fff;border:1px solid #444">${ko ? 'X에 올리기' : 'Post on X'}</button></div></div>
       <p class="sm" style="text-align:center;font-size:9px;color:var(--dim);margin:6px 0 4px;line-height:1.6">${ko ? '사진·음악은 이 기기 안에서만 쓰이고 업로드되지 않아요.<br>불러온 음악의 저작권은 직접 확인해 주세요.' : 'Photos and music never leave this device.<br>Make sure you have the rights to your music.'}</p>
     </div></section>`);

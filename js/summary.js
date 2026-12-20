@@ -3,9 +3,9 @@
 
 /* ---------- 요약 카드 3장 (360×640 기준) ---------- */
 const SUM_EDIT = [
-  [[0, { ko: '응원 팀', en: 'Team' }], [1, { ko: '응원 드라이버', en: 'Driver' }], [2, { ko: '팬 성향', en: 'Fan style' }], [3, { ko: '시청 방식', en: 'Watching' }], [13, { ko: '한 단어', en: 'One word' }]],
+  [[0, { ko: '응원 팀', en: 'Team' }], [1, { ko: '응원 드라이버', en: 'Driver' }], [2, { ko: '팬 성향', en: 'Fan style' }], [3, { ko: '시청 방식', en: 'Watching' }], [4, { ko: '본 경기 수', en: 'Races' }], [5, { ko: '새벽 경기', en: 'Late nights' }]],
   [[4, { ko: '본 경기 수', en: 'Races' }], [5, { ko: '새벽 경기', en: 'Late nights' }], [6, { ko: '베스트 레이스', en: 'Best races' }], [7, { ko: '직관', en: 'Live' }], [12, { ko: 'TOP 5', en: 'TOP 5' }]],
-  [[8, { ko: '기쁜 순간', en: 'Happy' }], [9, { ko: '슬픈 순간', en: 'Sad' }], [10, { ko: '오버테이크', en: 'Overtake' }], [11, { ko: '팀 라디오', en: 'Radio' }], [14, { ko: '2027 무전', en: '2027 radio' }]]
+  [[8, { ko: '기쁜 순간', en: 'Happy' }], [9, { ko: '슬픈 순간', en: 'Sad' }], [10, { ko: '오버테이크', en: 'Overtake' }], [11, { ko: '팀 라디오', en: 'Radio' }], [13, { ko: '한 단어', en: 'One word' }], [14, { ko: '2027 무전', en: '2027 radio' }]]
 ];
 
 function cardFoot(dark) {
@@ -18,25 +18,29 @@ function buildCards() {
   const cards = [];
   const w = wordText(), wTxt = w ? L(w) + ' ' + w.e : ((S.word && S.word.text) || '');
 
-  // 1 나의 2026: 팀 · 드라이버 · 팬 유형 · 한 단어
+  // 1 나의 2026: 팀 · 드라이버 · 팬 유형(비율 포함)
   const lightLogo = ['mercedes', 'mclaren', 'rb', 'cadillac'].includes(S.team);
   cards.push(`<div class="scard" style="background:var(--c3)">
-    <div class="abs" style="left:0;right:0;top:0;height:236px;background:var(--c1)"></div>
-    <div class="abs ab" style="right:-8px;top:128px;font-size:140px;line-height:.8;color:var(--c3)">${D.n}</div>
-    <div class="abs clab" style="left:20px;top:24px;color:var(--on)">${ko ? `${esc(nm())}의 2026` : `${esc(nm().toUpperCase())}'S 2026`}</div>
-    <img src="${logo(S.team)}" alt="" style="position:absolute;left:20px;top:54px;height:50px;max-width:130px;object-fit:contain;object-position:left center;${lightLogo ? 'filter:brightness(0)' : ''}">
-    <div class="abs ab" style="left:20px;top:114px;font-size:26px;color:var(--on);max-width:190px;line-height:1">${esc(TM.en.toUpperCase())}</div>
-    <div class="abs" style="left:20px;top:${TM.en.length > 12 ? 172 : 146}px;color:var(--on);font-size:11px;font-weight:800;line-height:1.5">${ko ? `컨스트럭터 ${TM.pos}위 · ${TM.pts}점` : `Constructors P${TM.pos} · ${TM.pts} pts`}<br>${ko ? `팬 ${fmtFol(TM.fol)}명과 함께` : `with ${fmtFol(TM.fol)} fans`}</div>
-    <div class="abs" style="left:20px;top:254px"><div class="tw" style="font-weight:900;font-style:italic;font-size:30px;line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br><span style="color:var(--c1)">${esc(D.last)}</span></div></div>
-    <div class="abs" style="left:20px;right:20px;top:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:20px;color:var(--c1)">${a}</div><div style="font-size:9.5px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div>
-    <div class="abs" style="left:16px;right:16px;top:410px;height:132px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.9);color:#111;overflow:hidden;display:flex">
-      <div style="width:112px;flex:none;background:var(--c3);position:relative"><div class="abs" style="left:6px;top:8px;width:100px;height:116px">${charSVG(F.ch, P.c1)}</div></div>
-      <div style="flex:1;min-width:0;padding:14px 14px 12px;display:flex;flex-direction:column">
-        <div class="sm" style="font-size:9px;font-weight:700;color:#888">${ko ? '나의 팬 유형' : 'MY FAN TYPE'} · ${ft || ''}</div>
-        <div style="font-size:18px;font-weight:900;letter-spacing:-.04em;line-height:1.2;margin-top:6px;word-break:keep-all">${esc(L(F))}</div>
-        <div style="font-size:10.5px;font-weight:600;color:#666;margin-top:auto;line-height:1.35;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(ko ? F.dko : F.den)}</div></div></div>
-    <div class="abs" style="left:20px;right:20px;top:556px;display:flex;align-items:baseline;gap:10px"><span class="sm" style="font-size:9px;opacity:.6;flex:none">${ko ? '한 단어로' : 'IN ONE WORD'}</span><span style="font-size:${wTxt.length > 10 ? 16 : 22}px;font-weight:900;letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(wTxt)}</span></div>
+    <div class="abs" style="left:0;right:0;top:0;height:190px;background:var(--c1)"></div>
+    <div class="abs ab" style="right:-8px;top:82px;font-size:120px;line-height:.8;color:var(--c3)">${D.n}</div>
+    <div class="abs clab" style="left:20px;top:22px;color:var(--on)">${ko ? `${esc(nm())}의 2026` : `${esc(nm().toUpperCase())}'S 2026`}</div>
+    <div class="abs" style="left:20px;top:46px;width:180px;color:var(--on)">
+      <img src="${logo(S.team)}" alt="" style="display:block;height:40px;max-width:120px;object-fit:contain;object-position:left center;${lightLogo ? 'filter:brightness(0)' : ''}">
+      <div class="ab" style="font-size:22px;line-height:1;margin-top:8px">${esc(TM.en.toUpperCase())}</div>
+      <div style="font-size:10.5px;font-weight:800;line-height:1.45;margin-top:6px">${ko ? `컨스트럭터 ${TM.pos}위 · ${TM.pts}점` : `Constructors P${TM.pos} · ${TM.pts} pts`}<br>${ko ? `팬 ${fmtFol(TM.fol)}명과 함께` : `with ${fmtFol(TM.fol)} fans`}</div></div>
+    <div class="abs" style="left:20px;right:20px;top:204px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px">
+      <div class="tw" style="font-weight:900;font-style:italic;font-size:24px;line-height:.95;min-width:0">${esc(D.en.split(' ')[0].toUpperCase())}<br><span style="color:var(--c1)">${esc(D.last)}</span></div></div>
+    <div class="abs" style="left:20px;right:20px;top:262px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
+      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:10px;padding:7px 0"><div class="ab" style="font-size:17px;color:var(--c1)">${a}</div><div style="font-size:9px;font-weight:700;opacity:.7;margin-top:3px">${b}</div></div>`).join('')}</div>
+    <div class="abs" style="left:14px;right:14px;top:318px;bottom:44px;border-radius:18px;background:#fff;color:#111;overflow:hidden">
+      <div class="abs" style="left:10px;top:10px;width:108px;height:140px;border-radius:12px;background:#f0f0f3"><div class="abs" style="left:4px;top:6px;width:100px;height:128px">${charSVG(F.ch, P.c1)}</div></div>
+      <div class="abs" style="left:132px;right:14px;top:14px">
+        <div class="sm" style="font-size:9px;font-weight:700;color:#888">${ko ? '나의 팬 유형' : 'MY FAN TYPE'}</div>
+        <div class="ab" style="font-size:26px;color:var(--c1);margin-top:4px;letter-spacing:.02em">${ft || ''}</div>
+        <div style="font-size:19px;font-weight:900;letter-spacing:-.04em;line-height:1.15;margin-top:4px;word-break:keep-all">${esc(L(F))}</div>
+        <div style="font-size:10.5px;font-weight:600;color:#666;margin-top:6px;line-height:1.4;word-break:keep-all">${esc(ko ? F.dko : F.den)}</div></div>
+      <div class="abs" style="left:14px;right:14px;top:162px">${fanBarsHTML()}</div>
+      <div class="abs" style="left:0;right:0;bottom:8px;text-align:center;font-size:8.5px;font-weight:600;color:#999">${ko ? '설문 답변 기준으로 계산했어요' : 'Calculated from your answers'}</div></div>
     ${cardFoot()}</div>`);
 
   // 2 나의 레이스: 본 경기 · 새벽 · 베스트 TOP3 · 직관 · 드라이버 TOP5
@@ -57,22 +61,23 @@ function buildCards() {
   const hm = momentData('happy') || {}, sm = momentData('sad') || {};
   const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, q = rd.q || '', hq = /[가-힣]/.test(q);
-  const mBox = (k, m, em, bg) => `<div style="flex:1;border-radius:14px;background:${bg};overflow:hidden;display:flex;flex-direction:column;min-width:0"><div data-photo="${k}" style="height:80px;display:grid;place-items:center;font-size:30px;background:rgba(0,0,0,.12)">${em}</div><div style="padding:8px 10px"><div class="sm" style="font-size:8px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.when || '')}</div><div style="font-size:11.5px;font-weight:800;line-height:1.35;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(m.what || '')}</div></div></div>`;
+  const mBox = (k, m, em, bg) => `<div style="flex:1;border-radius:14px;background:${bg};overflow:hidden;display:flex;flex-direction:column;min-width:0"><div data-photo="${k}" style="height:72px;display:grid;place-items:center;font-size:30px;background:rgba(0,0,0,.12)">${em}</div><div style="padding:8px 10px"><div class="sm" style="font-size:8px;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.when || '')}</div><div style="font-size:11.5px;font-weight:800;line-height:1.35;margin-top:3px;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${esc(m.what || '')}</div></div></div>`;
   cards.push(`<div class="scard" style="background:#141418">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 90% 10%,${P.c1}55,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
     <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 순간들' : 'MY MOMENTS'}</div>
-    <div class="abs" style="left:14px;right:14px;top:50px;height:178px;display:flex;gap:8px">${mBox('happy', hm, '😆', P.c1 + ';color:' + P.on)}${mBox('sad', sm, '💔', '#fff;color:#111')}</div>
-    <div class="abs" style="left:14px;right:14px;top:236px;border-radius:14px;background:rgba(255,255,255,.08);padding:10px 14px">
+    <div class="abs" style="left:14px;right:14px;top:50px;height:164px;display:flex;gap:8px">${mBox('happy', hm, '😆', P.c1 + ';color:' + P.on)}${mBox('sad', sm, '💔', '#fff;color:#111')}</div>
+    <div class="abs" style="left:14px;right:14px;top:222px;border-radius:14px;background:rgba(255,255,255,.08);padding:9px 14px">
       <div class="sm" style="font-size:8.5px;opacity:.6">🏎 ${ko ? '올해의 오버테이크' : 'OVERTAKE OF MY YEAR'}</div>
       <div style="font-size:13.5px;font-weight:900;margin-top:4px;line-height:1.3;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ov ? `${esc(DRIVERS[ov.d].last)} · ${esc(ko ? ov.tko : ov.ten)}` : esc(S.overtake ? S.overtake.text : '')}</div>${ov ? `<div style="font-size:10.5px;font-weight:600;opacity:.6;margin-top:2px">${esc(L(ov))}</div>` : ''}</div>
-    <div class="abs" style="left:14px;right:14px;top:316px;height:150px;background:rgba(10,10,12,.95);border-top:4px solid ${TEAMS[rdD.team].c1};padding:10px 14px;display:flex;flex-direction:column">
+    <div class="abs" style="left:14px;right:14px;top:296px;height:132px;background:rgba(10,10,12,.95);border-top:4px solid ${TEAMS[rdD.team].c1};padding:10px 14px;display:flex;flex-direction:column">
       <div style="display:flex;justify-content:space-between;font-family:TW;font-weight:900;font-style:italic;font-size:17px;line-height:.9"><span style="color:${TEAMS[rdD.team].c1}">${rdD.n}</span><span><span style="color:${TEAMS[rdD.team].c1}">${esc(rdD.last)}</span> RADIO</span></div>
       <div class="${hq ? '' : 'tw'}" style="font-size:${q.length > 110 ? 11 : q.length > 60 ? 12.5 : 15}px;font-weight:900;margin-top:8px;line-height:1.2;${hq ? '' : 'text-transform:uppercase;'}flex:1;overflow:hidden">"${esc(q)}"</div>
       ${ko && rd.ko ? `<div style="font-size:10.5px;font-weight:700;opacity:.8;margin:4px 0 3px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">"${esc(rd.ko)}"</div>` : ''}<div class="sm" style="font-size:8px;opacity:.55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(L(rd.who))}</div></div>
-    <div class="abs" style="left:14px;right:14px;top:476px;height:112px;border-radius:14px;background:#fff;color:#111;padding:11px 14px;display:flex;flex-direction:column">
-      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:11px;font-weight:900">📻 ${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b>${wave(12, P.c1).replace('class="wave"', 'class="wave" style="max-width:46px;color:' + P.c1 + '"')}</div>
-      <div style="height:2px;background:${P.c1};margin:7px 0 8px"></div>
-      <div style="font-size:${Math.min(16, fitPx(S.msg, 16))}px;font-weight:800;line-height:1.35;word-break:keep-all;flex:1;overflow:hidden">${esc(S.msg || '')}</div></div>
+    <div class="abs" style="left:14px;right:14px;top:436px;height:154px;border-radius:14px;background:#fff;color:#111;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:baseline;gap:8px;padding:9px 14px 8px;background:var(--c1);color:var(--on)"><span class="sm" style="font-size:8.5px;font-weight:700;opacity:.8;flex:none">${ko ? '2026 한 단어' : '2026 IN ONE WORD'}</span><b style="font-size:${wTxt.length > 10 ? 14 : 18}px;font-weight:900;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(wTxt)}</b></div>
+      <div style="padding:9px 14px 10px;display:flex;flex-direction:column;flex:1;min-height:0">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:11px;font-weight:900">📻 ${esc(nm())} → <span style="color:var(--c1)">2027</span></b>${wave(12, P.c1).replace('class="wave"', 'class="wave" style="max-width:46px;color:' + P.c1 + '"')}</div>
+      <div style="font-size:${Math.min(15, fitPx(S.msg, 15))}px;font-weight:800;line-height:1.35;word-break:keep-all;margin-top:6px;flex:1;overflow:hidden">${esc(S.msg || '')}</div></div></div>
     ${cardFoot()}</div>`);
   return cards;
 }

@@ -208,13 +208,20 @@ function buildSlides() {
       pack.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 1200 : 2200);
     } });
-  // 10 한 단어 + 2027 무전
+  // 10 한 단어 (2026)
   const w = wordText();
-  out.push({ dur: 8000, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 5000, html: () => `<div class="slide" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:40px;width:calc(100% + 80px);height:260px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:84px;color:var(--on)"><div class="fadeup" style="font-size:15px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
       <div class="popin" style="font-size:clamp(46px,15vw,62px);font-weight:900;letter-spacing:-.06em;margin-top:14px;line-height:1.02;word-break:keep-all">${esc(w ? L(w) : (S.word && S.word.text) || '')}${w ? ' ' + w.e : ''}</div></div>
-    <div class="abs fadeup d5" style="left:22px;right:22px;top:340px"><div style="font-size:14px;font-weight:800;margin-bottom:10px;opacity:.85">${ko ? '그리고 2027에게 보내는 무전 📻' : 'And a radio message to 2027 📻'}</div>
+    <div class="abs ab y26" style="left:16px;right:0;bottom:70px;font-size:clamp(110px,36vw,150px);line-height:.85">2026</div></div>` });
+  // 11 2027 무전 (따로 강조)
+  out.push({ dur: 7500, html: () => `<div class="slide" style="background:#0B0B10">
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 30% 22%,${P.c1}66,transparent 55%)"></div>
+    <div class="abs checker y27chk" style="left:-30px;right:-30px;top:262px;height:34px;transform:skewY(-6deg)"></div>
+    <div class="abs fadeup" style="left:24px;top:70px;font:700 12px SM,PT;letter-spacing:.16em;opacity:.8">${ko ? 'NEXT SEASON · 다음 시즌' : 'NEXT SEASON'}</div>
+    <div class="abs ab y27" style="left:18px;right:0;top:100px;font-size:clamp(96px,30vw,128px);line-height:.85;color:var(--c1)">2027</div>
+    <div class="abs fadeup d5" style="left:22px;right:22px;top:330px"><div style="font-size:15px;font-weight:900;margin-bottom:10px">${ko ? '2027에게 보내는 무전 📻' : 'A radio message to 2027 📻'}</div>
       <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 18)}px">${esc(S.msg)}</div></div>
       <div style="text-align:center;font-size:13px;font-weight:700;opacity:.7;margin-top:14px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>` });
   // 14 아웃트로

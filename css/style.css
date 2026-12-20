@@ -464,3 +464,5 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.still .ocar,.slide.still .oburst,.slide.still .oflash{display:none}
 .slide.still .otitle span,.slide.still .osub{opacity:1}
 .phint{font-size:11.5px;font-weight:600;color:var(--dim);margin-top:8px;line-height:1.4}
+
+.ainote{font-size:11.5px;font-weight:600;color:var(--dim);margin:2px 0 10px;line-height:1.45}

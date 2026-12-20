@@ -577,6 +577,7 @@ function momentQ(key, emoji) {
       const src = tab === 'T' ? MOMENTS['T:' + S.team] : MOMENTS['D:' + S.driver];
       const arr = (src && src[key === 'happy' ? 'happy' : 'sad']) || [];
       if (!arr.length) list.innerHTML = `<p class="empty">${L({ ko: '예시가 없어요. 직접 입력해 주세요', en: 'No examples here — write your own' })}</p>`;
+      if (arr.length) list.insertAdjacentHTML('beforeend', `<p class="ainote">${L({ ko: '✨ AI가 기사들을 확인해서 추천한 예시예요. 내 기억과 다르면 직접 입력해 주세요', en: '✨ These examples were suggested by AI from news reports. Write your own if yours is different' })}</p>`);
       arr.forEach((m0, i) => { const m = locM(m0);
         const on = S[key] && S[key].src === tab && S[key].i === i;
         const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${i + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);

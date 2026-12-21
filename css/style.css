@@ -655,3 +655,31 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .ftallbtn{opacity:.85}
 .crowd.sm{height:64px;bottom:-16px}
 .crowd.sm .cc.bk{bottom:16px}
+
+/* 구름 v3: 더 풍성하게, 거의 흰 화면 */
+.fanfog{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#f4f5f9 0 55%,#e3e6ee 100%);opacity:0}
+.slide.play .fanfog{animation:fogIn .7s ease 1.75s forwards,fogOut .7s ease 2.85s forwards}
+@keyframes fogIn{to{opacity:.96}}
+@keyframes fogOut{from{opacity:.96}to{opacity:0}}
+.slide.still .fanfog{display:none}
+.fanclouds{z-index:10}
+.cld{filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+/* 관중석 크게 */
+.crowd{height:140px;bottom:-22px}
+.cc.bk{bottom:38px}
+.crowd.sm{height:92px;bottom:-18px}
+.crowd.sm .cc.bk{bottom:24px}
+/* 라디오: 크게 뜬 뒤 제자리(작게)로 */
+.bradio.rup{transition:transform .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.4,0,.2,1)}
+.bradio.rup.settle{height:36%}
+.bradio .num,.bradio .nm,.bradio .txt,.bradio .sub b{transition:font-size .6s ease,padding .6s ease}
+.bradio.settle .top{padding:10px 14px 2px}
+.bradio.settle .num{font-size:30px}
+.bradio.settle .nm{font-size:22px}
+.bradio.settle .wv{padding:2px 14px 6px}
+.bradio.settle .wv .wave{height:20px!important}
+.bradio.settle .wv img{width:34px}
+.bradio.settle .wv img.lgsm{width:23px}
+.bradio.settle .txt,.bradio.settle .txt.long,.bradio.settle .txt.xlong{font-size:16px!important;padding:10px 14px 0;line-height:1.18}
+.bradio.settle .sub{padding:8px 14px 10px}
+.bradio.settle .sub b{font-size:12.5px}

@@ -386,7 +386,7 @@ Q.push({ ch: 0, title: { ko: '올해 응원한 팀은?', en: 'Which team did you
       const tm = TEAMS[k], col = ['ferrari', 'redbull', 'cadillac'].includes(k);
       const c = h(`<button class="tcard ${S.team === k ? 'on' : ''}" style="background:${tm.c1};color:${tm.on}"><img src="assets/logos/${col ? k : tm.logo}.png" alt="" ${k === 'mercedes' || k === 'cadillac' ? '' : ''}><span>${L(tm)}</span>${S.team === k ? '<i class="check">✓</i>' : ''}</button>`);
       if (k === 'mercedes') $('img', c).style.filter = 'brightness(0)';
-      const LOGO_FIX = { ferrari: 'max-height:58px', haas: 'max-height:50px', audi: 'margin-top:16px', aston: 'margin-top:16px;max-width:86%', cadillac: 'margin-top:8px' };
+      const LOGO_FIX = { mercedes: 'max-height:54px', ferrari: 'max-height:58px', redbull: 'margin-top:14px', haas: 'max-height:50px', audi: 'margin-top:16px', aston: 'margin-top:16px;max-width:86%', cadillac: 'margin-top:8px' };
       if (LOGO_FIX[k]) $('img', c).style.cssText += ';' + LOGO_FIX[k];
       if (k === 'cadillac') { c.style.border = '1px solid #444'; }
       c.onclick = () => { if (S.team !== k) { S.team = k; if (S.driver && DRIVERS[S.driver].team !== k) { /* 유지 */ } save(); } rerenderQ(); };

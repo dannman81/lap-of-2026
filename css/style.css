@@ -621,3 +621,37 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .ftc.me b{color:var(--c1)}
 .ftc span{display:block;font-size:9.5px;font-weight:700;opacity:.8;line-height:1.25;margin-top:2px;word-break:keep-all}
 .ftc i{position:absolute;top:4px;right:4px;font-style:normal;font-size:9px;font-weight:900;background:var(--c1);color:var(--on);border-radius:6px;padding:1px 5px}
+
+/* 관중석 캐릭터 */
+.crowd{position:absolute;left:0;right:0;bottom:-14px;height:96px;z-index:24;pointer-events:none}
+.cc{position:absolute;bottom:0;transform:translateX(-50%);pointer-events:auto;cursor:pointer}
+.cc.bk{bottom:26px;z-index:1;filter:brightness(.8)}
+.cc.fr{z-index:2}
+.cci{width:100%;aspect-ratio:210/235;transform:translateY(130%);opacity:0}
+.cci svg{width:100%;height:100%;display:block}
+.slide.play .cci{animation:ccIn .55s cubic-bezier(.2,1.4,.4,1) var(--d) forwards,ccHop var(--h) ease-in-out calc(var(--d) + .6s + var(--hd)) infinite alternate}
+@keyframes ccIn{to{transform:none;opacity:1}}
+@keyframes ccHop{from{transform:translateY(0)}to{transform:translateY(-12%)}}
+.cc.jump .cci{animation:ccJump .5s cubic-bezier(.3,1.6,.5,1) both!important;opacity:1}
+@keyframes ccJump{0%{transform:translateY(0)}40%{transform:translateY(-38%) rotate(-6deg)}100%{transform:none}}
+.ccb{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);margin-bottom:4px;background:#fff;color:#111;font-size:11.5px;font-weight:900;white-space:nowrap;padding:6px 10px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.35);animation:fvin .25s ease both;z-index:5}
+.ccb small{display:block;font:700 9px SM,PT;opacity:.55;margin-top:1px;text-align:center}
+.ccb:after{content:'';position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff}
+.slide.still .crowd{display:none}
+.ftallbtn{left:auto;right:14px;bottom:auto;top:58px;transform:none;height:32px;padding:0 12px;font-size:11.5px;transition:opacity .5s 3.6s}
+/* 엔딩: 내 캐릭터가 체커기 들고 등장 */
+.ochar{position:absolute;right:10px;top:calc(50% - 134px);width:104px;height:116px;z-index:6;opacity:0}
+.ochb{width:100%;height:100%}
+.ochb svg{width:100%;height:100%}
+.oflagm{position:absolute;left:-26px;top:-10px;width:44px;height:52px;transform-origin:8% 95%}
+.oflagm svg{width:100%;height:100%}
+.slide.play .ochar{animation:ochIn .6s cubic-bezier(.2,1.5,.4,1) 2.3s forwards}
+.slide.play .ochb{animation:ccHop .45s ease-in-out 3s infinite alternate}
+.slide.play .oflagm{animation:oflagSw .5s ease-in-out 2.6s infinite alternate}
+@keyframes ochIn{from{opacity:0;transform:translateY(40px) scale(.5)}to{opacity:1;transform:none}}
+@keyframes oflagSw{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}
+.slide.still .ochar{opacity:1}
+.ftallbtn{position:relative;left:auto;right:auto;top:auto;bottom:auto;transform:none;height:auto;padding:6px 12px;border:0;background:none;color:#fff;opacity:.85;font-size:12px;font-weight:800;text-decoration:underline;text-underline-offset:3px;transition:none;z-index:26}
+.slide.play .ftallbtn{opacity:.85}
+.crowd.sm{height:64px;bottom:-16px}
+.crowd.sm .cc.bk{bottom:16px}

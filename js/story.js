@@ -50,6 +50,27 @@ const wordText = () => S.word ? (S.word.i != null ? WORDS[S.word.i] : null) : nu
 const wordEmoji = () => { const w = wordText(); return w ? w.e : ((S.word && S.word.e) || '🏁'); };
 const wordFull = () => { const w = wordText(); return w ? L(w) + ' ' + w.e : (S.word && S.word.text ? S.word.text + ' ' + wordEmoji() : ''); };
 // 한 단어 이모지 비 (위에서 우수수)
+// 관중석: 나머지 15개 유형 캐릭터가 아래에서 와글와글 (자리는 매번 랜덤)
+function crowdHTML(mine, P) {
+  const keys = Object.keys(FAN_TYPES).filter(k => k !== mine);
+  for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
+  const cols = [P.c1, P.c2 || P.c1, '#9aa3b5', '#e9ecf3', '#FFE14D'];
+  const sm = window.VIDEO_MODE || innerHeight < 720, f = sm ? .62 : 1;
+  return `<div class="crowd ${sm ? 'sm' : ''}">${keys.map((k, i) => {
+    const back = i % 2 === 0, x = (i / (keys.length - 1)) * 92 - 4 + (Math.random() * 4 - 2), w = (back ? 58 + Math.random() * 10 : 70 + Math.random() * 12) * f;
+    return `<div class="cc ${back ? 'bk' : 'fr'}" data-k="${k}" style="left:${x.toFixed(1)}%;width:${w.toFixed(0)}px;--d:${(3.3 + Math.random() * .9).toFixed(2)}s;--h:${(.5 + Math.random() * .5).toFixed(2)}s;--hd:${(Math.random() * .8).toFixed(2)}s"><div class="cci">${charSVG(FAN_TYPES[k].ch, cols[i % cols.length])}</div></div>`;
+  }).join('')}</div>`;
+}
+function wireCrowd(el) {
+  $$('.cc', el).forEach(c => c.onclick = e => {
+    e.stopPropagation();
+    $$('.ccb', el).forEach(b => b.remove());
+    const F = FAN_TYPES[c.dataset.k];
+    c.insertAdjacentHTML('beforeend', `<div class="ccb">${esc(L(F))}<small>${c.dataset.k}</small></div>`);
+    c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump');
+    sfx.pop && sfx.pop();
+  });
+}
 // 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
 function fanTypesOverlay() {
   const ko = S.lang === 'ko', mine = fanType(), P = pal(), story = $('#story'), pp = $('#pp');
@@ -102,18 +123,18 @@ function buildSlides() {
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 3 팬 유형
   const ft = fanType(), F = FAN_TYPES[ft];
-  out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => sfx.chime(), 3000); const bt = $('.ftallbtn', el); if (bt) bt.onclick = e => { e.stopPropagation(); fanTypesOverlay(); }; }, html: () => `<div class="slide" style="background:#0B0B0D">
+  out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => sfx.chime(), 3000); const bt = $('.ftallbtn', el); if (bt) bt.onclick = e => { e.stopPropagation(); fanTypesOverlay(); }; wireCrowd(el); }, html: () => `<div class="slide" style="background:#0B0B0D">
     <div class="abs fadeup" style="left:0;right:0;top:64px;text-align:center;transition-delay:3.1s"><div style="font-size:12px;font-weight:800;opacity:.6">${ko ? '나의 팬 유형은' : 'YOUR FAN TYPE IS'}</div><div class="ab" style="font-size:44px;margin-top:8px;color:var(--c1);letter-spacing:.04em">${ft}</div></div>
     <div class="abs fanpop" style="left:30px;right:30px;top:140px;height:260px;border-radius:24px;background:var(--c2);overflow:hidden">
       <div class="abs" style="left:-30px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.35)"></div>
       <div class="abs" style="left:50%;top:14px;width:210px;height:235px;margin-left:-105px;animation:floaty 3s ease-in-out infinite">${charSVG(F.ch, P.c1)}</div></div>
     <div class="abs fadeup" style="left:16px;right:16px;top:418px;text-align:center;transition-delay:3.4s"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em">${esc(L(F))}</div><div style="font-size:13px;opacity:.65;margin-top:6px;font-weight:500">${esc(S.lang === 'ko' ? F.dko : F.den)}</div></div>
-    <div class="abs fadeup" style="left:24px;right:24px;top:484px;transition-delay:3.7s">${fanBarsHTML()}<div style="font-size:9.5px;font-weight:600;opacity:.45;text-align:center;margin-top:12px">${ko ? '* 설문 답변 기준으로 계산했어요' : '* Calculated from your answers'}</div></div>
+    <div class="abs fadeup" style="left:24px;right:24px;top:484px;transition-delay:3.7s">${fanBarsHTML()}<div style="font-size:9.5px;font-weight:600;opacity:.45;text-align:center;margin-top:12px">${ko ? '* 설문 답변 기준으로 계산했어요' : '* Calculated from your answers'}</div>${window.VIDEO_MODE ? '' : `<div style="text-align:center;margin-top:10px"><button class="ftallbtn">${ko ? '👀 16가지 유형 전부 보기 ›' : '👀 See all 16 types ›'}</button></div>`}</div>
     <div class="fanveil"></div><div class="fvtext"><div class="fv1">${ko ? '그리고, 설문 답변을 분석한 결과' : 'And after analysing your answers'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div><div class="fv2">${ko ? '나의 팬 유형은 과연…?' : 'Your fan type is…?'}</div></div>
     <div class="fanclouds"><div class="cld l" style="left:-12%;top:8%;width:260px;animation-delay:1.50s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld r" style="left:48%;top:4%;width:250px;animation-delay:1.56s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld l" style="left:-20%;top:30%;width:300px;animation-delay:1.62s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld r" style="left:40%;top:26%;width:300px;animation-delay:1.68s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld l" style="left:0%;top:52%;width:280px;animation-delay:1.74s,2.87s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld r" style="left:52%;top:50%;width:270px;animation-delay:1.80s,2.90s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld l" style="left:-16%;top:72%;width:260px;animation-delay:1.86s,2.93s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div><div class="cld r" style="left:44%;top:74%;width:280px;animation-delay:1.92s,2.96s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#E9ECF3"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#C9CEDA"/></svg></div></div>
     <div class="fansp"><span style="--dx:150px;--dy:0px;font-size:18px">⭐</span><span style="--dx:162px;--dy:62px;font-size:24px">✨</span><span style="--dx:131px;--dy:131px;font-size:30px">⭐</span><span style="--dx:33px;--dy:117px;font-size:18px">✨</span><span style="--dx:-40px;--dy:140px;font-size:24px">⭐</span><span style="--dx:-131px;--dy:131px;font-size:30px">✨</span><span style="--dx:-135px;--dy:52px;font-size:18px">⭐</span><span style="--dx:-180px;--dy:0px;font-size:24px">✨</span><span style="--dx:-189px;--dy:-73px;font-size:30px">⭐</span><span style="--dx:-94px;--dy:-94px;font-size:18px">✨</span><span style="--dx:-40px;--dy:-140px;font-size:24px">⭐</span><span style="--dx:47px;--dy:-164px;font-size:30px">✨</span><span style="--dx:94px;--dy:-94px;font-size:18px">⭐</span><span style="--dx:162px;--dy:-62px;font-size:24px">✨</span></div>
     <div class="fantada">${ko ? '짜잔!' : 'Ta-da!'}</div>
-    ${window.VIDEO_MODE ? '' : `<button class="ftallbtn">${ko ? '👀 16가지 유형 전부 보기' : '👀 See all 16 types'}</button>`}</div>` });
+    ${crowdHTML(ft, P)}</div>` });
   // 4 슬롯머신
   out.push({ dur: 6000, html: () => `<div class="slide" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
@@ -289,6 +310,7 @@ function buildSlides() {
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 40; i++) { const side = i % 2, ang = (side ? 180 + 20 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 160 + rnd() * 220; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d * (side ? 1 : 1))}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.2 + rnd() * .3).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
+    ${(() => { const F2 = FAN_TYPES[fanType()] || FAN_TYPES.LRAN; return `<div class="ochar"><div class="ochb">${charSVG(F2.ch, P.c1)}</div><div class="oflagm"><svg viewBox="0 0 60 70"><rect x="4" y="2" width="4" height="66" rx="2" fill="#111"/><g transform="translate(8,4)">${Array.from({ length: 16 }, (_, q) => `<rect x="${(q % 4) * 11}" y="${Math.floor(q / 4) * 8}" width="11" height="8" fill="${(q % 4 + Math.floor(q / 4)) % 2 ? '#fff' : '#111'}"/>`).join('')}<rect x="0" y="0" width="44" height="32" fill="none" stroke="#111" stroke-width="1.5"/></g></svg></div></div>`; })()}
     <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '요약 카드 보기 →' : 'See my cards →'}</button></div>` });
   return out;
 }

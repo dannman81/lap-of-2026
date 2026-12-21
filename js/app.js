@@ -386,6 +386,8 @@ Q.push({ ch: 0, title: { ko: '올해 응원한 팀은?', en: 'Which team did you
       const tm = TEAMS[k], col = ['ferrari', 'redbull', 'cadillac'].includes(k);
       const c = h(`<button class="tcard ${S.team === k ? 'on' : ''}" style="background:${tm.c1};color:${tm.on}"><img src="assets/logos/${col ? k : tm.logo}.png" alt="" ${k === 'mercedes' || k === 'cadillac' ? '' : ''}><span>${L(tm)}</span>${S.team === k ? '<i class="check">✓</i>' : ''}</button>`);
       if (k === 'mercedes') $('img', c).style.filter = 'brightness(0)';
+      const LOGO_FIX = { ferrari: 'max-height:58px', haas: 'max-height:50px', audi: 'margin-top:16px', aston: 'margin-top:16px;max-width:86%', cadillac: 'margin-top:8px' };
+      if (LOGO_FIX[k]) $('img', c).style.cssText += ';' + LOGO_FIX[k];
       if (k === 'cadillac') { c.style.border = '1px solid #444'; }
       c.onclick = () => { if (S.team !== k) { S.team = k; if (S.driver && DRIVERS[S.driver].team !== k) { /* 유지 */ } save(); } rerenderQ(); };
       g.appendChild(c);
@@ -716,9 +718,10 @@ Q.push({ ch: 4, title: { ko: '올해의 드라이버 TOP 5', en: 'Your driver TO
   cta: () => S.top5.length === 5 ? L({ ko: '카드팩 만들기 🎴', en: 'Make my card pack 🎴' }) : null
 });
 
-Q.push({ ch: 5, title: { ko: '나의 2026을\n한 단어로 하면?', en: 'Your 2026\nin one word?' },
+Q.push({ ch: 5, title: { ko: '나의 2026,\n점수와 한 단어로!', en: 'Your 2026:\na score and one word' },
   ok: () => !!S.word && (S.word.i != null || S.word.text),
   render(b) {
+    b.appendChild(h(`<h4 class="wordh">💬 ${L({ ko: '② 한 단어로 하면?', en: '② In one word?' })}</h4>`));
     const w = h('<div class="words"></div>'); b.appendChild(w);
     WORDS.forEach((x, i) => { const el = h(`<button class="word ${S.word && S.word.i === i ? 'on' : ''}">${esc(L(x))} ${x.e}</button>`); el.onclick = () => { S.word = { i }; save(); rerenderQ(); }; w.appendChild(el); });
     const cu = h(`<div class="custom ${S.word && S.word.text ? 'on' : ''}" style="margin-top:16px"><h4>✎ ${t('custom')}</h4><input class="field" maxlength="10" placeholder="${L({ ko: '한 단어', en: 'One word' })}" value="${esc((S.word && S.word.text) || '')}" style="margin-top:10px;height:46px;font-size:16px"></div>`);
@@ -730,12 +733,12 @@ Q.push({ ch: 5, title: { ko: '나의 2026을\n한 단어로 하면?', en: 'Your 
     $('input', cu).oninput = e => { const em = (S.word && S.word.e) || '🏁'; S.word = { text: e.target.value.trim(), e: em }; save(); setE(em); cu.classList.add('on'); $$('.word', w).forEach(o => o.classList.remove('on')); updateFoot(); };
     b.appendChild(cu);
     if (!S.score) { S.score = 7; save(); }
-    const sc = h(`<div class="score"><h4>🏁 ${L({ ko: '2026 시즌 점수는?', en: 'Rate your 2026 season' })}</h4>
+    const sc = h(`<div class="score" style="margin:0 0 18px"><h4>🏁 ${L({ ko: '① 2026 시즌 점수는?', en: '① Rate your 2026 season' })}</h4>
       <div class="sctop"><b class="ab">${S.score}</b><span>/ 10</span></div>
       <input type="range" min="1" max="10" step="1" value="${S.score}" style="--p:${(S.score - 1) / 9 * 100}%">
       <div class="scticks">${Array.from({ length: 10 }, (_, i) => `<span>${i + 1}</span>`).join('')}</div></div>`);
     $('input', sc).oninput = e => { const v = +e.target.value; S.score = v; save(); $('.sctop b', sc).textContent = v; e.target.style.setProperty('--p', (v - 1) / 9 * 100 + '%'); };
-    b.appendChild(sc);
+    b.insertBefore(sc, b.firstChild);
   }
 });
 Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻', en: 'Send one radio message\nto the 2027 season 📻' }, sub: { ko: '리캡 마지막에 팀 라디오 카드로 나와요', en: 'It closes your recap as a radio card' },

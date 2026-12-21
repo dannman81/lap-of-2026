@@ -29,7 +29,7 @@ window.DRIVERS = {
   HAD: { n: 6, ko: '이삭 하자르', en: 'Isack Hadjar', last: 'HADJAR', team: 'redbull', pos: 8, pts: 130, fol: 2120569 },
   NOR: { n: 1, ko: '랜도 노리스', en: 'Lando Norris', last: 'NORRIS', team: 'mclaren', pos: 4, pts: 284, fol: 12070000 },
   PIA: { n: 81, ko: '오스카 피아스트리', en: 'Oscar Piastri', last: 'PIASTRI', team: 'mclaren', pos: 7, pts: 200, fol: 6825425 },
-  LAW: { n: 30, ko: '리암 로슨', en: 'Liam Lawson', last: 'LAWSON', team: 'rb', pos: 9, pts: 91, fol: 1687344, note: { ko: '네덜란드·이탈리아·스페인 GP는 레드불 대타', en: 'Red Bull stand-in for 3 rounds' } },
+  LAW: { n: 30, ko: '리암 로슨', en: 'Liam Lawson', last: 'LAWSON', team: 'rb', pos: 9, pts: 91, fol: 1687344, note: { ko: '레드불 대타 3경기', en: 'Red Bull stand-in ×3' } },
   LIN: { n: 41, ko: '아르비드 린드블라드', en: 'Arvid Lindblad', last: 'LINDBLAD', team: 'rb', pos: 11, pts: 38, fol: 1555000 },
   TSU: { n: 22, ko: '유키 츠노다', en: 'Yuki Tsunoda', last: 'TSUNODA', team: 'rb', pos: 20, pts: 1, fol: 0, note: { ko: '대타 3경기', en: '3 races as stand-in' } },
   GAS: { n: 10, ko: '피에르 가슬리', en: 'Pierre Gasly', last: 'GASLY', team: 'alpine', pos: 10, pts: 54, fol: 6207256 },

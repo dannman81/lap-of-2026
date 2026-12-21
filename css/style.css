@@ -683,3 +683,7 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bradio.settle .txt,.bradio.settle .txt.long,.bradio.settle .txt.xlong{font-size:16px!important;padding:10px 14px 0;line-height:1.18}
 .bradio.settle .sub{padding:8px 14px 10px}
 .bradio.settle .sub b{font-size:12.5px}
+.crowd{height:120px;bottom:40px}
+.cc.bk{bottom:30px}
+.crowd.sm{height:84px;bottom:-12px}
+.crowd.sm .cc.bk{bottom:20px}

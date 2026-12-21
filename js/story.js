@@ -57,7 +57,7 @@ function crowdHTML(mine, P) {
   const cols = [P.c1, P.c2 || P.c1, '#9aa3b5', '#e9ecf3', '#FFE14D'];
   const sm = window.VIDEO_MODE || innerHeight < 720, f = sm ? .62 : 1;
   return `<div class="crowd ${sm ? 'sm' : ''}">${keys.map((k, i) => {
-    const back = i % 2 === 0, x = (i / (keys.length - 1)) * 92 - 4 + (Math.random() * 4 - 2), w = (back ? 82 + Math.random() * 14 : 98 + Math.random() * 16) * f;
+    const back = i % 2 === 0, x = (i / (keys.length - 1)) * 92 - 4 + (Math.random() * 4 - 2), w = (back ? 64 + Math.random() * 11 : 78 + Math.random() * 13) * f;
     return `<div class="cc ${back ? 'bk' : 'fr'}" data-k="${k}" style="left:${x.toFixed(1)}%;width:${w.toFixed(0)}px;--d:${(3.3 + Math.random() * .9).toFixed(2)}s;--h:${(.5 + Math.random() * .5).toFixed(2)}s;--hd:${(Math.random() * .8).toFixed(2)}s"><div class="cci">${charSVG(FAN_TYPES[k].ch, cols[i % cols.length])}</div></div>`;
   }).join('')}</div>`;
 }

@@ -1366,3 +1366,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pchar .pimg{width:100%;aspect-ratio:1;border-radius:14px;border:2.5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.3);margin-bottom:6px;display:block}
 .podium.on .pchar .pimg{animation:cheer .55s ease-in-out infinite alternate;animation-delay:2.2s}
 .podium.on .r2 .pimg{animation-delay:2.35s}.podium.on .r3 .pimg{animation-delay:2.5s}.podium.on .r4 .pimg{animation-delay:2.42s}.podium.on .r5 .pimg{animation-delay:2.28s}
+
+/* 캐릭터 네모 비중 키움 + 긴 이름이 세로 글씨와 겹치지 않게 */
+.tkart.tkimg,.t5s.t5m .tkart.tkimg{width:114px}
+.t5s.t5m .tkart.tkimg{width:104px}
+.tkart.tkimg img{transform:none}
+.tk .front .tkrow{padding-right:14px}
+.tkrow .tkname b,.t5s.t5m .tkname b{font-size:clamp(15px,6.2cqw,22px)}
+.tk .front{container-type:inline-size}

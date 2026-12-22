@@ -335,6 +335,8 @@ function buildSlides() {
       if (isStatic) { pack.remove(); hint.remove(); cards.forEach(c => c.classList.add('gone')); toPodium(); return; }
       let cur = -1, stage = 'pack';
       // 설명이 카드 아래에서 잘리지 않게 글자 크기를 맞춤
+      cards.forEach(c => { const nm = c.querySelector('.tkname b'); if (!nm) return; let fs = parseFloat(getComputedStyle(nm).fontSize), n = 0;
+        while (nm.scrollWidth > nm.clientWidth + 1 && fs > 11 && n++ < 30) { fs -= .5; nm.style.fontSize = fs + 'px'; } });
       cards.forEach(c => { const f = c.querySelector('.front'), b = c.querySelector('.tkbl'); if (!f || !b) return;
         b.style.webkitLineClamp = 'none'; b.style.overflow = 'visible'; let fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
         const pb = parseFloat(getComputedStyle(f).paddingBottom) || 0, over = () => b.offsetTop + b.offsetHeight > f.clientHeight - pb + 1;

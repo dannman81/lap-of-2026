@@ -310,7 +310,7 @@ function buildSlides() {
   const tkArt = (d, tm) => `<div class="tkart" style="background:radial-gradient(circle at 30% 25%,${tm.c2 || tm.c1},${tm.c1} 70%)"><span class="ab" style="color:${tm.on}">${d.n}</span></div>`;
   const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
-      <div class="face back"><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
+      <div class="face back"><i class="holo"></i><i class="holo2"></i><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
       <div class="face front" data-r="${i + 1}"><i class="holo"></i><i class="holo2"></i><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
         <div class="tkhead"><span class="ab">#${i + 1}</span><img src="${logo(d.team)}" alt=""></div>
         <div class="tkrow">${tkArt(d, tm)}
@@ -420,7 +420,6 @@ function buildSlides() {
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
-    ${(() => { const F2 = FAN_TYPES[fanType()] || FAN_TYPES.LRAN; return `<div class="ochar"><div class="ochb">${charSVG(F2.ch, P.c1)}</div></div>`; })()}
     <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '요약 카드 보기 →' : 'See my cards →'}</button></div>` });
   return out;
 }

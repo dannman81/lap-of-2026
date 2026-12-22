@@ -1199,3 +1199,8 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes holoMask{from{-webkit-mask-position:0% 0%;mask-position:0% 0%}to{-webkit-mask-position:100% 100%;mask-position:100% 100%}}
 .tk.one .front .holo{opacity:.55}
 .tk .tkbl,.tk .tkst div{position:relative;z-index:7}
+/* 뒷면도 홀로그램 */
+.tk .back .holo,.tk .back .holo2{position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit}
+.tk .back .holo{background:linear-gradient(115deg,rgba(255,0,128,0) 10%,rgba(255,80,160,.55) 22%,rgba(255,220,90,.5) 34%,rgba(90,255,170,.5) 46%,rgba(80,200,255,.55) 58%,rgba(170,110,255,.5) 70%,rgba(255,0,128,0) 84%);background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.5;animation:holoMove 4.5s ease-in-out infinite alternate}
+.tk .back .holo2{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(255,255,255,.6) 0 .8px,transparent 1.4px) 7px 7px/14px 14px;mix-blend-mode:overlay;opacity:.4;-webkit-mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;animation:holoMask 4.5s ease-in-out infinite alternate}
+.tk .back>div{position:relative;z-index:3}

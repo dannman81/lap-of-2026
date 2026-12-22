@@ -964,3 +964,21 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk{top:108px;height:min(580px,calc(100% - 200px))}
 .tkbl{-webkit-line-clamp:12}
 .t5s.t5m .tk{top:100px;height:calc(100% - 170px)}
+
+/* 12-22 카드 = 카드팩 크기 */
+.t5s{--cw:min(272px,78%);--ch:392px}
+.t5s.t5m{--cw:min(256px,74%);--ch:362px}
+.tk,.t5s.t5m .tk{left:50%;width:var(--cw);margin-left:calc(var(--cw) / -2);top:calc(50% - var(--ch) / 2 + 22px);height:var(--ch)}
+.pack2{width:var(--cw);margin-left:calc(var(--cw) / -2);top:calc(50% - var(--ch) / 2 + 22px - 36px);height:calc(var(--ch) + 36px);margin-top:0}
+.tk .front{padding:12px 14px 14px}
+.tk .front:before{font-size:170px;top:40px}
+.tkrow{display:flex;align-items:center;gap:10px;margin-top:6px;min-width:0}
+.tkart,.t5s.t5m .tkart{width:84px;flex:none;border-radius:20px;margin:4px 0 4px 2px}
+.tkart span,.t5s.t5m .tkart span{font-size:36px}
+.tkrow .tkname{margin-top:0;min-width:0;flex:1}
+.tkrow .tkname b,.t5s.t5m .tkname b{font-size:22px;max-width:100%;overflow:hidden}
+.tkname small{font-size:11px}
+.tkst{margin-top:10px}.tkst b{font-size:15px}
+.tkbl,.t5s.t5m .tkbl{font-size:12.5px;line-height:1.55;padding:10px 12px;margin-top:10px}
+.t5s.t5m .tkbl{font-size:11.5px;line-height:1.5}
+.tkstripe{top:30%}

@@ -1266,3 +1266,26 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .ovc{transition:height .6s cubic-bezier(.4,0,.2,1),filter .4s}.slide:has(.rup.in:not(.settle)) .ovc{filter:brightness(.4)}
 .ovc{left:28px;right:28px}.ovtx{left:28px;right:28px}.bradio.rup,.bradio.rup.settle{left:28px;right:28px;border-radius:0}
 .slide.play .bci{animation:bciV2 1.8s ease both}.slide.play .bci.last{animation:bciV3 .45s ease both}
+/* 낮은 화면 라디오 v3: 글씨·해석 원래대로, 내용 높이만큼, 위에서 타이핑 → 오버테이크 아래로 내려감 */
+@media (max-height:760px){
+.bradio.rup,.bradio.rup.settle{top:318px;bottom:auto;height:auto!important;max-height:none}
+.bradio.rup .sub{display:block}
+.bradio.rup .txt{font-size:clamp(22px,7.6vw,30px)!important;padding-top:18px;flex:none}
+.bradio.rup .txt.long{font-size:clamp(18px,6vw,24px)!important}
+.bradio.rup .txt.xlong{font-size:clamp(15px,4.8vw,19px)!important}
+.bradio.rup.in{transform:translateY(-150px)}
+.bradio.rup.in.settle{transform:none}
+}
+@media (max-height:760px){
+.bradio.rup.settle .sub{display:block}
+.bradio.rup.settle .txt{font-size:clamp(22px,7.6vw,30px)!important;padding-top:18px}
+.bradio.rup.settle .txt.long{font-size:clamp(18px,6vw,24px)!important}
+.bradio.rup.settle .txt.xlong{font-size:clamp(15px,4.8vw,19px)!important}
+}
+/* 모든 화면: 라디오는 내용 높이만큼, 오버테이크 설명 바로 아래로 내려감(해석까지 보이게) */
+.bradio.rup,.bradio.rup.settle{top:366px;bottom:auto;height:auto!important}
+.bradio.rup .txt{flex:none}
+.bradio.rup.in{transform:translateY(-170px)}
+.bradio.rup.in.settle{transform:none}
+@media (max-height:760px){.bradio.rup,.bradio.rup.settle{top:318px}.bradio.rup.in{transform:translateY(-150px)}.bradio.rup.in.settle{transform:none}}
+.slide .y27chk{animation:y27chk .45s cubic-bezier(.2,.8,.2,1) 3.1s both}.slide.still .y27chk{animation:none;transform:skewY(-6deg)}

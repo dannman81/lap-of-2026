@@ -206,8 +206,7 @@ function buildSlides() {
     <div class="fansp"><span style="--dx:150px;--dy:0px;font-size:18px">⭐</span><span style="--dx:162px;--dy:62px;font-size:24px">✨</span><span style="--dx:131px;--dy:131px;font-size:30px">⭐</span><span style="--dx:33px;--dy:117px;font-size:18px">✨</span><span style="--dx:-40px;--dy:140px;font-size:24px">⭐</span><span style="--dx:-131px;--dy:131px;font-size:30px">✨</span><span style="--dx:-135px;--dy:52px;font-size:18px">⭐</span><span style="--dx:-180px;--dy:0px;font-size:24px">✨</span><span style="--dx:-189px;--dy:-73px;font-size:30px">⭐</span><span style="--dx:-94px;--dy:-94px;font-size:18px">✨</span><span style="--dx:-40px;--dy:-140px;font-size:24px">⭐</span><span style="--dx:47px;--dy:-164px;font-size:30px">✨</span><span style="--dx:94px;--dy:-94px;font-size:18px">⭐</span><span style="--dx:162px;--dy:-62px;font-size:24px">✨</span></div>
     ${crowdHTML(ft, P)}</div>` });
   // 묶음 사이 자연스러운 넘김: 질문 → 뜸 → 전환 연출
-  const tz = (cls, bg, txt, inner, sound) => out.push({ dur: 2900, tz: true, play(el, isStatic) { if (isStatic) return; sound && sound(el); }, html: () => `<div class="slide tz ${cls}" style="background:${bg}">${inner || ''}<div class="tzt"><b>${txt}</b></div></div>` });
-  tz('tzl', '#0B0B10', ko ? '올해 몇 경기나<br>챙겨 봤을까요?' : 'How many races<br>did you catch?', `<div class="tzlights">${'<i><b></b><b></b></i>'.repeat(5)}</div>`, el => { for (let k = 0; k < 5; k++) setTimeout(() => beep(440, .12, .06), 1150 + k * 220); setTimeout(() => beep(880, .3, .07), 2500); });
+  const tz = (cls, bg, txt, inner, sound) => out.push({ dur: 2900, tz: true, play(el, isStatic) { if (isStatic) return; sound && sound(el); }, html: () => `<div class="slide tz ${cls}" style="background:${bg}">${inner || ''}<div class="tzt"><b>${txt}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></b></div></div>` });
   // 4 슬롯머신
   out.push({ dur: 6000, html: () => `<div class="slide slotsl${window.VIDEO_MODE || innerHeight < 720 ? ' slm' : ''}" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
@@ -230,7 +229,7 @@ function buildSlides() {
       sfx.ticks(2.2, 24);
       el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
     } });
-  tz('tzc', 'var(--c1)', ko ? '그 중에서도<br>잊을 수 없는 레이스는…' : 'And the races<br>you can’t forget…', window.CIRCUITS && S.best[0] && CIRCUITS[S.best[0]] ? `<svg class="tzcirc" viewBox="-4 -4 108 108"><path pathLength="1" d="${CIRCUITS[S.best[0]]}"/></svg>` : '', el => { setTimeout(() => sfx.whoosh && sfx.whoosh(.07), 1900); });
+  tz('tzc', 'var(--c1)', ko ? '그 중에서도<br>잊을 수 없는 레이스는' : 'And the races<br>you can’t forget', '', null);
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
     const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);
@@ -256,7 +255,7 @@ function buildSlides() {
     <div class="abs livglobe fadeup d1"></div>
     <div class="abs ab popin" style="left:22px;top:158px;font-size:96px;color:var(--c1);line-height:1">${S.live.length}</div>
     <div class="abs" style="left:16px;right:16px;top:334px">${S.live.slice(0, 3).map((rn, i) => { const r = R(rn), ln = raceLine(rn), dsc = raceDesc(rn); return `<div class="fadeup d${i + 1}" style="background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;opacity:.6">R${rn} · ${esc(r.venue)}</div><div style="font-size:18px;font-weight:900;margin-top:2px">${esc(raceName(r))}</div>${dsc ? `<div style="font-size:13px;font-weight:600;opacity:.85;margin-top:4px;line-height:1.4;word-break:keep-all">${esc(dsc)}</div>` : ''}<div style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--c1)">${ln.map(x => x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · ')}</div></div>`; }).join('')}</div></div>` });
-  tz('tzf', '#18181d', ko ? '그리고,<br>그 순간들…' : 'And then,<br>those moments…', `<div class="tzfilm"><div></div></div><div class="tzflash"></div>`, el => { setTimeout(() => { for (let k = 0; k < 8; k++) setTimeout(() => beep(1200, .015, .03), k * 70); }, 1300); });
+  tz('tzf', '#18181d', ko ? '그리고,<br>잊을 수 없는 그 순간들' : 'And then,<br>those moments', `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div><div class="tzm l"><div class="lab">😆 ${ko ? '기뻤던 순간' : 'Happy'}</div><span>😆</span></div><div class="tzm r"><div class="lab">💔 ${ko ? '아팠던 순간' : 'Sad'}</div><span>💔</span></div>`, null);
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
   out.push({ dur: 0, scratch: true, html: () => `<div class="slide" style="background:#18181d">
@@ -299,7 +298,6 @@ function buildSlides() {
       btn.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 5000);
     } });
-  tz('tzp', '#0B0B10', ko ? '이제,<br>올해의 드라이버를 뽑을 시간' : 'Now, time to pick<br>your drivers of the year', `<div class="tzcards">${[0, 1, 2, 3, 4].map(k => `<i style="left:${12 + k * 17}%;animation-delay:${(1.2 + k * .12).toFixed(2)}s;--r:${[-14, 8, -4, 12, -9][k]}deg"></i>`).join('')}</div>`, el => { setTimeout(() => beep(523, .1, .05), 1200); setTimeout(() => beep(659, .1, .05), 1400); setTimeout(() => beep(784, .16, .06), 1600); });
   // 9 카드팩 → 포디움 세리머니
   const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
   const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
@@ -365,7 +363,6 @@ function buildSlides() {
       el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); next(); };
       el._auto = setTimeout(open, V ? 1200 : 3000);
     } });
-  tz('tzk', 'var(--c3)', ko ? '마지막 랩입니다 🏁' : 'Final lap 🏁', `<div class="tzflag"></div>`, el => { setTimeout(() => sfx.whoosh && sfx.whoosh(.08), 1700); });
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
   out.push({ dur: 11000, play(el, isStatic) { if (isStatic) return; el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900); }, html: () => `<div class="slide" style="background:var(--c3)">

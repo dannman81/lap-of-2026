@@ -1098,3 +1098,18 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .tzflag{animation:tzFlag 1.1s cubic-bezier(.6,0,.3,1) 1.85s forwards}
 @keyframes tzFlag{0%{transform:translateX(-120%) skewX(-12deg)}55%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(120%) skewX(-12deg)}}
 .tzk .tzt{color:#fff}
+
+/* 티저 v2: 점 통통 + 순간 카드 */
+.tzt .fvdots b{display:inline-block;opacity:1;font-size:inherit;animation:none;margin-left:1px}
+.slide.play .tzt .fvdots b{animation:fvdot .9s ease-in-out infinite}
+.tzt>b{text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.tzm{position:absolute;top:calc(50% - 250px);width:150px;height:170px;border-radius:20px;background:linear-gradient(135deg,var(--c1),var(--c2,#888));box-shadow:0 14px 30px rgba(0,0,0,.45);overflow:hidden;opacity:0;border:3px solid #fff}
+.tzm .lab{position:absolute;left:8px;top:8px;background:#111;color:#fff;font-size:10px;font-weight:800;border-radius:999px;padding:4px 9px}
+.tzm span{position:absolute;left:0;right:0;top:56px;text-align:center;font-size:56px}
+.tzm.l{left:8%;--r:-9deg}.tzm.r{right:8%;top:calc(50% + 90px);--r:8deg;background:linear-gradient(135deg,#3a3a46,#18181d)}
+.slide.play .tzm.l{animation:tzmIn .7s cubic-bezier(.2,1.4,.4,1) .35s both,tzmF 3s ease-in-out 1.1s infinite}
+.slide.play .tzm.r{animation:tzmIn2 .7s cubic-bezier(.2,1.4,.4,1) .6s both,tzmF 3s ease-in-out 1.3s infinite}
+@keyframes tzmIn{from{opacity:0;transform:translateX(-120px) rotate(-30deg)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes tzmIn2{from{opacity:0;transform:translateX(120px) rotate(30deg)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes tzmF{0%,100%{opacity:1;transform:rotate(var(--r)) translateY(0)}50%{opacity:1;transform:rotate(var(--r)) translateY(-8px)}}
+.slide.still .tzm{opacity:1;transform:rotate(var(--r))}

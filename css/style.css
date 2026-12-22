@@ -1008,3 +1008,12 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes bciV{0%{opacity:1}30%{opacity:1}33.3%{opacity:0}100%{opacity:0}}
 @keyframes bciD{0%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
 .slide.still .bci:first-child{opacity:1}.slide.still .bci:first-child path{stroke-dashoffset:0}
+
+/* 서킷: 크게, 기울여서 아래쪽 전반에 걸치게(잘려도 OK) */
+.bcirc{width:640px;right:-250px;bottom:-230px;transform:rotate(-16deg)}
+.bci path{stroke-width:2.2;opacity:.42}
+.bclabs{position:absolute;right:18px;bottom:96px;width:200px;height:14px;pointer-events:none}
+.bclabs .bci{font:700 10px SM,PT;letter-spacing:.12em;opacity:0;text-transform:uppercase;text-align:right}
+.slide.still .bclabs .bci:first-child{opacity:.6}
+.bclabs .bci{color:inherit}
+.bcirc{width:500px;right:-150px;bottom:-150px}

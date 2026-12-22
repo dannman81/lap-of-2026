@@ -1113,3 +1113,34 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes tzmIn2{from{opacity:0;transform:translateX(120px) rotate(30deg)}to{opacity:1;transform:rotate(var(--r))}}
 @keyframes tzmF{0%,100%{opacity:1;transform:rotate(var(--r)) translateY(0)}50%{opacity:1;transform:rotate(var(--r)) translateY(-8px)}}
 .slide.still .tzm{opacity:1;transform:rotate(var(--r))}
+
+/* 순간 티저: 카드 4장 */
+.tzm{width:122px;height:140px;opacity:0}
+.tzm span{top:44px;font-size:46px}
+.tzm.m1{left:6%;top:calc(50% - 270px);--r:-10deg}
+.tzm.m2{right:6%;left:auto;top:calc(50% - 230px);--r:9deg;background:linear-gradient(135deg,#3a3a46,#18181d)}
+.tzm.m3{left:8%;top:calc(50% + 90px);--r:7deg;background:linear-gradient(135deg,#222,var(--c1))}
+.tzm.m4{right:7%;left:auto;top:calc(50% + 120px);--r:-8deg;background:#0B0B10}
+.slide.play .tzm{animation:tzmIn .65s cubic-bezier(.2,1.4,.4,1) both,tzmF 3s ease-in-out infinite}
+.slide.play .tzm.m1{animation-delay:.35s,1.1s}.slide.play .tzm.m2{animation-name:tzmIn2,tzmF;animation-delay:.55s,1.3s}.slide.play .tzm.m3{animation-delay:.75s,1.5s}.slide.play .tzm.m4{animation-name:tzmIn2,tzmF;animation-delay:.95s,1.7s}
+/* 레이스 티저: 스피드라인 + 미스터리 티켓 3장 */
+.tzspeed i{position:absolute;right:-60%;height:3px;border-radius:2px;background:var(--on);opacity:.18}
+.slide.play .tzspeed i{animation:tzSp 1s linear infinite}
+@keyframes tzSp{from{transform:translateX(0)}to{transform:translateX(-260%)}}
+.tzt3{position:absolute;width:104px;height:132px;border-radius:16px;background:#111;color:#fff;border:3px solid #fff;box-shadow:0 12px 26px rgba(0,0,0,.35);padding:10px;opacity:0}
+.tzt3 small{font:700 8px SM,PT;letter-spacing:.14em;opacity:.7}
+.tzt3 b{display:block;font-size:54px;line-height:1;margin-top:6px;color:var(--c1)}
+.tzt3 span{position:absolute;left:10px;bottom:10px;font:700 10px SM,PT;opacity:.6}
+.tzt3.tk1{left:calc(50% - 52px);top:calc(50% - 280px);--r:-4deg}
+.tzt3.tk2{left:8%;top:calc(50% + 100px);--r:-11deg}
+.tzt3.tk3{right:8%;top:calc(50% + 120px);--r:10deg}
+.slide.play .tzt3{animation:tzTk .6s cubic-bezier(.2,1.5,.4,1) both,tzmF 3s ease-in-out infinite}
+.slide.play .tzt3.tk1{animation-delay:.4s,1.1s}.slide.play .tzt3.tk2{animation-delay:.62s,1.3s}.slide.play .tzt3.tk3{animation-delay:.84s,1.5s}
+@keyframes tzTk{from{opacity:0;transform:translateY(60px) rotate(calc(var(--r) * 4)) scale(.6)}to{opacity:1;transform:rotate(var(--r))}}
+.slide.still .tzt3{opacity:1;transform:rotate(var(--r))}
+@keyframes tzGone{to{opacity:0;scale:.85}}
+.slide.play .tzm.m1,.slide.play .tzm.m3{animation:tzmIn .65s cubic-bezier(.2,1.4,.4,1) both,tzmF 3s ease-in-out infinite,tzGone .4s ease 2.4s forwards}
+.slide.play .tzm.m2,.slide.play .tzm.m4{animation:tzmIn2 .65s cubic-bezier(.2,1.4,.4,1) both,tzmF 3s ease-in-out infinite,tzGone .4s ease 2.4s forwards}
+.slide.play .tzm.m1{animation-delay:.35s,1.1s,2.4s}.slide.play .tzm.m2{animation-delay:.55s,1.3s,2.4s}.slide.play .tzm.m3{animation-delay:.75s,1.5s,2.4s}.slide.play .tzm.m4{animation-delay:.95s,1.7s,2.4s}
+.slide.play .tzt3{animation:tzTk .6s cubic-bezier(.2,1.5,.4,1) both,tzmF 3s ease-in-out infinite,tzGone .4s ease 2.4s forwards}
+.slide.play .tzt3.tk1{animation-delay:.4s,1.1s,2.4s}.slide.play .tzt3.tk2{animation-delay:.62s,1.3s,2.4s}.slide.play .tzt3.tk3{animation-delay:.84s,1.5s,2.4s}

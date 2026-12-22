@@ -303,17 +303,17 @@ function buildSlides() {
   const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
   const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
   const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
-  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}">${charSVG(chFor(c, rank), tm.c1)}<div class="pn">${d.n} ${esc(d.last)}</div></div>`; };
+  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><img class="pimg" src="assets/chars/${c}.svg" alt=""><div class="pn">${d.n} ${esc(d.last)}</div></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);
-  const tkArt = (d, tm) => `<div class="tkart" style="background:radial-gradient(circle at 30% 25%,${tm.c2 || tm.c1},${tm.c1} 70%)"><span class="ab" style="color:${tm.on}">${d.n}</span></div>`;
+  const tkArt = (d, tm, c) => `<div class="tkart tkimg"><img src="assets/chars/${c}.svg" alt=""></div>`;
   const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
       <div class="face back"><i class="holo"></i><i class="holo2"></i><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
       <div class="face front" data-r="${i + 1}"><i class="holo"></i><i class="holo2"></i><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
         <div class="tkhead"><span class="ab">#${i + 1}</span><img src="${logo(d.team)}" alt=""></div>
-        <div class="tkrow">${tkArt(d, tm)}
+        <div class="tkrow">${tkArt(d, tm, c)}
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div></div>
         <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
         ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };

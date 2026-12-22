@@ -996,3 +996,15 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk .back .tkbk{background:#111;border:0;padding:20px 26px 14px;gap:10px}
 .tkbk b{font-size:96px;line-height:.85;text-shadow:4px 4px 0 var(--c1);letter-spacing:-.02em}
 .tk .back .tkbk b{font-size:96px;line-height:.85;text-shadow:4px 4px 0 var(--c1);letter-spacing:-.02em}.t5s.t5m .tk .back .tkbk b{font-size:84px}
+
+/* 베스트 레이스: 고른 서킷 레이아웃이 번갈아 그려짐 */
+.bcirc{position:absolute;right:-6px;bottom:72px;width:min(210px,52%);aspect-ratio:1;pointer-events:none}
+.bci{position:absolute;inset:0;opacity:0}
+.bci svg{width:100%;height:100%;overflow:visible}
+.bci path{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.5}
+.bci span{position:absolute;right:16px;bottom:-14px;font:700 10px SM,PT;letter-spacing:.12em;opacity:.6;text-transform:uppercase}
+.slide.play .bci{animation:bciV 7.8s linear infinite}
+.slide.play .bci path{animation:bciD 7.8s ease-out infinite;animation-delay:inherit}
+@keyframes bciV{0%{opacity:1}30%{opacity:1}33.3%{opacity:0}100%{opacity:0}}
+@keyframes bciD{0%{stroke-dashoffset:1}20%,100%{stroke-dashoffset:0}}
+.slide.still .bci:first-child{opacity:1}.slide.still .bci:first-child path{stroke-dashoffset:0}

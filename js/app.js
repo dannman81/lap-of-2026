@@ -193,6 +193,7 @@ const RACE_AVG_MIN = 98.6 + 60, PRACTICE_MIN = (17 * 3 + 6) * 60, SPRINT_MIN = 6
 function watchMins() { return Math.round((S.races || 0) * RACE_AVG_MIN); }
 function fullMins() { return watchMins() + PRACTICE_MIN + SPRINT_MIN; }
 const fmtHM = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return ko ? `${h0}시간${mm ? ` ${mm}분` : ''}` : `${h0}h${mm ? ` ${mm}m` : ''}`; };
+const hmHTML = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return `<b class="ab">${h0}</b><i>${ko ? '시간' : 'h'}</i>${mm ? ` <b class="ab">${mm}</b><i>${ko ? '분' : 'm'}</i>` : ''}`; };
 function fanType() {
   const b = baseFanType(); if (!b) return null;
   return fullEligible() && S.extra === 'all' ? 'FULL' : b;

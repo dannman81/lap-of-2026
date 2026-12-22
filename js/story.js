@@ -270,16 +270,17 @@ function buildSlides() {
   const ovD = ov ? DRIVERS[ov.d] : D, ovT = TEAMS[ovD.team];
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, rdT = TEAMS[rdD.team], rcol = ['ferrari', 'redbull', 'cadillac'].includes(rdD.team);
   out.push({ dur: 0, radio: true, html: () => `<div class="slide" style="background:${ovT.c3 || '#111'}">
-    <div class="abs" style="inset:0;background:repeating-linear-gradient(-12deg,transparent 0 30px,rgba(255,255,255,.04) 30px 34px)"></div>${deco.speed(30, ovT.c1)}
+    <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 18%,${ovT.c1}33,transparent 55%)"></div>
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
-    <div class="abs popin" style="left:-10px;right:-10px;top:112px;height:130px;transform:skewY(-6deg);background:${ovT.c1};display:flex;align-items:center;justify-content:center;overflow:hidden">
-      <div class="ovlines">${Array.from({ length: 7 }, (_, i) => `<i style="top:${10 + i * 13}%;animation-delay:${(.15 + i * .07).toFixed(2)}s;width:${30 + (i * 37) % 50}%"></i>`).join('')}</div>
-      <div class="ab ovnum" style="font-size:120px;color:${ovT.on};transform:skewY(6deg) skewX(-10deg)">${ov ? ovD.n : '»'}</div>
-      <div class="ovcar them">${f1car('rgba(0,0,0,.55)', 'rgba(0,0,0,.35)')}</div>
+    <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}">
+      ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
+      <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
+      <div class="ovtrack"><i></i></div>
+      <div class="ovcar them">${f1car('rgba(0,0,0,.45)', 'rgba(0,0,0,.3)')}</div>
       <div class="ovcar me">${f1car(ovT.on, ovT.c2 || '#fff')}</div></div>
-    <div class="abs fadeup d2" style="left:22px;right:22px;top:262px">
-      ${ov ? `<div style="font-size:11.5px;font-weight:700;opacity:.65">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div><div class="tw" style="font-weight:900;font-style:italic;font-size:26px;margin-top:4px;color:${ovT.c1}">${esc(ovD.last)}</div><div style="font-size:14px;font-weight:700;margin-top:6px;line-height:1.5;word-break:keep-all;opacity:.92">${esc(ko ? ov.dko : ov.den)}</div>`
-      : `<div style="font-size:11.5px;font-weight:700;opacity:.65">${ko ? '내가 기억하는 추월' : 'From my memory'}</div><div style="font-size:21px;font-weight:900;margin-top:8px;line-height:1.4">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
+    <div class="abs ovtx fadeup d2">
+      ${ov ? `<div class="tw ovname" style="color:${ovT.c1}">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`
+      : `<div class="ovdesc" style="font-size:20px;font-weight:900">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
     <button class="abs rnext" style="left:22px;right:22px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
     <div class="bradio rup"><div class="top"><div class="num" style="color:${rdT.c1}">${rdD.n}</div><div class="nm"><span style="color:${rdT.c1}">${esc(rdD.last)}</span><br>RADIO</div></div>
       <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:34px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""${rdD.team === 'ferrari' ? ' class="lgsm"' : ''}></div><div style="height:4px;background:${rdT.c1}"></div>

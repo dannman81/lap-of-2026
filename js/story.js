@@ -310,7 +310,7 @@ function buildSlides() {
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div>
         <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
         ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };
-  out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s" style="background:#0B0B10">
+  out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s${window.VIDEO_MODE || innerHeight < 720 ? ' sm' : ''}" style="background:#0B0B10">
     <div class="abs t5bg" style="inset:0;background:radial-gradient(circle at 50% 40%,${P.c1}55,transparent 60%)"></div>
     <div class="abs t5dark"></div>
     <div class="abs ptitle" style="left:0;right:0;top:58px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--c1)">DRIVER PACK · 2026</div><div class="t5t1" style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>

@@ -372,10 +372,10 @@ function renderLights() {
         $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14); sfx.rev();
         $('#lo', v).style.opacity = 1; $('#aw', v).style.opacity = 1; sp.style.opacity = 1;
         if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); }
-        setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1800);
-      }, 700 + Math.random() * 800);
+        setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1300);
+      }, 450 + Math.random() * 400);
     }
-  }, 700);
+  }, 420);
   v.onclick = () => { clearInterval(tick); go('q', 0); };
 }
 

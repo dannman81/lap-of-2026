@@ -889,3 +889,12 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pack2 b{font-family:AB}
 .pack2 em{font-style:normal;font-size:26px;font-weight:900;letter-spacing:-.04em;margin-top:auto;margin-bottom:6px}
 .pack2 em+b{margin-top:0}
+
+/* 설명 멘트 길어짐: 글자 조금 작게, 줄 수 늘림 */
+.tkbl{font-size:11.5px;line-height:1.5;-webkit-line-clamp:9}
+.t5s.sm .tkart{width:92px}
+.t5s.sm .tkart span{font-size:40px}
+.t5s.sm .tkname{margin-top:6px}
+.t5s.sm .tkname b{font-size:24px}
+.t5s.sm .tkst{margin-top:6px}
+.t5s.sm .tkbl{font-size:10.5px;line-height:1.45;margin-top:7px}

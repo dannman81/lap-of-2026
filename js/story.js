@@ -367,9 +367,12 @@ function buildSlides() {
         setTimeout(() => show(cards.length - 1), 1450);
       };
       cards.forEach((c, i) => c.style.setProperty('--k', cards.length - 1 - i));
-      setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂');
-      el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); next(); };
-      el._auto = setTimeout(open, V ? 1200 : 3000);
+      // 팩을 먼저 가운데 보여주고 → 아래로 내려가 화면 아래에 걸친 다음 → 뜯기
+      stage = 'intro';
+      const lower = () => { if (stage !== 'intro') return; clearTimeout(el._low); pack.classList.add('low'); sfx.whoosh && sfx.whoosh(.04);
+        el._low = setTimeout(() => { stage = 'pack'; setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'); el._auto = setTimeout(open, V ? 1100 : 3000); }, 650); };
+      el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); if (stage === 'intro') return lower(); next(); };
+      el._low = setTimeout(lower, V ? 900 : 1300);
     } });
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
@@ -483,7 +486,7 @@ window.renderStory = function () {
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
   if (hasMusic && player.paused) { player.play().catch(() => {}); }
-  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); } }
+  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); clearTimeout(old._low); } }
   function show(i) {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });

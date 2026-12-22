@@ -1384,3 +1384,18 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk .front:before{display:block;content:attr(data-n);position:absolute;z-index:0;right:26px;left:auto;top:50px;font:italic 400 150px/1 AB;color:#fff;opacity:.22;letter-spacing:-.05em;text-shadow:none;pointer-events:none}
 .t5s.t5m .tk .front:before{font-size:124px;top:40px;right:24px}
 .tk .front .tkhead,.tk .front .tkrow{position:relative;z-index:2}
+
+/* 카드팩 v4: 가운데 → 아래로 내려가 화면 아래에 걸침 → 뜯기 → 포장지 더 내려가고 카드는 위로 */
+.t5s .pack2{translate:0 12px;transition:transform .7s cubic-bezier(.5,0,.7,.4),opacity .6s .2s,translate .65s cubic-bezier(.3,.8,.3,1)}
+.t5s.t5m .pack2{translate:0 6px}
+.t5s .pack2.low{translate:0 calc(12px + 34%)}
+.t5s.t5m .pack2.low{translate:0 calc(6px + 34%)}
+.t5s .pack2.open{transform:translateY(118%)}
+.slide.t5s:not(.dealt) .tk{transform:translateY(55%) scale(.92)}
+.slide.t5s.dealt .tk{transition:transform 1s cubic-bezier(.2,.8,.2,1) .15s,opacity .01s .15s}
+@keyframes packTug2{0%{rotate:0deg}15%{rotate:-1.2deg}30%{rotate:.8deg}45%{rotate:-1deg}60%{rotate:1deg}75%{rotate:-.6deg}90%{rotate:.4deg}100%{rotate:0deg}}
+.t5s .pack2.tearing:not(.open),.t5s.t5m .pack2.tearing:not(.open){animation-name:packTug2!important}
+/* 반투명 번호: 조금 작게, 위로 */
+.tk .front:before{font-size:116px;top:30px;right:24px}
+.t5s.t5m .tk .front:before{font-size:96px;top:26px;right:22px}
+.t5s.t5m .pack2{translate:0 24px}.t5s.t5m .pack2.low{translate:0 calc(24px + 34%)}

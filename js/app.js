@@ -580,10 +580,10 @@ function globe(container, { selected, onTap, label, still }) {
   let raf; const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
   // 리캡용: 손으로는 못 돌리고, 직관 경기 쪽으로 천천히 돌아가서 멈춤
   function stillApi() {
-    return { draw, spinTo(rn, ms = 1800) {
-      const r = R(rn), to = [-r.lon, -r.lat], from = [to[0] + 70, to[1] + 8]; rot = from.slice(); let t0 = null;
+    return { draw, spinTo(rn, ms = 1800, cont, noTip) {
+      const r = R(rn), to = [-r.lon, -r.lat], from = cont ? rot.slice() : [to[0] + 70, to[1] + 8]; if (cont) { while (to[0] - from[0] > 180) to[0] -= 360; while (to[0] - from[0] < -180) to[0] += 360; } rot = from.slice(); let t0 = null; tip && tip.remove();
       const step = t => { if (t0 == null) t0 = t; const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-        rot = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; draw(); if (k < 1) requestAnimationFrame(step); else showTip(r); };
+        rot = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; draw(); if (k < 1) requestAnimationFrame(step); else if (!noTip) showTip(r); };
       document.fonts.load('13px AB').then(() => requestAnimationFrame(step), () => requestAnimationFrame(step));
     }, show(rn) { const r = R(rn); rot = [-r.lon, -r.lat]; draw(); showTip(r); } };
   }

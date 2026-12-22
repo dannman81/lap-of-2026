@@ -1155,3 +1155,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .solr em{font:400 22px AB;color:#FFE14D;width:34px;height:40px;display:grid;place-items:center;background:#222;border-radius:6px;font-style:normal}
 .solr b{flex:1;height:40px;display:flex;align-items:center;padding:0 12px;background:repeating-linear-gradient(180deg,#222 0 19px,#000 19px 21px,#222 21px 40px);border-radius:6px;color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
 .tzc .tzt{top:calc(50% + 70px)}
+
+/* 레이스 티저: 지구본 핀 */
+.tzc .sol{display:none}
+.tzglobe{position:absolute;left:50%;top:calc(50% - 300px);width:280px;height:280px;margin-left:-140px;opacity:0}
+.tzglobe .globewrap{max-width:none;pointer-events:none}
+.slide.play .tzglobe{animation:tzTk .6s cubic-bezier(.2,1.2,.4,1) .05s both,tzGone .4s ease 2.5s forwards;--r:0deg}
+.slide.still .tzglobe{opacity:1}
+.tzc .tzt{top:calc(50% + 90px);color:#fff}

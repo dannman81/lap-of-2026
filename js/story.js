@@ -298,35 +298,64 @@ function buildSlides() {
   const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
   const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}">${charSVG(chFor(c, rank), tm.c1)}<div class="pn">${d.n} ${esc(d.last)}</div></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
-  out.push({ dur: 0, pack: true, html: () => `<div class="slide" style="background:#0B0B10">
-    <div class="abs" style="inset:0;background:conic-gradient(from 200deg at 50% 60%,#ff80c0,#80e0ff,#b0ff80,#ffe080,#ff80c0);opacity:.22;filter:blur(30px)"></div>
-    <div class="abs ptitle" style="left:0;right:0;top:62px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--c1)">DRIVER PACK · 2026</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
-    <div class="tcards">${S.top5.map((c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div class="tcard5 ${i === 0 ? 'holo' : ''}" data-i="${i}"><div class="in"><div class="face back"><span>LAP OF 2026</span></div><div class="face front" style="background:${tm.c1};color:${tm.on}"><div style="font-size:10px;font-weight:800">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab n">${d.n}</div><div class="tw">${esc(d.en.split(' ')[0].toUpperCase())}<br>${esc(d.last)}</div><div class="stats"><div><b>P${s2.pos}</b><small>${ko ? '순위' : 'POS'}</small></div><div><b>${s2.pts}</b><small>PTS</small></div><div><b>${s2.pod}</b><small>${ko ? '포디움' : 'POD'}</small></div></div></div></div></div>`; }).join('')}</div>
-    <div class="pack"><div class="ab">LAP OF<br>2026</div><div style="font-size:11px;margin-top:10px;font-weight:800">DRIVER PACK</div><div style="font-size:13px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
+  // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
+  const T5 = S.top5.filter(c => DRIVERS[c]);
+  const tkArt = (d, tm) => `<div class="tkart" style="background:radial-gradient(circle at 30% 25%,${tm.c2 || tm.c1},${tm.c1} 70%)"><span class="ab" style="color:${tm.on}">${d.n}</span></div>`;
+  const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
+    return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
+      <div class="face back"><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
+      <div class="face front"><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
+        <div class="tkhead"><span class="ab">#${i + 1}</span><img src="${logo(d.team)}" alt=""></div>
+        ${tkArt(d, tm)}
+        <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div>
+        <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
+        ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };
+  out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s" style="background:#0B0B10">
+    <div class="abs t5bg" style="inset:0;background:radial-gradient(circle at 50% 40%,${P.c1}55,transparent 60%)"></div>
+    <div class="abs t5dark"></div>
+    <div class="abs ptitle" style="left:0;right:0;top:58px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--c1)">DRIVER PACK · 2026</div><div class="t5t1" style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
+    <div class="abs t5one"><small>${ko ? '그리고 대망의' : 'And your'}</small><b>${ko ? '올해의 나의 드라이버 🏆' : 'No.1 driver of the year 🏆'}</b></div>
+    <div class="tkdeck">${T5.map(tkCard).join('')}</div>
+    <div class="t5sp">${Array.from({ length: 16 }, (_, k) => `<i style="left:${[8, 88, 14, 80, 4, 94, 20, 74, 10, 90, 26, 68, 6, 84, 16, 78][k]}%;top:${[22, 26, 40, 44, 58, 62, 74, 78, 32, 52, 86, 30, 48, 70, 64, 88][k]}%;animation-delay:${(k * .17).toFixed(2)}s;font-size:${14 + (k % 3) * 6}px">✦</i>`).join('')}</div>
+    <div class="pack2"><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><b class="ab">${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}<br>TOP 5<br>DRIVERS</b><span>2026</span></div></div>
+    <div class="t5hint">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div>
     <div class="podium">${confetti()}
       <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
       <div class="pstage">${[3, 1, 0, 2, 4].map(k => `<div class="pcol p${k + 1}" style="${S.top5[k] ? (t => `--bc:${t.c1};--bo:${t.on}`)(TEAMS[DRIVERS[S.top5[k]].team]) : ''}">${S.top5[k] ? podChar(S.top5[k], k + 1) : ''}<div class="pblock"><span class="ab">${k + 1}</span></div></div>`).join('')}</div></div></div>`,
     play(el, isStatic) {
-      const cards = $$('.tcard5', el), pack = $('.pack', el), pod = $('.podium', el);
-      const layOne = (c, i) => { const pos = [0, -1, 1, -2, 2][i]; c.style.transform = `translateX(${pos * 58}px) translateY(${Math.abs(pos) * 22 + (i ? 30 : 0)}px) rotate(${pos * 9}deg) scale(${i ? .78 : 1})`; c.style.zIndex = 10 - Math.abs(pos); };
-      const lay = () => cards.forEach(layOne);
-      // 한 장씩 맨 앞 가운데로 꺼내서 뒤집어 보여주고, 다시 제자리로
-      const STEP = 1400;
-      const showCard = (i, k) => { const c = cards[i]; c.style.zIndex = 60; c.style.transform = 'translateY(-6px) scale(1.18)';
-        setTimeout(() => { c.classList.add('flip'); beep(700 + k * 120, .08, .08); }, 220);
-        if (i !== 0) setTimeout(() => layOne(c, i), 1300); };
+      const cards = $$('.tk', el), pack = $('.pack2', el), pod = $('.podium', el), hint = $('.t5hint', el), V = !!window.VIDEO_MODE;
       const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
-      if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); toPodium(); return; }
-      cards.forEach(c => { c.style.transform = 'translateY(40px) scale(.7)'; c.style.zIndex = 1; });
-      const open = () => {
-        if (pack.classList.contains('open')) return; pack.classList.add('open'); beep(500, .2, .1);
-        setTimeout(lay, 300);
-        [4, 3, 2, 1, 0].forEach((i, k) => setTimeout(() => showCard(i, k), 900 + k * STEP));
-        el._t2 = setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); setTimeout(() => sfx.cheer(3), 900); }, 900 + 5 * STEP + 1600);
-        setTimeout(() => el._done && el._done(6000), 900 + 5 * STEP + 1600);
+      if (isStatic) { pack.remove(); hint.remove(); cards.forEach(c => c.classList.add('gone')); toPodium(); return; }
+      let cur = -1, stage = 'pack';
+      const pile = () => cards.forEach((c, i) => { if (i < cur || cur < 0) { const k = cur < 0 ? cards.length - 1 - i : cur - 1 - i; c.style.setProperty('--k', Math.max(0, cards.length - 1 - i)); } });
+      const setHint = t => { hint.textContent = t; hint.classList.toggle('on', !!t); };
+      const show = i => {
+        cur = i; const c = cards[i];
+        c.classList.add('cur');
+        if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), j * 90)); setTimeout(() => sfx.cheer && sfx.cheer(1), 400); }, 900); }
+        else setTimeout(() => { c.classList.add('flip'); beep(700 + (cards.length - i) * 90, .08, .08); }, 300);
+        stage = 'card';
+        setHint(i === 0 ? (ko ? '탭해서 포디움으로 ›' : 'Tap for the podium ›') : (ko ? '탭해서 다음 카드 ›' : 'Tap for the next card ›'));
+        clearTimeout(el._auto); el._auto = setTimeout(next, V ? (i === 0 ? 3400 : 2700) : (i === 0 ? 9000 : 8000));
       };
-      pack.onclick = e => { e.stopPropagation(); open(); };
-      el._auto = setTimeout(open, window.VIDEO_MODE ? 1200 : 2200);
+      const next = () => {
+        clearTimeout(el._auto);
+        if (stage === 'pack') return open();
+        if (stage !== 'card') return;
+        if (cur === 0) { stage = 'pod'; setHint(''); cards[0].classList.add('gone'); el.classList.remove('p1on');
+          setTimeout(() => { toPodium(); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .18, .09), k * 120)); setTimeout(() => sfx.cheer(3), 900); el._done && el._done(6000); }, 350); return; }
+        const c = cards[cur]; c.classList.remove('cur'); c.classList.add('gone'); sfx.whoosh && sfx.whoosh(.05);
+        stage = 'wait'; setTimeout(() => show(cur - 1), 420);
+      };
+      const open = () => {
+        if (stage !== 'pack') return; stage = 'opening'; setHint(''); pack.classList.add('open'); sfx.whoosh && sfx.whoosh(.07); beep(500, .2, .1);
+        setTimeout(() => { el.classList.add('dealt'); }, 350);
+        setTimeout(() => show(cards.length - 1), 900);
+      };
+      cards.forEach((c, i) => c.style.setProperty('--k', cards.length - 1 - i));
+      setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂');
+      el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); next(); };
+      el._auto = setTimeout(open, V ? 1200 : 3000);
     } });
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();

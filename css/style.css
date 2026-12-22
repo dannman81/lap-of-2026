@@ -788,3 +788,31 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.still .jrays{opacity:1;scale:1;animation:none}
 .slide.still .jsp{display:none}
 .slide.still .jpop{opacity:1;animation:none}
+
+/* 12-22: 오버테이크 차는 일직선으로, 멈칫 없이 쭉 */
+.ovcar,.ovcar.them{bottom:8px}
+.slide.play .ovcar.them{animation:ovThem 2.4s .1s linear forwards}
+.slide.play .ovcar.me{animation:ovMe 2.4s .1s cubic-bezier(.4,0,.6,1) forwards}
+@keyframes ovThem{0%{opacity:1;transform:translate3d(6%,0,0)}100%{opacity:1;transform:translate3d(105%,0,0)}}
+@keyframes ovMe{0%{opacity:1;transform:translate3d(-40%,0,0)}100%{opacity:1;transform:translate3d(150%,0,0)}}
+/* 한눈에: 움직이는 배경 + 팡파레 때 빛 + 타일 반짝 */
+.gbg{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.gbg i{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(50px);opacity:.45;will-change:transform}
+.gbg i:nth-child(1){left:-20%;top:-10%;animation:gb1 9s ease-in-out infinite alternate}
+.gbg i:nth-child(2){right:-25%;top:30%;animation:gb2 11s ease-in-out infinite alternate}
+.gbg i:nth-child(3){left:10%;bottom:-25%;opacity:.25;animation:gb3 10s ease-in-out infinite alternate}
+@keyframes gb1{to{transform:translate3d(45%,35%,0) scale(1.2)}}
+@keyframes gb2{to{transform:translate3d(-50%,-30%,0) scale(.85)}}
+@keyframes gb3{to{transform:translate3d(30%,-40%,0) scale(1.25)}}
+.gbg b{position:absolute;left:50%;top:45%;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.14) 0 8deg,transparent 8deg 16deg);-webkit-mask:radial-gradient(circle,#000 10%,transparent 60%);mask:radial-gradient(circle,#000 10%,transparent 60%);opacity:0;scale:.4}
+.slide.play .gbg b{animation:gray 1s cubic-bezier(.2,1.2,.4,1) 2.8s forwards,jspin 20s linear 2.8s infinite}
+@keyframes gray{to{opacity:1;scale:1}}
+.sumg .st{position:relative;overflow:hidden}
+.sumg .st:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.slide.play .sumg .st:after{animation:gshine .9s ease-out 2.85s forwards}
+.slide.play .sumg .st:nth-child(2):after,.slide.play .sumg .st:nth-child(3):after{animation-delay:2.95s}
+.slide.play .sumg .st:nth-child(4):after,.slide.play .sumg .st:nth-child(5):after{animation-delay:3.05s}
+.slide.play .sumg .st:nth-child(6):after,.slide.play .sumg .st:nth-child(7):after{animation-delay:3.15s}
+.slide.play .sumg .st:nth-child(n+8):after{animation-delay:3.25s}
+@keyframes gshine{to{transform:translateX(120%)}}
+.slide.still .gbg b{opacity:1;scale:1}

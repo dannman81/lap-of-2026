@@ -237,8 +237,8 @@ function buildSlides() {
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
   out.push({ dur: 8000, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
-    <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci" style="animation-delay:${(.6 + i * 2.6).toFixed(1)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
-    <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci" style="animation-delay:${(.6 + i * 2.6).toFixed(1)}s">${i + 1} · ${esc(R(rn).venue)}</div>` : '').join('')}</div>
+    <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 2.35).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
+    <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 2.35).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
     <div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div></div>` });
   // 6 직관

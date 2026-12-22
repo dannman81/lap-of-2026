@@ -1017,3 +1017,21 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.still .bclabs .bci:first-child{opacity:.6}
 .bclabs .bci{color:inherit}
 .bcirc{width:500px;right:-150px;bottom:-150px}
+
+/* 서킷 v3: 서킷별 각도(가로로 길게), 그릴 때 순위 숫자 크게, 한 번씩 순서대로 */
+.bcirc{width:470px;right:-120px;bottom:-110px;transform:none}
+.slide.play .bci{animation:bciV2 2.35s ease both}
+.slide.play .bci.last{animation:bciV3 .3s ease both}
+.slide.play .bci path{animation:bciD2 1.3s cubic-bezier(.45,0,.3,1) both;animation-delay:inherit}
+@keyframes bciV2{0%{opacity:0}6%{opacity:1}86%{opacity:1}100%{opacity:0}}
+@keyframes bciV3{from{opacity:0}to{opacity:1}}
+@keyframes bciD2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bclabs{right:18px;bottom:88px;width:220px;height:80px}
+.bclabs .bci{position:absolute;inset:auto 0 0 auto;display:flex;align-items:flex-end;gap:8px;justify-content:flex-end;text-align:right}
+.bclabs .bci b{font-size:64px;line-height:.8;opacity:.9}
+.bclabs .bci span{font:700 11px SM,PT;letter-spacing:.12em;opacity:.75;padding-bottom:4px}
+.slide.play .bclabs .bci b{animation:bcN .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:inherit}
+@keyframes bcN{from{transform:scale(.3) rotate(-12deg)}to{transform:none}}
+.bclabs .bci{opacity:0}
+.bclabs .bci{white-space:nowrap;align-items:baseline}.bcirc{right:-70px;bottom:-90px;width:440px}
+.bclabs .bci{flex-direction:column;align-items:flex-end;gap:6px}.bclabs .bci span{padding:0}

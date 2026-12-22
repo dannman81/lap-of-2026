@@ -1379,3 +1379,8 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tkrow .tkname,.t5s.t5m .tkrow .tkname{margin-left:-24px;position:relative;z-index:8;padding-bottom:6px}
 .tkrow .tkname small{margin-left:30px}
 .tkrow .tkname b,.t5s.t5m .tkname b{font-size:22px}
+
+/* 이름 위 빈 곳에 드라이버 번호 */
+.tkname .tkn{display:block;margin-left:30px;font:italic 400 56px/.9 AB;color:#fff;letter-spacing:-.03em;text-shadow:4px 4px 0 var(--tc),4px 4px 0 rgba(0,0,0,.25);margin-bottom:6px}
+.t5s.t5m .tkname .tkn{font-size:46px;margin-bottom:4px}
+.tk .front:before{display:none}

@@ -1408,3 +1408,6 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk .front:before{top:38px}
 .t5s.t5m .tk .front:before{top:36px}
 .pchar .pn{max-width:none;overflow:visible;text-overflow:clip;font-size:8.5px;padding:2px 5px;position:relative;z-index:6}
+/* 짧은 화면: 라디오 아래 해석·상황 줄이 좌우 이동 버튼에 가리지 않게 */
+@media (max-height:700px){.bradio.rup.settle .sub{padding-left:40px;padding-right:40px}}
+.bradio.rup .sub b,.bradio.rup .sub small{word-break:keep-all}

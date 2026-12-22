@@ -72,11 +72,11 @@ window.RADIOS = [
   { id: 'r1', d: 'VER', cat: 'joy', q: 'What a beautiful fairytale, mate, you have just summed up the last 11 years.', ko: '정말 아름다운 동화 같아. 지난 11년을 한 번에 담아냈네.', who: { ko: '람비아세 → 페르스타펜 · 아부다비 GP', en: 'Lambiase → Verstappen · Abu Dhabi GP' } },
   { id: 'r4', d: 'ANT', cat: 'joy', q: 'Get in there Kimi! Champion of the world!', ko: '해냈어 키미! 월드 챔피언이야!', who: { ko: '보노 → 안토넬리 · 멕시코시티 GP', en: 'Bono → Antonelli · Mexico City GP' } },
   { id: 'r18', d: 'HAM', cat: 'joy', q: 'Thank you so much. You helped me achieve this dream and I just can\'t thank you enough.', ko: '정말 고마워. 너희 덕분에 이 꿈을 이뤘어. 아무리 고마워해도 모자라.', who: { ko: '해밀턴 · 바르셀로나 GP 페라리 첫 우승', en: 'Hamilton · Barcelona GP, first Ferrari win' } },
-  { id: 'r24', d: 'GAS', cat: 'joy', q: "Let's go! I've been waiting for that one!", ko: '가자! 이 순간만 기다렸어!', who: { ko: '가슬리 · 이탈리아 GP 예선, 첫 폴포지션', en: 'Gasly · Italian GP qualifying, first pole' } },
+  { id: 'r24', d: 'GAS', cat: 'joy', q: "Let's go, let's go! I've been waiting for that one!", ko: '가자, 가자! 이 순간만 기다렸어!', who: { ko: '가슬리 · 이탈리아 GP 예선, 첫 폴포지션', en: 'Gasly · Italian GP qualifying, first pole' } },
   { id: 'r25', d: 'LEC', cat: 'joy', q: 'Finally!', ko: '드디어!', who: { ko: '르클레르 · 영국 GP 우승', en: 'Leclerc · British GP win' } },
   { id: 'r26', d: 'NOR', cat: 'joy', q: 'Beautiful. The car was unbelievable today. Well done, guys. Incredible. We\'re flying!', ko: '최고야. 오늘 차 진짜 말도 안 됐어. 다들 잘했어. 대단해. 우리 날아다니고 있어!', who: { ko: '노리스 · 헝가리 GP 우승', en: 'Norris · Hungarian GP win' } },
-  { id: 'r6', d: 'LEC', cat: 'fun', q: 'It is like a mushroom in Mario Kart.', ko: '마리오카트 버섯 같네.', who: { ko: '르클레르 · 호주 GP', en: 'Leclerc · Australian GP' } },
-  { id: 'r7', d: 'RUS', cat: 'fun', q: "Ciao, ciao! He's called Giorgio!", ko: '차오 차오! 내 이름은 조르조야!', who: { ko: '러셀 · 싱가포르 스프린트', en: 'Russell · Singapore Sprint' } },
+  { id: 'r6', d: 'LEC', cat: 'fun', q: 'This is like the mushroom in Mario Kart.', ko: '이거 마리오카트 버섯 같네.', who: { ko: '르클레르 · 호주 GP', en: 'Leclerc · Australian GP' } },
+  { id: 'r7', d: 'RUS', cat: 'fun', q: "Ciao, ciao! He's called Giorgio!", ko: '차오, 차오! 새 엔지니어 이름은 조르조야!', who: { ko: '러셀 · 싱가포르 스프린트, 안토넬리의 새 엔지니어인 척', en: 'Russell · Singapore Sprint, posing as Antonelli\'s new engineer' } },
   { id: 'r8', d: 'ANT', cat: 'fun', q: 'Kimi, concentrate on the driving, please, and not on the radio moaning.', ko: '키미, 무전으로 투덜대지 말고 운전에 집중해.', who: { ko: '볼프 → 안토넬리 · 캐나다 GP 주말', en: 'Wolff → Antonelli · Canadian GP weekend' } },
   { id: 'r10', d: 'HAM', cat: 'fun', q: 'Damn, I wish you had given me that information.', ko: '아, 그 얘기를 미리 해줬으면 좋았잖아.', who: { ko: '해밀턴 · 라스베이거스 FP2', en: 'Hamilton · Las Vegas FP2' } },
   { id: 'r27', d: 'VER', cat: 'fun', q: "That means flat-out, right? Past the car? ... I'm joking.", ko: '그럼 풀스로틀로 가도 된다는 거지? 사고 난 차 옆을 지나갈 때도? …농담이야.', who: { ko: '페르스타펜 · 오스트리아 GP, 러셀의 노란 깃발 폴 저격', en: "Verstappen · Austrian GP, jab at Russell's yellow-flag pole" } },
@@ -86,7 +86,7 @@ window.RADIOS = [
   { id: 'r21', d: 'BEA', cat: 'rage', q: 'What an idiot, man. That was so stupid from Esteban.', ko: '진짜 바보네. 에스테반 방금 너무 멍청했어.', who: { ko: '베어먼 · 모나코 FP1, 팀메이트 오콘에게', en: 'Bearman · Monaco FP1, at teammate Ocon' } },
   { id: 'r17', d: 'STR', cat: 'rage', q: 'What the f*** are we doing man?!', ko: '우리 대체 뭐 하는 거야?!', who: { ko: '스트롤 · 카타르 FP1', en: 'Stroll · Qatar FP1' } },
   { id: 'r16', d: 'HAD', cat: 'rage', q: 'What happened to that idiot? Ha!', ko: '그 바보 어떻게 됐어? 하!', who: { ko: '하자르 · 일본 GP', en: 'Hadjar · Japanese GP' } },
-  { id: 'r29', d: 'LAW', cat: 'rage', q: "Last f***ing time I'm listening, man.", ko: '내가 말 듣는 건 진짜 이번이 마지막이야.', who: { ko: '로슨 · 오스트리아 GP, 린드블라드가 팀 오더를 무시한 뒤', en: 'Lawson · Austrian GP, after Lindblad ignored team orders' } }
+  { id: 'r29', d: 'LAW', cat: 'rage', q: "Last f***ing time I'm listening, man.", ko: '내가 말 듣는 건 진짜 이번이 마지막이야.', who: { ko: '로슨 · 오스트리아 GP, 팀 오더와 달리 린드블라드에게 추월당한 뒤', en: 'Lawson · Austrian GP, after Lindblad passed him despite team orders' } }
 ];
 
 // 16가지 팬 유형: L/F · R/H · A/P · N/S
@@ -145,11 +145,11 @@ window.DRV_BLURB = {
   BOR: '아우디 첫 시즌에 Q3 진출 5번을 해냈고, 실버스톤·스파·멕시코에서 8위를 기록했어요. 베테랑 팀메이트 휠켄베르크와 대등한 승부를 펼쳤어요. 아우디의 새 출발을 함께한 젊은 드라이버로서 한 단계 성장한 시즌이었어요.',
   HUL: '헝가리에서 자신의 시즌 첫 포인트를 따냈고, 싱가포르에서는 메르세데스의 러셀을 끝까지 막아내며 8위로 들어왔어요. 새로 출발한 아우디에 경험을 더한 든든한 맏형이었어요. 베테랑의 노련함이 빛난 시즌이었어요.',
   SAI: '다섯 번 포인트를 따내며 윌리엄스의 기둥 역할을 했고, 라스베이거스에서는 8위로 시즌 베스트를 기록했어요. 쉽지 않은 차로도 꾸준히 좋은 주행을 보여줬어요. 묵묵히 팀을 이끈 믿음직한 시즌이었어요.',
-  ALB: '운이 따르지 않은 시즌이었지만, 마이애미 10위와 모나코 8위로 소중한 포인트를 챙겼어요. 시즌 중반부터는 페이스를 되찾으며 점점 나아지는 모습을 보여줬어요. 2027이 더 기대되는 시즌이었어요.',
+  ALB: '운이 따르지 않은 시즌이었지만, 마이애미 10위와 모나코 8위로 소중한 포인트를 챙겼어요. 시즌 막판 멕시코시티에서는 11위로 들어오며 포인트 바로 앞까지 갔어요. 2027이 더 기대되는 시즌이었어요.',
   ALO: '쉽지 않은 머신으로도 모나코·잔드보르트·세팡에서 포인트를 따냈어요. 빗속의 인터라고스에서는 Q3에 오르며 여전한 빗길 실력을 보여줬어요. 어떤 차에서도 최선을 끌어내는 베테랑의 품격이 빛난 시즌이었어요.',
   STR: '힘든 머신으로도 시즌을 끝까지 달렸고, 세팡에서 열린 바레인 GP에서 12위로 시즌 베스트를 기록했어요. 어려운 시즌 속에서도 애스턴마틴과 함께 23경기에 모두 출전했어요. 다음 시즌 반등이 기대되는 한 해였어요.',
-  PER: '신생팀 캐딜락의 역사적인 첫 시즌을 함께했어요. 그리드 맨 뒤의 차로도 두 번이나 포인트 문턱까지 가며 경험의 힘을 보여줬어요. 새 팀의 첫걸음을 든든하게 이끈 베테랑의 시즌이었어요.',
+  PER: '신생팀 캐딜락의 역사적인 첫 시즌을 함께했어요. 그리드 맨 뒤의 차로도 모나코에서 10위로 결승선을 통과했고, 페널티로 포인트는 놓쳤지만 경험의 힘을 보여줬어요. 새 팀의 첫걸음을 든든하게 이끈 베테랑의 시즌이었어요.',
   BOT: '캐딜락의 역사적인 첫 시즌을 함께 개척했어요. 시즌 중반에는 5경기 연속으로 퀄리파잉에서 팀메이트를 앞서기도 했어요. 다시 F1 그리드로 돌아와 새 팀과 함께 첫 시즌을 완주한 의미 있는 한 해였어요.'
 };
 
-window.DRV_SHORT={"ANT": "10승, 몬자 19번 그리드 우승, 역대 최연소 월드 챔피언", "RUS": "개막전 우승 포함 3승, 종합 3위로 든든했던 시즌", "HAM": "페라리 첫 우승과 첫 폴, 꿈이 이뤄진 시즌", "LEC": "실버스톤 우승과 포디움 6번, 여전히 빛난 스피드", "VER": "후반 11경기 5승, 역시 막스였던 역주행 시즌", "HAD": "레드불 첫해 포디움 3번, 첫 폴로 멋진 마무리", "NOR": "헝가리·잔드보르트·인터라고스 3승, 끝까지 싸운 챔피언", "PIA": "시즌 막판 3연속 포디움, 2027이 기대되는 마무리", "LAW": "16경기 포인트, 커리어 최고의 종합 9위", "LIN": "데뷔전부터 포인트, 가능성을 증명한 신인", "TSU": "짧은 기회에도 몬자에서 포인트, 준비된 드라이버", "GAS": "몬자 깜짝 폴, 알핀을 이끈 에이스", "COL": "커리어 최고 6위 두 번, 한 단계 성장한 첫 풀시즌", "BEA": "하스의 에이스, 컨스트럭터 7위를 지킨 해결사", "OCO": "아제르바이잔 8위, 베테랑다운 활약", "HIR": "32살 데뷔전에서 포인트, 꿈을 이룬 감동 데뷔", "CAM": "시즌 막판 데뷔, 2027이 기대되는 새 얼굴", "BOR": "Q3 5번, 아우디와 함께 성장한 시즌", "HUL": "싱가포르 8위, 노련함이 빛난 맏형", "SAI": "라스베이거스 8위, 묵묵히 팀을 이끈 기둥", "ALB": "모나코 8위, 점점 살아난 2027이 기대되는 시즌", "ALO": "빗속 Q3, 어떤 차로도 빛난 베테랑", "STR": "23경기 모두 출전, 반등이 기대되는 한 해", "PER": "캐딜락 첫 시즌을 이끈 든든한 베테랑", "BOT": "캐딜락과 함께 개척한 의미 있는 복귀 시즌"};
+window.DRV_SHORT={"ANT": "10승, 몬자 19번 그리드 우승, 역대 최연소 월드 챔피언", "RUS": "개막전 우승 포함 3승, 종합 3위로 든든했던 시즌", "HAM": "페라리 첫 우승과 첫 폴, 꿈이 이뤄진 시즌", "LEC": "실버스톤 우승과 포디움 6번, 여전히 빛난 스피드", "VER": "후반 11경기 5승, 역시 막스였던 역주행 시즌", "HAD": "레드불 첫해 포디움 3번, 첫 폴로 멋진 마무리", "NOR": "헝가리·잔드보르트·인터라고스 3승, 끝까지 싸운 챔피언", "PIA": "시즌 막판 3연속 포디움, 2027이 기대되는 마무리", "LAW": "16경기 포인트, 커리어 최고의 종합 9위", "LIN": "데뷔전부터 포인트, 가능성을 증명한 신인", "TSU": "짧은 기회에도 몬자에서 포인트, 준비된 드라이버", "GAS": "몬자 깜짝 폴, 알핀을 이끈 에이스", "COL": "커리어 최고 6위 두 번, 한 단계 성장한 첫 풀시즌", "BEA": "하스의 에이스, 컨스트럭터 7위를 지킨 해결사", "OCO": "아제르바이잔 8위, 베테랑다운 활약", "HIR": "32살 데뷔전에서 포인트, 꿈을 이룬 감동 데뷔", "CAM": "시즌 막판 데뷔, 2027이 기대되는 새 얼굴", "BOR": "Q3 5번, 아우디와 함께 성장한 시즌", "HUL": "싱가포르 8위, 노련함이 빛난 맏형", "SAI": "라스베이거스 8위, 묵묵히 팀을 이끈 기둥", "ALB": "모나코 8위, 2027이 더 기대되는 시즌", "ALO": "빗속 Q3, 어떤 차로도 빛난 베테랑", "STR": "23경기 모두 출전, 반등이 기대되는 한 해", "PER": "캐딜락 첫 시즌을 이끈 든든한 베테랑", "BOT": "캐딜락과 함께 개척한 의미 있는 복귀 시즌"};

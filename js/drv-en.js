@@ -19,10 +19,10 @@ window.DRV_BLURB_EN={
  "BOR": "In Audi's first season he reached Q3 five times and finished eighth at Silverstone, Spa and Mexico. He went toe to toe with veteran teammate Hülkenberg. A young driver who took a real step forward as part of Audi's new beginning.",
  "HUL": "He took his first points for Audi in Hungary, and in Singapore he held off Russell's Mercedes to the end to finish eighth. He was the dependable elder statesman who brought experience to a brand-new Audi team. A season where his know-how shone.",
  "SAI": "He was a pillar of Williams, scoring five times with a season-best eighth in Las Vegas. Even in a difficult car, he kept delivering strong drives. A dependable season of quietly leading the team.",
- "ALB": "Luck wasn't on his side, but he picked up valuable points with 10th in Miami and eighth in Monaco. From mid-season he found his pace again and kept getting better. A season that makes 2027 even more exciting.",
+ "ALB": "Luck wasn't on his side, but he picked up valuable points with 10th in Miami and eighth in Monaco. Late in the year he finished 11th in Mexico City, just one place short of the points. A season that makes 2027 even more exciting.",
  "ALO": "Even in a difficult car, he scored in Monaco, Zandvoort and Sepang. In the rain at Interlagos he reached Q3, showing his wet-weather skill is as sharp as ever. A season of pure veteran class, getting the best out of any car.",
  "STR": "He kept pushing to the end in a tough car, with a season-best 12th at the Bahrain GP, held in Sepang. Through a difficult year he lined up for all 23 races with Aston Martin. Here's to a comeback next season.",
- "PER": "He was part of the historic first season of the new Cadillac team. Even in a car at the back of the grid, he came close to the points twice and showed what experience is worth. A veteran who guided a new team through its first steps.",
+ "PER": "He was part of the historic first season of the new Cadillac team. Even in a car at the back of the grid, he crossed the line 10th in Monaco, and though a penalty took the point away, he showed what experience is worth. A veteran who guided a new team through its first steps.",
  "BOT": "He helped break new ground in Cadillac's historic first season. Mid-season he outqualified his teammate five races in a row. Back on the F1 grid, he completed a meaningful first season with a brand-new team."
 };
 window.DRV_SHORT_EN={
@@ -46,7 +46,7 @@ window.DRV_SHORT_EN={
  "BOR": "5 times in Q3, growing together with Audi",
  "HUL": "P8 in Singapore, experience that shone at Audi",
  "SAI": "P8 in Las Vegas, the quiet pillar of the team",
- "ALB": "P8 in Monaco, building momentum for 2027",
+ "ALB": "P8 in Monaco, with hopes set on 2027",
  "ALO": "Q3 in the rain, a veteran who shines in any car",
  "STR": "On the grid for all 23 races, ready for a comeback",
  "PER": "The steady veteran of Cadillac's first season",

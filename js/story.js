@@ -325,6 +325,7 @@ function buildSlides() {
     <div class="tkdeck">${T5.map(tkCard).join('')}</div>
     <div class="t5sp">${Array.from({ length: 16 }, (_, k) => `<i style="left:${[8, 88, 14, 80, 4, 94, 20, 74, 10, 90, 26, 68, 6, 84, 16, 78][k]}%;top:${[22, 26, 40, 44, 58, 62, 74, 78, 32, 52, 86, 30, 48, 70, 64, 88][k]}%;animation-delay:${(k * .17).toFixed(2)}s;font-size:${14 + (k % 3) * 6}px">✦</i>`).join('')}</div>
     <div class="pack2"><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><em>${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}</em><b class="ab">TOP 5<br>DRIVERS</b><span>2026</span></div></div>
+    <div class="pfx"><div class="prays"></div><div class="pflash"></div>${Array.from({ length: 22 }, (_, k) => { const an = k / 22 * Math.PI * 2, r = 150 + (k % 4) * 45; return `<i style="--dx:${Math.round(Math.cos(an) * r)}px;--dy:${Math.round(Math.sin(an) * r)}px;--d:${(k % 5) * .03}s;color:${k % 3 ? '#fff' : 'var(--c1)'}">${k % 2 ? '✦' : '●'}</i>`; }).join('')}</div>
     <div class="t5hint">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div>
     <div class="podium">${confetti()}
       <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
@@ -355,9 +356,10 @@ function buildSlides() {
         stage = 'wait'; setTimeout(() => show(cur - 1), 420);
       };
       const open = () => {
-        if (stage !== 'pack') return; stage = 'opening'; setHint(''); pack.classList.add('open'); sfx.whoosh && sfx.whoosh(.07); beep(500, .2, .1);
-        setTimeout(() => { el.classList.add('dealt'); }, 350);
-        setTimeout(() => show(cards.length - 1), 900);
+        if (stage !== 'pack') return; stage = 'opening'; setHint(''); pack.classList.add('tearing'); beep(300, .06, .08); setTimeout(() => beep(380, .06, .08), 110);
+        setTimeout(() => { pack.classList.add('open'); el.classList.add('pburst'); sfx.whoosh && sfx.whoosh(.14); beep(500, .2, .1); [1046, 1318, 1568, 2093].forEach((f, j) => setTimeout(() => beep(f, .16, .07), 80 + j * 70)); }, 380);
+        setTimeout(() => { el.classList.add('dealt'); }, 730);
+        setTimeout(() => show(cards.length - 1), 1350);
       };
       cards.forEach((c, i) => c.style.setProperty('--k', cards.length - 1 - i));
       setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂');

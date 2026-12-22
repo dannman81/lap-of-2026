@@ -294,7 +294,7 @@ function buildSlides() {
         if (opened) return; opened = true; clearTimeout(el._auto); btn.style.opacity = 0; panel.classList.add('in');
         radioSfx();
         tx.innerHTML = '<span></span><i class="caret"></i>'; const sp = $('span', tx); let i = 0;
-        setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (full[i - 1] && full[i - 1] !== ' ' && i % 2) beep(1500 + Math.random() * 500, .018, .025); if (i >= full.length) { clearInterval(iv); el._t9 = setTimeout(() => { panel.classList.add('settle'); sfx.whoosh(.07); setTimeout(() => { beep(220, .09, .07); beep(165, .12, .05); }, 560); const c = $('.caret', tx); if (c) c.remove(); }, 1300); el._done && el._done(4400); } }, 45); el._iv = iv; }, 1100);
+        setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (full[i - 1] && full[i - 1] !== ' ') sfx.key(); if (i >= full.length) { clearInterval(iv); el._t9 = setTimeout(() => { panel.classList.add('settle'); sfx.whoosh(.07); setTimeout(() => { beep(220, .09, .07); beep(165, .12, .05); }, 560); const c = $('.caret', tx); if (c) c.remove(); }, 1300); el._done && el._done(4400); } }, 45); el._iv = iv; }, 1100);
       };
       btn.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 5000);

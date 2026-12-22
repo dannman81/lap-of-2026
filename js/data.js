@@ -106,6 +106,7 @@ window.FAN_TYPES = {
   FHAN: { ko: '데이터 덕후', en: 'Data Nerd', dko: '새벽에 전 경기 분석 영상까지 보는 사람', den: 'Analysis videos for every race, at night', ch: 'graph' },
   FHAS: { ko: '출근길 요약러', en: 'Commute Recapper', dko: '아침 지하철에서 하이라이트를 챙기는 사람', den: 'Highlights on the morning commute', ch: 'earbuds' },
   FHPN: { ko: '밈 수집가', en: 'Meme Collector', dko: '새벽에 클립과 밈을 모으는 사람', den: 'Collects clips and memes at night', ch: 'laugh' },
+  FULL: { ko: '풀 레이스 디스턴스', en: 'Full Race Distance', dko: '연습주행부터 체커기까지, 한 바퀴도 놓치지 않은 사람', den: 'From FP1 to the chequered flag, never missed a lap', ch: 'trophy', hidden: true },
   FHPS: { ko: '자유로운 관람객', en: 'Free Spirit', dko: '내키는 대로 가볍게 즐기는 사람', den: 'Enjoys it however, whenever', ch: 'balloon' }
 };
 

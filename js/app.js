@@ -181,14 +181,20 @@ function drvStats(code) {
   RACES.forEach(r => { const x = r.res[code]; if (x) { if (x[0] === '1') w++; if (['1', '2', '3'].includes(x[0])) pod++; } });
   return { w, pod, pos: DRIVERS[code].pos, pts: DRIVERS[code].pts };
 }
-function fanType() {
+function baseFanType() {
   if (!S.status || !S.watch || S.races == null || S.dawn == null) return null;
   return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 3 ? 'N' : 'S');
+}
+// 히든 유형: 23경기 전부 + 새벽 6경기 전부 + 스프린트·연습주행까지 다 봤다
+const fullEligible = () => S.races === 23 && S.dawn === DAWN.length;
+function fanType() {
+  const b = baseFanType(); if (!b) return null;
+  return fullEligible() && S.extra === 'all' ? 'FULL' : b;
 }
 
 // 팬 유형 비율: 이지선다 답을 기본으로 깔고, 다른 답변 수치로 세부 비율을 정함 (설문 답변 기준)
 function fanBars() {
-  const ft = fanType(); if (!ft) return [];
+  const ft = baseFanType(); if (!ft) return [];
   const clampSide = (v, left) => Math.round(left ? Math.max(55, Math.min(95, v)) : Math.max(5, Math.min(45, v)));
   const myTeam = c => c && DRIVERS[c] && DRIVERS[c].team === S.team;
   // ① 일편단심/여러 팀: 고른 선택지가 내 팀·내 드라이버에 얼마나 몰렸는지
@@ -439,7 +445,7 @@ Q.push({ ch: 1, title: { ko: '올해 나는\n어떤 팬이었나요?', en: 'What
 Q.push({ ch: 1, title: { ko: '주로 어떻게 봤나요?', en: 'How did you mostly watch?' }, ok: () => !!S.watch,
   render: binary('watch', { v: 'R', e: '📺', t: { ko: '생중계', en: 'Live' }, d: { ko: '라이트 아웃을 실시간으로', en: 'Lights out, in real time' } }, { v: 'H', e: '⏩', t: { ko: '하이라이트', en: 'Highlights' }, d: { ko: '요약 영상으로 챙겨 봤어요', en: 'Caught up on highlights' } }) });
 
-function numberQ(key, max, def, unit) {
+function numberQ(key, max, def, unit, onSet) {
   return (b) => {
     if (S[key] == null) { S[key] = def; save(); } if (S[key] > max) { S[key] = max; save(); }
     const v = h(`<div class="numpick"><div class="ab" id="nv">${S[key]}</div><div class="sm">${unit()}</div>
@@ -449,17 +455,32 @@ function numberQ(key, max, def, unit) {
     for (let i = 0; i <= max; i++) { const big = max <= 10 || i % 5 === 0; tr.insertAdjacentHTML('beforeend', `<div class="tick ${big ? 'big' : ''}"><i></i>${big ? `<span>${i}</span>` : ''}</div>`); }
     b.appendChild(v);
     const ru = $('.ruler', v), nv = $('#nv', v);
-    const set = (n, scroll) => { n = Math.max(0, Math.min(max, n)); if (S[key] !== n) { S[key] = n; save(); } nv.textContent = n; if (scroll) ru.scrollTo({ left: n * 16, behavior: 'smooth' }); };
+    const set = (n, scroll) => { n = Math.max(0, Math.min(max, n)); if (S[key] !== n) { S[key] = n; save(); } nv.textContent = n; if (onSet) onSet(n); if (scroll) ru.scrollTo({ left: n * 16, behavior: 'smooth' }); };
     requestAnimationFrame(() => { ru.scrollLeft = S[key] * 16; });
     let tmo; ru.onscroll = () => { clearTimeout(tmo); const n = Math.round(ru.scrollLeft / 16); nv.textContent = Math.max(0, Math.min(max, n)); tmo = setTimeout(() => set(n), 80); };
     $$('.stepper button', v).forEach(x => x.onclick = () => set(S[key] + +x.dataset.d, true));
   };
 }
 Q.push({ ch: 1, title: { ko: '올해 본 레이스는\n몇 경기?', en: 'How many races\ndid you watch?' }, sub: { ko: '생중계, 하이라이트 다 포함해서요', en: 'Live or highlights, all count' }, ok: () => S.races != null,
-  render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`) });
+  render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`, () => updateFoot()) });
 Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' },
   sub: () => L({ ko: `올해 한국 시간 자정 넘어 시작한 경기는 ${DAWN.length}번이에요:\n${DAWN.map(n => R(n).ko).join('·')}`, en: `${DAWN.length} races started after midnight in Korea: ${DAWN.map(n => R(n).en).join(', ')}` }), ok: () => S.dawn != null,
-  render: numberQ('dawn', DAWN.length, 2, () => L({ ko: `번 버텼어요 🌙 (새벽 경기 총 ${DAWN.length}번)`, en: `of ${DAWN.length} late-night races 🌙` })) });
+  render: b => {
+    let box;
+    const upd = () => {
+      if (!box) return;
+      if (!fullEligible()) { box.innerHTML = ''; box.classList.remove('on'); return; }
+      const ko = S.lang === 'ko', opts = [['all', '🔥', ko ? '다 챙겨 봤어요' : 'Watched them all'], ['some', '👀', ko ? '가끔 봤어요' : 'Some of them'], ['main', '🏁', ko ? '본 경기만 봤어요' : 'Just the races']];
+      if (box.classList.contains('on')) { $$('.hqc', box).forEach(x => x.classList.toggle('on', S.extra === x.dataset.v)); return; }
+      box.innerHTML = `<div class="hqt">🔓 ${ko ? '히든 질문 등장!' : 'Hidden question unlocked!'}</div><b>${ko ? '23경기에 새벽 6경기까지 전부…?<br>스프린트랑 연습주행까지 챙겨 봤어요?' : 'All 23 races and every late night…?<br>Did you watch sprints and practice too?'}</b>
+        <div class="hqo">${opts.map(([v, e, tx]) => `<button class="hqc ${S.extra === v ? 'on' : ''}" data-v="${v}"><span>${e}</span>${tx}</button>`).join('')}</div>`;
+      box.classList.add('on');
+      $$('.hqc', box).forEach(x => x.onclick = () => { S.extra = x.dataset.v; save(); upd(); sfx.pop && sfx.pop(); });
+      setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    };
+    numberQ('dawn', DAWN.length, 2, () => L({ ko: `번 버텼어요 🌙 (새벽 경기 총 ${DAWN.length}번)`, en: `of ${DAWN.length} late-night races 🌙` }), upd)(b);
+    box = h('<div class="hiddenq"></div>'); b.appendChild(box); upd();
+  } });
 
 /* 지구본 */
 // 육지 판별: 처음 한 번만 정방형 지도로 그려서 마스크로 저장 (매 프레임 geoContains 대신)

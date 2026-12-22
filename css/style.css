@@ -747,3 +747,46 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pcar span{left:calc(100% + 34px);top:9px;font-size:9px;opacity:0}
 .pgrid.sm .pcar span{left:calc(100% + 30px);top:7px;font-size:8px}
 .plane.in .pcar span{opacity:.9}
+
+/* 히든 유형 FULL */
+.hiddenq{margin-top:18px;border-radius:18px;background:linear-gradient(135deg,#2b2410,#1a1a1f);border:1.5px solid #F5C542;padding:14px 14px 16px;display:none;box-shadow:0 0 24px rgba(245,197,66,.25)}
+.hiddenq.on{display:block;animation:fvin .5s cubic-bezier(.2,1.3,.4,1) both}
+.hqt{font-size:11px;font-weight:900;color:#F5C542;letter-spacing:.02em}
+.hiddenq>b{display:block;font-size:16px;font-weight:900;line-height:1.35;margin-top:6px;color:#fff;letter-spacing:-.03em}
+.hqo{display:grid;gap:8px;margin-top:12px}
+.hqc{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:14px;font-weight:800;text-align:left}
+.hqc span{font-size:18px}
+.hqc.on{border-color:#F5C542;background:rgba(245,197,66,.16)}
+.goldtx{background:linear-gradient(90deg,#FFE9A8,#F5C542,#FFB3E6,#9FE6FF,#F5C542);-webkit-background-clip:text;background-clip:text;color:transparent!important;background-size:200% 100%;animation:goldsh 2.4s linear infinite}
+@keyframes goldsh{to{background-position:200% 0}}
+.goldcard{box-shadow:0 0 0 3px #F5C542,0 0 50px rgba(245,197,66,.55)}
+.goldcard:after{content:'';position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,.7) 47%,transparent 56%);animation:holoSw 1.8s ease-in-out 3.4s infinite;pointer-events:none}
+.hidglow{position:absolute;left:50%;top:270px;width:10px;height:10px;margin:-5px;border-radius:50%;z-index:6;pointer-events:none;background:radial-gradient(circle,#fff 0,#FFE9A8 30%,rgba(245,197,66,.6) 55%,transparent 70%);opacity:0}
+.slide.play .hidglow{animation:hglow 1.2s ease-out 2.9s both}
+@keyframes hglow{0%{opacity:0;transform:scale(1)}20%{opacity:1}100%{opacity:0;transform:scale(110)}}
+.hidrib{position:absolute;left:-20px;right:-20px;top:300px;height:30px;z-index:7;background:#F5C542;color:#111;overflow:hidden;transform:rotate(-8deg) translateX(-130%);pointer-events:none;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.hidrib.b{top:330px;background:#111;color:#F5C542;transform:rotate(-8deg) translateX(130%)}
+.hidrib span{display:block;white-space:nowrap;font:400 16px/30px AB;letter-spacing:.06em}
+.slide.play .hidrib{animation:hrib 1.6s cubic-bezier(.3,.7,.3,1) 3.05s both}
+.slide.play .hidrib.b{animation:hribB 1.6s cubic-bezier(.3,.7,.3,1) 3.15s both}
+@keyframes hrib{0%{transform:rotate(-8deg) translateX(-130%)}30%,70%{transform:rotate(-8deg) translateX(0)}100%{transform:rotate(-8deg) translateX(130%)}}
+@keyframes hribB{0%{transform:rotate(-8deg) translateX(130%)}30%,70%{transform:rotate(-8deg) translateX(0)}100%{transform:rotate(-8deg) translateX(-130%)}}
+.slide.still .hidrib,.slide.still .hidglow{display:none}
+.hidstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.hidstats div{background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.4);border-radius:12px;padding:10px 0}
+.hidstats b{display:block;font-size:20px;color:#F5C542}
+.hidstats small{display:block;font-size:10px;font-weight:700;opacity:.75;margin-top:4px}
+.fthead b small{font-size:13px;color:#F5C542;margin-left:4px}
+.ftc.hid{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 14px;border:1.5px dashed rgba(245,197,66,.5);background:linear-gradient(135deg,rgba(245,197,66,.12),rgba(255,255,255,.03))}
+.ftc.hid .ftch{width:64px;flex:none}
+.ftc.hid b{font-size:15px}
+.ftc.hid span{font-size:12px}
+.ftc.hid em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#F5C542;margin-top:3px}
+.ftc.hid.me{border:2px solid #F5C542;box-shadow:0 0 18px rgba(245,197,66,.4)}
+.ftc.hid.me b{color:#F5C542}
+.ftc.hid.me i{background:#F5C542;color:#111}
+.ftdcard.gold{box-shadow:0 0 0 3px #F5C542,0 0 40px rgba(245,197,66,.5),0 24px 60px rgba(0,0,0,.6)}
+.ftdcard.gold .ftdcode{color:#C99A10}
+.ftdcard.gold .ftdme{background:#F5C542;color:#111}
+.ftdcard.lock .ftdart{position:relative}
+.ftdq{position:absolute;font:400 90px AB;color:#F5C542;text-shadow:0 4px 0 #111}

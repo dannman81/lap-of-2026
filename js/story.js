@@ -281,7 +281,7 @@ function buildSlides() {
     <div class="abs ovtx fadeup d2">
       ${ov ? `<div class="tw ovname" style="color:${ovT.c1}">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`
       : `<div class="ovdesc" style="font-size:20px;font-weight:900">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
-    <button class="abs rnext" style="left:22px;right:22px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
+    <button class="abs rnext" style="left:28px;right:28px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
     <div class="bradio rup"><div class="top"><div class="num" style="color:${rdT.c1}">${rdD.n}</div><div class="nm"><span style="color:${rdT.c1}">${esc(rdD.last)}</span><br>RADIO</div></div>
       <div class="wv">${wave(44, rdT.c1).replace('class="wave"', 'class="wave" style="height:34px;color:' + rdT.c1 + '"')}<img src="assets/logos/${rcol ? rdD.team : rdT.logo}.png" alt=""${rdD.team === 'ferrari' ? ' class="lgsm"' : ''}></div><div style="height:4px;background:${rdT.c1}"></div>
       <div class="txt ${/[가-힣]/.test(rd.q || '') ? 'ko' : ''} ${(rd.q || '').length > 110 ? 'xlong' : (rd.q || '').length > 65 ? 'long' : ''}" data-full="${esc('"' + (rd.q || '') + '"')}"></div>

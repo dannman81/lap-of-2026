@@ -1214,3 +1214,8 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide:has(.rup.settle) .ovtx{opacity:1!important;top:288px;transition:opacity .5s .35s,top .01s}
 .slide:has(.rup.settle) .ovname{font-size:24px}
 .slide:has(.rup.settle) .ovdesc{font-size:13.5px;line-height:1.5;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 스크래치 공개 반짝임: 흰 카드에서도 보이게 무지갯빛 띠 2번 + 빛 번짐 */
+.scratch.revealed:after{content:'';position:absolute;inset:-10% 0;z-index:5;pointer-events:none;background:linear-gradient(105deg,transparent 22%,rgba(120,190,255,.55) 38%,rgba(255,255,255,.95) 48%,rgba(255,255,255,.95) 52%,rgba(255,150,215,.55) 62%,transparent 78%);background-size:100% 100%;transform:translateX(-130%);opacity:1;animation:revSweep 1s cubic-bezier(.4,0,.2,1) .05s 2 both}
+@keyframes revSweep{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.scratch.revealed{animation:revGlow 1.4s ease-out both}
+@keyframes revGlow{0%{box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,.9)}35%{box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 0 6px rgba(255,255,255,.55),0 0 40px 10px var(--c1)}100%{box-shadow:0 14px 30px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,0)}}

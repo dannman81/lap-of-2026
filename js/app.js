@@ -189,7 +189,7 @@ function baseFanType() {
 const fullEligible = () => S.races === 23 && S.dawn === DAWN.length;
 // 시청 시간: 2026 그랑프리 23경기 우승자 기록 평균(F1 공식 결과, 약 98.6분) × 본 경기 수
 // FULL은 연습주행(일반 17주말 × 3세션 + 스프린트 6주말 × 1세션, 세션당 60분)과 스프린트 6번(약 30분씩)을 더함
-const RACE_AVG_MIN = 98.6, PRACTICE_MIN = (17 * 3 + 6) * 60, SPRINT_MIN = 6 * 30;
+const RACE_AVG_MIN = 98.6 + 60, PRACTICE_MIN = (17 * 3 + 6) * 60, SPRINT_MIN = 6 * (30 + 45); // 퀄리 60분 포함, 스프린트는 스프린트 퀄리 약 45분 포함
 function watchMins() { return Math.round((S.races || 0) * RACE_AVG_MIN); }
 function fullMins() { return watchMins() + PRACTICE_MIN + SPRINT_MIN; }
 const fmtHM = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return ko ? `${h0}시간${mm ? ` ${mm}분` : ''}` : `${h0}h${mm ? ` ${mm}m` : ''}`; };
@@ -467,7 +467,7 @@ function numberQ(key, max, def, unit, onSet) {
     $$('.stepper button', v).forEach(x => x.onclick = () => set(S[key] + +x.dataset.d, true));
   };
 }
-Q.push({ ch: 1, title: { ko: '올해 본 레이스는\n몇 경기?', en: 'How many races\ndid you watch?' }, sub: { ko: '생중계, 하이라이트 다 포함해서요', en: 'Live or highlights, all count' }, ok: () => S.races != null,
+Q.push({ ch: 1, title: { ko: '올해 레이스와 퀄리파잉,\n몇 경기나 봤나요?', en: 'How many races & qualifyings\ndid you watch?' }, sub: { ko: '그랑프리 주말 기준이에요. 생중계, 하이라이트 다 포함해서요', en: 'Per Grand Prix weekend. Live or highlights, all count' }, ok: () => S.races != null,
   render: numberQ('races', 23, 12, () => `/ 23 ${t('rounds')}`, () => updateFoot()) });
 Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 'How many late-night races\ndid you stay up for?' },
   sub: () => L({ ko: `올해 한국 시간 자정 넘어 시작한 경기는 ${DAWN.length}번이에요:\n${DAWN.map(n => R(n).ko).join('·')}`, en: `${DAWN.length} races started after midnight in Korea: ${DAWN.map(n => R(n).en).join(', ')}` }), ok: () => S.dawn != null,

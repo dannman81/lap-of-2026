@@ -215,7 +215,7 @@ function buildSlides() {
     <div class="abs jpop" style="left:0;right:0;top:468px;text-align:center"><div class="ab" style="font-size:30px">${S.races} / 23 ROUNDS</div>
       <div style="font-size:14px;font-weight:700;margin-top:10px">${ko ? `시즌의 ${Math.round(S.races / 23 * 100)}%를 함께 달렸어요 🏁` : `${Math.round(S.races / 23 * 100)}% of the season, together 🏁`}</div>
       <div style="font-size:13px;font-weight:700;margin-top:6px;opacity:.75">${ko ? `새벽 경기 ${DAWN.length}번 중 ${S.dawn}번을 버텼어요 🌙` : `Stayed up for ${S.dawn} of ${DAWN.length} late-night races 🌙`}</div>
-      <div class="hrsbox"><small>${ko ? '레이스만 세어도' : 'Races alone'}</small><b class="ab">${fmtHM(watchMins())}</b><span>${ko ? 'F1과 함께 보냈어요 ⏱' : 'spent with F1 ⏱'}</span>${fanType() === 'FULL' ? `<em>${ko ? `연습주행·스프린트까지 더하면 <b>${fmtHM(fullMins())}</b> 🔥` : `With practice & sprints: <b>${fmtHM(fullMins())}</b> 🔥`}</em>` : ''}</div></div></div>`,
+      <div class="hrsbox"><small>${ko ? '레이스·퀄리만 세어도' : 'Races & qualifying alone'}</small><b class="ab">${fmtHM(watchMins())}</b><span>${ko ? 'F1과 함께 보냈어요 ⏱' : 'spent with F1 ⏱'}</span>${fanType() === 'FULL' ? `<em>${ko ? `연습주행·스프린트까지 더하면 <b>${fmtHM(fullMins())}</b> 🔥` : `With practice & sprints: <b>${fmtHM(fullMins())}</b> 🔥`}</em>` : ''}</div></div></div>`,
     play(el, isStatic) {
       $$('.strip', el).forEach((s, i) => {
         const v = +s.dataset.v, n = 20 + i * 10; let html = ''; for (let k = 0; k <= n; k++) html += `<div>${k === n ? v : Math.floor(rnd() * 10)}</div>`; s.innerHTML = html;

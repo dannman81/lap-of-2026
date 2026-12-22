@@ -1348,24 +1348,3 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bradio.rup .txt.long{font-size:18px!important}.bradio.rup .txt.xlong{font-size:15px!important}
 .bradio.rup .sub{padding:10px 16px 12px}.bradio.rup .sub b{font-size:14.5px}
 .bradio.rup .wv img{width:34px}
-/* 라디오 v11: 예전 세로 비율(고정 크기, 큰 글씨) + 오버테이크는 내려갈 때 얇은 띠로 접힘 */
-.bradio.rup,.bradio.rup.settle{aspect-ratio:auto;top:auto!important;bottom:70px;height:min(62%,calc(100% - 270px))!important}
-.bradio.rup .txt,.bradio.rup.settle .txt{font-size:clamp(22px,7.6vw,30px)!important;line-height:1.06;padding-top:18px}
-.bradio.rup .txt.long,.bradio.rup.settle .txt.long{font-size:clamp(18px,6vw,24px)!important}
-.bradio.rup .txt.xlong,.bradio.rup.settle .txt.xlong{font-size:clamp(15px,4.8vw,19px)!important}
-.bradio.rup .sub,.bradio.rup.settle .sub{display:block;padding:12px 16px 16px}.bradio.rup .sub b{font-size:16px}
-.bradio.rup .wv,.bradio.rup.settle .wv{display:flex}.bradio.rup .wv img{width:50px}.bradio.rup .wv img.lgsm{width:33px}
-.bradio.rup.in{transform:translateY(-50px)}.bradio.rup.in.settle{transform:none}
-@media (max-height:760px){.bradio.rup,.bradio.rup.settle{top:auto!important}.bradio.rup.in{transform:translateY(-40px)}.bradio.rup.in.settle{transform:none}}
-.ovcname{position:absolute;left:16px;bottom:12px;font-weight:900;font-style:italic;font-size:22px;line-height:1;color:var(--to);opacity:0;transition:opacity .4s;z-index:5}
-.slide:has(.rup.settle) .ovc{height:120px!important}
-.slide:has(.rup.settle) .ovc .ovbig{font-size:64px!important;top:14px!important}
-.slide:has(.rup.settle) .ovtrack,.slide:has(.rup.settle) .ovc .ovcar{display:none}
-.slide:has(.rup.settle) .ovcname{opacity:1}
-.slide:has(.rup.settle) .ovtx,.slide:has(.rup.in) .ovtx{opacity:0!important;pointer-events:none}
-@media (max-height:760px){
-.slide:has(.rup.settle) .ovc{height:72px!important}
-.slide:has(.rup.settle) .ovc .ovbig{font-size:46px!important;top:12px!important}
-.slide:has(.rup.settle) .ovtag{top:10px;font-size:10px;padding:4px 10px}
-.slide:has(.rup.settle) .ovcname{bottom:9px;font-size:18px}
-}

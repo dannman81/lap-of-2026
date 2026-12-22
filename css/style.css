@@ -886,3 +886,6 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk{height:min(470px,calc(100% - 232px))}
 .tkart{width:clamp(110px,50%,170px)}
 .t5hint{bottom:max(76px,calc(50% - 360px))}
+.pack2 b{font-family:AB}
+.pack2 em{font-style:normal;font-size:26px;font-weight:900;letter-spacing:-.04em;margin-top:auto;margin-bottom:6px}
+.pack2 em+b{margin-top:0}

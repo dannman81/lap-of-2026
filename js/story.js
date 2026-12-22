@@ -317,7 +317,7 @@ function buildSlides() {
     <div class="abs t5one"><small>${ko ? '그리고 대망의' : 'And your'}</small><b>${ko ? '올해의 나의 드라이버 🏆' : 'No.1 driver of the year 🏆'}</b></div>
     <div class="tkdeck">${T5.map(tkCard).join('')}</div>
     <div class="t5sp">${Array.from({ length: 16 }, (_, k) => `<i style="left:${[8, 88, 14, 80, 4, 94, 20, 74, 10, 90, 26, 68, 6, 84, 16, 78][k]}%;top:${[22, 26, 40, 44, 58, 62, 74, 78, 32, 52, 86, 30, 48, 70, 64, 88][k]}%;animation-delay:${(k * .17).toFixed(2)}s;font-size:${14 + (k % 3) * 6}px">✦</i>`).join('')}</div>
-    <div class="pack2"><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><b class="ab">${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}<br>TOP 5<br>DRIVERS</b><span>2026</span></div></div>
+    <div class="pack2"><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><em>${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}</em><b class="ab">TOP 5<br>DRIVERS</b><span>2026</span></div></div>
     <div class="t5hint">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div>
     <div class="podium">${confetti()}
       <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>

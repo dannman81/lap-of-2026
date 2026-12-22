@@ -274,7 +274,7 @@ function buildSlides() {
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
     <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}">
       ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
-      <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
+      ${ov ? `<div class="tw ovcname">${esc(ovD.last)}</div>` : ''}<div class="ab ovbig">${ov ? ovD.n : '»'}</div>
       <div class="ovtrack"><i></i></div>
       <div class="ovcar them">${f1car('rgba(0,0,0,.45)', 'rgba(0,0,0,.3)')}</div>
       <div class="ovcar me">${f1car(ovT.on, ovT.c2 || '#fff')}</div></div>

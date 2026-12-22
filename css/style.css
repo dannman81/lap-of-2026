@@ -679,3 +679,31 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 
 .sumg{z-index:1}
 .oburst{z-index:5}
+
+/* 12-22: 팬 유형 문구는 검은 배경 없이, 구름이 덮으면 같이 가려짐 */
+.fv1,.fv2{background:none;padding:0}
+.fvtext{z-index:8}
+.fanveil{z-index:7}
+/* 관중석 말풍선: 누른 캐릭터 바로 위에 (가운데 정렬 유지) */
+.ccb{transform:translateX(calc(-50% + var(--sx,0px)));animation:ccbIn .25s cubic-bezier(.2,1.4,.4,1) both;cursor:pointer}
+.ccb:after{margin-left:calc(-6px + var(--ax,0px))}
+@keyframes ccbIn{from{opacity:0;transform:translateX(calc(-50% + var(--sx,0px))) translateY(8px) scale(.9)}to{opacity:1;transform:translateX(calc(-50% + var(--sx,0px)))}}
+/* 유형 상세 카드 */
+.ftc{cursor:pointer;transition:transform .15s}
+.ftc:active{transform:scale(.95)}
+.ftdet{position:absolute;inset:0;z-index:50;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:20px;animation:fvin .2s ease both;perspective:900px}
+.ftdcard{position:relative;width:min(300px,86%);max-height:92%;overflow-y:auto;background:#fff;color:#111;border-radius:22px;padding:14px 14px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:ftdIn .55s cubic-bezier(.2,1.3,.4,1) both}
+.ftdcard.me{box-shadow:0 0 0 3px var(--c1),0 24px 60px rgba(0,0,0,.6)}
+@keyframes ftdIn{0%{opacity:0;transform:rotateY(90deg) scale(.6)}60%{opacity:1;transform:rotateY(-8deg) scale(1.03)}100%{transform:none}}
+.ftdx{position:absolute;right:10px;top:10px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:13px}
+.ftdme{position:absolute;left:12px;top:12px;z-index:2;background:var(--c1);color:var(--on);font-size:10px;font-weight:900;border-radius:8px;padding:3px 8px}
+.ftdart{border-radius:16px;height:170px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ftdch{width:140px;height:157px;animation:floaty 3s ease-in-out infinite}
+.ftdch svg{width:100%;height:100%}
+.ftdcode{font-size:30px;letter-spacing:.06em;margin-top:12px;color:#111}
+.ftdcard.me .ftdcode{color:var(--c1)}
+.ftdname{font-size:20px;font-weight:900;letter-spacing:-.03em;margin-top:2px}
+.ftdax{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}
+.ftdax span{background:#f0f1f4;border-radius:8px;padding:5px 2px;font-size:9.5px;font-weight:800;line-height:1.2;word-break:keep-all}
+.ftdax b{display:block;font:400 15px AB;margin-bottom:2px}
+.ftdcard p{font-size:13px;font-weight:600;line-height:1.55;margin:12px 4px 0;word-break:keep-all;color:#333}

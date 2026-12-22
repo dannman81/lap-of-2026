@@ -66,23 +66,69 @@ function wireCrowd(el) {
     e.stopPropagation();
     $$('.ccb', el).forEach(b => b.remove());
     const F = FAN_TYPES[c.dataset.k];
-    c.insertAdjacentHTML('beforeend', `<div class="ccb">${esc(L(F))}<small>${c.dataset.k}</small></div>`);
+    c.insertAdjacentHTML('beforeend', `<div class="ccb">${esc(L(F))}<small>${c.dataset.k} · ${S.lang === 'ko' ? '자세히 ›' : 'more ›'}</small></div>`);
+    const b = $('.ccb', c), sr = el.getBoundingClientRect(), br = b.getBoundingClientRect();
+    const sx = br.left < sr.left + 6 ? sr.left + 6 - br.left : br.right > sr.right - 6 ? sr.right - 6 - br.right : 0;
+    b.style.setProperty('--sx', sx + 'px'); b.style.setProperty('--ax', -sx + 'px');
+    b.onclick = ev => { ev.stopPropagation(); b.remove(); fanTypesOverlay(c.dataset.k); };
     c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump');
     sfx.pop && sfx.pop();
   });
 }
 // 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
-function fanTypesOverlay() {
+const FT_LONG = {
+  LRAN: '한 팀만 바라보고, 거의 모든 경기를 새벽에도 생중계로 지키는 사람이에요. 라디오 한 마디, 피트스톱 타이밍까지 놓치지 않는 진짜 피트월 멤버.',
+  LRAS: '한 팀만 바라보며 거의 전 경기를 생중계로 보지만, 새벽 경기는 아침에 확인하는 사람이에요. 잠은 지켜도 응원은 늘 진심.',
+  LRPN: '한 팀만 응원하고, 중요한 경기는 골라서 새벽에도 생중계로 지키는 사람이에요. 결정적인 순간엔 꼭 화면 앞에 있어요.',
+  LRPS: '한 팀을 응원하며 볼 수 있는 경기는 생중계로 보지만, 새벽엔 무리하지 않는 사람이에요. 자주는 못 봐도 볼 땐 누구보다 진심.',
+  LHAN: '한 팀만 보고 거의 모든 경기를 챙기는데, 하이라이트로 새벽에 정주행하는 사람이에요. 장면 하나하나를 차곡차곡 모아요.',
+  LHAS: '한 팀의 거의 전 경기를 하이라이트로 챙기고, 새벽 경기는 아침에 보는 사람이에요. 결과를 모른 채 보려고 알림부터 꺼요.',
+  LHPN: '응원 팀 경기 중 끌리는 경기만 골라, 새벽에도 바로 하이라이트를 챙겨 보는 사람이에요. 우리 팀 일이라면 잠이 안 와요.',
+  LHPS: '한 팀을 응원하며 골라 본 경기를 하이라이트로 조용히 챙기는 사람이에요. 티는 안 내도 소식은 다 알고 있어요.',
+  FRAN: '여러 팀을 두루 응원하며 거의 모든 경기를 새벽에도 생중계로 보는 사람이에요. 패독 소식이라면 모르는 게 없어요.',
+  FRAS: '여러 팀을 즐기며 거의 전 경기를 생중계로 보지만, 새벽 경기는 아침에 챙기는 사람이에요. 레이스는 브런치와 함께.',
+  FRPN: '여러 팀의 이야기를 즐기고, 재밌을 것 같은 경기만 골라 새벽에도 생중계로 보는 사람이에요. 드라마의 냄새를 귀신같이 맡아요.',
+  FRPS: '여러 팀을 가볍게 응원하며 시간 될 때 생중계를 즐기는 사람이에요. 새벽은 무리하지 않고, 주말 오후의 레이스를 사랑해요.',
+  FHAN: '여러 팀을 넓게 보고, 거의 모든 경기를 하이라이트와 분석 영상으로 새벽에도 챙기는 사람이에요. 기록과 그래프가 제일 재밌어요.',
+  FHAS: '여러 팀 소식을 거의 전 경기 하이라이트로 챙기는데, 주로 아침 출근길에 보는 사람이에요. 짧고 굵게, 핵심만 쏙쏙.',
+  FHPN: '여러 팀을 즐기며 화제가 된 경기만 골라, 새벽에 클립과 밈으로 챙기는 사람이에요. 오늘의 밈은 이 사람이 제일 먼저 알아요.',
+  FHPS: '여러 팀을 가볍게, 보고 싶은 경기만 하이라이트로 내키는 때 즐기는 사람이에요. 부담 없이 즐기는 게 진짜 팬심.'
+};
+const FT_AX = { L: ['일편단심', 'One team'], F: ['여러 팀', 'Many teams'], R: ['생중계', 'Live'], H: ['하이라이트', 'Highlights'], A: ['거의 전 경기', 'Almost every race'], P: ['골라보기', 'Picks races'], N: ['새벽 버팀', 'Stays up'], S: ['아침 확인', 'Checks in the morning'] };
+// 유형 하나를 카드처럼 크게 (16유형 화면·관중석에서 탭)
+function fanTypeCard(k, host) {
+  const ko = S.lang === 'ko', mine = fanType(), P = pal(), F = FAN_TYPES[k]; if (!F) return;
+  $$('.ftdet', host).forEach(x => x.remove());
+  const me = k === mine, cols = ['#6EC6FF', '#FFB86B', '#A8E6A1', '#F7A8D8', '#C9B8FF', '#FFE14D'];
+  const bg = me ? P.c2 : cols[Object.keys(FAN_TYPES).indexOf(k) % cols.length], fg = me ? P.c1 : '#2a2d36';
+  const d = h(`<div class="ftdet"><div class="ftdcard${me ? ' me' : ''}">
+    <button class="ftdx" aria-label="close">✕</button>
+    ${me ? `<div class="ftdme">${ko ? '나의 유형' : 'MY TYPE'}</div>` : ''}
+    <div class="ftdart" style="background:${bg}"><div class="ftdch">${charSVG(F.ch, fg)}</div></div>
+    <div class="ftdcode ab">${k}</div>
+    <div class="ftdname">${esc(L(F))}</div>
+    <div class="ftdax">${k.split('').map(c => `<span><b>${c}</b>${FT_AX[c][ko ? 0 : 1]}</span>`).join('')}</div>
+    <p>${ko ? esc(FT_LONG[k]) : esc(F.den) + '.'}</p></div></div>`);
+  const close = () => d.remove();
+  d.onclick = e => { e.stopPropagation(); if (e.target === d) close(); };
+  $('.ftdx', d).onclick = e => { e.stopPropagation(); close(); };
+  host.appendChild(d);
+  sfx.pop && sfx.pop();
+}
+// 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
+function fanTypesOverlay(openK) {
   const ko = S.lang === 'ko', mine = fanType(), P = pal(), story = $('#story'), pp = $('#pp');
   const wasPaused = pp && pp.textContent === '▶';
   if (pp && !wasPaused) pp.click();
   if (story) story.classList.add('notap');
   const o = h(`<div class="ftall"><div class="fthead"><b>${ko ? '16가지 팬 유형' : 'All 16 fan types'}</b><button aria-label="close">✕</button></div>
-    <p>${ko ? 'L/F 일편단심·여러 팀 · R/H 생중계·하이라이트 · A/P 거의 전 경기·골라보기 · N/S 새벽 버팀·아침 확인' : 'L/F loyal·multi · R/H live·highlights · A/P all·picky · N/S night owl·morning'}</p>
-    <div class="ftgrid">${Object.keys(FAN_TYPES).map(k => { const F = FAN_TYPES[k]; return `<div class="ftc ${k === mine ? 'me' : ''}"><div class="ftch">${charSVG(F.ch, k === mine ? P.c1 : '#8a8f9c')}</div><b>${k}</b><span>${esc(L(F))}</span>${k === mine ? `<i>${ko ? '나' : 'ME'}</i>` : ''}</div>`; }).join('')}</div></div>`);
+    <p>${ko ? 'L/F 일편단심·여러 팀 · R/H 생중계·하이라이트 · A/P 거의 전 경기·골라보기 · N/S 새벽 버팀·아침 확인<br>👆 유형을 누르면 자세히 볼 수 있어요' : 'L/F loyal·multi · R/H live·highlights · A/P all·picky · N/S night owl·morning<br>👆 Tap a type for details'}</p>
+    <div class="ftgrid">${Object.keys(FAN_TYPES).map(k => { const F = FAN_TYPES[k]; return `<div class="ftc ${k === mine ? 'me' : ''}" data-k="${k}"><div class="ftch">${charSVG(F.ch, k === mine ? P.c1 : '#8a8f9c')}</div><b>${k}</b><span>${esc(L(F))}</span>${k === mine ? `<i>${ko ? '나' : 'ME'}</i>` : ''}</div>`; }).join('')}</div></div>`);
   o.onclick = e => e.stopPropagation();
+  $$('.ftc', o).forEach(c => c.onclick = e => { e.stopPropagation(); fanTypeCard(c.dataset.k, o); });
   $('.fthead button', o).onclick = () => { o.remove(); if (story) story.classList.remove('notap'); if (pp && !wasPaused) pp.click(); };
   (story || document.body).appendChild(o);
+  if (openK) fanTypeCard(openK, o);
 }
 function emojiRain(e, n = 64) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;

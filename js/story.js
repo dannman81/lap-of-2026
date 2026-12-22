@@ -308,7 +308,7 @@ function buildSlides() {
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);
   const tkArt = (d, tm, c) => `<div class="tkart tkimg"><img src="assets/chars/${c}.svg" alt=""></div>`;
-  const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
+  const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = (ko ? window.DRV_BLURB : window.DRV_BLURB_EN || {})?.[c] || '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
       <div class="face back"><i class="holo"></i><i class="holo2"></i><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
       <div class="face front" data-r="${i + 1}" data-n="${d.n}"><i class="holo"></i><i class="holo2"></i><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>

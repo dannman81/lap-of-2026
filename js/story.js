@@ -271,6 +271,9 @@ function buildSlides() {
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   out.push({ dur: 0, pack: true, html: () => `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:conic-gradient(from 200deg at 50% 60%,#ff80c0,#80e0ff,#b0ff80,#ffe080,#ff80c0);opacity:.22;filter:blur(30px)"></div>
+    <div class="pbg"></div><div class="pnum"><span></span></div>
+    <div class="pgrid${window.VIDEO_MODE || innerHeight < 720 ? ' sm' : ''}"><div class="pgl">STARTING GRID</div>${[0, 1, 2, 3, 4].map(i => { const c = S.top5[i]; if (!c) return ''; const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="plane" data-i="${i}" style="--x:${[52, 43, 34, 25, 16][i]}%"><div class="pslot"><b>P${i + 1}</b></div><div class="pcar">${f1car(tm.c1, tm.c2 || tm.on)}<span>${esc(d.last)}</span></div></div>`; }).join('')}</div>
+    <div class="psp">${Array.from({ length: 12 }, (_, k) => `<i style="--a:${k * 30}deg;--r:${120 + (k % 3) * 30}px;animation-delay:${(k % 4) * .08}s">${k % 2 ? '✨' : '⭐'}</i>`).join('')}</div>
     <div class="abs ptitle" style="left:0;right:0;top:62px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--c1)">DRIVER PACK · 2026</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
     <div class="tcards">${S.top5.map((c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c); return `<div class="tcard5 ${i === 0 ? 'holo' : ''}" data-i="${i}"><div class="in"><div class="face back"><span>LAP OF 2026</span></div><div class="face front" style="background:${tm.c1};color:${tm.on}"><div style="font-size:10px;font-weight:800">#${i + 1}${i === 0 ? ' · MY DRIVER' : ''}</div><div class="ab n">${d.n}</div><div class="tw">${esc(d.en.split(' ')[0].toUpperCase())}<br>${esc(d.last)}</div><div class="stats"><div><b>P${s2.pos}</b><small>${ko ? '순위' : 'POS'}</small></div><div><b>${s2.pts}</b><small>PTS</small></div><div><b>${s2.pod}</b><small>${ko ? '포디움' : 'POD'}</small></div></div></div></div></div>`; }).join('')}</div>
     <div class="pack"><div class="ab">LAP OF<br>2026</div><div style="font-size:11px;margin-top:10px;font-weight:800">DRIVER PACK</div><div style="font-size:13px;font-weight:800;margin-top:30px">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div></div>
@@ -283,11 +286,16 @@ function buildSlides() {
       const lay = () => cards.forEach(layOne);
       // 한 장씩 맨 앞 가운데로 꺼내서 뒤집어 보여주고, 다시 제자리로
       const STEP = 1400;
-      const showCard = (i, k) => { const c = cards[i]; c.style.zIndex = 60; c.style.transform = 'translateY(-6px) scale(1.18)';
-        setTimeout(() => { c.classList.add('flip'); beep(700 + k * 120, .08, .08); }, 220);
+      const bg = $('.pbg', el), num = $('.pnum', el);
+      // 카드가 뒤집힐 때: 배경이 팀 컬러로, 뒤로 큰 번호가 지나가고, 아래 그리드에 그 팀 차가 들어옴
+      const teamOn = i => { const c = S.top5[i]; if (!c) return; const d = DRIVERS[c], tm = TEAMS[d.team];
+        bg.style.backgroundColor = tm.c1; num.innerHTML = `<span>${Array(6).fill(d.n).join(' ')}</span>`; num.classList.remove('go'); void num.offsetWidth; num.classList.add('go');
+        const ln = $(`.plane[data-i="${i}"]`, el); if (ln) ln.classList.add('in'); };
+      const showCard = (i, k) => { const c = cards[i]; c.style.zIndex = 60; c.style.transform = i === 0 ? 'translateY(26px) scale(1.62)' : 'translateY(-6px) scale(1.18)';
+        setTimeout(() => { c.classList.add('flip'); beep(700 + k * 120, .08, .08); teamOn(i); if (i === 0) { c.classList.add('mega'); el.classList.add('p1on'); setTimeout(() => [784, 988, 1175].forEach((f, j) => setTimeout(() => beep(f, .14, .08), j * 90)), 150); } }, 220);
         if (i !== 0) setTimeout(() => layOne(c, i), 1300); };
       const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
-      if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); toPodium(); return; }
+      if (isStatic) { pack.remove(); lay(); cards.forEach(c => c.classList.add('flip')); [4, 3, 2, 1, 0].forEach(teamOn); toPodium(); return; }
       cards.forEach(c => { c.style.transform = 'translateY(40px) scale(.7)'; c.style.zIndex = 1; });
       const open = () => {
         if (pack.classList.contains('open')) return; pack.classList.add('open'); beep(500, .2, .1);

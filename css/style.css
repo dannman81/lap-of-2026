@@ -1337,3 +1337,14 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .scratch.revealed{animation:revGlow 1.4s ease-out both,revNudge .45s ease-out both}
 @keyframes revNudge{0%,100%{translate:0 0}20%{translate:-2px 0}40%{translate:2px 0}60%{translate:-1px 0}80%{translate:1px 0}}
 .pblock:before{opacity:.7}
+/* 라디오 = 처음부터 고정 정사각형(타이핑돼도 크기 그대로) */
+.bradio.rup,.bradio.rup.settle{height:auto!important;aspect-ratio:1/1;display:flex;flex-direction:column}
+.bradio.rup .txt,.bradio.rup.settle .txt{flex:1 1 0;min-height:0;overflow:hidden;font-size:clamp(20px,6.4vw,26px)!important;padding-top:14px}
+.bradio.rup .txt.long,.bradio.rup.settle .txt.long{font-size:clamp(17px,5.2vw,21px)!important}
+.bradio.rup .txt.xlong,.bradio.rup.settle .txt.xlong{font-size:clamp(14px,4.2vw,17px)!important}
+.bradio.rup .sub{flex:none}
+@media (max-height:760px){.slide:has(.rup.settle) .ovtx{top:236px}.bradio.rup,.bradio.rup.settle{top:308px}}
+.bradio.rup .txt{font-size:22px!important;line-height:1.05}
+.bradio.rup .txt.long{font-size:18px!important}.bradio.rup .txt.xlong{font-size:15px!important}
+.bradio.rup .sub{padding:10px 16px 12px}.bradio.rup .sub b{font-size:14.5px}
+.bradio.rup .wv img{width:34px}

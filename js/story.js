@@ -206,7 +206,7 @@ function buildSlides() {
     <div class="fansp"><span style="--dx:150px;--dy:0px;font-size:18px">⭐</span><span style="--dx:162px;--dy:62px;font-size:24px">✨</span><span style="--dx:131px;--dy:131px;font-size:30px">⭐</span><span style="--dx:33px;--dy:117px;font-size:18px">✨</span><span style="--dx:-40px;--dy:140px;font-size:24px">⭐</span><span style="--dx:-131px;--dy:131px;font-size:30px">✨</span><span style="--dx:-135px;--dy:52px;font-size:18px">⭐</span><span style="--dx:-180px;--dy:0px;font-size:24px">✨</span><span style="--dx:-189px;--dy:-73px;font-size:30px">⭐</span><span style="--dx:-94px;--dy:-94px;font-size:18px">✨</span><span style="--dx:-40px;--dy:-140px;font-size:24px">⭐</span><span style="--dx:47px;--dy:-164px;font-size:30px">✨</span><span style="--dx:94px;--dy:-94px;font-size:18px">⭐</span><span style="--dx:162px;--dy:-62px;font-size:24px">✨</span></div>
     ${crowdHTML(ft, P)}</div>` });
   // 4 슬롯머신
-  out.push({ dur: 6000, html: () => `<div class="slide" style="background:var(--c2);color:#111">
+  out.push({ dur: 6000, html: () => `<div class="slide slotsl${window.VIDEO_MODE || innerHeight < 720 ? ' slm' : ''}" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
     <div class="sl-title fadeup">${ko ? `올해 ${esc(nm())}${josa(nm(), '이', '가').slice(-1)}\n챙겨 본 레이스는` : `Races ${esc(nm())}\nwatched this year`}</div>
     <div class="jrays"></div>
@@ -214,7 +214,8 @@ function buildSlides() {
     <div class="jsp">${Array.from({ length: 18 }, (_, k) => { const a = k * 20 * Math.PI / 180, r = 150 + (k % 3) * 40; return `<span style="--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r)}px;font-size:${18 + (k % 3) * 6}px">${k % 3 ? '✨' : '⭐'}</span>`; }).join('')}</div>
     <div class="abs jpop" style="left:0;right:0;top:468px;text-align:center"><div class="ab" style="font-size:30px">${S.races} / 23 ROUNDS</div>
       <div style="font-size:14px;font-weight:700;margin-top:10px">${ko ? `시즌의 ${Math.round(S.races / 23 * 100)}%를 함께 달렸어요 🏁` : `${Math.round(S.races / 23 * 100)}% of the season, together 🏁`}</div>
-      <div style="font-size:13px;font-weight:700;margin-top:6px;opacity:.75">${ko ? `새벽 경기 ${DAWN.length}번 중 ${S.dawn}번을 버텼어요 🌙` : `Stayed up for ${S.dawn} of ${DAWN.length} late-night races 🌙`}</div></div></div>`,
+      <div style="font-size:13px;font-weight:700;margin-top:6px;opacity:.75">${ko ? `새벽 경기 ${DAWN.length}번 중 ${S.dawn}번을 버텼어요 🌙` : `Stayed up for ${S.dawn} of ${DAWN.length} late-night races 🌙`}</div>
+      <div class="hrsbox"><small>${ko ? '레이스만 세어도' : 'Races alone'}</small><b class="ab">${fmtHM(watchMins())}</b><span>${ko ? 'F1과 함께 보냈어요 ⏱' : 'spent with F1 ⏱'}</span>${fanType() === 'FULL' ? `<em>${ko ? `연습주행·스프린트까지 더하면 <b>${fmtHM(fullMins())}</b> 🔥` : `With practice & sprints: <b>${fmtHM(fullMins())}</b> 🔥`}</em>` : ''}</div></div></div>`,
     play(el, isStatic) {
       $$('.strip', el).forEach((s, i) => {
         const v = +s.dataset.v, n = 20 + i * 10; let html = ''; for (let k = 0; k <= n; k++) html += `<div>${k === n ? v : Math.floor(rnd() * 10)}</div>`; s.innerHTML = html;
@@ -392,7 +393,7 @@ function buildSlides() {
     <div class="sumg">
       <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
       ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--c1)">${ft}</span> ${esc(L(F))}`)}
-      ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번` : `${S.races}/23 · ${S.dawn} nights`)}
+      ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
       ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
       ${tile('', ko ? '직관' : 'TRACKSIDE', S.live.length ? (ko ? `${S.live.length}경기 · ${esc(raceName(R(S.live[0])))}` : `${S.live.length} · ${esc(raceName(R(S.live[0])))}`) : (ko ? '소파에서 🛋' : 'Sofa 🛋'))}
       ${tile('', ko ? '😆 기쁜 순간' : '😆 HAPPY', esc(hm.what || ''))}

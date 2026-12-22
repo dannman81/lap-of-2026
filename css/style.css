@@ -898,3 +898,19 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .t5s.sm .tkname b{font-size:24px}
 .t5s.sm .tkst{margin-top:6px}
 .t5s.sm .tkbl{font-size:10.5px;line-height:1.45;margin-top:7px}
+
+/* 시청 시간 */
+.hrsbox{display:inline-block;margin-top:14px;background:#111;color:#fff;border-radius:16px;padding:10px 18px 12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.hrsbox small{display:block;font-size:11px;font-weight:800;opacity:.7}
+.hrsbox>b{display:block;font-size:30px;color:var(--c1);margin-top:2px}
+.hrsbox span{display:block;font-size:12px;font-weight:800;margin-top:2px}
+.hrsbox em{display:block;font-style:normal;font-size:11.5px;font-weight:800;margin-top:6px;color:#FFE14D}
+.hrsbox em b{font-size:14px}
+.hrsbox>b{font-family:AB,PT;font-weight:900}
+.slm .machine{top:150px}
+.slm .jrays,.slm .jsp{top:275px}
+.slm .jpop{top:418px!important}
+.slm .jpop .ab{font-size:26px!important}
+.slm .hrsbox{margin-top:8px;padding:7px 14px 8px}
+.slm .hrsbox>b{font-size:22px}
+.slm .hrsbox span{display:none}

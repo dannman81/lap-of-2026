@@ -187,6 +187,12 @@ function baseFanType() {
 }
 // 히든 유형: 23경기 전부 + 새벽 6경기 전부 + 스프린트·연습주행까지 다 봤다
 const fullEligible = () => S.races === 23 && S.dawn === DAWN.length;
+// 시청 시간: 2026 그랑프리 23경기 우승자 기록 평균(F1 공식 결과, 약 98.6분) × 본 경기 수
+// FULL은 연습주행(일반 17주말 × 3세션 + 스프린트 6주말 × 1세션, 세션당 60분)과 스프린트 6번(약 30분씩)을 더함
+const RACE_AVG_MIN = 98.6, PRACTICE_MIN = (17 * 3 + 6) * 60, SPRINT_MIN = 6 * 30;
+function watchMins() { return Math.round((S.races || 0) * RACE_AVG_MIN); }
+function fullMins() { return watchMins() + PRACTICE_MIN + SPRINT_MIN; }
+const fmtHM = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return ko ? `${h0}시간${mm ? ` ${mm}분` : ''}` : `${h0}h${mm ? ` ${mm}m` : ''}`; };
 function fanType() {
   const b = baseFanType(); if (!b) return null;
   return fullEligible() && S.extra === 'all' ? 'FULL' : b;

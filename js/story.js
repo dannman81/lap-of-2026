@@ -229,7 +229,7 @@ function buildSlides() {
       sfx.ticks(2.2, 24);
       el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
     } });
-  out.push({ dur: 2900, tz: true, html: () => `<div class="slide tz tzc" style="background:var(--c3)"><div class="abs" style="inset:0;background:radial-gradient(circle at 50% 45%,${P.c1}33,transparent 60%)"></div><div class="fvtext tzfv"><div class="fv1">${ko ? '그 중에서도' : 'And above all'}</div><div class="fv2">${ko ? '잊을 수 없는 레이스는' : 'the races you can’t forget'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div></div></div>` });
+  out.push({ dur: 2900, tz: true, html: () => `<div class="slide tz tzc" style="background:var(--c1);color:var(--on)"><div class="fvtext tzfv"><div class="fv1">${ko ? '그 중에서도' : 'And above all'}</div><div class="fv2">${ko ? '잊을 수 없는 레이스는' : 'the races you can’t forget'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div></div></div>` });
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
     const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);

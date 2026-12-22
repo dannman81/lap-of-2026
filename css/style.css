@@ -1170,3 +1170,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .tzfv .fv1{animation:fvin .5s ease .25s both,tzOut .45s ease 2.4s forwards}
 .slide.play .tzfv .fv2{animation:fvin .6s cubic-bezier(.2,1.3,.4,1) 1s both,tzOut .45s ease 2.4s forwards}
 .slide.still .tzfv{display:flex}.slide.still .tzfv .fv1,.slide.still .tzfv .fv2{opacity:1}
+.tzc .tzfv{color:var(--on)}

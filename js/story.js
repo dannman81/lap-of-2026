@@ -334,7 +334,7 @@ function buildSlides() {
       const show = i => {
         cur = i; const c = cards[i];
         c.classList.add('cur');
-        if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), j * 90)); setTimeout(() => sfx.cheer && sfx.cheer(1), 400); }, 900); }
+        if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), j * 90)); }, 900); }
         else setTimeout(() => { c.classList.add('flip'); beep(700 + (cards.length - i) * 90, .08, .08); }, 300);
         stage = 'card';
         setHint(i === 0 ? (ko ? '탭해서 포디움으로 ›' : 'Tap for the podium ›') : (ko ? '탭해서 다음 카드 ›' : 'Tap for the next card ›'));

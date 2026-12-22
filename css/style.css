@@ -1243,3 +1243,24 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bradio.rup.settle .txt{font-size:20px!important;padding-top:12px}
 .bradio.rup.settle .txt.long,.bradio.rup.settle .txt.xlong{font-size:16px!important}
 }
+/* TOP5 카드 화면에 더 크게 */
+.t5s{--zk:1.22}.t5s.t5m{--zk:1.1}
+.t5s .tk,.t5s .pack2{scale:var(--zk)}
+/* 라디오가 내려가면 위 오버테이크 박스보다 살짝 좁게 */
+.bradio.rup{transition:transform .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.4,0,.2,1),left .7s cubic-bezier(.4,0,.2,1),right .7s cubic-bezier(.4,0,.2,1),border-radius .7s}
+.bradio.rup.settle{left:28px;right:28px;border-radius:18px;overflow:hidden}
+
+/* 라디오는 처음부터 작은 크기로 나왔다가 그대로 아래로 내려감 */
+.bradio.rup,.bradio.rup.settle{left:28px;right:28px;border-radius:18px;overflow:hidden}
+@media (max-height:760px){
+.bradio.rup,.bradio.rup.settle{height:calc(100% - 70px - 318px)}
+.bradio.rup.in{transform:translateY(-120px)}
+.bradio.rup.in.settle{transform:none}
+.bradio.rup .wv,.bradio.rup .sub{display:none}
+.bradio.rup .txt{font-size:20px!important;padding-top:12px}
+.bradio.rup .txt.long,.bradio.rup .txt.xlong{font-size:16px!important}
+}
+@media (max-height:760px){.bradio.rup.in{transform:translateY(-64px)}.bradio.rup.in.settle{transform:none}}
+.ovc{transition:height .6s cubic-bezier(.4,0,.2,1),opacity .4s}
+.slide:has(.rup.in:not(.settle)) .ovc{opacity:.3}
+.ovc{transition:height .6s cubic-bezier(.4,0,.2,1),filter .4s}.slide:has(.rup.in:not(.settle)) .ovc{filter:brightness(.4)}

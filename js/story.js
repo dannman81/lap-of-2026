@@ -289,7 +289,7 @@ function buildSlides() {
         if (opened) return; opened = true; clearTimeout(el._auto); btn.style.opacity = 0; panel.classList.add('in');
         radioSfx();
         tx.innerHTML = '<span></span><i class="caret"></i>'; const sp = $('span', tx); let i = 0;
-        setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (i >= full.length) { clearInterval(iv); el._t9 = setTimeout(() => { panel.classList.add('settle'); sfx.whoosh(.07); setTimeout(() => { beep(220, .09, .07); beep(165, .12, .05); }, 560); const c = $('.caret', tx); if (c) c.remove(); }, 1300); el._done && el._done(4400); } }, 45); el._iv = iv; }, 1100);
+        setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (full[i - 1] && full[i - 1] !== ' ' && i % 2) beep(1500 + Math.random() * 500, .018, .025); if (i >= full.length) { clearInterval(iv); el._t9 = setTimeout(() => { panel.classList.add('settle'); sfx.whoosh(.07); setTimeout(() => { beep(220, .09, .07); beep(165, .12, .05); }, 560); const c = $('.caret', tx); if (c) c.remove(); }, 1300); el._done && el._done(4400); } }, 45); el._iv = iv; }, 1100);
       };
       btn.onclick = e => { e.stopPropagation(); open(); };
       el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 5000);
@@ -361,7 +361,7 @@ function buildSlides() {
     } });
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
-  out.push({ dur: 11000, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 11000, play(el, isStatic) { if (isStatic) return; el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900); }, html: () => `<div class="slide" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nm())}'s 2026 in one word`}</div>
       <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
@@ -374,7 +374,7 @@ function buildSlides() {
       <div class="abs y27in" style="left:20px;right:20px;top:196px;animation-delay:6.1s">
         <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + P.c1 + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
         <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
-    <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${esc(S.msg || '')}</b></div></div>${emojiRain(wordEmoji())}</div>` });
+    <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${(S.msg || '').split(' ').map((wd, k) => `<span class="mw" style="animation-delay:${(4.15 + k * .09).toFixed(2)}s">${esc(wd)}</span>`).join(' ')}</b></div><i class="mring"></i></div>${emojiRain(wordEmoji())}</div>` });
   // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
   out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2400); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
@@ -437,7 +437,7 @@ function setupScratch(el, box, onDone, isStatic) {
   cv.onpointerdown = e => { e.stopPropagation(); last = pt(e); cv.setPointerCapture(e.pointerId); };
   cv.onpointermove = e => {
     if (!last) return; e.stopPropagation(); sfx.scrape(); const p = pt(e); g.beginPath(); g.moveTo(...last); g.lineTo(...p); g.stroke(); last = p;
-    if (++cnt % 12 === 0 && !finished) { const d = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++; if (clear / (d.length / 64) > .5) { finished = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none'; beep(880, .2, .1); onDone(); } }
+    if (++cnt % 12 === 0 && !finished) { const d = g.getImageData(0, 0, cv.width, cv.height).data; let clear = 0; for (let i = 3; i < d.length; i += 64) if (d[i] === 0) clear++; if (clear / (d.length / 64) > .5) { finished = true; cv.style.transition = 'opacity .5s'; cv.style.opacity = 0; cv.style.pointerEvents = 'none'; beep(880, .2, .1); [1046, 1318, 1568].forEach((f, k) => setTimeout(() => beep(f, .14, .06), 90 + k * 70)); box.classList.add('revealed'); onDone(); } }
   };
   cv.onpointerup = cv.onpointercancel = e => { e.stopPropagation(); last = null; };
   cv.onclick = e => e.stopPropagation();

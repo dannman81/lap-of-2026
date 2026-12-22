@@ -1036,3 +1036,19 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bclabs .bci{white-space:nowrap;align-items:baseline}.bcirc{right:-70px;bottom:-90px;width:440px}
 .bclabs .bci{flex-direction:column;align-items:flex-end;gap:6px}.bclabs .bci span{padding:0}
 .bcirc{bottom:-40px}
+
+/* 스크래치 다 긁으면: 통통 흔들 + 반짝 */
+.scr.revealed,.revealed{animation:revShake .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes revShake{0%{transform:scale(1)}20%{transform:scale(1.05) rotate(-2deg)}40%{transform:scale(.98) rotate(1.6deg)}60%{transform:scale(1.02) rotate(-1deg)}100%{transform:none}}
+.revealed:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 48%,transparent 66%);background-size:250% 100%;animation:revShine .9s ease-out .1s both;z-index:5}
+@keyframes revShine{from{background-position:120% 0;opacity:1}to{background-position:-60% 0;opacity:0}}
+/* 2027 멘트 강조: 단어가 쾅쾅 박히고 링 + 글로우 */
+.msgbig .mw{display:inline-block;opacity:0}
+.slide.play .msgbig .mw{animation:mwIn .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes mwIn{0%{opacity:0;transform:scale(2.2) translateY(-10px);filter:blur(6px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none}}
+.msgbig b{text-shadow:0 0 24px color-mix(in srgb,var(--c1) 70%,transparent)}
+.mring{position:absolute;left:50%;top:50%;width:80px;height:80px;margin:-40px;border-radius:50%;border:3px solid var(--c1);opacity:0;pointer-events:none}
+.slide.play .mring{animation:mring 1s ease-out 4.05s both}
+@keyframes mring{0%{opacity:.9;transform:scale(.3)}100%{opacity:0;transform:scale(7)}}
+.slide.play .msgbig>div{animation:msgfly 2.6s cubic-bezier(.6,0,.3,1) 3.9s both,msgShake .4s ease 4.5s}
+@keyframes msgShake{0%,100%{translate:0 0}25%{translate:-4px 2px}50%{translate:4px -2px}75%{translate:-2px 1px}}

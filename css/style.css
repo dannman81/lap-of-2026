@@ -1324,3 +1324,16 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pack2.open:after{opacity:0;transition:opacity .2s}
 @keyframes tearLine{from{width:0}to{width:100%}}
 .pack2.open .ptop{transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .55s;transform:translate(90px,-200px) rotate(-38deg);opacity:0}
+/* 라디오: 열리기 전엔 완전히 화면 밖 */
+.bradio.rup:not(.in){transform:translateY(110vh)!important}
+/* 오버테이크 카드도 라디오처럼 각진 모서리 */
+.ovc{border-radius:0}
+/* 포디움 단상 홀로그램 */
+.pblock{position:relative;overflow:hidden}
+.pblock:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,0,128,0) 10%,rgba(255,80,160,.55) 22%,rgba(255,220,90,.5) 34%,rgba(90,255,170,.5) 46%,rgba(80,200,255,.55) 58%,rgba(170,110,255,.5) 70%,rgba(255,0,128,0) 84%);background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.5;animation:holoMove 4.5s ease-in-out infinite alternate}
+.pblock:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 0 0/12px 12px;mix-blend-mode:overlay;opacity:.4;-webkit-mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;animation:holoMask 4.5s ease-in-out infinite alternate}
+.pblock .ab{position:relative;z-index:1}
+/* 스크래치 다 긁으면 아주 살짝 흔들 + 반짝 */
+.scratch.revealed{animation:revGlow 1.4s ease-out both,revNudge .45s ease-out both}
+@keyframes revNudge{0%,100%{translate:0 0}20%{translate:-2px 0}40%{translate:2px 0}60%{translate:-1px 0}80%{translate:1px 0}}
+.pblock:before{opacity:.7}

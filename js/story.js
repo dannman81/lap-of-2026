@@ -229,7 +229,7 @@ function buildSlides() {
       sfx.ticks(2.2, 24);
       el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
     } });
-  tz('tzc', 'var(--c3)', ko ? '그 중에서도<br>잊을 수 없는 레이스는' : 'And the races<br>you can’t forget', `<div class="abs" style="inset:0;background:radial-gradient(circle at 50% 32%,${P.c1}44,transparent 55%)"></div><div class="tzglobe"></div>`, el => { const box = el.querySelector('.tzglobe'); if (!box || !window.d3) return; const sel = [], gl = globe(box, { selected: () => sel, onTap: () => {}, label: k => String(k + 1), still: true }); const B = S.best.slice(0, 3); B.forEach((rn, k) => { setTimeout(() => gl.spinTo(rn, k ? 520 : 750, k > 0, true), 150 + k * 760); setTimeout(() => { sel.push(rn); gl.draw(); beep(620 + k * 160, .1, .06); }, (k ? 700 : 930) + k * 760); }); });
+  out.push({ dur: 2900, tz: true, html: () => `<div class="slide tz tzc" style="background:var(--c3)"><div class="abs" style="inset:0;background:radial-gradient(circle at 50% 45%,${P.c1}33,transparent 60%)"></div><div class="fvtext tzfv"><div class="fv1">${ko ? '그 중에서도' : 'And above all'}</div><div class="fv2">${ko ? '잊을 수 없는 레이스는' : 'the races you can’t forget'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div></div></div>` });
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
     const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);
@@ -255,7 +255,7 @@ function buildSlides() {
     <div class="abs livglobe fadeup d1"></div>
     <div class="abs ab popin" style="left:22px;top:158px;font-size:96px;color:var(--c1);line-height:1">${S.live.length}</div>
     <div class="abs" style="left:16px;right:16px;top:334px">${S.live.slice(0, 3).map((rn, i) => { const r = R(rn), ln = raceLine(rn), dsc = raceDesc(rn); return `<div class="fadeup d${i + 1}" style="background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;opacity:.6">R${rn} · ${esc(r.venue)}</div><div style="font-size:18px;font-weight:900;margin-top:2px">${esc(raceName(r))}</div>${dsc ? `<div style="font-size:13px;font-weight:600;opacity:.85;margin-top:4px;line-height:1.4;word-break:keep-all">${esc(dsc)}</div>` : ''}<div style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--c1)">${ln.map(x => x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · ')}</div></div>`; }).join('')}</div></div>` });
-  tz('tzf', '#18181d', ko ? '그리고,<br>잊을 수 없는 그 순간들' : 'And then,<br>those moments', `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}`, el => { [0, 1, 2, 3].forEach(k => setTimeout(() => sfx.pop && sfx.pop(), 350 + k * 200)); });
+  tz('tzf', '#18181d', ko ? '그리고,<br>잊을 수 없는 그 순간들' : 'And then,<br>those moments', `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}`, null);
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
   out.push({ dur: 0, scratch: true, html: () => `<div class="slide" style="background:#18181d">
@@ -309,7 +309,7 @@ function buildSlides() {
   const tkArt = (d, tm) => `<div class="tkart" style="background:radial-gradient(circle at 30% 25%,${tm.c2 || tm.c1},${tm.c1} 70%)"><span class="ab" style="color:${tm.on}">${d.n}</span></div>`;
   const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
-      <div class="face back"><div class="tkbk"><img src="${logo(d.team)}" alt=""><b class="ab">${d.n}</b><small>LAP OF 2026 · TOP 5</small></div></div>
+      <div class="face back"><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
       <div class="face front" data-r="${i + 1}"><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
         <div class="tkhead"><span class="ab">#${i + 1}</span><img src="${logo(d.team)}" alt=""></div>
         <div class="tkrow">${tkArt(d, tm)}

@@ -183,7 +183,7 @@ function drvStats(code) {
 }
 function baseFanType() {
   if (!S.status || !S.watch || S.races == null || S.dawn == null) return null;
-  return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 3 ? 'N' : 'S');
+  return S.status + S.watch + (S.races >= 17 ? 'A' : 'P') + (S.dawn >= 4 ? 'N' : 'S');
 }
 // 히든 유형: 23경기 전부 + 새벽 6경기 전부 + 스프린트·연습주행까지 다 봤다
 const fullEligible = () => S.races === 23 && S.dawn === DAWN.length;

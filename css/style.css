@@ -749,3 +749,42 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .ftdcard.gold .ftdme{background:#F5C542;color:#111}
 .ftdcard.lock .ftdart{position:relative}
 .ftdq{position:absolute;font:400 90px AB;color:#F5C542;text-shadow:0 4px 0 #111}
+
+/* 12-22: 한눈에 컨페티는 화면 전체로 쏟아지게 */
+.gconf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.gconf i{position:absolute;top:-24px;display:block;border-radius:2px;opacity:0;will-change:transform}
+.slide.play .gconf i{animation-name:gfall;animation-timing-function:linear;animation-fill-mode:both}
+@keyframes gfall{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--sx),780px) rotate(var(--r))}}
+.slide.still .gconf{display:none}
+/* 오버테이크 차: left 대신 transform으로 부드럽게 */
+.ovcar{left:0;right:0;will-change:transform}
+.ovcar svg{display:block}
+@keyframes ovThem{0%{opacity:1;transform:skewY(6deg) translate3d(8%,0,0)}100%{opacity:1;transform:skewY(6deg) translate3d(110%,0,0)}}
+@keyframes ovMe{0%{opacity:1;transform:skewY(6deg) translate3d(-45%,0,0)}60%{transform:skewY(6deg) translate3d(45%,0,0)}100%{opacity:1;transform:skewY(6deg) translate3d(150%,0,0)}}
+.ovlines i{right:auto;left:0;will-change:transform}
+@keyframes ovLine{0%{opacity:0;transform:translate3d(-100%,0,0)}30%{opacity:.9}100%{opacity:0;transform:translate3d(260%,0,0)}}
+/* 슬롯머신: 멈추는 순간 짠! */
+.machine{z-index:2}
+.machine .bulbs{position:absolute;left:16px;right:16px;top:0;bottom:0;pointer-events:none}
+.machine .bulbs i{position:absolute;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#FFE14D;box-shadow:0 0 8px #FFE14D;opacity:.35}
+.slide.jack .machine .bulbs i{animation:bulb .3s steps(1) infinite}
+.slide.jack .machine .bulbs i:nth-child(even){animation-delay:.15s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.25}}
+.slide.jack .machine{animation:jbump .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes jbump{0%{transform:scale(1)}30%{transform:scale(1.1) rotate(-2deg)}60%{transform:scale(.97) rotate(1deg)}100%{transform:none}}
+.jflash{position:absolute;inset:0;border-radius:26px;background:#fff;opacity:0;pointer-events:none;z-index:3}
+.slide.jack .jflash{animation:jfl .5s ease-out}
+@keyframes jfl{0%{opacity:.9}100%{opacity:0}}
+.jrays{position:absolute;left:50%;top:315px;width:760px;height:760px;margin:-380px 0 0 -380px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.5) 0 9deg,transparent 9deg 18deg);-webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);opacity:0;scale:.3;pointer-events:none;z-index:1}
+.slide.jack .jrays{animation:jrays .7s cubic-bezier(.2,1.2,.4,1) forwards,jspin 14s linear infinite}
+@keyframes jrays{to{opacity:1;scale:1}}
+@keyframes jspin{to{rotate:360deg}}
+.jsp{position:absolute;left:50%;top:315px;width:0;height:0;z-index:4;pointer-events:none}
+.jsp span{position:absolute;left:0;top:0;opacity:0;transform:translate(-50%,-50%)}
+.slide.jack .jsp span{animation:spk 1.1s cubic-bezier(.1,.8,.3,1) .05s both}
+.jpop{opacity:0}
+.slide.jack .jpop{animation:jpop .6s cubic-bezier(.2,1.6,.4,1) .15s both}
+@keyframes jpop{0%{opacity:0;transform:scale(2.2)}100%{opacity:1;transform:none}}
+.slide.still .jrays{opacity:1;scale:1;animation:none}
+.slide.still .jsp{display:none}
+.slide.still .jpop{opacity:1;animation:none}

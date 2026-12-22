@@ -209,8 +209,10 @@ function buildSlides() {
   out.push({ dur: 6000, html: () => `<div class="slide" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
     <div class="sl-title fadeup">${ko ? `올해 ${esc(nm())}${josa(nm(), '이', '가').slice(-1)}\n챙겨 본 레이스는` : `Races ${esc(nm())}\nwatched this year`}</div>
-    <div class="machine"><div class="sm" style="text-align:center;color:var(--c1);font-size:10px;letter-spacing:.3em">★ LAP·O·MATIC ★</div><div class="reels"><div class="reel"><div class="strip" data-v="${Math.floor(S.races / 10)}"></div></div><div class="reel"><div class="strip" data-v="${S.races % 10}"></div></div></div></div>
-    <div class="abs fadeup d4" style="left:0;right:0;top:468px;text-align:center"><div class="ab" style="font-size:30px">${S.races} / 23 ROUNDS</div>
+    <div class="jrays"></div>
+    <div class="machine"><div class="bulbs">${Array.from({ length: 22 }, (_, k) => { const top = k < 11, x = (k % 11) * 10; return `<i style="left:${x}%;${top ? 'top:-7px' : 'bottom:-7px'}"></i>`; }).join('')}</div><div class="jflash"></div><div class="sm" style="text-align:center;color:var(--c1);font-size:10px;letter-spacing:.3em">★ LAP·O·MATIC ★</div><div class="reels"><div class="reel"><div class="strip" data-v="${Math.floor(S.races / 10)}"></div></div><div class="reel"><div class="strip" data-v="${S.races % 10}"></div></div></div></div>
+    <div class="jsp">${Array.from({ length: 18 }, (_, k) => { const a = k * 20 * Math.PI / 180, r = 150 + (k % 3) * 40; return `<span style="--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r)}px;font-size:${18 + (k % 3) * 6}px">${k % 3 ? '✨' : '⭐'}</span>`; }).join('')}</div>
+    <div class="abs jpop" style="left:0;right:0;top:468px;text-align:center"><div class="ab" style="font-size:30px">${S.races} / 23 ROUNDS</div>
       <div style="font-size:14px;font-weight:700;margin-top:10px">${ko ? `시즌의 ${Math.round(S.races / 23 * 100)}%를 함께 달렸어요 🏁` : `${Math.round(S.races / 23 * 100)}% of the season, together 🏁`}</div>
       <div style="font-size:13px;font-weight:700;margin-top:6px;opacity:.75">${ko ? `새벽 경기 ${DAWN.length}번 중 ${S.dawn}번을 버텼어요 🌙` : `Stayed up for ${S.dawn} of ${DAWN.length} late-night races 🌙`}</div></div></div>`,
     play(el, isStatic) {
@@ -220,7 +222,9 @@ function buildSlides() {
         s.style.transition = 'none'; s.style.transform = 'translateY(0)';
         requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transition = `transform ${1.6 + i * .7}s cubic-bezier(.15,.85,.25,1)`; s.style.transform = `translateY(-${n * 172}px)`; }));
       });
-      if (!isStatic) { sfx.ticks(2.2, 24); setTimeout(() => beep(1046, .25, .12), 2400); }
+      if (isStatic) { el.classList.add('jack'); return; }
+      sfx.ticks(2.2, 24);
+      el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
     } });
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
@@ -354,7 +358,7 @@ function buildSlides() {
     return `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
     <div class="abs fadeup" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7">${ko ? '한눈에 보는' : 'AT A GLANCE'}</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px">${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</div></div>
-    ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 60; i++) { const side = i % 2, ang = (side ? 180 + 20 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 160 + rnd() * 220; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d * (side ? 1 : 1))}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(2.85 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
+    ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8', '#7ad7ff']; for (let i = 0, nC = window.VIDEO_MODE ? 60 : 110; i < nC; i++) s2 += `<i style="left:${(rnd() * 104 - 2).toFixed(1)}%;background:${cols[i % cols.length]};width:${8 + Math.round(rnd() * 7)}px;height:${11 + Math.round(rnd() * 9)}px;--r:${Math.round(rnd() * 900 - 450)}deg;--sx:${Math.round(rnd() * 80 - 40)}px;animation-delay:${(2.8 + rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.6 + rnd() * 1.8).toFixed(2)}s"></i>`; return `<div class="gconf">${s2}</div>`; })()}
     <div class="sumg">
       <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
       ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--c1)">${ft}</span> ${esc(L(F))}`)}

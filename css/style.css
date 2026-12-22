@@ -1407,3 +1407,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .pcol{position:relative}.pcol.p1{z-index:5}.pcol.p2,.pcol.p3{z-index:4}.pcol.p4,.pcol.p5{z-index:3}
 .tk .front:before{top:38px}
 .t5s.t5m .tk .front:before{top:36px}
+.pchar .pn{max-width:none;overflow:visible;text-overflow:clip;font-size:8.5px;padding:2px 5px;position:relative;z-index:6}

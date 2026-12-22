@@ -1144,3 +1144,14 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .tzm.m1{animation-delay:.35s,1.1s,2.4s}.slide.play .tzm.m2{animation-delay:.55s,1.3s,2.4s}.slide.play .tzm.m3{animation-delay:.75s,1.5s,2.4s}.slide.play .tzm.m4{animation-delay:.95s,1.7s,2.4s}
 .slide.play .tzt3{animation:tzTk .6s cubic-bezier(.2,1.5,.4,1) both,tzmF 3s ease-in-out infinite,tzGone .4s ease 2.4s forwards}
 .slide.play .tzt3.tk1{animation-delay:.4s,1.1s,2.4s}.slide.play .tzt3.tk2{animation-delay:.62s,1.3s,2.4s}.slide.play .tzt3.tk3{animation-delay:.84s,1.5s,2.4s}
+
+/* 레이스 티저: 공항 전광판 */
+.tzc .tzspeed,.tzc .tzt3{display:none}
+.sol{position:absolute;left:18px;right:18px;top:calc(50% - 270px);background:#111;border-radius:14px;padding:12px 12px 14px;box-shadow:0 16px 34px rgba(0,0,0,.35);opacity:0}
+.slide.play .sol{animation:tzTk .6s cubic-bezier(.2,1.3,.4,1) .2s both,tzGone .4s ease 2.45s forwards;--r:-3deg}
+.slide.still .sol{opacity:1}
+.solh{display:flex;justify-content:space-between;font:700 9px SM,PT;letter-spacing:.18em;color:#FFE14D;margin-bottom:8px}
+.solr{display:flex;gap:6px;margin-top:6px}
+.solr em{font:400 22px AB;color:#FFE14D;width:34px;height:40px;display:grid;place-items:center;background:#222;border-radius:6px;font-style:normal}
+.solr b{flex:1;height:40px;display:flex;align-items:center;padding:0 12px;background:repeating-linear-gradient(180deg,#222 0 19px,#000 19px 21px,#222 21px 40px);border-radius:6px;color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
+.tzc .tzt{top:calc(50% + 70px)}

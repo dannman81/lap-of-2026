@@ -1311,3 +1311,16 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes pBit{0%{opacity:1;transform:translate(0,0) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2)}}
 .slide.still .pfx{display:none}
 .t5s.t5m{--zk:1.16}.t5s.t5m .tk,.t5s.t5m .pack2{translate:0 -16px}
+/* 카드팩 뜯기 v2: 왼쪽부터 지이익 찢어지며 윗부분이 들림 → 떨어져 날아감 */
+.pack2.tearing:not(.open){animation:packTug .7s steps(1,end) both!important}
+@keyframes packTug{0%{rotate:0deg;translate:0 -8px}15%{rotate:-1.2deg;translate:-2px -8px}30%{rotate:.8deg;translate:1px -8px}45%{rotate:-1deg;translate:-1px -8px}60%{rotate:1deg;translate:2px -8px}75%{rotate:-.6deg;translate:0 -8px}90%{rotate:.4deg;translate:0 -8px}100%{rotate:0deg;translate:0 -8px}}
+.t5s.t5m .pack2.tearing:not(.open){animation-name:packTugM}
+@keyframes packTugM{0%{rotate:0deg;translate:0 -16px}15%{rotate:-1.2deg;translate:-2px -16px}30%{rotate:.8deg;translate:1px -16px}45%{rotate:-1deg;translate:-1px -16px}60%{rotate:1deg;translate:2px -16px}75%{rotate:-.6deg;translate:0 -16px}100%{rotate:0deg;translate:0 -16px}}
+.pack2 .ptop{transform-origin:100% 100%}
+.pack2.tearing:not(.open) .ptop{animation:ptopPeel .7s cubic-bezier(.5,0,.6,1) both}
+@keyframes ptopPeel{0%{transform:none}20%{transform:rotate(-2deg) translateY(-2px)}45%{transform:rotate(-5deg) translateY(-4px)}70%{transform:rotate(-9deg) translateY(-7px)}100%{transform:rotate(-14deg) translateY(-12px)}}
+.pack2:after{content:'';position:absolute;left:0;top:30px;height:8px;width:0;z-index:3;background:linear-gradient(135deg,#fff 25%,transparent 25%) -4px 0/8px 8px,linear-gradient(225deg,#fff 25%,transparent 25%) -4px 0/8px 8px;filter:drop-shadow(0 0 3px rgba(255,255,255,.9));pointer-events:none}
+.pack2.tearing:after{animation:tearLine .7s cubic-bezier(.5,0,.6,1) both}
+.pack2.open:after{opacity:0;transition:opacity .2s}
+@keyframes tearLine{from{width:0}to{width:100%}}
+.pack2.open .ptop{transition:transform .55s cubic-bezier(.3,.7,.3,1),opacity .55s;transform:translate(90px,-200px) rotate(-38deg);opacity:0}

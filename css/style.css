@@ -892,12 +892,12 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 
 /* 설명 멘트 길어짐: 글자 조금 작게, 줄 수 늘림 */
 .tkbl{font-size:11.5px;line-height:1.5;-webkit-line-clamp:9}
-.t5s.sm .tkart{width:92px}
-.t5s.sm .tkart span{font-size:40px}
-.t5s.sm .tkname{margin-top:6px}
-.t5s.sm .tkname b{font-size:24px}
-.t5s.sm .tkst{margin-top:6px}
-.t5s.sm .tkbl{font-size:10.5px;line-height:1.45;margin-top:7px}
+.t5s.t5m .tkart{width:92px}
+.t5s.t5m .tkart span{font-size:40px}
+.t5s.t5m .tkname{margin-top:6px}
+.t5s.t5m .tkname b{font-size:24px}
+.t5s.t5m .tkst{margin-top:6px}
+.t5s.t5m .tkbl{font-size:10.5px;line-height:1.45;margin-top:7px}
 
 /* 시청 시간 */
 .hrsbox{display:inline-block;margin-top:14px;background:#111;color:#fff;border-radius:16px;padding:10px 18px 12px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
@@ -932,3 +932,35 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .hrsfull b,.hrsfull b.ab{font-size:13px!important;color:#FFE14D}
 .hrsfull i{opacity:.85}
 .slm .jpop .hrsfull b.ab{font-size:13px!important}.slm .jpop .hrsn b.ab{font-size:21px!important}
+
+/* 12-22 TOP5 카드 v3.1: 글자 키움, 아래까지 채움, 덜 딱딱하게 */
+.tk .front{padding:14px 16px 16px;background:linear-gradient(160deg,var(--tc) 0%,color-mix(in srgb,var(--tc) 45%,#17171d) 38%,#17171d 70%)}
+.tk .front:before{content:attr(data-r);position:absolute;right:-14px;top:70px;font:italic 400 230px/1 AB;color:#fff;opacity:.07;pointer-events:none;letter-spacing:-.06em}
+.tkstripe{position:absolute;left:-30px;right:-30px;top:44%;height:46px;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.08) 0 8px,transparent 8px 16px);transform:rotate(-8deg);pointer-events:none}
+.tkart{width:clamp(110px,46%,160px);border-radius:28px;transform:rotate(-6deg);margin:12px 0 0 6px;box-shadow:6px 8px 0 rgba(0,0,0,.35)}
+.tk.flip .tkart{animation:tkpop .7s cubic-bezier(.3,1.6,.5,1) .35s both}
+@keyframes tkpop{from{transform:rotate(-20deg) scale(.5)}to{transform:rotate(-6deg) scale(1)}}
+.tkname{margin-top:14px;position:relative}
+.tkname b{display:inline-block;background:var(--tc);color:var(--to);padding:2px 10px 4px 6px;margin-left:-4px;transform:skewX(-8deg);box-shadow:4px 4px 0 rgba(0,0,0,.4)}
+.tkst{gap:6px;margin-top:12px}
+.tkst div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
+.tkst div:nth-child(odd){transform:rotate(-1.5deg)}.tkst div:nth-child(even){transform:rotate(1.5deg)}
+.tkbl{font-size:14px;line-height:1.62;font-weight:600;margin:auto 0 0;padding:12px 14px;background:rgba(0,0,0,.32);border-radius:14px;border-left:4px solid var(--tc);-webkit-line-clamp:9;font-family:PT}
+.tk .front{font-family:PT}
+.tkhead .ab,.tkst b{font-family:AB,PT}
+.tkname small,.tkname b{font-family:TW,AB,PT}
+/* 뒤 카드 더미: 부채꼴로 살짝 삐뚤게 */
+.tk:not(.cur){transform:translate(calc(var(--k) * 9px - 18px),calc(30px + var(--k) * 6px)) rotate(calc((var(--k) - 2) * 3.5deg)) scale(.92)}
+.tk.cur{transform:rotate(-1.5deg)}
+.tk.cur.flip{animation:tkfloat 3.2s ease-in-out 1s infinite}
+@keyframes tkfloat{0%,100%{transform:rotate(-1.5deg) translateY(0)}50%{transform:rotate(1deg) translateY(-6px)}}
+.tk.one.cur{transform:none}.tk.one.cur.flip{animation:tkfloat1 3.2s ease-in-out 1.2s infinite}
+@keyframes tkfloat1{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.01)}}
+.tk.gone{transform:translateX(-150%) rotate(-16deg)!important;animation:none!important}
+.t5s.t5m .tkart{width:96px;border-radius:20px;margin-top:6px}
+.t5s.t5m .tkbl{font-size:12px;line-height:1.5;padding:9px 11px}
+.t5s.t5m .tk .front:before{font-size:170px;top:50px}
+.tkart span{font-family:AB}
+.tk{top:108px;height:min(580px,calc(100% - 200px))}
+.tkbl{-webkit-line-clamp:12}
+.t5s.t5m .tk{top:100px;height:calc(100% - 170px)}

@@ -816,3 +816,5 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .sumg .st:nth-child(n+8):after{animation-delay:3.25s}
 @keyframes gshine{to{transform:translateX(120%)}}
 .slide.still .gbg b{opacity:1;scale:1}
+/* 빛줄기는 요약 박스 뒤로만 보이게 */
+.sumg .st{background:rgba(22,22,28,.88)}

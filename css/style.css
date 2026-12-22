@@ -707,52 +707,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .ftdax span{background:#f0f1f4;border-radius:8px;padding:5px 2px;font-size:9.5px;font-weight:800;line-height:1.2;word-break:keep-all}
 .ftdax b{display:block;font:400 15px AB;margin-bottom:2px}
 .ftdcard p{font-size:13px;font-weight:600;line-height:1.55;margin:12px 4px 0;word-break:keep-all;color:#333}
-
-/* 12-22 TOP5 v2: 팀 컬러 배경 + 큰 번호 + 스타팅 그리드 + 1등 홀로그램 */
-.pbg{position:absolute;inset:0;background-color:transparent;transition:background-color .6s ease;z-index:0}
-.pbg:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55) 60%,rgba(0,0,0,.85))}
-.pnum{position:absolute;left:0;right:0;top:120px;height:300px;overflow:hidden;z-index:0;pointer-events:none}
-.pnum span{position:absolute;left:0;top:0;white-space:nowrap;font:400 280px/1 AB;color:#fff;opacity:0;letter-spacing:-.02em}
-.pnum.go span{animation:pnIn .5s ease forwards,pnRun 7s linear infinite}
-@keyframes pnIn{from{opacity:0}to{opacity:.13}}
-@keyframes pnRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.ptitle,.tcards,.pack{z-index:3}
-.tcards{z-index:4}
-.pgrid{position:absolute;left:0;right:0;bottom:22px;height:186px;z-index:2;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 1px,transparent 1px 34px),linear-gradient(180deg,#2a2b30,#1b1c20);border-top:4px solid;border-image:repeating-linear-gradient(90deg,#fff 0 10px,#111 10px 20px) 4;overflow:hidden}
-.pgl{position:absolute;right:10px;top:6px;font:700 9px SM,PT;letter-spacing:.18em;opacity:.45}
-.plane{position:absolute;left:0;right:0;height:34px}
-.plane[data-i="0"]{top:12px}.plane[data-i="1"]{top:46px}.plane[data-i="2"]{top:80px}.plane[data-i="3"]{top:114px}.plane[data-i="4"]{top:148px}
-.pslot{position:absolute;left:var(--x);top:4px;width:96px;height:26px;border:2px solid rgba(255,255,255,.55);border-left:0;border-radius:0 3px 3px 0}
-.pslot b{position:absolute;right:-30px;top:4px;font:400 13px AB;color:#fff;opacity:.6}
-.pcar{position:absolute;left:var(--x);top:0;width:96px;transform:translateX(-140vw);transition:transform 1s cubic-bezier(.15,.75,.25,1)}
-.pcar svg{width:96px;height:auto;display:block;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-.pcar span{position:absolute;left:4px;top:-1px;font:700 8.5px SM,PT;color:#fff;white-space:nowrap;opacity:0;transition:opacity .3s .9s;text-shadow:0 1px 2px #000}
-.plane.in .pcar{transform:none}
-.plane.in .pcar span{opacity:.95}
-.plane.in .pslot b{opacity:1}
-.plane[data-i="0"].in .pslot{border-color:#FFE14D;box-shadow:0 0 12px #FFE14D}
-/* 1등 카드: 크게 + 홀로그램 반짝 */
-.tcard5.mega .face.front::before{content:'';position:absolute;inset:-40%;z-index:2;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 45%,rgba(255,140,230,.5) 50%,rgba(120,230,255,.5) 55%,transparent 65%);animation:holoSw 1.6s ease-in-out .3s infinite;pointer-events:none}
-@keyframes holoSw{from{transform:translateX(-60%)}to{transform:translateX(60%)}}
-.tcard5.mega .face{box-shadow:0 0 0 2px #FFE14D,0 0 40px rgba(255,225,77,.6),0 20px 40px rgba(0,0,0,.6)}
-.psp{position:absolute;left:50%;top:300px;width:0;height:0;z-index:5;pointer-events:none}
-.psp i{position:absolute;left:0;top:0;font-style:normal;font-size:22px;opacity:0}
-.slide.p1on .psp i{animation:pspk 1.2s cubic-bezier(.1,.8,.3,1) .25s both}
-@keyframes pspk{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(-1 * var(--r))) scale(1.1)}}
-.slide.podon .pgrid,.slide.podon .pnum,.slide.podon .psp{transition:opacity .5s;opacity:0}
-.slide.podon .pbg{opacity:.55}
-.slide.still .pcar,.slide.still .pcar span{transition:none}
-.pgrid.sm{bottom:8px;height:150px}.pgrid.sm .plane{height:28px}.pgrid.sm .plane[data-i="0"]{top:8px}.pgrid.sm .plane[data-i="1"]{top:36px}.pgrid.sm .plane[data-i="2"]{top:64px}.pgrid.sm .plane[data-i="3"]{top:92px}.pgrid.sm .plane[data-i="4"]{top:120px}.pgrid.sm .pcar,.pgrid.sm .pcar svg{width:78px}.pgrid.sm .pslot{width:78px;height:22px;top:3px}.pgrid.sm .pslot b{font-size:11px;top:3px;right:-26px}
-.pgl{right:auto;left:10px}
-.pcar span{left:calc(100% + 34px);top:9px;font-size:9px;opacity:0}
-.pgrid.sm .pcar span{left:calc(100% + 30px);top:7px;font-size:8px}
-.plane.in .pcar span{opacity:.9}
-
 /* 히든 유형 FULL */
 .hiddenq{margin-top:18px;border-radius:18px;background:linear-gradient(135deg,#2b2410,#1a1a1f);border:1.5px solid #F5C542;padding:14px 14px 16px;display:none;box-shadow:0 0 24px rgba(245,197,66,.25)}
 .hiddenq.on{display:block;animation:fvin .5s cubic-bezier(.2,1.3,.4,1) both}
 .hqt{font-size:11px;font-weight:900;color:#F5C542;letter-spacing:.02em}
-.hiddenq>b{display:block;font-size:16px;font-weight:900;line-height:1.35;margin-top:6px;color:#fff;letter-spacing:-.03em}
+.hiddenq>b{display:block;font-size:16px;font-weight:900;line-height:1.35;margin-top:0;color:#fff;letter-spacing:-.03em}
 .hqo{display:grid;gap:8px;margin-top:12px}
 .hqc{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;font-size:14px;font-weight:800;text-align:left}
 .hqc span{font-size:18px}

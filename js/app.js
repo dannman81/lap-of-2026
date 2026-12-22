@@ -472,7 +472,7 @@ Q.push({ ch: 1, title: { ko: '새벽 경기,\n몇 번이나 버텼나요?', en: 
       if (!fullEligible()) { box.innerHTML = ''; box.classList.remove('on'); return; }
       const ko = S.lang === 'ko', opts = [['all', '🔥', ko ? '다 챙겨 봤어요' : 'Watched them all'], ['some', '👀', ko ? '가끔 봤어요' : 'Some of them'], ['main', '🏁', ko ? '본 경기만 봤어요' : 'Just the races']];
       if (box.classList.contains('on')) { $$('.hqc', box).forEach(x => x.classList.toggle('on', S.extra === x.dataset.v)); return; }
-      box.innerHTML = `<div class="hqt">🔓 ${ko ? '히든 질문 등장!' : 'Hidden question unlocked!'}</div><b>${ko ? '23경기에 새벽 6경기까지 전부…?<br>스프린트랑 연습주행까지 챙겨 봤어요?' : 'All 23 races and every late night…?<br>Did you watch sprints and practice too?'}</b>
+      box.innerHTML = `<b>${ko ? '23경기에 새벽 6경기까지 전부…?<br>스프린트랑 연습주행까지 챙겨 봤어요?' : 'All 23 races and every late night…?<br>Did you watch sprints and practice too?'}</b>
         <div class="hqo">${opts.map(([v, e, tx]) => `<button class="hqc ${S.extra === v ? 'on' : ''}" data-v="${v}"><span>${e}</span>${tx}</button>`).join('')}</div>`;
       box.classList.add('on');
       $$('.hqc', box).forEach(x => x.onclick = () => { S.extra = x.dataset.v; save(); upd(); sfx.pop && sfx.pop(); });

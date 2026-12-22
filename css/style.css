@@ -1399,3 +1399,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk .front:before{font-size:116px;top:30px;right:24px}
 .t5s.t5m .tk .front:before{font-size:96px;top:26px;right:22px}
 .t5s.t5m .pack2{translate:0 24px}.t5s.t5m .pack2.low{translate:0 calc(24px + 34%)}
+
+/* 포디움: 배경 없는 캐릭터가 단상 위에 바로 섬 */
+.pchar .pimg.cut{border:0;border-radius:0;box-shadow:none;background:none;width:118%;max-width:none;margin:0 0 -1px;transform-origin:50% 100%}
+.pchar .pn{margin:0 0 2px}
+.pchar{overflow:visible}
+.pcol{position:relative}.pcol.p1{z-index:5}.pcol.p2,.pcol.p3{z-index:4}.pcol.p4,.pcol.p5{z-index:3}
+.tk .front:before{top:38px}
+.t5s.t5m .tk .front:before{top:36px}

@@ -303,7 +303,7 @@ function buildSlides() {
   const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
   const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
   const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
-  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><img class="pimg" src="assets/chars/${c}.svg" alt=""><div class="pn">${d.n} ${esc(d.last)}</div></div>`; };
+  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><div class="pn">${d.n} ${esc(d.last)}</div><img class="pimg cut" src="assets/chars-cut/${c}.svg" alt=""></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);

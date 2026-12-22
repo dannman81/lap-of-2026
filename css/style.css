@@ -1055,3 +1055,46 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 
 .bclabs{display:none}
 @keyframes msgShake{0%,100%{translate:0 0}25%{translate:-1.5px 1px}50%{translate:1.5px -1px}75%{translate:-1px .5px}}
+
+/* 묶음 넘김(티저) */
+.tz{overflow:hidden}
+.tzt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);z-index:5;text-align:center}
+.tzt b{display:block;font-size:clamp(26px,8vw,34px);font-weight:900;letter-spacing:-.05em;line-height:1.25;word-break:keep-all;opacity:0}
+.slide.play .tzt b{animation:tzIn .7s cubic-bezier(.2,.9,.3,1) .2s both,tzOut .45s ease 2.35s forwards}
+@keyframes tzIn{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes tzOut{to{opacity:0;transform:scale(1.08)}}
+.slide.still .tzt b{opacity:1}
+/* 1 신호등 */
+.tzlights{position:absolute;left:50%;top:calc(50% - 170px);transform:translateX(-50%);display:flex;gap:10px}
+.tzlights i{width:38px;padding:6px;border-radius:10px;background:#1c1c22;display:flex;flex-direction:column;gap:6px}
+.tzlights b{width:26px;height:26px;border-radius:50%;background:#33333b}
+.slide.play .tzlights i b{animation:tzLt .1s linear forwards,tzOff .05s linear 2.5s forwards}
+.slide.play .tzlights i:nth-child(1) b{animation-delay:1.15s,2.5s}.slide.play .tzlights i:nth-child(2) b{animation-delay:1.37s,2.5s}.slide.play .tzlights i:nth-child(3) b{animation-delay:1.59s,2.5s}.slide.play .tzlights i:nth-child(4) b{animation-delay:1.81s,2.5s}.slide.play .tzlights i:nth-child(5) b{animation-delay:2.03s,2.5s}
+@keyframes tzLt{to{background:#ff2a2a;box-shadow:0 0 18px #ff2a2a}}
+@keyframes tzOff{to{background:#33333b;box-shadow:none}}
+/* 2 서킷 확대 */
+.tzcirc{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;overflow:visible;color:var(--on);opacity:.25}
+.tzcirc path{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.slide.play .tzcirc path{animation:bciD2 1.6s cubic-bezier(.45,0,.3,1) .2s forwards}
+.slide.play .tzcirc{animation:tzZoom .7s cubic-bezier(.6,0,.8,.4) 2.15s forwards}
+@keyframes tzZoom{to{transform:scale(9) rotate(-20deg);opacity:0}}
+.tzc .tzt{color:var(--on)}
+/* 3 필름 */
+.tzfilm{position:absolute;left:-10%;right:-10%;top:calc(50% - 70px);height:140px;transform:rotate(-6deg);background:#0b0b0f;overflow:hidden;opacity:.85}
+.tzfilm:before,.tzfilm:after{content:'';position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 8px,#fff3 8px 18px)}
+.tzfilm:before{top:4px}.tzfilm:after{bottom:4px}
+.tzfilm div{position:absolute;top:24px;bottom:24px;left:0;width:400%;background:repeating-linear-gradient(90deg,#2a2a33 0 110px,#0b0b0f 110px 122px)}
+.slide.play .tzfilm div{animation:tzFilm 2.6s cubic-bezier(.5,0,.9,.6) forwards}
+@keyframes tzFilm{to{transform:translateX(-70%)}}
+.tzflash{position:absolute;inset:0;background:#fff;opacity:0;z-index:6;pointer-events:none}
+.slide.play .tzflash{animation:tzFl .5s ease 2.45s both}
+@keyframes tzFl{0%{opacity:0}30%{opacity:.85}100%{opacity:0}}
+/* 4 카드 떨어짐 */
+.tzcards i{position:absolute;top:-180px;width:62px;height:90px;border-radius:8px;border:2px solid #fff;background:repeating-linear-gradient(45deg,var(--c1) 0 7px,#111 7px 14px);box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.slide.play .tzcards i{animation:tzDrop 1.4s cubic-bezier(.5,0,.6,1) both}
+@keyframes tzDrop{from{transform:translateY(0) rotate(0)}to{transform:translateY(1100px) rotate(var(--r))}}
+/* 5 체커기 */
+.tzflag{position:absolute;left:-60%;right:-60%;top:-20%;bottom:-20%;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/56px 56px;transform:translateX(-120%) skewX(-12deg);z-index:6}
+.slide.play .tzflag{animation:tzFlag 1.1s cubic-bezier(.6,0,.3,1) 1.85s forwards}
+@keyframes tzFlag{0%{transform:translateX(-120%) skewX(-12deg)}55%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(120%) skewX(-12deg)}}
+.tzk .tzt{color:#fff}

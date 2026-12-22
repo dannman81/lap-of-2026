@@ -1348,3 +1348,10 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bradio.rup .txt.long{font-size:18px!important}.bradio.rup .txt.xlong{font-size:15px!important}
 .bradio.rup .sub{padding:10px 16px 12px}.bradio.rup .sub b{font-size:14.5px}
 .bradio.rup .wv img{width:34px}
+/* 카드팩 v3: 짧게 찢고 → 팩이 아래로 쭉 내려가며 속에서 카드가 나오는 느낌 */
+.pack2.tearing:not(.open){animation-duration:.45s!important}
+.pack2.tearing:not(.open) .ptop,.pack2.tearing:after{animation-duration:.45s}
+.pack2.open{transform:translateY(118%);opacity:1;transition:transform 1s cubic-bezier(.55,0,.35,1),opacity .3s .8s}
+.pack2.open.gone2{opacity:0}
+.slide.dealt .tk{transition:transform .9s cubic-bezier(.2,.8,.2,1) .1s,opacity .01s}
+.pack2.open .ptop{transition:transform .5s cubic-bezier(.3,.7,.3,1),opacity .5s}

@@ -355,10 +355,9 @@ function buildSlides() {
         stage = 'wait'; setTimeout(() => show(cur - 1), 420);
       };
       const open = () => {
-        if (stage !== 'pack') return; stage = 'opening'; setHint(''); pack.classList.add('tearing'); sfx.rip(.62);
-        setTimeout(() => { pack.classList.add('open'); sfx.whoosh(.06); }, 780);
-        setTimeout(() => { el.classList.add('dealt'); }, 1100);
-        setTimeout(() => show(cards.length - 1), 1650);
+        if (stage !== 'pack') return; stage = 'opening'; setHint(''); pack.classList.add('tearing'); sfx.rip(.4);
+        setTimeout(() => { pack.classList.add('open'); el.classList.add('dealt'); sfx.whoosh(.05); }, 460);
+        setTimeout(() => show(cards.length - 1), 1450);
       };
       cards.forEach((c, i) => c.style.setProperty('--k', cards.length - 1 - i));
       setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂');

@@ -1265,3 +1265,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide:has(.rup.in:not(.settle)) .ovc{opacity:.3}
 .ovc{transition:height .6s cubic-bezier(.4,0,.2,1),filter .4s}.slide:has(.rup.in:not(.settle)) .ovc{filter:brightness(.4)}
 .ovc{left:28px;right:28px}.ovtx{left:28px;right:28px}.bradio.rup,.bradio.rup.settle{left:28px;right:28px;border-radius:0}
+.slide.play .bci{animation:bciV2 1.8s ease both}.slide.play .bci.last{animation:bciV3 .45s ease both}

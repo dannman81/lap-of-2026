@@ -311,7 +311,7 @@ function buildSlides() {
   const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = ko && window.DRV_BLURB ? DRV_BLURB[c] : '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
       <div class="face back"><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
-      <div class="face front" data-r="${i + 1}"><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
+      <div class="face front" data-r="${i + 1}"><i class="holo"></i><i class="holo2"></i><div class="tkstripe"></div><div class="tkside">LAP OF 2026 · TOP 5 · LAP OF 2026</div>
         <div class="tkhead"><span class="ab">#${i + 1}</span><img src="${logo(d.team)}" alt=""></div>
         <div class="tkrow">${tkArt(d, tm)}
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div></div>

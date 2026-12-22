@@ -1380,7 +1380,7 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tkrow .tkname small{margin-left:30px}
 .tkrow .tkname b,.t5s.t5m .tkname b{font-size:22px}
 
-/* 이름 위 빈 곳에 드라이버 번호 */
-.tkname .tkn{display:block;margin-left:30px;font:italic 400 56px/.9 AB;color:#fff;letter-spacing:-.03em;text-shadow:4px 4px 0 var(--tc),4px 4px 0 rgba(0,0,0,.25);margin-bottom:6px}
-.t5s.t5m .tkname .tkn{font-size:46px;margin-bottom:4px}
-.tk .front:before{display:none}
+/* 드라이버 번호: 카드 뒤에 크게 반투명 */
+.tk .front:before{display:block;content:attr(data-n);position:absolute;z-index:0;right:26px;left:auto;top:50px;font:italic 400 150px/1 AB;color:#fff;opacity:.22;letter-spacing:-.05em;text-shadow:none;pointer-events:none}
+.t5s.t5m .tk .front:before{font-size:124px;top:40px;right:24px}
+.tk .front .tkhead,.tk .front .tkrow{position:relative;z-index:2}

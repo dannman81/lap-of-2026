@@ -1204,3 +1204,13 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk .back .holo{background:linear-gradient(115deg,rgba(255,0,128,0) 10%,rgba(255,80,160,.55) 22%,rgba(255,220,90,.5) 34%,rgba(90,255,170,.5) 46%,rgba(80,200,255,.55) 58%,rgba(170,110,255,.5) 70%,rgba(255,0,128,0) 84%);background-size:300% 300%;mix-blend-mode:color-dodge;opacity:.5;animation:holoMove 4.5s ease-in-out infinite alternate}
 .tk .back .holo2{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(255,255,255,.6) 0 .8px,transparent 1.4px) 7px 7px/14px 14px;mix-blend-mode:overlay;opacity:.4;-webkit-mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;mask:linear-gradient(115deg,transparent 20%,#000 45%,transparent 70%) 0 0/300% 300%;animation:holoMask 4.5s ease-in-out infinite alternate}
 .tk .back>div{position:relative;z-index:3}
+/* 라디오가 올라오면 오버테이크는 위로 접혀서 안 겹치게 */
+.ovc{transition:height .6s cubic-bezier(.4,0,.2,1)}
+.ovc .ovbig{transition:font-size .6s cubic-bezier(.4,0,.2,1)}
+.ovtx{transition:opacity .35s,top .6s cubic-bezier(.4,0,.2,1)}
+.slide:has(.rup.in) .ovtx{opacity:0!important}
+.slide:has(.rup.settle) .ovc{height:150px}
+.slide:has(.rup.settle) .ovc .ovbig{font-size:74px}
+.slide:has(.rup.settle) .ovtx{opacity:1!important;top:288px;transition:opacity .5s .35s,top .01s}
+.slide:has(.rup.settle) .ovname{font-size:24px}
+.slide:has(.rup.settle) .ovdesc{font-size:13.5px;line-height:1.5;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}

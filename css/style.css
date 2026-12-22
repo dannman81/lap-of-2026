@@ -991,3 +991,8 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tkbk small{font:700 8.5px SM,PT;letter-spacing:.16em;opacity:.75;margin-top:0!important}
 .tk.one .back{background:repeating-linear-gradient(45deg,#FFE14D 0 14px,#c9a400 14px 28px)}
 .tk.one .back{background:repeating-linear-gradient(45deg,var(--tc) 0 14px,color-mix(in srgb,var(--tc) 70%,#000) 14px 28px);border-color:#FFE14D;box-shadow:0 0 0 2px #FFE14D,0 0 40px rgba(255,225,77,.5)}
+/* 뒷면 색 원래대로(나연), 드라이버 번호 크게 */
+.tk .back,.tk.one .back{background:repeating-linear-gradient(45deg,var(--c1) 0 12px,#111 12px 24px);border:3px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.tk .back .tkbk{background:#111;border:0;padding:20px 26px 14px;gap:10px}
+.tkbk b{font-size:96px;line-height:.85;text-shadow:4px 4px 0 var(--c1);letter-spacing:-.02em}
+.tk .back .tkbk b{font-size:96px;line-height:.85;text-shadow:4px 4px 0 var(--c1);letter-spacing:-.02em}.t5s.t5m .tk .back .tkbk b{font-size:84px}

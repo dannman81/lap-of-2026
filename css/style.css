@@ -817,4 +817,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes gshine{to{transform:translateX(120%)}}
 .slide.still .gbg b{opacity:1;scale:1}
 /* 빛줄기는 요약 박스 뒤로만 보이게 */
-.sumg .st{background:rgba(22,22,28,.88)}
+.sumg .st{background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}

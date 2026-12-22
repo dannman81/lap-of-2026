@@ -230,7 +230,7 @@ function buildSlides() {
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
     const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);
-    return `<div class="brow fadeup d${i + 1} ${big ? 'big' : ''}">
+    return `<div class="brow fadeup ${big ? 'big' : ''}" style="transition-delay:${(.9 + i * 2.35).toFixed(2)}s">
       <div class="ab n">${i + 1}</div>
       <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
       ${desc ? `<div class="bd">${esc(desc)}</div>` : ''}

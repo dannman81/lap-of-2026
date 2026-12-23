@@ -52,3 +52,5 @@ window.DRV_SHORT_EN={
  "PER": "The steady veteran of Cadillac's first season",
  "BOT": "A meaningful comeback, breaking new ground with Cadillac"
 };
+
+window.DRV_BG = {"NOR":"#ebffa8","PIA":"#e2f4fe","VER":"#c3d4ff","HAD":"#cdeaf6","LEC":"#ffd3d8","HAM":"#ffe1cf","RUS":"#bdeee5","ANT":"#c9dcef","LAW":"#d2ebc4","LIN":"#ffeeb8","TSU":"#dcd8f7","GAS":"#ffd9e8","COL":"#d3f0ea","OCO":"#fff0c9","BEA":"#d9d6f2","HIR":"#cfe6f5","CAM":"#d6efcf","HUL":"#dfeccb","BOR":"#c6e4f2","SAI":"#e3dcfa","ALB":"#cfe3fb","ALO":"#d5ecd9","STR":"#b9dcf0","PER":"#f9d9cf","BOT":"#fdeec2"};

@@ -1411,3 +1411,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 /* 짧은 화면: 라디오 아래 해석·상황 줄이 좌우 이동 버튼에 가리지 않게 */
 @media (max-height:700px){.bradio.rup.settle .sub{padding-left:40px;padding-right:40px}}
 .bradio.rup .sub b,.bradio.rup .sub small{word-break:keep-all}
+
+/* 응원 드라이버 장면: 이름 오른쪽 빈자리에 캐릭터, 기록 칸 뒤에서 올라옴 */
+.drvch{right:16px;bottom:144px;height:clamp(96px,calc(100% - 520px),240px);max-width:48%;display:flex;align-items:flex-end;justify-content:flex-end;pointer-events:none}
+.drvch img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:right bottom;display:block;transform:translateY(105%);opacity:0;transition:transform .8s cubic-bezier(.2,1.3,.4,1) .9s,opacity .2s .9s}
+.slide.play .drvch img,.slide.still .drvch img{transform:none;opacity:1}
+.slide.still .drvch img{transition:none}
+.drvch{overflow:hidden;padding-top:40px}
+@media (max-height:700px){.drvname{top:300px!important}.drvch{height:clamp(96px,calc(100% - 450px),240px)}}

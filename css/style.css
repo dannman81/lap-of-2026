@@ -1477,10 +1477,6 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .bradio.rup .txt{font-size:clamp(20px,6.4vw,26px)!important}.bradio.rup .txt.long{font-size:clamp(17px,5.2vw,21px)!important}.bradio.rup .txt.xlong{font-size:clamp(14px,4.2vw,17px)!important}
 
 .fbar i b{background:var(--ink,var(--c1))}
-/* 앱 안 브라우저(X 등)에서 3D 카드 뒷면이 비치는 문제: 안 보일 면은 아예 숨김 */
-.tk .front,.tk .back{transition:visibility 0s .3s}
-.tk:not(.one):not(.flip) .front{visibility:hidden}
-.tk.flip .back{visibility:hidden}
 /* X(트위터) 앱 브라우저는 아래 주소창·툴바가 화면을 덮음 */
 /* 앱 안 브라우저 가벼운 모드: 3D 뒤집기·블러 없이 2D로 (X 앱에서 카드가 깨지고 버벅여서) */
 html.iab *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}

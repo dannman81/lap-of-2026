@@ -188,7 +188,7 @@ function buildSlides() {
     ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--c1);opacity:.95;line-height:.8">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:clamp(30px,10vw,40px);line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
-      ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `인스타 팔로워 ${fmtFol(D.fol)}명과 함께` : `with ${fmtFol(D.fol)} Instagram followers`}</div>` : ''}</div>
+      ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `${fmtFol(D.fol)} 명의 팔로워와 함께` : `with ${fmtFol(D.fol)} followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
       <div class="drvch2"><img src="assets/chars-left-w/${S.driver}.webp?v=13" alt=""></div>
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });

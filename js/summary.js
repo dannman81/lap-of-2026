@@ -406,30 +406,26 @@ async function makeVideo(withMusic) {
 }
 
 /* ---------- 저장 화면 ---------- */
+// 리캡 장면 사진: 챕터 표지(tz)와 마지막 인사(outro)는 빼고 내용 있는 장면만
+const storyScenes = () => buildSlides().filter(sd => !sd.tz && !sd.outro);
 window.renderSave = function () {
   const ko = S.lang === 'ko', url = location.href.split('#')[0].split('?')[0];
-  let withMusic = hasMusic;
   const v = h(`<section class="view" id="save">
     <div class="qtop"><button class="rbtn" id="back" aria-label="back">←</button><div style="flex:1;color:#fff;font:700 12px SM,PT;letter-spacing:.08em">SAVE &amp; SHARE</div></div>
     <div class="qhead"><h2>${ko ? '나의 2026,\n어떻게 남길까요?' : 'How do you want\nto keep your 2026?'}</h2></div>
     <div class="qbody">
       ${inAppBanner()}
-      <div class="savecard" style="background:var(--c1);color:var(--on)"><h4>🖼 ${ko ? '카드 이미지' : 'Card images'}</h4><p>${ko ? '1080×1920 PNG · 스토리에 바로 올리기 좋아요' : '1080×1920 PNG, story-ready'}</p>
+      <div class="savecard" style="background:var(--c1);color:var(--on)"><h4>🖼 ${ko ? '요약 카드 3장' : 'Summary cards'}</h4><p>${ko ? '1080×1920 PNG · 스토리에 바로 올리기 좋아요' : '1080×1920 PNG, story-ready'}</p>
         <div style="display:flex;gap:8px;margin-top:12px"><button class="cta" id="imgOne" style="background:#fff;color:#111;height:44px;font-size:14px">${ko ? `지금 카드 (${Math.min(S.card || 0, 2) + 1}번)` : `Current card (#${Math.min(S.card || 0, 2) + 1})`}</button><button class="cta" id="imgAll" style="background:var(--c3);color:#fff;height:44px;font-size:14px">${ko ? '3장 전부' : 'All 3'}</button></div></div>
-      <div class="savecard" style="background:var(--c2);color:#111"><h4>🎬 ${ko ? '리캡 영상' : 'Recap video'}</h4><p>${ko ? '스토리 리캡을 세로 영상으로 · 약 40초' : 'Your story recap as a vertical video · ~40s'}</p>
-        <div class="seg2"><button data-m="1"><b>♪ ${ko ? '내 음악 넣기' : 'With my music'}</b><small id="mname"></small></button><button data-m="0"><b>🔇 ${ko ? '음악 없이' : 'No music'}</b><small>${ko ? '조용한 영상' : 'Silent video'}</small></button></div>
-        <button class="cta" id="vid" style="width:100%;flex:none;margin-top:12px;background:#111;color:#fff;height:46px;font-size:14px">${ko ? '영상 만들기' : 'Make video'}</button></div>
+      <div class="savecard" style="background:var(--c2);color:#111"><h4>🎞 ${ko ? '리캡 장면 사진' : 'Recap scenes'}</h4><p>${ko ? `리캡 장면마다 한 장씩 · ${storyScenes().length}장 · 1080×1920 PNG` : `One image per recap scene · ${storyScenes().length} images · 1080×1920 PNG`}</p>
+        <button class="cta" id="scenes" style="width:100%;flex:none;margin-top:12px;background:#111;color:#fff;height:46px;font-size:14px">${ko ? '장면 사진 만들기' : 'Make scene images'}</button></div>
       <div class="savecard" style="background:rgba(255,255,255,.08);color:#fff"><h4>🔗 ${ko ? '친구에게 사이트 공유' : 'Share the site'}</h4><p>${ko ? '친구도 자기만의 리캡을 만들 수 있어요' : 'Friends can make their own recap'}</p>
         <div class="field" style="margin-top:12px;height:auto;padding:10px 12px;font:400 11px SM,PT;word-break:break-all;opacity:.85">${esc(url)}</div>
         <div style="display:flex;gap:8px;margin-top:10px"><button class="cta" id="copy" style="height:44px;font-size:14px">${ko ? '링크 복사' : 'Copy link'}</button><button class="cta" id="xpost" style="height:44px;font-size:14px;background:#000;color:#fff;border:1px solid #444">${ko ? 'X에 올리기' : 'Post on X'}</button></div></div>
-      <p class="sm" style="text-align:center;font-size:9px;color:var(--dim);margin:6px 0 4px;line-height:1.6">${ko ? '사진·음악은 이 기기 안에서만 쓰이고 업로드되지 않아요.<br>불러온 음악의 저작권은 직접 확인해 주세요.' : 'Photos and music never leave this device.<br>Make sure you have the rights to your music.'}</p>
+      <p class="sm" style="text-align:center;font-size:9px;color:var(--dim);margin:6px 0 4px;line-height:1.6">${ko ? '사진은 이 기기 안에서만 쓰이고 업로드되지 않아요.' : 'Photos never leave this device.'}</p>
     </div></section>`);
   app.appendChild(v); wireInApp(v);
   $('#back', v).onclick = () => go('summary');
-  const segs = $$('.seg2 button', v), mname = $('#mname', v);
-  const paint = () => { segs.forEach(b => b.classList.toggle('on', (b.dataset.m === '1') === withMusic)); mname.textContent = hasMusic ? (S.musicName || 'music') + (ko ? ' + 라디오 효과음' : ' + radio SFX') : (ko ? '탭해서 음악 파일 고르기' : 'Tap to pick a file'); };
-  segs.forEach(b => b.onclick = () => { if (b.dataset.m === '1' && !hasMusic) return pickMusic(() => { withMusic = true; paint(); }); withMusic = b.dataset.m === '1'; paint(); });
-  paint();
   let busy = false;
   const guard = fn => async () => { if (busy) return; busy = true; try { await fn(); } finally { busy = false; } };
   $('#imgOne', v).onclick = guard(async () => {
@@ -442,7 +438,11 @@ window.renderSave = function () {
     try { for (let i = 0; i < 3; i++) { pr.set(i / 3, `${i + 1} / 3`); const b = await toBlob(await cardCanvas(i, 3)); files.push(new File([b], `lap-of-2026-card${i + 1}.png`, { type: 'image/png' })); } pr.close(); resultOverlay(files, 'img'); }
     catch (e) { console.error(e); pr.close(); toast(ko ? '이미지 만들기에 실패했어요' : 'Image failed'); }
   });
-  $('#vid', v).onclick = guard(() => makeVideo(withMusic && hasMusic));
+  $('#scenes', v).onclick = guard(async () => {
+    const sc = storyScenes(), pr = progressOverlay(ko ? '장면 사진 만드는 중…' : 'Rendering scenes…'), files = [];
+    try { for (let i = 0; i < sc.length; i++) { pr.set(i / sc.length, `${i + 1} / ${sc.length}`); const b = await toBlob(await slideCanvas(sc[i], 3)); files.push(new File([b], `lap-of-2026-scene${String(i + 1).padStart(2, '0')}.png`, { type: 'image/png' })); } pr.close(); resultOverlay(files, 'img'); }
+    catch (e) { console.error(e); pr.close(); toast(ko ? '이미지 만들기에 실패했어요' : 'Image failed'); }
+  });
   $('#copy', v).onclick = async () => { try { await navigator.clipboard.writeText(url); toast(ko ? '링크를 복사했어요 🔗' : 'Link copied 🔗'); } catch (e) { prompt(ko ? '이 링크를 복사하세요' : 'Copy this link', url); } };
   $('#xpost', v).onclick = () => {
     const txt = ko ? `나의 2026 F1 시즌 리캡 🏁 ${S.team ? L(TEAMS[S.team]) + ' · ' : ''}#LapOf2026` : `My 2026 F1 season recap 🏁 #LapOf2026`;

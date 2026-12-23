@@ -48,7 +48,7 @@ function buildCards() {
   const chip5 = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div style="flex:1;min-width:0;border-radius:10px;background:${tm.c1};color:${tm.on};padding:7px 6px 8px;${i === 0 ? 'box-shadow:0 0 0 2.5px #111' : ''}"><div class="sm" style="font-size:8px;font-weight:700;opacity:.85">#${i + 1}</div><div class="ab" style="font-size:26px;line-height:1;margin-top:3px">${d.n}</div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 7.5 : 9.5}px;letter-spacing:-.02em;margin-top:5px;white-space:nowrap;overflow:hidden">${esc(d.last)}</div></div>`; };
   cards.push(`<div class="scard" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
-    <img class="abs" alt="" src="assets/chars-left-w/${(S.top5 && S.top5[0]) || S.driver}.webp?v=9" style="right:6px;top:2px;width:128px;height:128px">
+    <img class="abs" alt="" src="assets/chars-left-w/${(S.top5 && S.top5[0]) || S.driver}.webp?v=9" style="right:6px;top:2px;width:128px;height:128px;filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff)">
     <div class="abs clab" style="left:20px;top:24px;">${ko ? '나의 레이스' : 'MY RACES'}</div>
     <div class="abs" style="left:20px;top:50px"><div class="ab" style="font-size:80px;line-height:.85">${S.races}<span style="font-size:24px">/23</span></div><div style="font-size:12.5px;font-weight:800;margin-top:6px">${ko ? `경기를 챙겨 봤어요 · 새벽 ${S.dawn}/${DAWN.length}번 버팀 🌙` : `races watched · ${S.dawn} late nights 🌙`}</div></div>
     <div class="abs" style="left:20px;right:20px;top:164px"><div style="font:700 10px SM,PT;letter-spacing:.1em;margin-bottom:5px">${ko ? '베스트 레이스 TOP 3' : 'BEST RACES'}</div>${S.best.map(bestRow).join('')}</div>
@@ -173,16 +173,16 @@ function progressOverlay(title) {
   return { set(f, msg) { $('.prog i', o).style.width = Math.round(f * 100) + '%'; if (msg != null) $('.pmsg', o).textContent = msg; }, close() { o.remove(); }, el: o };
 }
 async function resultOverlay(files, kind) {
-  const ko = S.lang === 'ko';
-  const urls = IN_APP && kind !== 'video' ? await Promise.all(files.map(f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }))) : files.map(f => URL.createObjectURL(f));
+  const ko = S.lang === 'ko', multi = isTouch() && files.length > 1 && kind !== 'video';
+  const urls = (IN_APP || multi) && kind !== 'video' ? await Promise.all(files.map(f => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(f); }))) : files.map(f => URL.createObjectURL(f));
   const media = kind === 'video' ? `<video src="${urls[0]}" controls playsinline autoplay loop style="max-height:62%"></video>`
     : `<div class="pvlist">${urls.map(u => `<img src="${u}" alt="">`).join('')}</div>`;
   const o = overlay(`${media}
-    <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? (IN_APP ? '이미지를 길게 눌러 저장해 보세요' : '안 되면 이미지를 길게 눌러 저장하세요') : 'Or long-press an image to save'}</small>` : ''}</p>${inAppBanner()}
-    <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs">${isTouch() && files.length > 1 && kind !== 'video' ? (ko ? `1/${files.length} 저장 ↓` : `Save 1/${files.length} ↓`) : (ko ? '저장 ↓' : 'Save ↓')}</button>${canShareFiles(files) ? `<button class="cta ghost" id="pvsh" style="flex:none;width:96px">${ko ? '공유' : 'Share'}</button>` : ''}</div>`);
+    <p>${kind === 'video' ? (ko ? '영상이 준비됐어요' : 'Your video is ready') : (ko ? (files.length > 1 ? `카드 ${files.length}장이 준비됐어요` : '카드가 준비됐어요') : 'Your card is ready')}${multi ? `<br><b style="display:inline-block;margin-top:6px;font-size:14px">${ko ? '👆 이미지를 하나씩 길게 눌러 저장하세요' : '👆 Long-press each image to save'}</b>` : isTouch() && kind !== 'video' ? `<br><small style="opacity:.7">${ko ? (IN_APP ? '이미지를 길게 눌러 저장해 보세요' : '안 되면 이미지를 길게 눌러 저장하세요') : 'Or long-press an image to save'}</small>` : ''}</p>${inAppBanner()}
+    <div style="display:flex;gap:8px;width:100%;max-width:340px"><button class="cta ghost" id="pvx" style="flex:none;width:96px">${ko ? '닫기' : 'Close'}</button><button class="cta" id="pvs"${multi ? ' hidden' : ''}>${ko ? '저장 ↓' : 'Save ↓'}</button>${canShareFiles(files) ? `<button class="cta ghost" id="pvsh" style="flex:none;width:96px">${ko ? '공유' : 'Share'}</button>` : ''}</div>`);
   $('#pvx', o).onclick = () => { urls.forEach(u => u.startsWith('blob:') && URL.revokeObjectURL(u)); o.remove(); };
-  let dlI = 0; const multi = isTouch() && files.length > 1 && kind !== 'video';
-  $('#pvs', o).onclick = async () => { if (multi) { const btn = $('#pvs', o), i = dlI; dlI = (dlI + 1) % files.length; await shareOrDownload([files[i]], 'save'); $$('.pvlist img', o).forEach((im, j) => im.classList.toggle('saved', dlI === 0 || j <= i)); btn.textContent = dlI === 0 ? (ko ? `${files.length}장 다 저장했어요 ✓` : `All ${files.length} saved ✓`) : (ko ? `다음 카드 저장 ${dlI + 1}/${files.length} ↓` : `Save next ${dlI + 1}/${files.length} ↓`); } else await shareOrDownload(files, 'save'); if (isTouch()) { const t = $('p', o); if (t && !$('.dlnote', o)) t.insertAdjacentHTML('beforeend', `<br><small class="dlnote" style="opacity:.8">${ko ? '📥 다운로드 폴더에 저장돼요. 갤러리 앱에서도 볼 수 있어요' : '📥 Saved to Downloads'}</small>`); } };
+  if (multi) $('#pvx', o).style.flex = '1';
+  $('#pvs', o).onclick = async () => { await shareOrDownload(files, 'save'); if (isTouch()) { const t = $('p', o); if (t && !$('.dlnote', o)) t.insertAdjacentHTML('beforeend', `<br><small class="dlnote" style="opacity:.8">${ko ? '📥 다운로드 폴더에 저장돼요. 갤러리 앱에서도 볼 수 있어요' : '📥 Saved to Downloads'}</small>`); } };
   const sh = $('#pvsh', o); if (sh) sh.onclick = () => shareOrDownload(files, 'share');
   wireInApp(o);
   if (IN_APP) { $('#pvs', o).remove(); if (sh) sh.remove(); }

@@ -1429,3 +1429,11 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide .abs:has(> .drvst),.drvname{z-index:2}
 .t5s .pack2.low{translate:0 calc(12px + 48%)}.t5s.t5m .pack2.low{translate:0 calc(24px + 48%)}
 @media (max-height:630px){.t5s.t5m{--zk:1.06}}
+
+/* 응원 드라이버 장면 캐릭터 v3: Wins·Podiums 두 칸 위에 딱 맞춰 섬 */
+.drvch2{position:absolute;right:0;bottom:100%;width:calc(50% - 3px);height:clamp(110px,18vh,150px);display:flex;justify-content:center;align-items:flex-end;overflow:hidden;pointer-events:none}
+.drvch2 img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom;display:block;transform:translateY(105%);transition:transform .8s cubic-bezier(.2,1.3,.4,1) .9s}
+.slide.play .drvch2 img,.slide.still .drvch2 img{transform:none}
+.slide.still .drvch2 img{transition:none}
+.drvch2{height:clamp(120px,22vh,170px)}
+.slide .abs:has(> .drvst){z-index:1}.drvname{z-index:3}

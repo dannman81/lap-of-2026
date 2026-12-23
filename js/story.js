@@ -190,7 +190,7 @@ function buildSlides() {
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:clamp(30px,10vw,40px);line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `인스타 팔로워 ${fmtFol(D.fol)}명과 함께` : `with ${fmtFol(D.fol)} Instagram followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-      <div class="drvch2"><img src="assets/chars-cut/${S.driver}.svg?v=7" alt=""></div>
+      <div class="drvch2"><img src="assets/chars-left/${S.driver}.svg?v=7" alt=""></div>
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 3 팬 유형
   const ft = fanType(), F = FAN_TYPES[ft];

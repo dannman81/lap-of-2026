@@ -1474,3 +1474,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk.one.spin .in,.tk.one.spin.flip .in{animation:tkspin5 1.6s cubic-bezier(.2,.7,.25,1) both;transition:none}
 @keyframes tkfloat3{0%,100%{transform:perspective(900px) rotateY(0) rotateX(0)}25%{transform:perspective(900px) rotateY(-7deg) rotateX(2deg)}75%{transform:perspective(900px) rotateY(7deg) rotateX(-2deg)}}
 .tk.one.cur.flip{animation:tkfloat3 4s ease-in-out infinite}
+.bradio.rup .txt{font-size:clamp(20px,6.4vw,26px)!important}.bradio.rup .txt.long{font-size:clamp(17px,5.2vw,21px)!important}.bradio.rup .txt.xlong{font-size:clamp(14px,4.2vw,17px)!important}

@@ -1463,3 +1463,9 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk.one .tkart,.tk.one.flip .tkart,.tk.one:not(.flip) .tkart{opacity:1;animation:none}
 @keyframes jbump2{0%{transform:scale(1)}22%{transform:scale(1.09) rotate(-2.2deg)}45%{transform:scale(1.02) rotate(1.6deg)}65%{transform:scale(1.03) rotate(-1deg)}82%{transform:scale(1) rotate(.5deg)}100%{transform:none}}
 .slide.jack .machine{animation:jbump2 1.3s ease-in-out}
+@keyframes tkpop0{0%{transform:rotate(-20deg) scale(0)}100%{transform:rotate(-6deg) scale(1)}}
+.tk.one:not(.flip) .tkart{opacity:0;animation:none}
+.tk.one.flip .tkart{opacity:1;animation:tkpop0 .6s cubic-bezier(.3,1.6,.5,1) .05s both}
+@keyframes tkwob{0%{transform:perspective(900px) rotateZ(0) scale(1)}25%{transform:perspective(900px) rotateZ(-4deg) rotateY(-10deg) scale(1.05)}55%{transform:perspective(900px) rotateZ(2.5deg) rotateY(7deg) scale(.99)}80%{transform:perspective(900px) rotateZ(-1deg) rotateY(-4deg)}100%{transform:perspective(900px) translateY(0) rotateY(-7deg) rotateX(3deg)}}
+.tk.one.cur.flip{animation:tkwob .8s ease-out,tkfloat2 3.6s ease-in-out .8s infinite}
+.tk.one.spin.flip .in{animation:tkspin4 1.6s cubic-bezier(.25,.75,.3,1) both;transition:none}

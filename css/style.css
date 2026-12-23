@@ -1437,3 +1437,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.still .drvch2 img{transition:none}
 .drvch2{height:clamp(120px,22vh,170px)}
 .slide .abs:has(> .drvst){z-index:1}.drvname{z-index:3}
+.drvch2{height:clamp(170px,30vh,230px);overflow:visible;clip-path:inset(-600px -600px 0 -600px)}.drvch2 img{max-width:none}

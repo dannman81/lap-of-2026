@@ -1419,3 +1419,13 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.still .drvch img{transition:none}
 .drvch{overflow:hidden;padding-top:40px}
 @media (max-height:700px){.drvname{top:300px!important}.drvch{height:clamp(96px,calc(100% - 450px),240px)}}
+
+/* #1 카드: 회전이 끝난 자리(=앞면)에서 그대로 멈춰 버벅임 없게 */
+.tk.one.spin.flip .in{transition:none}
+/* 응원 드라이버 장면 캐릭터: 훨씬 크게, 기록 칸 뒤로 들어가게 */
+.drvch,.slide .drvch{bottom:96px;height:clamp(150px,calc(100% - 360px),340px);max-width:72%;padding-top:0;overflow:hidden;z-index:1}
+@media (max-height:700px){.drvch,.slide .drvch{height:clamp(150px,calc(100% - 360px),340px)}}
+.drvst{position:relative;z-index:2}
+.slide .abs:has(> .drvst),.drvname{z-index:2}
+.t5s .pack2.low{translate:0 calc(12px + 48%)}.t5s.t5m .pack2.low{translate:0 calc(24px + 48%)}
+@media (max-height:630px){.t5s.t5m{--zk:1.06}}

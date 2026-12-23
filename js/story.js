@@ -191,7 +191,7 @@ function buildSlides() {
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:clamp(30px,10vw,40px);line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `인스타 팔로워 ${fmtFol(D.fol)}명과 함께` : `with ${fmtFol(D.fol)} Instagram followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
+      ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 3 팬 유형
   const ft = fanType(), F = FAN_TYPES[ft];
   out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => sfx.chime(), 3000); const bt = $('.ftallbtn', el); if (bt) bt.onclick = e => { e.stopPropagation(); fanTypesOverlay(); }; wireCrowd(el); }, html: () => `<div class="slide" style="background:#0B0B0D">
@@ -335,6 +335,7 @@ function buildSlides() {
       const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
       if (isStatic) { pack.remove(); hint.remove(); cards.forEach(c => c.classList.add('gone')); toPodium(); return; }
       let cur = -1, stage = 'pack';
+      el.querySelectorAll('img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
       // 설명이 카드 아래에서 잘리지 않게 글자 크기를 맞춤
       cards.forEach(c => { const nm = c.querySelector('.tkname b'); if (!nm) return; let fs = parseFloat(getComputedStyle(nm).fontSize), n = 0;
         while (nm.scrollWidth > nm.clientWidth + 1 && fs > 11 && n++ < 30) { fs -= .5; nm.style.fontSize = fs + 'px'; } });
@@ -347,7 +348,7 @@ function buildSlides() {
       const show = i => {
         cur = i; const c = cards[i];
         c.classList.add('cur');
-        if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), j * 90)); }, 900); }
+        if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); }, 1120); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), 900 + j * 90)); }
         else setTimeout(() => { c.classList.add('flip'); beep(700 + (cards.length - i) * 90, .08, .08); }, 300);
         stage = 'card';
         setHint(i === 0 ? (ko ? '탭해서 포디움으로 ›' : 'Tap for the podium ›') : (ko ? '탭해서 다음 카드 ›' : 'Tap for the next card ›'));

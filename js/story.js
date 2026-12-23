@@ -240,7 +240,8 @@ function buildSlides() {
       ${desc ? `<div class="bd">${esc(desc)}</div>` : ''}
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
-  out.push({ dur: 6600, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
+  out.push({ dur: 6600, play(el, isStatic) { if (isStatic) return; el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
+    html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
@@ -488,7 +489,7 @@ window.renderStory = function () {
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
   if (hasMusic && player.paused) { player.play().catch(() => {}); }
-  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); clearTimeout(old._low); } }
+  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); clearTimeout(old._low); (old._cts || []).forEach(clearTimeout); } }
   function show(i) {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });

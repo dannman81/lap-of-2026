@@ -20,6 +20,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const UA = navigator.userAgent || '';
 const IS_KAKAO = /KAKAOTALK/i.test(UA);
 const IN_APP = IS_KAKAO || /Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|everytimeApp|DaumApps|Twitter|; wv\)/i.test(UA);
+if (IN_APP) document.documentElement.classList.add('iab');
 if (/Twitter/i.test(UA)) document.documentElement.classList.add('xiab');
 // 다른 브라우저로 넘어올 때 답변을 주소에 담아 옮김 (사진·음악은 기기 안 저장소라 옮겨지지 않음)
 (function importFromLink() {

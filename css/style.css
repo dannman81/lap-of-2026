@@ -1482,4 +1482,23 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .tk:not(.one):not(.flip) .front{visibility:hidden}
 .tk.flip .back{visibility:hidden}
 /* X(트위터) 앱 브라우저는 아래 주소창·툴바가 화면을 덮음 */
-html.xiab #app{height:calc(100dvh - 130px)}
+/* 앱 안 브라우저 가벼운 모드: 3D 뒤집기·블러 없이 2D로 (X 앱에서 카드가 깨지고 버벅여서) */
+html.iab *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;will-change:auto!important}
+html.iab .snav button{background:rgba(0,0,0,.55)}
+html.iab .tk .in{transform-style:flat!important;transform:none!important;transition:none!important;animation:none!important}
+html.iab .tk .face{-webkit-backface-visibility:visible!important;backface-visibility:visible!important;visibility:visible!important;transition:none}
+html.iab .tk .front{transform:none}
+html.iab .tk:not(.flip) .front{display:none}
+html.iab .tk.flip .back{display:none}
+html.iab .tk.flip .front{animation:iabFlip .32s cubic-bezier(.3,1.3,.5,1) both}
+html.iab .tk.one.spin:not(.flip) .back{animation:iabSpin 1.3s cubic-bezier(.2,.7,.25,1) both}
+html.iab .tk.one.flip .front{animation:iabFlip .45s cubic-bezier(.3,1.4,.5,1) both}
+html.iab .tk.cur.flip,html.iab .tk.one.cur.flip{animation:none}
+html.iab .tk .front .holo,html.iab .tk .front:after{display:none}
+@keyframes iabFlip{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+@keyframes iabSpin{0%{transform:scale(.35) rotate(-14deg) scaleX(1)}15%{transform:scale(.5) rotate(-10deg) scaleX(-1)}30%{transform:scale(.65) rotate(-7deg) scaleX(1)}45%{transform:scale(.78) rotate(-4deg) scaleX(-1)}62%{transform:scale(.9) rotate(-2deg) scaleX(1)}80%{transform:scale(.97) rotate(-1deg) scaleX(-1)}100%{transform:scale(1) rotate(0) scaleX(1)}}
+/* X 앱: 아래 주소창·툴바가 화면을 덮으니 배경은 끝까지, 버튼만 위로 */
+html.xiab{--xb:96px}
+html.xiab .snav{bottom:calc(12px + var(--xb))}
+html.xiab .t5hint{bottom:calc(26px + var(--xb))!important}
+html.xiab .view:not(#story){padding-bottom:calc(16px + var(--xb))}

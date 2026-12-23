@@ -1498,7 +1498,11 @@ html.iab .tk .front .holo,html.iab .tk .front:after{display:none}
 @keyframes iabFlip{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 @keyframes iabSpin{0%{transform:scale(.35) rotate(-14deg) scaleX(1)}15%{transform:scale(.5) rotate(-10deg) scaleX(-1)}30%{transform:scale(.65) rotate(-7deg) scaleX(1)}45%{transform:scale(.78) rotate(-4deg) scaleX(-1)}62%{transform:scale(.9) rotate(-2deg) scaleX(1)}80%{transform:scale(.97) rotate(-1deg) scaleX(-1)}100%{transform:scale(1) rotate(0) scaleX(1)}}
 /* X 앱: 아래 주소창·툴바가 화면을 덮으니 배경은 끝까지, 버튼만 위로 */
-html.xiab{--xb:96px}
+html.xiab{--xb:48px}
 html.xiab .snav{bottom:calc(12px + var(--xb))}
 html.xiab .t5hint{bottom:calc(26px + var(--xb))!important}
 html.xiab .view:not(#story){padding-bottom:calc(16px + var(--xb))}
+/* 앱 안 브라우저: 카드팩 뜯을 때 렉 줄이기 (매 프레임 다시 그리는 효과 끔) */
+html.iab .pack2 .pbody{animation:none!important;background-size:100% 100%}
+html.iab .pack2:after{filter:none}
+html.iab .tk .face,html.iab .tk.one .front,html.iab .tk.one .back{box-shadow:0 8px 18px rgba(0,0,0,.45)}

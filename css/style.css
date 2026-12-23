@@ -1469,3 +1469,4 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 @keyframes tkwob{0%{transform:perspective(900px) rotateZ(0) scale(1)}25%{transform:perspective(900px) rotateZ(-4deg) rotateY(-10deg) scale(1.05)}55%{transform:perspective(900px) rotateZ(2.5deg) rotateY(7deg) scale(.99)}80%{transform:perspective(900px) rotateZ(-1deg) rotateY(-4deg)}100%{transform:perspective(900px) translateY(0) rotateY(-7deg) rotateX(3deg)}}
 .tk.one.cur.flip{animation:tkwob .8s ease-out,tkfloat2 3.6s ease-in-out .8s infinite}
 .tk.one.spin.flip .in{animation:tkspin4 1.6s cubic-bezier(.25,.75,.3,1) both;transition:none}
+.sumhrs b{font-size:20px;line-height:1}.sumhrs i{font-style:normal;font-size:11px;font-weight:800;margin:0 2px 0 1px}

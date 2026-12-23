@@ -724,7 +724,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
     b.appendChild(cu);
     function draw() {
       $$('.chip', chips).forEach(c => c.classList.toggle('on', c.dataset.c === cat)); list.innerHTML = '';
-      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $$('textarea', cu).forEach(x => x.value = ''); selD = ''; selG = null; drawPick(); draw(); updateFoot(); radioSfx(); }; list.appendChild(el); });
+      RADIOS.filter(r => cat === 'all' || r.cat === cat).forEach(r => { const el = radioCard(r, { on: S.radio && S.radio.id === r.id }); el.onclick = () => { S.radio = { id: r.id }; save(); cu.classList.remove('on'); $$('textarea', cu).forEach(x => x.value = ''); selD = ''; selG = null; drawPick(); draw(); updateFoot(); }; list.appendChild(el); });
     }
     $$('.chip', chips).forEach(c => c.onclick = () => { cat = c.dataset.c; draw(); }); draw();
   }

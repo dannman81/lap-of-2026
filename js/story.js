@@ -187,7 +187,7 @@ function buildSlides() {
   out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
     ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--c1);opacity:.95;line-height:.8">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
-    <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:clamp(30px,10vw,40px);line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
+    <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `${fmtFol(D.fol)} 명의 팔로워와 함께` : `with ${fmtFol(D.fol)} followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
       <div class="drvch2"><img src="assets/chars-left-w/${S.driver}.webp?v=13" alt=""></div>

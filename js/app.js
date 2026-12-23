@@ -20,6 +20,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const UA = navigator.userAgent || '';
 const IS_KAKAO = /KAKAOTALK/i.test(UA);
 const IN_APP = IS_KAKAO || /Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(|everytimeApp|DaumApps|Twitter|; wv\)/i.test(UA);
+if (/Twitter/i.test(UA)) document.documentElement.classList.add('xiab');
 // 다른 브라우저로 넘어올 때 답변을 주소에 담아 옮김 (사진·음악은 기기 안 저장소라 옮겨지지 않음)
 (function importFromLink() {
   const m = location.search.match(/[?&]import=([^&]+)/); if (!m) return;
@@ -114,10 +115,13 @@ const josa = (w, a, b) => { const c = (w || '').charCodeAt(w.length - 1); if (c 
 function theme(k) {
   const p = (k && TEAMS[k]) || NEUTRAL;
   const st = app.style;
-  st.setProperty('--c1', p.c1); st.setProperty('--c2', p.c2); st.setProperty('--c3', p.c3); st.setProperty('--on', p.on);
+  st.setProperty('--c1', p.c1); st.setProperty('--ink', inkOf(p)); st.setProperty('--c2', p.c2); st.setProperty('--c3', p.c3); st.setProperty('--on', p.on);
   $('meta[name=theme-color]').setAttribute('content', p.c3);
 }
 const pal = () => TEAMS[S.team] || NEUTRAL;
+// 흰 바탕 위에 쓸 팀 색: c1이 너무 밝으면(캐딜락) c2로
+function inkOf(p) { const h = (p.c1 || '#888').replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .72 ? p.c2 : p.c1; }
+window.inkOf = inkOf;
 
 /* ---------- 도우미 ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

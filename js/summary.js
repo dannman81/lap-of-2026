@@ -19,7 +19,7 @@ function buildCards() {
   const w = wordText(), wTxt = wordFull();
 
   // 1 나의 2026: 팀 · 드라이버 · 팬 유형(비율 포함)
-  const lightLogo = ['mercedes', 'mclaren', 'rb', 'cadillac'].includes(S.team);
+  const lightLogo = ['mercedes', 'mclaren', 'rb'].includes(S.team);
   cards.push(`<div class="scard" style="background:var(--c3)">
     <div class="abs" style="left:0;right:0;top:0;height:190px;background:var(--c1)"></div>
     <div class="abs ab" style="right:-8px;top:82px;font-size:120px;line-height:.8;color:var(--c3)">${D.n}</div>
@@ -33,10 +33,10 @@ function buildCards() {
     <div class="abs" style="left:20px;right:20px;top:262px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div style="background:rgba(255,255,255,.08);border-radius:10px;padding:7px 0"><div class="ab" style="font-size:17px;color:var(--c1)">${a}</div><div style="font-size:9px;font-weight:700;opacity:.7;margin-top:3px">${b}</div></div>`).join('')}</div>
     <div class="abs" style="left:14px;right:14px;top:318px;bottom:44px;border-radius:18px;background:#fff;color:#111;overflow:hidden">
-      <div class="abs" style="left:10px;top:10px;width:108px;height:140px;border-radius:12px;background:#f0f0f3"><div class="abs" style="left:4px;top:6px;width:100px;height:128px">${charSVG(F.ch, P.c1)}</div></div>
+      <div class="abs" style="left:10px;top:10px;width:108px;height:140px;border-radius:12px;background:#f0f0f3"><div class="abs" style="left:4px;top:6px;width:100px;height:128px">${charSVG(F.ch, inkOf(P))}</div></div>
       <div class="abs" style="left:132px;right:14px;top:14px">
         <div class="sm" style="font-size:9px;font-weight:700;color:#888">${ko ? '나의 팬 유형' : 'MY FAN TYPE'}</div>
-        <div class="ab" style="font-size:26px;color:var(--c1);margin-top:4px;letter-spacing:.02em">${ft || ''}</div>
+        <div class="ab" style="font-size:26px;color:var(--ink);margin-top:4px;letter-spacing:.02em">${ft || ''}</div>
         <div style="font-size:19px;font-weight:900;letter-spacing:-.04em;line-height:1.15;margin-top:4px;word-break:keep-all">${esc(L(F))}</div>
         <div style="font-size:10.5px;font-weight:600;color:#666;margin-top:6px;line-height:1.4;word-break:keep-all">${esc(ko ? F.dko : F.den)}</div></div>
       <div class="abs" style="left:14px;right:14px;top:162px">${fanBarsHTML()}</div>

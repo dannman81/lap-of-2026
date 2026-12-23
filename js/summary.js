@@ -253,7 +253,7 @@ async function captureStory(pr, onFrame) {
       const n = Math.round(len / 1000 * VFPS);
       for (let i = 0; i < n; i++) {
         fired = false; install(); const moving = advance(i * 1000 / VFPS); restore();
-        if (!last || moving === 2 || fired || i === 0 || (moving === 1 && i % 3 === 0)) last = await htmlToImage.toCanvas(el, opt);
+        if (!last || moving === 2 || fired || i === 0 || (moving === 1 && i % 3 === 0)) { window.H2I_SLIM = true; window.H2I_SLIM_ROOT = el; try { last = await htmlToImage.toCanvas(el, opt); } finally { window.H2I_SLIM = false; } }
         await onFrame(last, frameNo++, k, slides.length, base + i / VFPS, total);
       }
       base += len / 1000;

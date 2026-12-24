@@ -1875,3 +1875,6 @@ html.xiab .ccb{bottom:46%}
 .t5hint.scnext{pointer-events:auto;border:0;cursor:pointer;animation:scNext .5s cubic-bezier(.2,1.5,.4,1) both,hintBob 1.2s ease-in-out .5s infinite}
 @keyframes scNext{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
 html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
+/* 나연: 2027은 버튼을 눌러야 올라옴 (누르기 전에는 2027 쪽 애니메이션을 시작하지 않음) */
+.slide.w27:not(.go27):not(.still) :is(.y27pan,.y27pan *,.msgbig,.msgbig *){animation-name:none!important}
+.slide.w27:not(.go27):not(.still) :is(.y27pan,.msgbig){visibility:hidden}

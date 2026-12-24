@@ -154,9 +154,11 @@ function fanTypesOverlay(openK) {
   (story || document.body).appendChild(o);
   if (openK) fanTypeCard(openK, o);
 }
+// 아래 가운데에 떠오르는 흰 '다음' 버튼
+function nextPill(txt, fn) { const b = h(`<button class="t5hint scnext on">${txt}</button>`); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
 function emojiRain(e, n = 64) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(.2 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
+  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(1.1 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
 }
 
 /* ---------- 슬라이드 정의 ---------- */
@@ -428,7 +430,17 @@ function buildSlides() {
   tzc(ko ? '마지막으로' : 'And finally,', ko ? '2026 시즌을 마무리하며' : 'wrapping up your 2026 season', 'var(--c3)', '#fff', 'tzw');
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
-  out.push({ dur: 11000, play(el, isStatic) { if (isStatic) return; el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900); }, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 0, play(el, isStatic) { if (isStatic) return;
+    // 2027은 버튼(또는 → )을 눌러야 올라옴. 2027 쪽 애니메이션은 원래 2.6초 뒤 시작이라, 누르는 순간 2.5초를 건너뜀
+    const SKIP = 2500; let went = false;
+    const go27 = () => { if (went) return false; went = true; clearTimeout(el._t1); $$('.scnext', el).forEach(b => b.remove());
+      const pp = $('#story.spaused #pp'); if (pp) pp.click();
+      el.classList.add('go27'); el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
+      sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
+      if (el._done) el._done(11000 - SKIP); return true; };
+    el._next = go27;
+    el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
+  }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nmPos())} 2026 in one word`}</div>
       <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
@@ -608,7 +620,7 @@ window.renderStory = function () {
       const cardsS = $$('.scratch', el); let n = 0;
       cardsS.forEach((c, k) => setupScratch(el, c, () => { n++; if (k === 0 && cardsS[1]) cardsS[1].classList.add('in'); if (n >= cardsS.length) { const ht = $('.hint', el); if (ht) ht.classList.add('off');
         // 둘 다 긁으면: 카드를 볼 틈을 준 뒤 '다음' 버튼이 떠오르고, 안 눌러도 위 막대가 다 차면 넘어감
-        el._done(8000); el._cts.push(setTimeout(() => { const nx = h(`<button class="t5hint scnext on">${S.lang === 'ko' ? '다음 이야기 보기 ›' : 'See what\'s next ›'}</button>`); nx.onclick = e => { e.stopPropagation(); show(idx + 1); }; el.appendChild(nx); sfx.pop(); }, 1300)); } }, false));
+        el._done(8000); el._cts.push(setTimeout(() => { el.appendChild(nextPill(S.lang === 'ko' ? '다음 이야기 보기 ›' : 'See what\'s next ›', () => show(idx + 1))); sfx.pop(); }, 1300)); } }, false));
       el._cts = [setTimeout(() => sfx.pop(), 850)];
     }
     const ts = $('#toSum', el); if (ts) ts.onclick = e => { e.stopPropagation(); finish(); };
@@ -627,14 +639,16 @@ window.renderStory = function () {
   window.storyAutoPause = () => { if (!paused) pause(true, true); };
   function finish() { clear(); go('summary'); }
   $('.tapzone.l', v).onclick = () => show(idx - 1);
-  $('.tapzone.r', v).onclick = () => idx < slides.length - 1 ? show(idx + 1) : null;
+  // 장면 안에 아직 남은 단계(2027)가 있으면 그것부터 보여줌
+  const step = () => { const e = stage.firstElementChild; return !!(e && e._next && e._next()); };
+  $('.tapzone.r', v).onclick = () => step() || (idx < slides.length - 1 ? show(idx + 1) : null);
   $('#sp', v).onclick = () => show(idx - 1);
-  $('#sn', v).onclick = () => idx < slides.length - 1 ? show(idx + 1) : finish();
+  $('#sn', v).onclick = () => step() || (idx < slides.length - 1 ? show(idx + 1) : finish());
   $('#pp', v).onclick = () => pause(!paused);
   $('#x', v).onclick = finish;
   const mu = $('#mu', v); const paintMu = () => { mu.textContent = S.mute ? '🔇' : '🔊'; }; paintMu(); mu.onclick = () => { S.mute = !S.mute; player.muted = S.mute; save(); paintMu(); };
   let sx = 0, sy = 0; v.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  v.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('canvas')) { dx < 0 ? (idx < slides.length - 1 && show(idx + 1)) : show(idx - 1); } });
+  v.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('canvas')) { dx < 0 ? (step() || (idx < slides.length - 1 && show(idx + 1))) : show(idx - 1); } });
   const onKey = e => { if (S.step !== 'story') return removeEventListener('keydown', onKey); if (e.key === 'ArrowRight') $('#sn', v).click(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === ' ') pause(!paused); };
   addEventListener('keydown', onKey);
   show(0);

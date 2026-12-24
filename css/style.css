@@ -1697,7 +1697,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig .armf{animation-name:rgArmF}
 @keyframes rgArmF{0%,4%{transform:none}32%,40%{transform:rotate(52deg)}100%{transform:rotate(-7deg)}}
 .rig .armb{animation-name:rgArmB}
-@keyframes rgArmB{0%,4%{transform:none}32%,40%{transform:rotate(-66deg)}100%{transform:rotate(-22deg)}}
+@keyframes rgArmB{0%,4%{transform:none}32%,40%{transform:rotate(-52deg)}100%{transform:rotate(-9deg)}}
 .rig.sip .hand{animation-name:rgSip}
 @keyframes rgSip{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translate(-1.2%,-8%) rotate(9deg)}12.5%,19%{transform:translate(-1.2%,-8.8%) rotate(12deg)}15.5%{transform:translate(-1.2%,-8.2%) rotate(10deg)}33.5%{transform:translateY(-1%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
 .rig.sip2 .hand{animation-name:rgSip2}

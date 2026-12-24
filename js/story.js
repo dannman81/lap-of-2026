@@ -190,7 +190,7 @@ function buildSlides() {
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `${fmtFol(D.fol)} 명의 팔로워와 함께` : `with ${fmtFol(D.fol)} followers`}</div>` : ''}</div>
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
-      <div class="drvch2"><img src="assets/chars-left-w/${S.driver}.webp?v=15" alt=""></div>
+      <div class="drvch2"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""></div>
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--c1)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 3 팬 유형
   const ft = fanType(), F = FAN_TYPES[ft];
@@ -350,11 +350,11 @@ function buildSlides() {
   const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
   const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
   const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
-  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><div class="pn">${d.n} ${esc(d.last)}</div><img class="pimg cut" src="assets/chars-cut-w/${c}.webp?v=15" alt=""></div>`; };
+  const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><div class="pn">${d.n} ${esc(d.last)}</div><img class="pimg cut" src="assets/chars-cut-w/${c}.webp?v=16" alt=""></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);
-  const tkArt = (d, tm, c) => `<div class="tkart tkimg"><img src="assets/chars-w/${c}.webp?v=15" alt=""></div>`;
+  const tkArt = (d, tm, c) => `<div class="tkart tkimg"><img src="assets/chars-w/${c}.webp?v=16" alt=""></div>`;
   const tkCard = (c, i) => { const d = DRIVERS[c], tm = TEAMS[d.team], s2 = drvStats(c), bl = (ko ? window.DRV_BLURB : window.DRV_BLURB_EN || {})?.[c] || '';
     return `<div class="tk${i === 0 ? ' one' : ''}" data-i="${i}" style="--tc:${tm.c1};--t2:${tm.c2 || tm.c1};--to:${tm.on}"><div class="in">
       <div class="face back"><i class="holo"></i><i class="holo2"></i><div><b class="ab">LAP OF<br>2026</b><small>TOP 5 DRIVERS</small></div></div>
@@ -512,7 +512,7 @@ const rigHTML = R => {
 async function playRig(el, code) {
   const still = $('.drvch2 img', el), t0 = performance.now(); if (!still) return;
   try {
-    const r = await fetch(`assets/motion/${code}.json?v=2`); if (!r.ok) return;
+    const r = await fetch(`assets/motion/${code}.json?v=3`); if (!r.ok) return;
     const rig = h(rigHTML(await r.json()));
     await Promise.all($$('img', rig).map(im => im.decode()));
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
@@ -522,7 +522,7 @@ async function playRig(el, code) {
 
 /* TOP5 카드: 지금 펼쳐진 카드 한 장만 움직임(assets/motion-r, 거울로 저장돼 있어 화면에서 다시 뒤집음). 그림은 미리 읽어 두고, 못 읽으면 멈춘 그림 그대로 */
 const cardRigs = {};
-const loadCardRig = code => cardRigs[code] = cardRigs[code] || fetch(`assets/motion-r/${code}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+const loadCardRig = code => cardRigs[code] = cardRigs[code] || fetch(`assets/motion-r/${code}.json?v=2`).then(r => r.ok ? r.json() : null).catch(() => null);
 async function playCardRig(card, code, wait) {
   const box = $('.tkart', card), t0 = performance.now(); if (!box) return;
   const R = await loadCardRig(code); /* 카드에서는 소리 없음(나연) */ if (!R) { cardRigs[code] = null; return; }

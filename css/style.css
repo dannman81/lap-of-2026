@@ -1912,3 +1912,23 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .lgme.in{opacity:1;transform:translateX(-50%) rotate(-3deg);transition:opacity .15s,transform .5s cubic-bezier(.2,1.7,.4,1)}
 .lgme.one{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--xb,0px));padding:7px 14px 8px}
 .lgme.one small{font-size:11px}.lgme.one b{font-size:15px}
+
+/* 나연: "마음속 1번" 캐릭터 쓰다듬기 */
+.petz{position:absolute;z-index:21;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pethint{position:absolute;bottom:calc(100% + 5px);transform:translateX(-50%);pointer-events:none;transition:opacity .25s}
+.pethint span{position:relative;display:block;padding:6px 11px;border-radius:99px;background:#fff;color:#121214;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;animation:petIn .45s cubic-bezier(.2,1.6,.4,1) .35s both,petBob 1.5s ease-in-out .9s infinite}
+.pethint span:after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
+.petz.used .pethint{opacity:0}
+@keyframes petIn{from{opacity:0;transform:scale(.4)}}
+@keyframes petBob{50%{transform:translateY(-4px)}}
+.petfx{position:absolute;font-size:19px;line-height:1;color:#FF7FA8;pointer-events:none;animation:petUp 1s ease-out both}
+.petfx.w{font-size:13px;font-weight:900;color:#fff;letter-spacing:-.03em;white-space:nowrap}
+@keyframes petUp{0%{opacity:0;transform:translate(-50%,6px) scale(.4)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-54px) scale(1)}}
+.rig :is(.head,.ear,.pom,.tail,.all){transition:rotate .4s ease-out,translate .3s ease-out,scale .3s ease-out}
+.rig.pet *{animation-play-state:paused!important}
+.rig.pet .eye img{opacity:0!important}.rig.pet .eye svg{opacity:1!important}
+.rig.pet .head{rotate:calc(var(--pr,0)*6deg);translate:0 1.2%;scale:1.025 .965;transition:translate .2s,scale .2s}
+.rig.pet .ear{rotate:calc(var(--pr,0)*-8deg);transition:none}
+.rig.pet .pom{rotate:calc(var(--pr,0)*-10deg);transition:none}
+.rig.pet .tail{rotate:calc(var(--pr,0)*9deg);transition:none}
+.rig.pet .all{scale:1.012 .985}

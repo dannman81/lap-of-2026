@@ -191,7 +191,7 @@ function buildSlides() {
       <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div></div></div>` });
   // 2 드라이버
   const st = drvStats(S.driver);
-  out.push({ dur: 7200, play(el, isStatic) { if (isStatic) return; if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 8400, play(el, isStatic) { if (isStatic) return; if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide" style="background:var(--c3)">
     ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--c1);opacity:.95;line-height:.8">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
@@ -556,11 +556,41 @@ async function playRig(el, code) {
     if (code === 'RUS' && gone < 850) { // 나오자마자 팔을 올리기 시작: 등장(0.9초)부터 움직이는 그림을 씀
       if (!still.isConnected) return;
       const ad = 1150 - gone; rig.classList.add('rise'); rig.style.setProperty('--rd', (900 - gone) + 'ms'); rig.style.setProperty('--ad', ad + 'ms');
-      still.replaceWith(rig); onAnim($('.armf', rig), snd.times.map(t => t + ad), snd.play); return;
+      still.replaceWith(rig); onAnim($('.armf', rig), snd.times.map(t => t + ad), snd.play); setTimeout(() => wirePet(el, rig), 1900); return;
     }
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
-    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
+    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); wirePet(el, rig); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
+}
+
+/* 쓰다듬기: 캐릭터를 만지면 하던 동작을 멈추고 눈을 감은 채 손가락을 따라 머리를 기울임. 만지는 동안 자동 넘김도 멈춤(노래는 계속) */
+function wirePet(el, rig) {
+  const v = el.closest('#story'), host = rig.closest('.drvch2'); if (!v || !host || !el.isConnected) return;
+  const ko = S.lang === 'ko', V = v.getBoundingClientRect(), un = xs => xs.map(x => x.getBoundingClientRect()).reduce((a, b) => ({ l: Math.min(a.l, b.left), t: Math.min(a.t, b.top), r: Math.max(a.r, b.right), b: Math.max(a.b, b.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
+  const all = un($$('img', rig)), hd = un($$('.head img', rig)), L0 = Math.max(all.l, V.left), R0 = Math.min(all.r, V.right), B0 = Math.min(all.b, host.getBoundingClientRect().bottom), cx = (hd.l + hd.r) / 2, hw = (hd.r - hd.l) / 2;
+  const z = h(`<div class="petz" style="left:${L0 - V.left}px;top:${all.t - V.top}px;width:${R0 - L0}px;height:${B0 - all.t}px"><div class="pethint" style="left:${cx - L0}px"><span>${ko ? '만져보세요 👋' : 'Pet me 👋'}</span></div></div>`);
+  v.appendChild(z);
+  let on = false, down = false, until = 0, t0 = 0, moved = 0, tgt = 0, pr = 0, dir = 0, cnt = 0, hold = false, back = 0;
+  const pp = $('#pp', v), here = () => el.isConnected && z.isConnected;
+  const stroke = () => { cnt++; sfx.rub(); if (cnt % 2) navigator.vibrate && navigator.vibrate(7);
+    const word = cnt % 3 === 2, p = h(`<b class="petfx${word ? ' w' : ''}" style="left:${cx - L0 + (Math.random() - .5) * hw * 1.5}px;top:${hd.t - all.t + 6 + Math.random() * 14}px;--dx:${((Math.random() - .5) * 36).toFixed(0)}px">${word ? (ko ? '복복' : 'pat pat') : '♥'}</b>`);
+    p.onanimationend = () => p.remove(); z.appendChild(p); };
+  const frame = t => {
+    if (!here()) return; const act = down || t < until;
+    if (act && t - moved > 160) tgt = Math.sin((t - t0) / 105) * .85; // 가만히 대고 있거나 톡 누르기만 해도 복복
+    if (!act) { on = false; rig.classList.remove('pet'); rig.style.removeProperty('--pr'); pr = 0;
+      if (hold) back = setTimeout(() => { hold = false; if (here() && pp.textContent === '▶') pp.click(); }, 700); return; }
+    const o = pr; pr += (tgt - pr) * .28; const d = pr - o; rig.style.setProperty('--pr', pr.toFixed(3));
+    if (Math.abs(d) > .012 && Math.sign(d) !== dir) { dir = Math.sign(d); stroke(); }
+    requestAnimationFrame(frame); };
+  const aim = e => { tgt = Math.max(-1, Math.min(1, (e.clientX - cx) / hw)); moved = performance.now(); };
+  z.addEventListener('pointerdown', e => { e.preventDefault(); try { z.setPointerCapture(e.pointerId); } catch (x) { /* 없어도 됨 */ } down = true; clearTimeout(back); z.classList.add('used');
+    t0 = performance.now(); aim(e); if (on) return; on = true; dir = 0; rig.classList.add('pet');
+    if (!hold && pp.textContent !== '▶') { hold = true; storyAutoPause(); }
+    requestAnimationFrame(frame); });
+  z.addEventListener('pointermove', e => { if (down) aim(e); });
+  ['pointerup', 'pointercancel'].forEach(k => z.addEventListener(k, () => { down = false; until = Math.max(performance.now() + 450, t0 + 1100); }));
+  ['touchstart', 'touchend', 'click'].forEach(k => z.addEventListener(k, e => e.stopPropagation(), { passive: true })); // 쓰다듬다가 다음 장면으로 넘어가지 않게
 }
 
 /* TOP5 카드: 지금 펼쳐진 카드 한 장만 움직임(assets/motion-r, 거울로 저장돼 있어 화면에서 다시 뒤집음). 그림은 미리 읽어 두고, 못 읽으면 멈춘 그림 그대로 */
@@ -632,6 +662,7 @@ window.renderStory = function () {
     if (!v.isConnected) return; // 닫힌 리캡에 남은 타이머가 노래를 다시 틀지 않게
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
+    $$('.petz', v).forEach(x => x.remove());
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack || sd.sel));
     v.classList.toggle('lastsl', idx === slides.length - 1);

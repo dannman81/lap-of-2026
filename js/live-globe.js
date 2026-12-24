@@ -10,7 +10,7 @@
   window.liveSlide = () => {
     const ko = S.lang === 'ko', list = S.live.slice().sort((a, b) => a - b), n = list.length, P = pal();
     const ac = lum(P.c1) < .16 ? P.c2 : P.c1; // 어두운 팀 컬러(레드불·윌리엄스)는 글자에 두 번째 컬러 사용
-    const first = 5200, each = n <= 3 ? 4700 : n <= 8 ? 3700 : 2700, hop = n > 1 ? Math.max(190, Math.min(720, 2900 / (n - 1))) : 0; // 마무리에서 한 구간을 달리는 시간
+    const LEAD = 1650, first = 5200 + LEAD, each = n <= 3 ? 4700 : n <= 8 ? 3700 : 2700, hop = n > 1 ? Math.max(190, Math.min(720, 2900 / (n - 1))) : 0; // 마무리에서 한 구간을 달리는 시간
     const T0 = 950, T1 = T0 + (n - 1) * hop, T2 = T1 + 1050, endLen = n > 1 ? T2 + 2900 : 0;
     const start = i => i ? first + (i - 1) * each : 0, finale = start(n - 1) + (n > 1 ? each : first);
     const tile = (v, l) => `<div class="lgt"><b class="ab">${v}</b><span>${esc(l)}</span></div>`;
@@ -30,7 +30,8 @@
       html: () => `<div class="slide lgsl" style="background:var(--c3);--ac:${ac}"><div class="abs lgglow"></div>
         <div class="abs lgg"></div>
         <div class="abs lgpin"><u></u><u></u><s></s><svg viewBox="0 0 40 52" width="58" height="75"><path d="M20 51C8 34 2 28 2 19a18 18 0 0 1 36 0c0 9-6 15-18 32Z" fill="var(--c2)"/><path d="M20 8.500l3.100 6.700 7.200.900-5.300 5 1.400 7.200L20 24.700l-6.400 3.600 1.400-7.200-5.300-5 7.200-.900Z" fill="${lum(P.c2) > .19 ? '#121214' : '#fff'}"/></svg></div>
-        <div class="abs lgtop"><div class="lgh fadeup">${ko ? '그리고 직접 가서 본 경기' : 'And you were there'}</div><div class="lgbs">${list.map(block).join('')}${all}</div></div>${n > 1 ? `<div class="abs lgkm">✈️ ${ko ? '서킷에서 서킷까지' : 'Circuit to circuit'} <b class="ab">0km</b></div>` : ''}</div>`,
+        <div class="abs glbig"><span>${ko ? '그리고' : 'And'}</span><span>${ko ? '직접 가서 본 경기' : 'you were there'}</span></div>
+        <div class="abs lgtop"><div class="lgh glh">${ko ? '<span>그리고</span> <span>직접 가서 본 경기</span>' : '<span>And</span> <span>you were there</span>'}</div><div class="lgbs">${list.map(block).join('')}${all}</div></div>${n > 1 ? `<div class="abs lgkm">✈️ ${ko ? '서킷에서 서킷까지' : 'Circuit to circuit'} <b class="ab">0km</b></div>` : ''}</div>`,
       play(el, isStatic) {
         const vw = el.clientWidth || 360, vh = el.clientHeight || 640, xb = document.documentElement.classList.contains('xiab') ? 48 : 0;
         const box = $('.lgg', el), pin = $('.lgpin', el), glow = $('.lgglow', el), head = $('.lgh', el), blocks = $$('.lgb', el);
@@ -98,9 +99,14 @@
           cur = n - 1; arc = 1; if (gl) gl.show(list[n - 1]); $$('.gptip', box).forEach(x => x.remove());
           el.classList.add('lgstill'); blocks[blocks.length - 1].classList.add('on'); if (n > 1) { endHead(); zoomOut(); finaleAt(T2 + 2500); } else pin.classList.add('in'); return;
         }
+        // 처음: 제목이 가운데 크게 떴다가 제자리로 줄어들며 올라가고, 그때 지구본이 아래에서 떠오름
+        const big = $$('.glbig span', el), to = $$('.lgh span', el), tp = $('.lgtop', el);
+        const aim = () => big.forEach((b, i) => { const t = to[i], s = t.offsetWidth / b.offsetWidth;
+          b.style.setProperty('--fx', tp.offsetLeft + t.offsetLeft - b.offsetLeft + 'px'); b.style.setProperty('--fy', tp.offsetTop + t.offsetTop + (t.offsetHeight - b.offsetHeight * s) / 2 - b.offsetTop + 'px'); b.style.setProperty('--fs', s); });
+        aim(); document.fonts.ready.then(() => { if (el.isConnected && to[0].isConnected) aim(); });
         // 일시정지하면 같이 멈추는 자체 시계로 순서대로 실행
         const evs = [], at = (ms, f) => evs.push([ms, f]), root = el.closest('#story');
-        list.forEach((rn, i) => { const t0 = start(i) + (i ? 0 : 150), spin = i ? 1700 : 1900;
+        list.forEach((rn, i) => { const t0 = start(i) + (i ? 0 : 150 + LEAD), spin = i ? 1700 : 1900;
           at(t0, () => { cur = i; arc = 0; blocks.forEach(b => b.classList.remove('on')); if (i) blocks[i - 1].classList.add('off'); pin.classList.remove('in'); if (gl) gl.spinTo(rn, spin, i > 0, true); sfx.whoosh(.07);
             if (i) { const s0 = performance.now(), st = () => { if (!el.isConnected || cur !== i) return; arc = Math.min(1, (performance.now() - s0) / (spin * .8)); if (arc < 1) requestAnimationFrame(st); }; st(); } });
           at(t0 + spin - 330, () => { pin.classList.add('in'); });
@@ -110,6 +116,7 @@
         if (n > 1) at(finale, () => { blocks[n - 1].classList.remove('on'); blocks[n - 1].classList.add('off'); blocks[n].classList.add('on'); pin.classList.remove('in'); endHead(); zoomOut(); sfx.whoosh(.08); });
         if (n > 1) { list.forEach((_, i) => at(finale + T0 + i * hop, () => { beep(523 * Math.pow(1.0595, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i % 11]), .2, .08); if (i < n - 1) sfx.whoosh(.06); }));
           at(finale + T1 + 700, () => { [523, 659, 784, 1046].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .3, .07), k * 70))); navigator.vibrate && navigator.vibrate(24); }); }
+        at(420, () => sfx.pop());
         evs.sort((a, b) => a[0] - b[0]); el._cts = [];
         let clock = 0, last = 0; const tick = t => { if (!el.isConnected) return; if (last && !(root && root.classList.contains('spaused'))) clock += Math.min(100, t - last); last = t; while (evs.length && evs[0][0] <= clock) evs.shift()[1](); const e = clock - finale, m = n > 1 && e >= 0; if (m && ft < T2 + 1600) finaleAt(e); if (evs.length || (n > 1 && ft < T2 + 1600)) requestAnimationFrame(tick); };
         requestAnimationFrame(tick);

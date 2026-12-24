@@ -341,12 +341,12 @@ const sfx = (() => {
       P.RUS = [[1180, 1470], k => { if (!k) tone(at(), .26, 440, 660, .05, 'triangle'); else [784, 1175].forEach(f => tone(at(), .28, f, f, .08)); }, 1]; // T자 슥 띵 (한 번만)
       return code => P[code] && { times: P[code][0], once: P[code][2], play: k => { if (ok()) { G = LOUD[code] || 1; P[code][1](k); } } };
     })(),
-    // 사르르: 부드러운 바람 같은 조각 하나 (여러 개를 겹쳐 이어서 씀)
-    hush(vol = .02, f = 2000) { if (!ok() || vol <= 0) return; const ctx = audioCtx(), t0 = ctx.currentTime, n = noise(.42), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); hp.type = 'highpass'; hp.frequency.value = 350; lp.type = 'lowpass'; lp.Q.value = .3; lp.frequency.value = f;
-      g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .18); g.gain.linearRampToValueAtTime(0, t0 + .4); n.connect(hp).connect(lp).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + .42); },
-    // 퐁: 한눈에 칸이 뜰 때. 물방울처럼 음이 살짝 올라가며 짧게 (pan: 왼쪽 -1 ~ 오른쪽 1)
-    plink(f, vol = .05, pan = 0, at = 0) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime + at, out = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (out.pan) out.pan.value = pan * .6; out.connect(ctx.destination);
-      [[1, vol, .17], [2, vol * .22, .09]].forEach(([m, v, rel]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * m * .72, t0); o.frequency.exponentialRampToValueAtTime(f * m, t0 + .045); env(g, t0, .006, v, .01, rel); o.connect(g).connect(out); o.start(t0); o.stop(t0 + rel + .05); }); },
+    // 뿅: 이모지가 떨어질 때. 작고 동글동글하게 음이 톡 올라감 (pan: 왼쪽 -1 ~ 오른쪽 1)
+    pyong(f, vol = .03, pan = 0) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = pan * .5;
+      o.type = 'sine'; o.frequency.setValueAtTime(f * .58, t0); o.frequency.exponentialRampToValueAtTime(f, t0 + .075); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .02); g.gain.setValueAtTime(vol, t0 + .06); g.gain.linearRampToValueAtTime(0, t0 + .17); o.connect(g).connect(p).connect(ctx.destination); o.start(t0); o.stop(t0 + .19); },
+    // 또롱: 한눈에 칸이 뜰 때. 나무 건반처럼 둥글고 여운이 남음
+    mallet(f, vol = .05, pan = 0) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = pan * .4; p.connect(ctx.destination);
+      [[1, vol, .5], [2, vol * .12, .22]].forEach(([m, v, len]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .018); g.gain.exponentialRampToValueAtTime(.0001, t0 + len); o.connect(g).connect(p); o.start(t0); o.stop(t0 + len + .02); }); },
     // 샤라랑: 카드팩 표면이 반짝일 때
     shimmer(vol = .035) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime; [1568, 1976, 2349, 2637, 3136, 3951].forEach((fq, k) => { const t = t0 + k * .065, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = fq; env(g, t, .006, vol * (1 - k * .09), 0, .42); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .45); }); },
     chime() { if (!ok()) return; [784, 1046, 1318].forEach((fq, k) => setTimeout(() => beep(fq, .25, .07), k * 90)); }

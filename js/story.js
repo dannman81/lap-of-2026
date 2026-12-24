@@ -439,10 +439,10 @@ function buildSlides() {
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
-    // 이모지 비 소리(나연: 무난하고 조용하게): 쏟아지는 동안만 작게 사르르, 커졌다가 잦아듦. 짧은 조각을 이어 붙여서 일시정지·장면 넘김을 따라감
-    const drops = $$('.erain span', el).map(s => ({ s, a: parseFloat(s.style.animationDelay) * 1000, z: (parseFloat(s.style.animationDelay) + parseFloat(s.style.animationDuration)) * 1000 }));
-    if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), t0 = Math.min(...drops.map(o => o.a)), len = last.z - t0 - 250, n = Math.round(len / 110);
-      onAnim(last.s, Array.from({ length: n }, (_, i) => t0 + i * 110), k => { const x = k / (n - 1); sfx.hush(.028 * Math.pow(Math.sin(Math.PI * Math.min(1, .08 + x * .92)), .8), 2600 - 1500 * x); }); }
+    // 이모지 비 소리(나연: 귀여운 뿅뿅뿅, 조용하게): 이모지 몇 개가 화면에 들어올 때마다 하나씩. onAnim이라 일시정지·장면 넘김을 따라감
+    const drops = $$('.erain span', el).map(s => ({ s, a: parseFloat(s.style.animationDelay) * 1000, z: (parseFloat(s.style.animationDelay) + parseFloat(s.style.animationDuration)) * 1000, x: parseFloat(s.style.left) / 48 - 1 }));
+    if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), t0 = Math.min(...drops.map(o => o.a)) + 200, N = [659, 784, 880, 784, 1047, 880, 1047, 784, 880, 659];
+      onAnim(last.s, N.map((_, i) => t0 + i * 165), k => sfx.pyong(N[k], .034 - Math.max(0, k - 5) * .004, drops[k * 6 % drops.length].x)); }
     el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
   }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
@@ -465,9 +465,9 @@ function buildSlides() {
     if (g.offsetHeight > room()) el.classList.add('gtight');
     const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
   out.push({ dur: 9000, play(el, isStatic) { fitGlance(el); if (isStatic) return;
-    // 칸이 하나씩 뜰 때마다 한 음씩 올라가며 뿅 → 다 뜨면 팡파레
-    const N = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349];
-    el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.plink(N[Math.min(i, N.length - 1)], .08, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
+    // 칸이 하나씩 뜰 때마다 낮고 둥근 음이 물결처럼 조금씩 올라감(나연: 너무 높거나 튀지 않게) → 다 뜨면 팡파레
+    const N = [392, 440, 523, 440, 523, 587, 523, 587, 659, 587, 659, 784];
+    el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.mallet(N[Math.min(i, N.length - 1)], .055, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
     el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2620); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};

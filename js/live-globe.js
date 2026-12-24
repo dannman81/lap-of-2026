@@ -100,19 +100,27 @@
         }
         // 일시정지하면 같이 멈추는 자체 시계로 순서대로 실행
         const evs = [], at = (ms, f) => evs.push([ms, f]), root = el.closest('#story');
+        let pos = 0, goBack = false; const leave = () => blocks.forEach(b => { if (b.classList.contains('on')) { b.classList.remove('on'); b.classList.add('off'); } }), enter = b => { b.classList.remove('off'); b.classList.add('on'); };
         list.forEach((rn, i) => { const t0 = start(i) + (i ? 0 : 150 + LEAD), spin = i ? 1700 : 1900;
-          at(t0, () => { cur = i; arc = 0; blocks.forEach(b => b.classList.remove('on')); if (i) blocks[i - 1].classList.add('off'); pin.classList.remove('in'); if (gl) gl.spinTo(rn, spin, i > 0, true); sfx.whoosh(.07);
-            if (i) { const s0 = performance.now(), st = () => { if (!el.isConnected || cur !== i) return; arc = Math.min(1, (performance.now() - s0) / (spin * .8)); if (arc < 1) requestAnimationFrame(st); }; st(); } });
+          at(t0, () => { const jb = goBack; goBack = false; cur = pos = i; arc = jb ? 1 : 0; leave(); pin.classList.remove('in'); if (gl) gl.spinTo(rn, spin, i > 0 || jb, true); sfx.whoosh(.07);
+            if (i && !jb) { const s0 = performance.now(), st = () => { if (!el.isConnected || cur !== i) return; arc = Math.min(1, (performance.now() - s0) / (spin * .8)); if (arc < 1) requestAnimationFrame(st); }; st(); } });
           at(t0 + spin - 330, () => { pin.classList.add('in'); });
           at(t0 + spin - 130, () => { beep(150, .2, .26); beep(1320, .22, .06); navigator.vibrate && navigator.vibrate(18); });
-          at(t0 + spin + 20, () => { blocks[i].classList.add('on'); [523, 659, 784].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .16, .06), k * 80))); });
+          at(t0 + spin + 20, () => { enter(blocks[i]); [523, 659, 784].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .16, .06), k * 80))); });
           at(t0 + spin + 520, () => sfx.pop()); });
-        if (n > 1) at(finale, () => { blocks[n - 1].classList.remove('on'); blocks[n - 1].classList.add('off'); blocks[n].classList.add('on'); pin.classList.remove('in'); endHead(); zoomOut(); sfx.whoosh(.08); });
+        if (n > 1) at(finale, () => { pos = n; cur = n - 1; arc = 1; leave(); enter(blocks[n]); pin.classList.remove('in'); endHead(); zoomOut(); sfx.whoosh(.08); });
         if (n > 1) { list.forEach((_, i) => at(finale + T0 + i * hop, () => { beep(523 * Math.pow(1.0595, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i % 11]), .2, .08); if (i < n - 1) sfx.whoosh(.06); }));
           at(finale + T1 + 700, () => { [523, 659, 784, 1046].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .3, .07), k * 70))); navigator.vibrate && navigator.vibrate(24); }); }
         at(150, () => sfx.pop());
         evs.sort((a, b) => a[0] - b[0]); el._cts = [];
-        let clock = 0, last = 0; const tick = t => { if (!el.isConnected) return; if (last && !(root && root.classList.contains('spaused'))) clock += Math.min(100, t - last); last = t; while (evs.length && evs[0][0] <= clock) evs.shift()[1](); const e = clock - finale, m = n > 1 && e >= 0; if (m && ft < T2 + 1600) finaleAt(e); if (evs.length || (n > 1 && ft < T2 + 1600)) requestAnimationFrame(tick); };
+        let clock = 0, last = 0, ep = 0; const tick = t => { if (!el.isConnected) return; if (last && !(root && root.classList.contains('spaused'))) clock += Math.min(100, t - last); last = t; while (ep < evs.length && evs[ep][0] <= clock) evs[ep++][1](); const e = clock - finale; if (n > 1 && e >= 0 && ft < T2 + 1600) finaleAt(e); requestAnimationFrame(tick); };
+        // 나연: 누르면 다음 이야기가 아니라 다음 핀으로 (마지막 정리 화면 다음에야 다음 이야기). 뒤로도 한 핀씩
+        const head0 = head.textContent, hop1 = j => {
+          const pp = $('#story.spaused #pp'); if (pp) pp.click();
+          const t = j < n ? start(j) + (j ? 0 : 150 + LEAD) : finale; goBack = j < pos; el._cts.forEach(clearTimeout); el._cts = [];
+          if (ft >= 0) { ft = -1; zs = 1; head.textContent = head0; rows.forEach(r => r.classList.remove('in')); kmEl.classList.remove('in'); box.style.transition = 'transform .6s cubic-bezier(.4,0,.2,1)'; box.style.transform = 'none'; place2(); }
+          leave(); pin.classList.remove('in'); pos = j; clock = t; ep = evs.findIndex(e => e[0] >= t); if (el._seek) el._seek(t); return true; };
+        if (n > 1) { el._next = () => pos < n && hop1(pos + 1); el._prev = () => pos > 0 && hop1(pos - 1); }
         requestAnimationFrame(tick);
       }
     };

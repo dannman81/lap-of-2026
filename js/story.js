@@ -241,9 +241,8 @@ function buildSlides() {
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
   // 펼친 박스 줄글: 팀 이야기(있으면) + 고른 드라이버 순위 한 문장, 없으면 기존 한 줄 설명
-  const raceStory = (rn, long) => {
-    const st = ko && (long ? window.RSTORY_L && RSTORY_L[rn] && RSTORY_L[rn][S.team] : window.RSTORY && RSTORY[rn] && RSTORY[rn][S.team]);
-    if (long && !st) return '';
+  const raceStory = rn => {
+    const st = ko && window.RSTORY && RSTORY[rn] && RSTORY[rn][S.team];
     if (!st) return raceDesc(rn);
     const r = S.driver && R(rn).res[S.driver]; if (!r || r[2] === S.team) return st; // 같은 팀 드라이버면 줄글에 이미 나오므로 칭찬 문장 생략
     const nmD = DRIVERS[S.driver].ko.split(' ').slice(-1)[0], who = josa(nmD, '은', '는'), p = r[0], n = +p;
@@ -262,7 +261,7 @@ function buildSlides() {
       <div class="ab n">${i + 1}</div>
       <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div>
-      <div class="bp" data-s="${esc(raceStory(rn))}" data-l="${esc(raceStory(rn, true))}">${esc(raceStory(rn))}</div></div><i class="chev">⌄</i></div>`;
+      <div class="bp">${esc(raceStory(rn))}</div></div><i class="chev">⌄</i></div>`;
   };
   const wireBest = el => {
     const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
@@ -276,17 +275,6 @@ function buildSlides() {
     const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); fit(i); };
     const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
-    // 화면 높이에 맞춰 채우기: 들어가면 긴 글, 남으면 접힌 박스 칩·글자 크기를 조금씩 키움 (세 박스 모두 같은 크기라 눌러도 안 튐)
-    const lst = $('.blist', el);
-    const fits = () => lst.scrollHeight <= lst.clientHeight + 1;
-    const setOn = i => boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); });
-    const choose = () => boxes.forEach((b, i) => { setOn(i); const bp = $('.bp', b); bp.textContent = bp.dataset.l || bp.dataset.s; if (bp.dataset.l && !fits()) bp.textContent = bp.dataset.s; });
-    const allFit = () => boxes.every((b, i) => { setOn(i); return fits(); });
-    const layout = () => { if (!lst) return; el.style.setProperty('--bs', 1); el.classList.add('bchip'); choose();
-      if (!allFit()) { el.classList.remove('bchip'); choose(); }
-      let sc = 1; if (!allFit()) { for (const t of [.96, .92]) { sc = t; el.style.setProperty('--bs', t); if (allFit()) break; } } else for (const t of [1.04, 1.08, 1.12, 1.16, 1.2]) { el.style.setProperty('--bs', t); if (allFit()) sc = t; else break; }
-      el.style.setProperty('--bs', sc); setOn(0); };
-    layout();
     pickBg(0); el._t2 = setTimeout(() => ding(0), 500);
     boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); const pp = $('#pp'); if (pp && pp.textContent !== '▶') pp.click(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };

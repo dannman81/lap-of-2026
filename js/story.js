@@ -244,7 +244,7 @@ function buildSlides() {
   const raceStory = rn => {
     const st = ko && window.RSTORY && RSTORY[rn] && RSTORY[rn][S.team];
     if (!st) return raceDesc(rn);
-    const r = S.driver && R(rn).res[S.driver]; if (!r) return st;
+    const r = S.driver && R(rn).res[S.driver]; if (!r || r[2] === S.team) return st; // 같은 팀 드라이버면 줄글에 이미 나오므로 칭찬 문장 생략
     const nmD = DRIVERS[S.driver].ko.split(' ').slice(-1)[0], who = josa(nmD, '은', '는'), p = r[0], n = +p;
     const tail = p === 'NC' ? `${who} 이번엔 아쉽게 체커기를 받지 못했지만, 다음 레이스를 기약했어요.`
       : n === 1 ? `${who} 이 경기 우승! 정말 최고의 하루였어요 🏆`

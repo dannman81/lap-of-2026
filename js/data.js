@@ -62,14 +62,14 @@ window.OVERTAKES = [
   { id: 'o5', d: 'TSU', ko: '9월 수상 · 네덜란드 GP', en: 'September winner · Dutch GP', tko: '가슬리와 나란히 달린 추월', ten: 'Side by side with Gasly',
     dko: '레이싱 불스 대타로 나선 경기, 좁은 잔드보르트에서 가슬리 바깥쪽으로 붙은 뒤 4·5번 코너에서 안쪽으로 파고들었어요. FIA 올해의 액션상도 받음', den: 'Racing Bulls stand-in: went round the outside of Gasly then cut back inside through Turns 4-5. Also won the FIA Action of the Year' },
   { id: 'o6', d: 'VER', ko: '10월 수상 · 바레인 GP (세팡)', en: 'October winner · Bahrain GP (Sepang)', tko: '재출발에서 안토넬리 추월', ten: 'Restart move on Antonelli',
-    dko: '초반 세이프티카 재출발 때 1번 코너 바깥쪽으로 안토넬리를 돌아 나갔고, 이 경기가 페르스타펜의 시즌 첫 우승이 됐어요', den: 'At the early safety car restart he swept round the outside of Antonelli at Turn 1 on his way to his first win of 2026' },
+    dko: '초반 세이프티카 재출발 때 1번 코너 바깥쪽으로 안토넬리를 돌아 나갔고, 이 경기가 베르스타펜의 시즌 첫 우승이 됐어요', den: 'At the early safety car restart he swept round the outside of Antonelli at Turn 1 on his way to his first win of 2026' },
   { id: 'o7', d: 'CAM', ko: '올해의 오버테이크 우승 · 아부다비 GP', en: 'Overtake of the Season · Abu Dhabi GP', tko: '마지막 랩 더블 추월', ten: 'Final-lap double pass', winner: true,
     dko: '마지막 랩 15위 싸움. 알론소가 6번 코너에서 밀려난 틈에 알본과 알론소를 9번 코너 전까지 한 번에 제쳤어요. 중계에는 안 잡혀 SNS 영상으로 알려진 추월', den: 'Final lap, fighting for P15: after Alonso ran wide at Turn 6, he passed Albon and Alonso before Turn 9. Missed by the TV feed, found later on social media' }
 ];
 
 // 12번 팀 라디오 17개 (cat: joy/fun/rage)
 window.RADIOS = [
-  { id: 'r1', d: 'VER', cat: 'joy', q: 'What a beautiful fairytale, mate, you have just summed up the last 11 years.', ko: '정말 아름다운 동화 같아. 지난 11년을 한 번에 담아냈네.', who: { ko: '람비아세 → 페르스타펜 · 아부다비 GP', en: 'Lambiase → Verstappen · Abu Dhabi GP' } },
+  { id: 'r1', d: 'VER', cat: 'joy', q: 'What a beautiful fairytale, mate, you have just summed up the last 11 years.', ko: '정말 아름다운 동화 같아. 지난 11년을 한 번에 담아냈네.', who: { ko: '람비아세 → 베르스타펜 · 아부다비 GP', en: 'Lambiase → Verstappen · Abu Dhabi GP' } },
   { id: 'r4', d: 'ANT', cat: 'joy', q: 'Get in there Kimi! Champion of the world!', ko: '해냈어 키미! 월드 챔피언이야!', who: { ko: '보노 → 안토넬리 · 멕시코시티 GP', en: 'Bono → Antonelli · Mexico City GP' } },
   { id: 'r18', d: 'HAM', cat: 'joy', q: 'Thank you so much. You helped me achieve this dream and I just can\'t thank you enough.', ko: '정말 고마워. 너희 덕분에 이 꿈을 이뤘어. 아무리 고마워해도 모자라.', who: { ko: '해밀턴 · 바르셀로나 GP 페라리 첫 우승', en: 'Hamilton · Barcelona GP, first Ferrari win' } },
   { id: 'r24', d: 'GAS', cat: 'joy', q: "Let's go, let's go! I've been waiting for that one!", ko: '가자, 가자! 이 순간만 기다렸어!', who: { ko: '가슬리 · 이탈리아 GP 예선, 첫 폴포지션', en: 'Gasly · Italian GP qualifying, first pole' } },
@@ -79,8 +79,8 @@ window.RADIOS = [
   { id: 'r7', d: 'RUS', cat: 'fun', q: "Ciao, ciao! He's called Giorgio!", ko: '차오, 차오! 새 엔지니어 이름은 조르조야!', who: { ko: '러셀 · 싱가포르 스프린트, 안토넬리의 새 엔지니어인 척', en: 'Russell · Singapore Sprint, posing as Antonelli\'s new engineer' } },
   { id: 'r8', d: 'ANT', cat: 'fun', q: 'Kimi, concentrate on the driving, please, and not on the radio moaning.', ko: '키미, 무전으로 투덜대지 말고 운전에 집중해.', who: { ko: '볼프 → 안토넬리 · 캐나다 GP 주말', en: 'Wolff → Antonelli · Canadian GP weekend' } },
   { id: 'r10', d: 'HAM', cat: 'fun', q: 'Damn, I wish you had given me that information.', ko: '아, 그 얘기를 미리 해줬으면 좋았잖아.', who: { ko: '해밀턴 · 라스베이거스 FP2', en: 'Hamilton · Las Vegas FP2' } },
-  { id: 'r27', d: 'VER', cat: 'fun', q: "That means flat-out, right? Past the car? ... I'm joking.", ko: '그럼 풀스로틀로 가도 된다는 거지? 사고 난 차 옆을 지나갈 때도? …농담이야.', who: { ko: '페르스타펜 · 오스트리아 GP, 러셀의 노란 깃발 폴 저격', en: "Verstappen · Austrian GP, jab at Russell's yellow-flag pole" } },
-  { id: 'r28', d: 'VER', cat: 'fun', q: 'I am supposed to be on your side, Max.', ko: '막스, 난 네 편이라고.', who: { ko: '람비아세 → 페르스타펜 · 중국 GP', en: 'Lambiase → Verstappen · Chinese GP' } },
+  { id: 'r27', d: 'VER', cat: 'fun', q: "That means flat-out, right? Past the car? ... I'm joking.", ko: '그럼 풀스로틀로 가도 된다는 거지? 사고 난 차 옆을 지나갈 때도? …농담이야.', who: { ko: '베르스타펜 · 오스트리아 GP, 러셀의 노란 깃발 폴 저격', en: "Verstappen · Austrian GP, jab at Russell's yellow-flag pole" } },
+  { id: 'r28', d: 'VER', cat: 'fun', q: 'I am supposed to be on your side, Max.', ko: '막스, 난 네 편이라고.', who: { ko: '람비아세 → 베르스타펜 · 중국 GP', en: 'Lambiase → Verstappen · Chinese GP' } },
   { id: 'r22', d: 'PIA', cat: 'rage', q: 'Stop telling me to f**king be careful.', ko: '조심하라는 소리 좀 그만해.', who: { ko: '피아스트리 · 라스베이거스 GP, 노리스와 배틀 중', en: 'Piastri · Las Vegas GP, battling Norris' } },
   { id: 'r15', d: 'PIA', cat: 'rage', q: 'Get out of the f**king way, you idiot! Oh my God.', ko: '좀 비켜, 이 바보야! 세상에.', who: { ko: '피아스트리 · 헝가리 GP', en: 'Piastri · Hungarian GP' } },
   { id: 'r21', d: 'BEA', cat: 'rage', q: 'What an idiot, man. That was so stupid from Esteban.', ko: '진짜 바보네. 에스테반 방금 너무 멍청했어.', who: { ko: '베어먼 · 모나코 FP1, 팀메이트 오콘에게', en: 'Bearman · Monaco FP1, at teammate Ocon' } },

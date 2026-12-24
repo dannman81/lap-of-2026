@@ -296,7 +296,7 @@ const sfx = (() => {
       blip(t0, 620, 260, .07, vol); blip(t0 + .095, 300, 820, .1, vol * .8);
       const n = noise(.05), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 2; env(g, t0, .005, vol * .5, 0, .04); n.connect(f).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + .05); },
     // F1 차가 왼쪽에서 오른쪽으로 슝: at초에 바로 앞을 지나며 음이 뚝 떨어짐
-    flyby(at = .45, vol = .16) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, len = at + 1.1, N = 96, cv = fn => Float32Array.from({ length: N }, (_, i) => fn(i / (N - 1) * len - at));
+    flyby(at = .45, vol = .128) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, len = at + 1.1, N = 96, cv = fn => Float32Array.from({ length: N }, (_, i) => fn(i / (N - 1) * len - at));
       const out = ctx.createGain(); out.gain.setValueCurveAtTime(cv(x => vol * (x < 0 ? 1 / (1 + Math.pow(x / .16, 2)) : 1 / (1 + Math.pow(x / .24, 2))) * Math.min(1, (x + at) / .06) * Math.min(1, (1.1 - x) / .25)), t0, len);
       if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.setValueCurveAtTime(cv(x => .8 * Math.tanh(x / .2)), t0, len); out.connect(p).connect(ctx.destination); } else out.connect(ctx.destination);
       const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = .7; lp.frequency.setValueCurveAtTime(cv(x => x < 0 ? 4200 : 1300 + 2900 * Math.exp(-x / .18)), t0, len); lp.connect(out);

@@ -336,7 +336,7 @@ function buildSlides() {
       const panel = $('.rup', el), btn = $('.rnext', el), tx = $('.txt', el), full = tx.dataset.full;
       if (isStatic) { panel.classList.add('in', 'settle'); btn.remove(); tx.textContent = full; return; }
       let opened = false;
-      onAnim($('.ovcar.me', el), [1330, 2000], k => k ? sfx.pop() : sfx.flyby(.4)); // 차 지나감 → 번호
+      onAnim($('.ovcar.me', el), [1200, 1950], k => k ? sfx.pop() : sfx.flyby(.4)); // 차 지나감 → 번호
       const open = () => {
         if (opened) return; opened = true; clearTimeout(el._auto); btn.classList.add('gone'); panel.classList.add('in');
         radioSfx();
@@ -381,7 +381,7 @@ function buildSlides() {
       const cards = $$('.tk', el), pack = $('.pack2', el), pod = $('.podium', el), hint = $('.t5hint', el), V = !!window.VIDEO_MODE;
       const toPodium = () => { el.classList.add('podon'); pod.classList.add('on'); };
       if (isStatic) { pack.remove(); hint.remove(); cards.forEach(c => c.classList.add('gone')); toPodium(); return; }
-      let cur = -1, stage = 'pack';
+      let cur = -1, stage = 'pack'; if (T5.length) loadCardRig(T5[T5.length - 1]);
       el.querySelectorAll('img').forEach(im => { if (im.decode) im.decode().catch(() => {}); });
       // 설명이 카드 아래에서 잘리지 않게 글자 크기를 맞춤
       cards.forEach(c => { const nm = c.querySelector('.tkname b'); if (!nm) return; let fs = parseFloat(getComputedStyle(nm).fontSize), n = 0;
@@ -397,6 +397,7 @@ function buildSlides() {
         c.classList.add('cur');
         if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); }, 1300); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), 1300 + j * 90)); }
         else setTimeout(() => { c.classList.add('flip'); beep(700 + (cards.length - i) * 90, .08, .08); }, 300);
+        playCardRig(c, T5[i], i === 0 ? 2500 : 1300); if (i > 0) loadCardRig(T5[i - 1]);
         stage = 'card';
         setHint(i === 0 ? (ko ? '탭해서 포디움으로 ›' : 'Tap for the podium ›') : (ko ? '탭해서 다음 카드 ›' : 'Tap for the next card ›'));
         clearTimeout(el._auto); el._auto = setTimeout(next, V ? (i === 0 ? 3400 : 2700) : (i === 0 ? 9000 : 8000));
@@ -517,6 +518,20 @@ async function playRig(el, code) {
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
     setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.rig.sip .hand,.rig.sip2 .hand', el); if (hd) onAnim(hd, [1080, 1450, 1820], () => sfx.gulp(), 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
+}
+
+/* TOP5 카드: 지금 펼쳐진 카드 한 장만 움직임(assets/motion-r, 거울로 저장돼 있어 화면에서 다시 뒤집음). 그림은 미리 읽어 두고, 못 읽으면 멈춘 그림 그대로 */
+const cardRigs = {};
+const loadCardRig = code => cardRigs[code] = cardRigs[code] || fetch(`assets/motion-r/${code}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null);
+async function playCardRig(card, code, wait) {
+  const box = $('.tkart', card), t0 = performance.now(); if (!box) return;
+  const R = await loadCardRig(code); if (!R) { cardRigs[code] = null; return; }
+  const rig = h(rigHTML(R));
+  try { await Promise.all($$('img', rig).map(im => im.decode())); } catch (e) { return; }
+  setTimeout(() => { if (!box.isConnected || !card.classList.contains('cur') || $('.rig', box)) return; // 카드가 다 뒤집힌 뒤에 바꿔 끼움
+    box.style.setProperty('background', R.bg, 'important'); box.classList.add('live'); box.appendChild(rig);
+    const hd = $('.rig.sip .hand,.rig.sip2 .hand', box); if (hd) onAnim(hd, [1080, 1450, 1820], () => { if (card.classList.contains('cur')) sfx.gulp(); });
+  }, Math.max(0, wait - (performance.now() - t0)));
 }
 
 /* 스크래치 */

@@ -1631,8 +1631,8 @@ html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!im
 /* 나연: 오버테이크 장면도 차례로 — 제목 → 빈 트랙 카드 → 차가 추월하며 번호·라벨 → 이름 → 설명 → 라디오 버튼(4초쯤) */
 .slide.ovs.play .ovc{animation:ovIn .6s cubic-bezier(.2,.8,.3,1) .45s backwards}
 @keyframes ovIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.slide.ovs.play .ovcar.them{animation:ovThem 1.5s 1.05s linear both}
-.slide.ovs.play .ovcar.me{animation:ovMe .8s 1.33s cubic-bezier(.45,.1,.6,.95) both}
+.slide.ovs.play .ovcar.them{animation:ovThem .95s 1.05s linear both}
+.slide.ovs.play .ovcar.me{animation:ovMe .8s 1.2s cubic-bezier(.45,.1,.6,.95) both}
 .slide.ovs.play .ovbig{animation:ovPop .5s cubic-bezier(.2,1.4,.4,1) 1.95s backwards}
 @keyframes ovPop{from{opacity:0;transform:scale(.6)}to{opacity:.92;transform:none}}
 .slide.ovs.play .ovtag{animation:ovFade .45s ease 2.2s backwards}
@@ -1758,3 +1758,9 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 @keyframes rgCalm{0%,3%,100%{transform:none}25%{transform:rotate(-2.5deg)}65%{transform:rotate(2.5deg)}}
 .rig.arms .ear,.rig.arms .ear.far{animation-name:rgCalmEar}
 @keyframes rgCalmEar{0%,3%,50%,100%{transform:none}28%{transform:rotate(-3.5deg)}72%{transform:rotate(3.5deg)}}
+/* TOP5 카드 속 움직임: 380 기준 틀을 카드 그림(320)에 맞추고 좌우를 뒤집음. 넘긴 카드는 멈춤 */
+.tkart.live>img{display:none}
+.tkart.live{position:relative}
+.tkart .rig{position:absolute;left:-9.375%;top:-18.75%;width:118.75%;height:118.75%;aspect-ratio:auto;transform:scaleX(-1)}
+.tkart.tkimg .rig img{width:auto;height:auto;object-fit:fill;border-radius:0}
+.tk:not(.cur) .rig *{animation-play-state:paused!important}

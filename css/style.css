@@ -1620,3 +1620,11 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 @keyframes bciDraw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
 html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!important}
 @keyframes bciFade{from{opacity:0}to{opacity:.45}}
+/* 나연: 박스는 0.75초 간격으로 하나씩, 자동으로 펼치지 않음 → 다 나온 뒤 아래에 작은 안내 */
+.slide.bsel.bintro .brx:nth-child(1){transition-delay:.45s!important}
+.slide.bsel.bintro .brx:nth-child(2){transition-delay:1.2s!important}
+.slide.bsel.bintro .brx:nth-child(3){transition-delay:1.95s!important}
+.blist .bhint{text-align:center;font-size:12px;font-weight:700;opacity:0;margin-top:10px;transition:opacity .6s ease 2.8s}
+.slide.play .blist .bhint{opacity:.7}
+.slide.bopened .blist .bhint{opacity:0;transition:opacity .25s;transition-delay:0s}
+.slide.still .blist .bhint{display:none}

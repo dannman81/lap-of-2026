@@ -341,6 +341,9 @@ const sfx = (() => {
       P.RUS = [[1180, 1470], k => { if (!k) tone(at(), .26, 440, 660, .05, 'triangle'); else [784, 1175].forEach(f => tone(at(), .28, f, f, .08)); }, 1]; // T자 슥 띵 (한 번만)
       return code => P[code] && { times: P[code][0], once: P[code][2], play: k => { if (ok()) { G = LOUD[code] || 1; P[code][1](k); } } };
     })(),
+    // 퐁: 이모지가 떨어질 때. 물방울처럼 음이 살짝 올라가며 짧게 (pan: 왼쪽 -1 ~ 오른쪽 1)
+    plink(f, vol = .05, pan = 0, at = 0) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime + at, out = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (out.pan) out.pan.value = pan * .6; out.connect(ctx.destination);
+      [[1, vol, .17], [2, vol * .22, .09]].forEach(([m, v, rel]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f * m * .72, t0); o.frequency.exponentialRampToValueAtTime(f * m, t0 + .045); env(g, t0, .006, v, .01, rel); o.connect(g).connect(out); o.start(t0); o.stop(t0 + rel + .05); }); },
     // 샤라랑: 카드팩 표면이 반짝일 때
     shimmer(vol = .035) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime; [1568, 1976, 2349, 2637, 3136, 3951].forEach((fq, k) => { const t = t0 + k * .065, o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = fq; env(g, t, .006, vol * (1 - k * .09), 0, .42); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + .45); }); },
     chime() { if (!ok()) return; [784, 1046, 1318].forEach((fq, k) => setTimeout(() => beep(fq, .25, .07), k * 90)); }

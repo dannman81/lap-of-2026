@@ -516,7 +516,7 @@ async function playRig(el, code) {
     const rig = h(rigHTML(await r.json()));
     await Promise.all($$('img', rig).map(im => im.decode()));
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
-    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.rig.sip .hand,.rig.sip2 .hand', el); if (hd) onAnim(hd, [1080, 1450, 1820], () => sfx.gulp(), 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
+    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const snd = sfx.prop(code), hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
 }
 
@@ -525,12 +525,11 @@ const cardRigs = {};
 const loadCardRig = code => cardRigs[code] = cardRigs[code] || fetch(`assets/motion-r/${code}.json?v=1`).then(r => r.ok ? r.json() : null).catch(() => null);
 async function playCardRig(card, code, wait) {
   const box = $('.tkart', card), t0 = performance.now(); if (!box) return;
-  const R = await loadCardRig(code); if (!R) { cardRigs[code] = null; return; }
+  const R = await loadCardRig(code); /* 카드에서는 소리 없음(나연) */ if (!R) { cardRigs[code] = null; return; }
   const rig = h(rigHTML(R));
   try { await Promise.all($$('img', rig).map(im => im.decode())); } catch (e) { return; }
   setTimeout(() => { if (!box.isConnected || !card.classList.contains('cur') || $('.rig', box)) return; // 카드가 다 뒤집힌 뒤에 바꿔 끼움
     box.style.setProperty('background', R.bg, 'important'); box.classList.add('live'); box.appendChild(rig);
-    const hd = $('.rig.sip .hand,.rig.sip2 .hand', box); if (hd) onAnim(hd, [1080, 1450, 1820], () => { if (card.classList.contains('cur')) sfx.gulp(); });
   }, Math.max(0, wait - (performance.now() - t0)));
 }
 

@@ -1914,7 +1914,7 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .petz{position:absolute;z-index:21;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .pethint{position:absolute;bottom:calc(100% + 12px);transform:translateX(-50%);pointer-events:none;transition:opacity .25s}
 .pethint span{position:relative;display:block;padding:6px 11px;border-radius:99px;background:#fff;color:#121214;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;animation:petIn .45s cubic-bezier(.2,1.6,.4,1) .35s both,petBob 1.5s ease-in-out .9s infinite}
-.pethint span:after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
+.pethint span:after{content:'';position:absolute;left:calc(50% + var(--tail,0px));bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
 .petz.used .pethint{opacity:0}
 @keyframes petIn{from{opacity:0;transform:scale(.4)}}
 @keyframes petBob{50%{transform:translateY(-4px)}}
@@ -1929,3 +1929,7 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .rig.pet .pom{rotate:calc(var(--pr,0)*-10deg);transition:none}
 .rig.pet .tail{rotate:calc(var(--pr,0)*9deg);transition:none}
 .rig.pet .all{scale:1.012 .985}
+
+/* 트위터(X) 앱: 화면이 길어 비는 만큼 "마음속 1번" 캐릭터를 크게, 이름은 위로 */
+html.xiab .slide:not(.still) .drvch2{height:clamp(165px,32.5vh,256px);right:-16px}
+html.xiab .slide:not(.still) .drvname{top:clamp(282px,38.4vh,302px)!important}

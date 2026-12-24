@@ -565,6 +565,9 @@ function wirePet(el, rig) {
   const all = un($$('img', rig)), hd = un($$('.head img', rig)), L0 = Math.max(all.l, V.left), R0 = Math.min(all.r, V.right), B0 = Math.min(all.b, host.getBoundingClientRect().bottom), cx = (hd.l + hd.r) / 2, hw = (hd.r - hd.l) / 2;
   const z = h(`<div class="petz" style="left:${L0 - V.left}px;top:${all.t - V.top}px;width:${R0 - L0}px;height:${B0 - all.t}px"><div class="pethint" style="left:${cx - L0}px"><span>${ko ? '만져보세요 👋' : 'Pet me 👋'}</span></div></div>`);
   v.appendChild(z);
+  // 긴 이름(베르스타펜 등)에 말풍선이 닿으면 오른쪽으로 비킴
+  const ht = $('.pethint', z), hb = ht.getBoundingClientRect(), nb = $('.drvname .tw', el).getBoundingClientRect(), w2 = ht.offsetWidth;
+  if (hb.top - 4 < nb.bottom && hb.bottom > nb.top && hb.left < nb.right + 8) { const sh = Math.max(0, Math.min(nb.right + 8 - hb.left, V.right - 8 - w2 / 2 - cx)); ht.style.marginLeft = sh + 'px'; ht.style.setProperty('--tail', -Math.min(sh, w2 / 2 - 18) + 'px'); }
   let on = false, down = false, until = 0, t0 = 0, moved = 0, tgt = 0, pr = 0, dir = 0, cnt = 0, hold = false, back = 0;
   const pp = $('#pp', v), here = () => el.isConnected && z.isConnected;
   const stroke = () => { cnt++; sfx.rub(); if (cnt % 2) navigator.vibrate && navigator.vibrate(7);

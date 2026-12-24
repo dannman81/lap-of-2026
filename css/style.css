@@ -1648,3 +1648,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .slide.ovs.still .ovc,.slide.ovs.still .ovbig,.slide.ovs.still .ovtag,.slide.ovs.still .ovname,.slide.ovs.still .ovdesc{animation:none!important}
 .slide.ovs .bradio.rup.in:not(.settle){transition-delay:.18s}
 .slide.ovs .ovc.popin{opacity:1;transform:none}
+/* 장면이 들어온 직후 play가 붙기 전 1~2프레임 동안 완성 화면이 번쩍 보이던 것: 등장하는 요소는 play 전엔 숨김 (정지 화면·사진 저장은 그대로) */
+.slide.ovs:not(.play):not(.still) :is(.ovc,.ovtx,.rnext){opacity:0}
+.slide.t5s:not(.play):not(.still) :is(.pack2,.t5bg,.t5hint){opacity:0}
+.slide.outro:not(.play):not(.still) :is(.otitle span,.osub,.cta){opacity:0}

@@ -90,7 +90,7 @@
           for (let i = 0; i < n; i++) { if (i >= cur && !(i === cur && isStatic)) break; const p = pt(list[i]); if (d3.geoDistance(p, pr.invert([W / 2, W / 2])) > 1.5) continue; const q = pr(p); g.beginPath(); g.arc(q[0], q[1], 8 * u, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 3 * u; g.strokeStyle = '#fff'; g.stroke(); }
           g.restore();
         };
-        const gl = window.d3 ? globe(box, { selected: () => [], onTap: () => {}, label: () => '', still: true, over }) : null;
+        const gl = window.d3 ? globe(box, { selected: () => [], onTap: () => {}, label: () => '', still: true, over, cells: 112 }) : null;
         document.fonts.load('60px AB').then(() => { if (el.isConnected) { fit(); if (!isStatic || n === 1) place2(); } }, () => {});
         const endHead = () => { head.textContent = ko ? `올해 ${nm()}이(가) 직접 간 ${n}경기`.replace(`${nm()}이(가)`, josa(nm(), '이', '가')) : `${n} races ${nmIn()} went to`; };
 

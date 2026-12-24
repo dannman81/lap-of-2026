@@ -1695,9 +1695,9 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig .pup{animation-name:rgPup}
 @keyframes rgPup{0%,5%,48%,100%{transform:none}10%,17%{transform:rotate(5deg)}13.5%,21%{transform:rotate(-3deg)}32%{transform:rotate(-5deg)}38%{transform:rotate(3deg)}60%,68%{transform:rotate(-4deg)}}
 .rig .armf{animation-name:rgArmF}
-@keyframes rgArmF{0%,4%{transform:none}32%,40%{transform:rotate(52deg)}100%{transform:rotate(-7deg)}}
+@keyframes rgArmF{0%,12%{transform:rotate(52deg)}100%{transform:rotate(-7deg)}}
 .rig .armb{animation-name:rgArmB}
-@keyframes rgArmB{0%,4%{transform:none}32%,40%{transform:rotate(-52deg)}100%{transform:rotate(-9deg)}}
+@keyframes rgArmB{0%,12%{transform:rotate(-52deg)}100%{transform:rotate(-9deg)}}
 .rig.sip .hand{animation-name:rgSip}
 @keyframes rgSip{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translate(-1.2%,-8%) rotate(9deg)}12.5%,19%{transform:translate(-1.2%,-8.8%) rotate(12deg)}15.5%{transform:translate(-1.2%,-8.2%) rotate(10deg)}33.5%{transform:translateY(-1%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
 .rig.sip2 .hand{animation-name:rgSip2}
@@ -1751,7 +1751,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 /* HUL의 빈손은 RUS 팔과 다르게 살짝만 */
 .rig.tap .armf{animation-name:rgPaw}
 @keyframes rgPaw{0%,30%,46%,100%{transform:none}34%{transform:translateY(-1.5%)}60%,68%{transform:translateY(-1%)}64%{transform:none}}
-/* RUS: 팔은 한 번만 내렸다 올려 T로 계속 멈춰 있고, 통통 튀는 동작 없이 고개·귀만 천천히 */
+/* RUS: 처음부터 팔을 내리고 있다가(멈춘 그림도 RUS-down) 한 번 올려 T로 계속 멈춰 있고, 통통 튀는 동작 없이 고개·귀만 천천히 */
 /* T가 완성되면 눈을 감고 계속 그대로 */
 .rig.arms .eye img{animation:rgDoze 2.4s linear 1 forwards}.rig.arms .eye svg{animation:rgDozeS 2.4s linear 1 forwards}
 @keyframes rgDoze{0%,84%{transform:none;opacity:1}90%{transform:scaleY(.3);opacity:1}90.1%,100%{transform:scaleY(.3);opacity:0}}

@@ -184,7 +184,7 @@ function buildSlides() {
       <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div></div></div>` });
   // 2 드라이버
   const st = drvStats(S.driver);
-  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
+  out.push({ dur: 7200, play(el, isStatic) { if (!isStatic) playRig(el, S.driver); }, html: () => `<div class="slide" style="background:var(--c3)">
     ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--c1);opacity:.95;line-height:.8">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
@@ -487,6 +487,23 @@ function buildSlides() {
   return out;
 }
 window.buildSlides = buildSlides;
+
+/* 마음속 1번 캐릭터 움직임. 부위별 그림을 다 읽은 뒤에만 멈춘 그림과 바꿔 끼우고, 실패하면 멈춘 그림 그대로 둠 */
+const rigHTML = R => {
+  const box = b => `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;
+  const part = p => `<i class="${p.c}" style="transform-origin:${p.o[0]}% ${p.o[1]}%">${p.k ? p.k.map(part).join('') : `<img src="${p.s}" alt="" style="${box(p.b)}">${p.f ? `<svg viewBox="0 0 20 20" preserveAspectRatio="none" style="${box(p.b)}"><path d="M1.5 9.5Q10 17 18.5 9.5" fill="none" stroke="${p.f}" stroke-width="3" stroke-linecap="round"/></svg>` : ''}`}</i>`;
+  return `<div class="rig ${R.act}${R.turn ? ' turn' : ''}"><i class="all" style="transform-origin:50% 100%">${R.parts.map(part).join('')}</i></div>`;
+};
+async function playRig(el, code) {
+  const still = $('.drvch2 img', el), t0 = performance.now(); if (!still) return;
+  try {
+    const r = await fetch(`assets/motion/${code}.json?v=1`); if (!r.ok) return;
+    const rig = h(rigHTML(await r.json()));
+    await Promise.all($$('img', rig).map(im => im.decode()));
+    // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
+    setTimeout(() => { if (still.isConnected) still.replaceWith(rig); }, Math.max(0, 1800 - (performance.now() - t0)));
+  } catch (e) { /* 멈춘 그림 유지 */ }
+}
 
 /* 스크래치 */
 function setupScratch(el, box, onDone, isStatic) {

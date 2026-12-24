@@ -1652,3 +1652,84 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .slide.ovs:not(.play):not(.still) :is(.ovc,.ovtx,.rnext){opacity:0}
 .slide.t5s:not(.play):not(.still) :is(.pack2,.t5bg,.t5hint){opacity:0}
 .slide.outro:not(.play):not(.still) :is(.otitle span,.osub,.cta){opacity:0}
+
+/* 마음속 1번 캐릭터 움직임: 부위별 그림(assets/motion/<코드>.json)을 겹쳐 transform·opacity만 움직임. 9.4초 반복 */
+.rig{position:relative;flex:none;height:100%;aspect-ratio:1/1}
+.rig i{position:absolute;inset:0;display:block;will-change:transform}
+.rig img,.drvch2 .rig img,.rig svg{position:absolute;display:block;max-width:none;height:auto;object-fit:fill;transform:none;transition:none}
+.rig svg{opacity:0;overflow:visible}
+.rig i,.rig .eye img,.rig .eye svg{animation:0s ease-in-out infinite;animation-duration:9.4s}
+.rig .eye img,.rig .eye svg{animation-timing-function:linear}
+.rig.turn{--h:.8}
+.rig .all{animation-name:rgAll}
+@keyframes rgAll{0%,24%,46%,82%,100%{transform:none}12%,64%{transform:scaleY(1.01)}30%{transform:scale(1.02,.965)}34.5%{transform:translateY(-2%) scale(.993,1.02)}39%{transform:scale(1.014,.976)}42.5%{transform:scale(.998,1.006)}}
+.rig{--ha:-3.5deg}.rig.sip,.rig.sip2,.rig.lift{--ha:7deg}.rig.bite,.rig.bite2,.rig.munch,.rig.nibble{--ha:3deg}.rig.cool,.rig.wave,.rig.arms,.rig.swing{--ha:4deg}
+.rig .head{animation-name:rgHead}
+@keyframes rgHead{0%,2%,37%,44%,84%,100%{transform:none}9%,22%{transform:rotate(var(--ha))}15.5%{transform:rotate(calc(var(--ha)*1.2))}30%{transform:rotate(calc(var(--h,1)*-2.2deg))}51%,56%{transform:rotate(calc(var(--h,1)*-4.5deg))}66%,71%{transform:rotate(calc(var(--h,1)*3.8deg))}}
+.rig .ear{animation-name:rgEar}
+@keyframes rgEar{0%,3%,46%,80%,100%{transform:none}12%,22%{transform:rotate(-3.5deg)}30%{transform:rotate(4deg)}35.5%{transform:rotate(-9deg)}39.5%{transform:rotate(3.5deg)}43%{transform:rotate(-3deg)}54%{transform:rotate(-6deg)}60%{transform:rotate(2.5deg)}69%{transform:rotate(5deg)}75%{transform:rotate(-1.5deg)}}
+.rig .ear.far{animation-name:rgFar}
+@keyframes rgFar{0%,3%,46%,80%,100%{transform:none}12%,22%{transform:rotate(-2.5deg)}30%{transform:rotate(-3deg)}35.5%{transform:rotate(8.5deg)}39.5%{transform:rotate(-3deg)}43%{transform:rotate(3deg)}54%{transform:rotate(-4.5deg)}60%{transform:rotate(1.5deg)}69%{transform:rotate(5.5deg)}75%{transform:rotate(-1.5deg)}}
+.rig .pom{animation-name:rgPom}
+@keyframes rgPom{0%,3%,47%,80%,100%{transform:none}12%,22%{transform:rotate(4deg)}30%{transform:rotate(-4deg)}35.5%{transform:rotate(8deg)}39.5%{transform:rotate(-5deg)}43%{transform:rotate(3deg)}54%{transform:rotate(6deg)}69%{transform:rotate(-6deg)}75%{transform:rotate(1.5deg)}}
+.rig .tail{animation-name:rgTail}
+@keyframes rgTail{0%,25%,80%,100%{transform:none}29%,37%{transform:rotate(8deg)}33%,41%{transform:rotate(-3deg)}46%{transform:rotate(2deg)}53%,66%{transform:rotate(5.5deg)}59.5%,73%{transform:rotate(-2.5deg)}}
+.rig .pan{animation-name:rgPan}
+@keyframes rgPan{0%,28%,46%,100%{transform:none}33%{transform:rotate(3deg)}38%{transform:rotate(-2deg)}62%{transform:rotate(1.5deg)}}
+.rig .wing{animation-name:rgWing}
+@keyframes rgWing{0%,27%,47%,78%,100%{transform:none}31%,38%{transform:rotate(-10deg)}34.5%,41.5%{transform:rotate(2deg)}62%,70%{transform:rotate(-5deg)}66%{transform:rotate(1deg)}}
+.rig .leaf{animation-name:rgLeaf}
+@keyframes rgLeaf{0%,30%,49%,72%,100%{transform:none}52%,58%,64%{transform:rotate(7deg)}55%,61%,67%{transform:rotate(-3deg)}}
+.rig .pup{animation-name:rgPup}
+@keyframes rgPup{0%,5%,48%,100%{transform:none}10%,17%{transform:rotate(5deg)}13.5%,21%{transform:rotate(-3deg)}32%{transform:rotate(-5deg)}38%{transform:rotate(3deg)}60%,68%{transform:rotate(-4deg)}}
+.rig .armf{animation-name:rgArmF}
+@keyframes rgArmF{0%,3%,45%,100%{transform:none}8%,18%{transform:rotate(-9deg)}13%,23%{transform:rotate(3deg)}33%{transform:rotate(-8deg)}39%{transform:rotate(2deg)}62%{transform:rotate(-4deg)}72%{transform:none}}
+.rig .armb{animation-name:rgArmB}
+@keyframes rgArmB{0%,3%,45%,100%{transform:none}9%,19%{transform:rotate(9deg)}14%,24%{transform:rotate(-3deg)}33%{transform:rotate(8deg)}39%{transform:rotate(-2deg)}62%{transform:rotate(4deg)}72%{transform:none}}
+.rig.sip .hand{animation-name:rgSip}
+@keyframes rgSip{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translate(-1.2%,-8%) rotate(9deg)}12.5%,19%{transform:translate(-1.2%,-8.8%) rotate(12deg)}15.5%{transform:translate(-1.2%,-8.2%) rotate(10deg)}33.5%{transform:translateY(-1%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
+.rig.sip2 .hand{animation-name:rgSip2}
+@keyframes rgSip2{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translate(-.6%,-2.4%) rotate(5deg)}12.5%,19%{transform:translate(-.6%,-2.8%) rotate(7deg)}15.5%{transform:translate(-.6%,-2.5%) rotate(5.5deg)}33.5%{transform:translateY(-.7%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
+.rig.bite2 .hand{animation-name:rgBite2}
+@keyframes rgBite2{0%,3%,28%,44%,100%{transform:none}8%,13%,18%,23%{transform:translateY(-2.7%) rotate(8deg)}10.5%,15.5%,20.5%{transform:translateY(-1.6%) rotate(3deg)}33.5%{transform:translateY(-.7%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
+.rig.bite .hand{animation-name:rgBite}
+@keyframes rgBite{0%,3%,28%,44%,100%{transform:none}8%,13%,18%,23%{transform:translateY(-5.5%) rotate(2deg)}10.5%,15.5%,20.5%{transform:translateY(-3.6%) rotate(-1deg)}33.5%{transform:translateY(-1%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
+.rig.munch .hand{animation-name:rgMunch}
+@keyframes rgMunch{0%,3%,28%,44%,100%{transform:none}8%,13%,18%,23%{transform:translate(1.5%,-3%) rotate(9deg)}10.5%,15.5%,20.5%{transform:translate(.8%,-2%) rotate(6deg)}34%{transform:rotate(3deg)}39%{transform:rotate(-1.5deg)}}
+.rig.nibble .hand{animation-name:rgNibble}
+@keyframes rgNibble{0%,3%,28%,44%,100%{transform:none}6%,22%{transform:translateY(-9.5%)}8.5%,12.5%,16.5%,20%{transform:translateY(-8.3%)}10.5%,14.5%,18.5%{transform:translateY(-9.7%)}34%{transform:translateY(-1.5%)}}
+.rig.lift .hand{animation-name:rgLift}
+@keyframes rgLift{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translateY(-7%) rotate(-3deg)}15.5%{transform:translateY(-7.6%) rotate(4deg)}33.5%{transform:translateY(-2.5%) rotate(3deg)}38%{transform:rotate(-2deg)}}
+.rig.game .hand{animation-name:rgGame}
+@keyframes rgGame{0%,4%,26%,48%,76%,100%{transform:none}7%,13%,19%{transform:rotate(3.2deg)}10%,16%,22%{transform:rotate(-1.4deg)}33.5%{transform:rotate(5deg)}39%{transform:rotate(-1.5deg)}55%,63%{transform:rotate(2.4deg)}59%,67%{transform:rotate(-1deg)}}
+.rig.rustle .hand{animation-name:rgRustle}
+@keyframes rgRustle{0%,4%,26%,46%,78%,100%{transform:none}7%,13%,19%{transform:rotate(3.4deg)}10%,16%,22%{transform:rotate(-3deg)}33.5%{transform:translateY(-2%) rotate(2deg)}39%{transform:rotate(-1.5deg)}62%{transform:rotate(2.4deg)}}
+.rig.twirl .hand{animation-name:rgTwirl}
+@keyframes rgTwirl{0%,4%,46%,80%,100%{transform:none}8%,20%{transform:rotate(-9deg)}14%,26%{transform:rotate(8deg)}33.5%{transform:translateY(-1.5%) rotate(-5deg)}39%{transform:rotate(3deg)}56%{transform:rotate(-5deg)}68%{transform:rotate(4deg)}}
+.rig.drive .hand{animation-name:rgDrive}
+@keyframes rgDrive{0%,4%,46%,80%,100%{transform:none}9%{transform:translateX(-3.4%) rotate(2deg)}15%{transform:translateX(3%) rotate(-2deg)}21%{transform:translateX(-2.6%) rotate(1.5deg)}27%{transform:translateX(1.2%)}34%{transform:translateY(-3%) rotate(3deg)}39%{transform:none}57%{transform:translateX(-2.4%) rotate(1deg)}69%{transform:translateX(2%) rotate(-1deg)}}
+.rig.tap .hand{animation-name:rgTap}
+@keyframes rgTap{0%,4%,9%,14%,19%,28%,38%,46%,60%,68%,100%{transform:none}6.5%,11.5%{transform:translateY(-2.6%) rotate(1deg)}33.5%{transform:translateY(-3%) rotate(1.5deg)}64%{transform:translateY(-2%) rotate(.8deg)}}
+.rig.swing .hand{animation-name:rgSwing}
+@keyframes rgSwing{0%,4%,47%,80%,100%{transform:none}9%{transform:rotate(9deg)}14%{transform:rotate(3deg)}19%{transform:rotate(9deg)}26%{transform:rotate(1deg)}34%{transform:rotate(6deg)}40%{transform:rotate(-1.5deg)}62%{transform:rotate(4deg)}}
+.rig.pat .hand{animation-name:rgPat}
+@keyframes rgPat{0%,4%,8.5%,13%,17.5%,26%,38%,46%,58%,66%,100%{transform:none}6.2%,10.7%,15.2%{transform:rotate(4.5deg)}33.5%{transform:rotate(4deg)}62%{transform:rotate(4deg)}}
+.rig.roll .hand{animation-name:rgRoll}
+@keyframes rgRoll{0%,4%,46%,80%,100%{transform:none}10%,22%{transform:translateX(-1.6%) rotate(-1deg)}16%{transform:translateX(1.2%) rotate(1deg)}33.5%{transform:rotate(4deg)}39%{transform:none}60%{transform:translateX(-1.2%)}}
+.rig.roll .ball{animation-name:rgRollB}
+@keyframes rgRollB{0%,4%,46%,80%,100%{transform:none}10%,22%{transform:translateX(-1.6%) rotate(-26deg)}16%{transform:translateX(1.4%) rotate(22deg)}28%{transform:rotate(6deg)}38%{transform:none}60%{transform:translateX(-1.2%) rotate(-18deg)}}
+.rig.nudge .hand{animation-name:rgNudge}
+@keyframes rgNudge{0%,4%,46%,80%,100%{transform:none}10%,22%{transform:translateX(-3%) rotate(-1.5deg)}16%{transform:translateX(2%) rotate(1.5deg)}33.5%{transform:translateY(-1.2%) rotate(1.5deg)}39%{transform:none}60%{transform:translateX(-2%) rotate(-1deg)}}
+.rig.rock .hand{animation-name:rgRock}
+@keyframes rgRock{0%,4%,46%,80%,100%{transform:none}9%,21%{transform:rotate(-4deg)}15%{transform:rotate(2.5deg)}27%{transform:rotate(1deg)}33.5%{transform:translateY(-1.5%) rotate(-2deg)}39%{transform:rotate(1deg)}62%{transform:rotate(-2.4deg)}}
+.rig.wave .hand{animation-name:rgWave}
+@keyframes rgWave{0%,4%,47%,80%,100%{transform:none}8%,16%,24%{transform:rotate(-6deg)}12%,20%,28%{transform:rotate(6deg)}34%{transform:rotate(-5deg)}40%{transform:rotate(3deg)}56%{transform:rotate(-3.5deg)}68%{transform:rotate(3deg)}}
+.rig.cool .hand{animation-name:rgCool}
+@keyframes rgCool{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:rotate(11deg)}12.5%,19%{transform:rotate(13.5deg)}15.5%{transform:rotate(10.5deg)}34%{transform:rotate(4deg)}39%{transform:rotate(-1.5deg)}}
+@keyframes rgOpen{0%,100%,14.6%,18.4%,51.1%,61.4%,86.6%,90.4%{transform:none;opacity:1}16%,17%,52.5%,60%,88%,89%{transform:scaleY(.3);opacity:1}16.1%,16.9%,52.6%,59.9%,88.1%,88.9%{transform:scaleY(.3);opacity:0}}
+@keyframes rgShut{0%,16%,17%,52.5%,60%,88%,89%,100%{opacity:0}16.1%,16.9%,52.6%,59.9%,88.1%,88.9%{opacity:1}}
+@keyframes rgOpenY{0%,100%,8.6%,22.9%,58.6%,62.4%,86.6%,90.4%{transform:none;opacity:1}10%,21.5%,60%,61%,88%,89%{transform:scaleY(.3);opacity:1}10.1%,21.4%,60.1%,60.9%,88.1%,88.9%{transform:scaleY(.3);opacity:0}}
+@keyframes rgShutY{0%,10%,21.5%,60%,61%,88%,89%,100%{opacity:0}10.1%,21.4%,60.1%,60.9%,88.1%,88.9%{opacity:1}}
+.rig .eye img{animation-name:rgOpen}.rig .eye svg{animation-name:rgShut}
+.rig.sip .eye img,.rig.sip2 .eye img,.rig.bite .eye img,.rig.bite2 .eye img,.rig.munch .eye img,.rig.nibble .eye img,.rig.lift .eye img{animation-name:rgOpenY}
+.rig.sip .eye svg,.rig.sip2 .eye svg,.rig.bite .eye svg,.rig.bite2 .eye svg,.rig.munch .eye svg,.rig.nibble .eye svg,.rig.lift .eye svg{animation-name:rgShutY}

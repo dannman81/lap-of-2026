@@ -1652,3 +1652,6 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .slide.ovs:not(.play):not(.still) :is(.ovc,.ovtx,.rnext){opacity:0}
 .slide.t5s:not(.play):not(.still) :is(.pack2,.t5bg,.t5hint){opacity:0}
 .slide.outro:not(.play):not(.still) :is(.otitle span,.osub,.cta){opacity:0}
+.bhint2{position:absolute;right:16px;top:100px;text-align:right;font-size:11px;font-weight:700;line-height:1.35;opacity:0;transition:opacity .5s ease .4s;pointer-events:none;z-index:3;white-space:nowrap}
+.slide.bopened .bhint2{opacity:.7}
+.slide.still .bhint2{display:none}

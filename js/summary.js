@@ -112,7 +112,7 @@ window.renderSummary = function () {
   const goCard = (i, smooth = true) => { i = Math.max(0, Math.min(cards.length - 1, i)); box.scrollTo({ left: i * box.clientWidth, behavior: smooth ? 'smooth' : 'auto' }); mark(i); };
   let tmo; box.onscroll = () => { clearTimeout(tmo); tmo = setTimeout(() => { const i = Math.round(box.scrollLeft / box.clientWidth); if (i !== cur) mark(i); }, 60); };
   $('#cp', v).onclick = () => goCard(cur - 1); $('#cn', v).onclick = () => goCard(cur + 1);
-  $('#replay', v).onclick = () => go('story');
+  $('#replay', v).onclick = () => { audioCtx(); sfx.rev(); go('story'); }; // 처음 시작할 때와 같은 소리
   $('#home', v).onclick = () => go('cover');
   $('#toSave', v).onclick = () => go('save');
   fit(); requestAnimationFrame(() => goCard(cur, false));

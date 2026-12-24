@@ -242,9 +242,11 @@ const folHTML = n => { const s = fmtFol(n), m = s.match(/^([\d,.]+)(.*)$/); retu
 
 /* ---------- 라디오 효과음 (Web Audio로 직접 생성) ---------- */
 let actx;
-function audioCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; }
+function audioCtx() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== 'running' && !document.hidden) actx.resume(); return actx; }
+// 새로고침 뒤 요약 화면에서 바로 다시 볼 때도 첫 장면부터 소리가 나게, 무엇이든 누르는 순간 준비
+document.addEventListener('click', () => audioCtx(), true);
 function radioSfx(dest, when = 0) {
-  if (S.mute && !dest) return;
+  if ((S.mute || document.hidden) && !dest) return;
   const ctx = (dest && dest.context) || audioCtx(); const out = dest || ctx.destination; const t0 = ctx.currentTime + when;
   // 잡음
   const len = ctx.sampleRate * 0.45, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
@@ -261,7 +263,7 @@ function radioSfx(dest, when = 0) {
   });
 }
 function beep(freq = 880, dur = 0.12, vol = 0.12, dest) {
-  if (S.mute && !dest) return;
+  if ((S.mute || document.hidden) && !dest) return;
   const ctx = audioCtx(), t0 = ctx.currentTime, os = ctx.createOscillator(), g = ctx.createGain();
   os.type = 'sine'; os.frequency.value = freq; g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
   os.connect(g).connect(dest || ctx.destination); os.start(t0); os.stop(t0 + dur);
@@ -269,7 +271,7 @@ function beep(freq = 880, dur = 0.12, vol = 0.12, dest) {
 
 /* ---------- 효과음 (전부 코드로 생성, 파일 없음) ---------- */
 const sfx = (() => {
-  const ok = () => actx && !S.mute;
+  const ok = () => actx && !S.mute && !document.hidden;
   const noise = (len) => { const ctx = audioCtx(), b = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * len | 0), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = ctx.createBufferSource(); n.buffer = b; return n; };
   const env = (g, t0, a, peak, hold, rel) => { g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(peak, t0 + a); g.gain.setValueAtTime(peak, t0 + a + hold); g.gain.exponentialRampToValueAtTime(0.0001, t0 + a + hold + rel); };
   let lastTap = 0, lastScrape = 0;
@@ -358,13 +360,59 @@ const sfx = (() => {
 // 버튼을 누를 때 짧은 클릭음
 document.addEventListener('pointerdown', e => { if (e.target.closest('button, .tcard, .dcard, .opt, .chip, .radio, .word')) { if (actx) sfx.tap(); } }, true);
 
+/* ---------- 화면을 나가면 멈춤 ---------- */
+// 다른 앱이나 탭으로 나가면 노래·효과음·장면이 그 자리에서 멈추고, 돌아오면 이어짐
+// 타이머는 남은 시간을 기억했다가 돌아왔을 때 다시 검 (요약·저장 화면의 이미지 만들기는 멈추지 않음)
+const away = { on: false, music: false, anims: [] };
+const awayTimers = (() => {
+  const st = window.setTimeout.bind(window), ct = window.clearTimeout.bind(window), si = window.setInterval.bind(window), ci = window.clearInterval.bind(window);
+  const live = new Map(), now = () => performance.now();
+  const arm = t => { t.at = now(); t.cur = st(() => { if (t.every == null) live.delete(t.id); else { t.left = t.every; arm(t); } t.fn(...t.args); }, t.left); return t.cur; };
+  const make = (native, fn, ms, args, every) => {
+    if (typeof fn !== 'function' || S.step === 'summary' || S.step === 'save') return native(fn, ms, ...args);
+    const t = { fn, args, left: Math.max(0, +ms || 0), every: every ? Math.max(4, +ms || 0) : null };
+    if (away.on) { t.id = st(() => {}, 0); t.at = now(); } else t.id = arm(t);
+    live.set(t.id, t); return t.id;
+  };
+  const drop = native => id => { const t = live.get(id); if (t) { live.delete(id); ct(t.cur); } else native(id); };
+  window.setTimeout = (fn, ms, ...a) => make(st, fn, ms, a, false);
+  window.setInterval = (fn, ms, ...a) => make(si, fn, ms, a, true);
+  window.clearTimeout = drop(ct); window.clearInterval = drop(ci);
+  return {
+    freeze() { live.forEach(t => { ct(t.cur); t.left = Math.max(0, t.left - (now() - t.at)); }); },
+    thaw() { live.forEach(arm); },
+  };
+})();
+function leaveScreen() {
+  if (away.on) return;
+  away.music = !player.paused && !musicFade;
+  clearInterval(musicFade); musicFade = 0; player.pause(); player.volume = 1;
+  if (actx) actx.suspend();
+  if (S.step === 'summary' || S.step === 'save') return;
+  away.on = true; awayTimers.freeze();
+  away.anims = document.getAnimations().filter(a => a.playState === 'running').map(a => [a, a.currentTime]);
+  if (window.storyAway && S.step === 'story') window.storyAway(true);
+}
+function backToScreen() {
+  if (actx) actx.resume();
+  if (away.on) {
+    away.on = false; awayTimers.thaw();
+    away.anims.forEach(([a, t]) => { try { a.currentTime = t; } catch (e) { } }); away.anims = [];
+    if (window.storyAway && S.step === 'story') window.storyAway(false);
+  }
+  if (away.music && S.step === 'story') musicPlay(); away.music = false;
+}
+document.addEventListener('visibilitychange', () => document.hidden ? leaveScreen() : backToScreen());
+addEventListener('pagehide', leaveScreen);
+addEventListener('pageshow', e => { if (e.persisted && !document.hidden) backToScreen(); });
+
 /* ---------- 음악 ---------- */
 const player = new Audio(); player.loop = true;
 let hasMusic = false;
 // 노래: 리캡이 시작되면 처음부터, 마지막 페이지에 오거나 리캡을 나가면 짧게 줄이며 멈춤
 let musicFade = 0;
-function musicPlay(fromStart) { if (!hasMusic) return; clearInterval(musicFade); player.volume = 1; if (fromStart) player.currentTime = 0; player.play().catch(() => {}); }
-function musicStop() { if (!hasMusic || player.paused) return; clearInterval(musicFade); let k = 10; musicFade = setInterval(() => { if (--k > 0) player.volume = k / 10; else { clearInterval(musicFade); player.pause(); player.volume = 1; } }, 50); }
+function musicPlay(fromStart) { if (!hasMusic) return; clearInterval(musicFade); musicFade = 0; player.volume = 1; if (fromStart) player.currentTime = 0; if (document.hidden) { away.music = true; return; } player.play().catch(() => {}); }
+function musicStop() { if (!hasMusic || player.paused) return; clearInterval(musicFade); let k = 10; musicFade = setInterval(() => { if (--k > 0) player.volume = k / 10; else { clearInterval(musicFade); musicFade = 0; player.pause(); player.volume = 1; } }, 50); }
 (async () => { const u = await fileURL('music'); if (u) { player.src = u; hasMusic = true; S.musicName = S.musicName || 'music'; } })();
 function pickMusic(after) {
   const inp = $('#musicInput'); inp.value = '';

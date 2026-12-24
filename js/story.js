@@ -694,6 +694,8 @@ window.renderStory = function () {
     if (p) { clearTimeout(timer); elapsed += performance.now() - start; hasMusic && !auto && player.pause(); }
     else { start = performance.now(); if (dur) timer = setTimeout(() => show(idx + 1), Math.max(300, dur - elapsed)); if (!slides[idx].outro) musicPlay(); }
   }
+  // 화면을 나간 동안 위 막대의 시간도 멈춤 (넘김 타이머는 app.js awayTimers가 맡음)
+  window.storyAway = out => { if (paused || !v.isConnected) return; if (out) { elapsed += performance.now() - start; cancelAnimationFrame(raf); } else { start = performance.now(); tickBar(); } };
   window.storyAutoPause = freeze => { if (!paused) pause(true, true, freeze); };
   function finish() { clear(); go('summary'); }
   const back = () => { const e = stage.firstElementChild; if (!(e && e._prev && e._prev())) show(idx - 1); };

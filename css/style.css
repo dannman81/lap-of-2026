@@ -1559,3 +1559,14 @@ html.iab .blist .brx{-webkit-backdrop-filter:none!important;backdrop-filter:none
 /* v4.5 나연: 트위터 앱(블러 없음)에서만 박스 살짝 더 불투명 */
 html.xiab .blist .brx:not(.on){background:rgba(255,255,255,.3)}
 html.xiab .blist .brx.on{background:rgba(18,14,20,.7)}
+/* v4.6 나연: 줄글이 스크롤 없이 들어가게 박스 압축 (접힌 박스는 한 줄 요약, 결과 칩은 펼친 박스에만) */
+.blist .brx{padding:10px 14px;margin-bottom:7px}
+.blist .brx:not(.on) .bc{display:none}
+.blist .brx:not(.on) .n{font-size:30px;width:26px}
+.blist .brx:not(.on) .bn{font-size:16.5px}
+.blist .brx.on .n{font-size:44px;width:34px}
+.blist .brx.on .bn{font-size:19px}
+.blist .brx.on .bc{margin-top:6px}
+.blist .brx .bp{line-height:1.55;margin-top:8px}
+.blist{top:142px}
+.blist .brx.on .bp{margin-left:-46px;font-size:13.5px}

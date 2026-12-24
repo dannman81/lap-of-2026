@@ -257,7 +257,7 @@ function buildSlides() {
   };
   const raceBox = (rn, i) => {
     const r = R(rn), ln = raceLine(rn), on = i === 0;
-    return `<div class="brow brx fadeup${on ? ' big on' : ''}" data-i="${i}" style="transition-delay:${(.9 + i * 1.4).toFixed(2)}s">
+    return `<div class="brow brx fadeup${on ? ' big on' : ''}" data-i="${i}" style="transition-delay:${(.5 + i * .18).toFixed(2)}s">
       <div class="ab n">${i + 1}</div>
       <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div>
@@ -267,11 +267,12 @@ function buildSlides() {
     const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
     const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); };
     const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
-    el._t2 = setTimeout(() => { if (!el.classList.contains('bsel')) pickBg(0); }, (.9 + S.best.length * 1.4 + .2) * 1000);
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); const pp = $('#pp'); if (pp && pp.textContent !== '▶') pp.click(); if (!b.classList.contains('on')) { sfx.whoosh(.03); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
+    pickBg(0); el._t2 = setTimeout(() => ding(0), 500);
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); const pp = $('#pp'); if (pp && pp.textContent !== '▶') pp.click(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
-  out.push({ dur: 6600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
+  out.push({ dur: 6600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
     html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>

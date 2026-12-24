@@ -269,11 +269,6 @@ function buildSlides() {
     const bc = $('.bcirc', el);
     const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); if (bc) bc.style.setProperty('--bcw', Math.round(Math.min(440, innerWidth * 1.07)) + 'px'); };
     const lite = document.documentElement.classList.contains('iab');
-    // 박스를 펼친 뒤: 제목 둘째 줄 오른쪽 빈 곳에 '다른 레이스도 펼쳐보세요' (제목 글자와 안 겹치게)
-    const placeHint2 = () => { const h2 = $('.bhint2', el), ttl = $('.sl-title', el); if (!h2 || !ttl) return;
-      const rg = document.createRange(); rg.selectNodeContents(ttl); const rs = [...rg.getClientRects()].filter(q => q.width > 2); if (!rs.length) return;
-      const er = el.getBoundingClientRect(), last = rs[rs.length - 1], room = er.right - 16 - (Math.max(...rs.filter(q => q.bottom > last.top + 2).map(q => q.right)) + 12);
-      h2.style.top = (last.bottom - er.top - h2.offsetHeight - 2) + 'px'; h2.style.display = room < h2.offsetWidth ? 'none' : ''; };
     const setOn = i => boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); });
     // FLIP: 바뀌기 전후 위치·높이를 재서 부드럽게 이어 줌 (앱 안 브라우저는 transform·opacity만)
     const flip = i => { const bf = boxes.map(b => b.getBoundingClientRect()); setOn(i); const af = boxes.map(b => b.getBoundingClientRect());
@@ -285,7 +280,7 @@ function buildSlides() {
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
     setOn(-1); el.classList.add('bintro', 'bsel');
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); el.classList.remove('bintro'); if (!el.classList.contains('bopened')) placeHint2(); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); el.classList.remove('bintro'); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 8400, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
@@ -293,7 +288,7 @@ function buildSlides() {
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
-    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>${S.best.length > 1 ? `<div class="bhint2">${ko ? '다른 레이스도<br>펼쳐보세요 👇' : 'Tap another<br>race too 👇'}</div>` : ''}`}</div>` });
+    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>`}</div>` });
   // 6 직관
   if (S.live.length) out.push({ dur: 5600, play(el, isStatic) {
       const box = $('.livglobe', el); if (!box || !window.d3) return;

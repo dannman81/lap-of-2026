@@ -1895,3 +1895,10 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .slide.play .sumg .st:nth-child(n):after{animation-delay:4.8s}
 .slide.play .sumg .st:nth-child(n+4):after{animation-delay:5s}
 .slide.play .sumg .st:nth-child(n+8):after{animation-delay:5.2s}
+
+/* 표지: 낮은 화면에서 닉네임 칸이 눌리지 않게, 대신 제목을 조금 줄임 */
+.cover .field{flex:none}
+@media (max-height:680px){.cover .ab{font-size:clamp(50px,9.4vh,64px)!important;margin-top:14px!important}.cover .lights{margin-top:14px!important}}
+@media (max-height:590px){.cover .ab{font-size:44px!important;margin-top:8px!important}.cover .lights{margin-top:8px!important}.cover #go{height:46px}}
+@media (max-height:680px){.cover>svg.abs{left:170px!important;top:168px!important;width:220px!important;height:144px!important}}
+@media (max-height:590px){.cover>svg.abs{left:176px!important;top:150px!important;width:160px!important;height:104px!important}}

@@ -7,11 +7,14 @@
   const result = rn => { const x = S.driver && R(rn).res[S.driver]; return x ? (x[0] === 'NC' ? 'DNF' : 'P' + x[0]) : ''; };
   const points = rn => { const t = raceLine(rn).find(x => x.team); return t ? t.pts : null; };
 
+  // 마무리 한마디: 직관 간 경기 수에 따라 [이모지, 한국어, 영어]
+  const fanTitle = n => n >= 23 ? ['👑', '전 경기 직관 레전드였어요', 'a full-season legend'] : n >= 13 ? ['🌍', '월드 투어 직관러였어요', 'on a full world tour'] : n >= 7 ? ['✈️', '서킷 단골손님이었어요', 'a trackside regular'] : n >= 4 ? ['🏆', '직관 마스터였어요', 'a trackside master'] : n >= 2 ? ['🔥', '직관 러버였어요', 'a true race-goer'] : ['🎫', '직관의 맛을 아는 팬이었어요', 'there for the real thing'];
+
   window.liveSlide = () => {
     const ko = S.lang === 'ko', list = S.live.slice().sort((a, b) => a - b), n = list.length, P = pal();
     const ac = lum(P.c1) < .16 ? P.c2 : P.c1; // 어두운 팀 컬러(레드불·윌리엄스)는 글자에 두 번째 컬러 사용
     const LEAD = 800, first = 5200 + LEAD, each = n <= 3 ? 4700 : n <= 8 ? 3700 : 2700, hop = n > 1 ? Math.max(190, Math.min(720, 2900 / (n - 1))) : 0; // 마무리에서 한 구간을 달리는 시간
-    const T0 = 950, T1 = T0 + (n - 1) * hop, T2 = T1 + 1050, endLen = n > 1 ? T2 + 2900 : 0;
+    const T0 = 950, T1 = T0 + (n - 1) * hop, T2 = T1 + 1050, endLen = n > 1 ? T2 + 4600 : 2400;
     const start = i => i ? first + (i - 1) * each : 0, finale = start(n - 1) + (n > 1 ? each : first);
     const tile = (v, l) => `<div class="lgt"><b class="ab">${v}</b><span>${esc(l)}</span></div>`;
     const block = (rn, i) => {
@@ -25,12 +28,13 @@
     const pts = list.map(rn => [R(rn).lon, R(rn).lat]);
     const km = window.d3 ? Math.round(pts.reduce((s, p, i) => i ? s + d3.geoDistance(pts[i - 1], p) * 6371 : 0, 0)) : 0;
     const all = n > 1 ? `<div class="lgb lgall${two ? ' two' : ''}" style="--rh:${rowH.toFixed(1)}px;--rows:${Math.ceil(n / 2)}">${list.map((rn, i) => `<div class="lgr"><b class="ab">${esc(R(rn).en.toUpperCase().replace('BARCELONA-CATALUNYA', 'BARCELONA'))}</b><span class="ab">${result(rn) || '+' + points(rn)}</span></div>`).join('')}</div>` : '';
+    const [te, tk, tn] = fanTitle(n), title = `<div class="abs lgme${n > 1 ? '' : ' one'}"><small>${ko ? `올 한 해 ${S.name ? `${esc(S.name)}님은` : '나는'}` : `In 2026, ${S.name ? esc(S.name) + ' was' : 'you were'}`}</small><b>${ko ? tk : tn}! ${te}</b></div>`;
     return {
       dur: finale + endLen, live: true,
       html: () => `<div class="slide lgsl" style="background:var(--c3);--ac:${ac}"><div class="abs lgglow"></div>
         <div class="abs lgg"></div>
         <div class="abs lgpin"><u></u><u></u><s></s><svg viewBox="0 0 40 52" width="58" height="75"><path d="M20 51C8 34 2 28 2 19a18 18 0 0 1 36 0c0 9-6 15-18 32Z" fill="var(--c2)"/><path d="M20 8.500l3.100 6.700 7.200.900-5.300 5 1.400 7.200L20 24.700l-6.400 3.600 1.400-7.200-5.300-5 7.200-.900Z" fill="${lum(P.c2) > .19 ? '#121214' : '#fff'}"/></svg></div>
-        <div class="abs lgtop"><div class="lgh fadeup">${ko ? '그리고 직접 가서 본 경기' : 'And you were there'}</div><div class="lgbs">${list.map(block).join('')}${all}</div></div>${n > 1 ? `<div class="abs lgkm">✈️ ${ko ? '서킷에서 서킷까지' : 'Circuit to circuit'} <b class="ab">0km</b></div>` : ''}</div>`,
+        <div class="abs lgtop"><div class="lgh fadeup">${ko ? '그리고 직접 가서 본 경기' : 'And you were there'}</div><div class="lgbs">${list.map(block).join('')}${all}</div></div>${n > 1 ? `<div class="abs lgkm">✈️ ${ko ? '서킷에서 서킷까지' : 'Circuit to circuit'} <b class="ab">0km</b></div>` : ''}${title}</div>`,
       play(el, isStatic) {
         const vw = el.clientWidth || 360, vh = el.clientHeight || 640, xb = document.documentElement.classList.contains('xiab') ? 48 : 0;
         const box = $('.lgg', el), pin = $('.lgpin', el), glow = $('.lgglow', el), head = $('.lgh', el), blocks = $$('.lgb', el);
@@ -69,12 +73,12 @@
             g.fillStyle = inkC2; g.font = '19px AB'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(i + 1, 0, -33); g.restore(); }
           g.restore();
         };
-        const kmEl = $('.lgkm', el), rows = $$('.lgr', el);
+        const kmEl = $('.lgkm', el), me = $('.lgme', el), rows = $$('.lgr', el);
         const finaleAt = t => { ft = t;
           const seg = (a, b, k) => d3.geoInterpolate(a, b)(io(clamp(k))); let p;
           if (t < T0) p = seg(pts[n - 1], pts[0], t / (T0 - 100)); else if (t < T1) { const i = Math.min(n - 2, Math.floor((t - T0) / hop)); p = seg(pts[i], pts[i + 1], (t - T0) / hop - i); } else p = seg(pts[n - 1], mid, (t - T1 - 120) / 800);
           if (gl) gl.set(p[0], p[1]);
-          rows.forEach((r, i) => r.classList.toggle('in', t >= T0 + i * hop)); kmEl.classList.toggle('in', t >= T1 + 500);
+          rows.forEach((r, i) => r.classList.toggle('in', t >= T0 + i * hop)); kmEl.classList.toggle('in', t >= T1 + 500); me.classList.toggle('in', t >= T2 + 700);
           $('b', kmEl).textContent = Math.round(km * (1 - Math.pow(1 - clamp((t - T1 - 550) / 900), 3))).toLocaleString('en-US') + 'km'; };
         // 지구본 상자를 줄이고 가운데로 옮김
         const zoomOut = () => { const d = box.offsetWidth, a = blocks[n], low = $('.lgtop', el).offsetTop + $('.lgbs', el).offsetTop + a.offsetHeight + 14, bottom = vh - 72 - xb, room = bottom - low, dd = Math.max(190, Math.min(vw * .94, room * 1.03, 441));
@@ -96,7 +100,7 @@
 
         if (isStatic) {
           cur = n - 1; arc = 1; if (gl) gl.show(list[n - 1]); $$('.gptip', box).forEach(x => x.remove());
-          el.classList.add('lgstill'); blocks[blocks.length - 1].classList.add('on'); if (n > 1) { endHead(); zoomOut(); finaleAt(T2 + 2500); } else pin.classList.add('in'); return;
+          el.classList.add('lgstill'); blocks[blocks.length - 1].classList.add('on'); if (n > 1) { endHead(); zoomOut(); finaleAt(T2 + 2500); } else { pin.classList.add('in'); me.classList.add('in'); } return;
         }
         // 일시정지하면 같이 멈추는 자체 시계로 순서대로 실행
         const evs = [], at = (ms, f) => evs.push([ms, f]), root = el.closest('#story');
@@ -112,13 +116,15 @@
         if (n > 1) { list.forEach((_, i) => at(finale + T0 + i * hop, () => { beep(523 * Math.pow(1.0595, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i % 11]), .2, .08); if (i < n - 1) sfx.whoosh(.06); }));
           at(finale + T1 + 700, () => { [523, 659, 784, 1046].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .3, .07), k * 70))); navigator.vibrate && navigator.vibrate(24); }); }
         at(150, () => sfx.pop());
+        // 한마디가 톡 튀어나옴
+        at(n > 1 ? finale + T2 + 700 : 150 + LEAD + 1900 + 2100, () => { me.classList.add('in'); sfx.pop(); [392, 523].forEach((f, k) => el._cts.push(setTimeout(() => sfx.mallet(f, .06), 90 + k * 110))); });
         evs.sort((a, b) => a[0] - b[0]); el._cts = [];
         let clock = 0, last = 0, ep = 0; const tick = t => { if (!el.isConnected) return; if (last && !(root && root.classList.contains('spaused'))) clock += Math.min(100, t - last); last = t; while (ep < evs.length && evs[ep][0] <= clock) evs[ep++][1](); const e = clock - finale; if (n > 1 && e >= 0 && ft < T2 + 1600) finaleAt(e); requestAnimationFrame(tick); };
         // 나연: 누르면 다음 이야기가 아니라 다음 핀으로 (마지막 정리 화면 다음에야 다음 이야기). 뒤로도 한 핀씩
         const head0 = head.textContent, hop1 = j => {
           const pp = $('#story.spaused #pp'); if (pp) pp.click();
           const t = j < n ? start(j) + (j ? 0 : 150 + LEAD) : finale; goBack = j < pos; el._cts.forEach(clearTimeout); el._cts = [];
-          if (ft >= 0) { ft = -1; zs = 1; head.textContent = head0; rows.forEach(r => r.classList.remove('in')); kmEl.classList.remove('in'); box.style.transition = 'transform .6s cubic-bezier(.4,0,.2,1)'; box.style.transform = 'none'; place2(); }
+          if (ft >= 0) { ft = -1; zs = 1; head.textContent = head0; rows.forEach(r => r.classList.remove('in')); kmEl.classList.remove('in'); me.classList.remove('in'); box.style.transition = 'transform .6s cubic-bezier(.4,0,.2,1)'; box.style.transform = 'none'; place2(); }
           leave(); pin.classList.remove('in'); pos = j; clock = t; ep = evs.findIndex(e => e[0] >= t); if (el._seek) el._seek(t); return true; };
         if (n > 1) { el._next = () => pos < n && hop1(pos + 1); el._prev = () => pos > 0 && hop1(pos - 1); }
         requestAnimationFrame(tick);

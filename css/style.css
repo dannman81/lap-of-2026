@@ -1823,7 +1823,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .lgr b{font-weight:400}.lgr span{color:var(--ac)}
 .lgr{opacity:0;transform:translateX(-26px)}
 .lgr.in{opacity:1;transform:none;transition:opacity .2s,transform .35s cubic-bezier(.2,1.4,.4,1)}
-.lgr b{overflow:hidden;text-overflow:ellipsis}
+.lgr b{overflow:hidden;text-overflow:ellipsis;padding:.22em 0}
 .lgall.two{display:grid;grid-template-rows:repeat(var(--rows),var(--rh));grid-auto-flow:column;grid-template-columns:1fr 1fr;column-gap:18px}
 .lgall.two .lgr{min-width:0;font-size:min(calc(var(--rh)*.56),13px);gap:6px}
 .lgkm{left:50%;bottom:max(12px,env(safe-area-inset-bottom));height:44px;padding:0 17px;border-radius:99px;background:#fff;color:#121214;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;z-index:4;opacity:0;transform:translate(-50%,16px) scale(.8)}
@@ -1904,3 +1904,11 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .lgsl.play:not(.still):not(.lgstill) .lgg .globewrap{animation:lgRise 1.15s cubic-bezier(.15,.8,.25,1) .8s forwards}
 .lgsl.play:not(.still):not(.lgstill) .lgglow{animation:glIn 1s ease .8s forwards}
 @keyframes lgRise{from{opacity:0;transform:translateY(46%) scale(.86)}35%{opacity:1}to{opacity:1;transform:none}}
+
+/* 직관 마무리 한마디: 지구본 아래쪽에 스티커처럼 톡 */
+.lgme{left:50%;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 58px + var(--xb,0px));z-index:5;padding:11px 20px 13px;border-radius:18px;background:var(--c1);color:var(--on);border:3px solid #fff;text-align:center;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;transform:translateX(-50%) rotate(-12deg) scale(.3);pointer-events:none}
+.lgme small{display:block;font-size:12.5px;font-weight:700;letter-spacing:-.03em;opacity:.8}
+.lgme b{display:block;margin-top:1px;font-size:21px;font-weight:900;letter-spacing:-.05em;line-height:1.25}
+.lgme.in{opacity:1;transform:translateX(-50%) rotate(-3deg);transition:opacity .15s,transform .5s cubic-bezier(.2,1.7,.4,1)}
+.lgme.one{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--xb,0px));padding:7px 14px 8px}
+.lgme.one small{font-size:11px}.lgme.one b{font-size:15px}

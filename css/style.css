@@ -1933,8 +1933,8 @@ html.xiab .scrs .hint{bottom:112px!important}
 .rig.pet .all{scale:1.012 .985}
 
 /* 트위터(X) 앱: 화면이 길어 비는 만큼 "마음속 1번" 캐릭터를 크게, 이름은 위로 */
-html.xiab .slide:not(.still) .drvch2{height:clamp(160px,30.6vh,241px);right:-4px}
-html.xiab .slide:not(.still) .drvname{top:clamp(286px,40.8vh,319px)!important;z-index:0}
+html.xiab .slide:not(.still) .drvch2{height:clamp(152px,28.6vh,224px);right:8px}
+html.xiab .slide:not(.still) .drvname{top:clamp(290px,42.8vh,335px)!important;z-index:0}
 html.xiab .slide:not(.still) .abs:has(> .drvst){bottom:144px!important}
 html.xiab .lgme{bottom:calc(108px + var(--xb))}
 html.xiab .lgme.one{bottom:calc(50px + var(--xb))}

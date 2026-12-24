@@ -397,7 +397,7 @@ function buildSlides() {
         c.classList.add('cur');
         if (i === 0) { el.classList.add('p1on'); c.classList.add('spin'); setTimeout(() => { c.classList.add('flip'); }, 1300); [784, 988, 1175, 1568].forEach((f, j) => setTimeout(() => beep(f, .14, .08), 1300 + j * 90)); }
         else setTimeout(() => { c.classList.add('flip'); beep(700 + (cards.length - i) * 90, .08, .08); }, 300);
-        playCardRig(c, T5[i], i === 0 ? 2500 : 1300); if (i > 0) loadCardRig(T5[i - 1]);
+        playCardRig(c, T5[i], T5[i] === 'RUS' ? (i === 0 ? 2000 : 650) : i === 0 ? 2500 : 1300); if (i > 0) loadCardRig(T5[i - 1]);
         stage = 'card';
         setHint(i === 0 ? (ko ? '탭해서 포디움으로 ›' : 'Tap for the podium ›') : (ko ? '탭해서 다음 카드 ›' : 'Tap for the next card ›'));
         clearTimeout(el._auto); el._auto = setTimeout(next, V ? (i === 0 ? 3400 : 2700) : (i === 0 ? 9000 : 8000));
@@ -515,8 +515,14 @@ async function playRig(el, code) {
     const r = await fetch(`assets/motion/${code}.json?v=3`); if (!r.ok) return;
     const rig = h(rigHTML(await r.json()));
     await Promise.all($$('img', rig).map(im => im.decode()));
+    const snd = sfx.prop(code), gone = performance.now() - t0;
+    if (code === 'RUS' && gone < 850) { // 나오자마자 팔을 올리기 시작: 등장(0.9초)부터 움직이는 그림을 씀
+      if (!still.isConnected) return;
+      const ad = 1150 - gone; rig.classList.add('rise'); rig.style.setProperty('--rd', (900 - gone) + 'ms'); rig.style.setProperty('--ad', ad + 'ms');
+      still.replaceWith(rig); onAnim($('.armf', rig), snd.times.map(t => t + ad), snd.play); return;
+    }
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
-    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const snd = sfx.prop(code), hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
+    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
 }
 

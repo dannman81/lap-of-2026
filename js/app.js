@@ -336,7 +336,7 @@ const sfx = (() => {
       P.LIN = [[600, 1130], k => hiss(at(), .18, k ? 1700 : 900, k ? 900 : 1700, .8, .13, .07)]; // 보드 슥슥
       P.HAM = [[1130], () => [2093, 3136].forEach((f, k) => tone(at() + k * .08, .24, f, f, .06))]; // 선글라스 띠링
       P.STR = [[560, 1130], () => hiss(at(), .15, 1400, 2600, .8, .09, .07)]; // 단풍잎 살랑
-      P.RUS = [[1780, 2080], k => { if (!k) tone(at(), .26, 440, 660, .05, 'triangle'); else [784, 1175].forEach(f => tone(at(), .28, f, f, .08)); }, 1]; // T자 슥 띵 (한 번만)
+      P.RUS = [[1180, 1470], k => { if (!k) tone(at(), .26, 440, 660, .05, 'triangle'); else [784, 1175].forEach(f => tone(at(), .28, f, f, .08)); }, 1]; // T자 슥 띵 (한 번만)
       return code => P[code] && { times: P[code][0], once: P[code][2], play: k => { if (ok()) { G = LOUD[code] || 1; P[code][1](k); } } };
     })(),
     // 샤라랑: 카드팩 표면이 반짝일 때

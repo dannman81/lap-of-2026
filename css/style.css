@@ -1795,9 +1795,6 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .slide.slotsl.still .machine .bulbs i{opacity:1}
 
 /* ---------- 직관 패독 패스 (js/live-pass.js) ---------- */
-.lpsun{left:50%;top:50%;width:128vw;max-width:560px;aspect-ratio:1;border-radius:50%;transform:translate(-22%,-30%) scale(0);transition:transform .7s cubic-bezier(.2,1.15,.4,1)}
-.lpsun.on{transform:translate(-22%,-30%)}
-.slide.still .lpsun{width:460px;transition:none}
 .lps .sl-title{z-index:30;pointer-events:none}
 .lps.fan .sl-title{top:auto;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 62px);font-size:27px;transition:none;animation:bpIn .6s .5s ease both}
 .slide.still.fan .sl-title{animation:none}
@@ -1817,31 +1814,28 @@ html.xiab .lps.fan .sl-title{bottom:calc(74px + var(--xb))}
 .lpstage{inset:0;pointer-events:none;z-index:10}
 .lp{position:absolute;left:0;top:0;transform-origin:0 0;width:250px;height:372px;visibility:hidden;will-change:transform;-webkit-tap-highlight-color:transparent}
 .lp.on{visibility:visible}
-.lpcard{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:auto;cursor:pointer}
-.lpf,.lpb{position:absolute;inset:0}
-.lpf svg{display:block}
-.lpb{visibility:hidden;background:#17181e;color:#fff}
+.lpcard{position:absolute;inset:0;border-radius:22px;overflow:hidden;pointer-events:auto;cursor:pointer}
+.lpf,.lpb{position:absolute;inset:0;background:var(--pa);color:var(--pi)}
+.lpb{visibility:hidden;background:var(--pb);color:var(--pbi)}
 .lpcard.bk .lpb{visibility:visible}.lpcard.bk .lpf{visibility:hidden}
-.lpstrap{position:absolute;left:114px;bottom:360px;width:22px;height:900px;background:var(--pa);color:var(--pi);overflow:hidden}
-.lpstrap span{position:absolute;left:0;bottom:44px;width:22px;line-height:22px;writing-mode:vertical-rl;transform:rotate(180deg);font:400 11px/22px AB,PT;letter-spacing:.04em;white-space:nowrap}
-.lpclip{position:absolute;left:107px;top:-20px;width:36px;height:36px;border-radius:9px;background:#fff;border:5px solid #17181e;pointer-events:none}
-.lptab{position:absolute;left:0;right:0;top:0;height:38px;background:var(--pa)}
-.lpgp{position:absolute;left:16px;right:12px;top:102px;font-size:27px;font-weight:900;letter-spacing:-.05em;line-height:1.15;white-space:nowrap}
-.lpwh{position:absolute;left:16px;right:12px;top:137px;font:700 10.5px SM,PT;opacity:.75;white-space:nowrap}
-.lprow{position:absolute;left:16px;right:14px;top:166px;height:54px;display:flex;gap:14px;align-items:center}
-.lpcirc{flex:none;width:58px;height:58px;border-radius:50%;background:var(--pb)}
-.lpcirc path{fill:none;stroke:var(--pbi);stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
-.lpgu{min-width:0;height:44px}
-.lpgu small{display:block;font:700 9px SM,PT;opacity:.65;margin-bottom:5px}
-.lpgu b{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;line-height:1.3;max-width:78px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lpgu img{display:block;width:58px;height:24px;object-fit:contain;object-position:left center}
-.lpres{position:absolute;left:0;right:0;bottom:0;top:234px;padding:14px 16px 0;background:var(--pa);color:var(--pi)}
-.lpnum{display:flex;gap:22px}
-.lpnum small{display:block;font-size:11.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
-.lpnum b{display:block;font-size:35px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
-.lpnum b.tx{font-size:21px;font-weight:900;line-height:38px}
-.lpres p{margin:6px 0 0;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.025em;word-break:keep-all}
-.lpres p.s{font-size:11.5px;line-height:1.36}
+.lpstrap{position:absolute;left:118px;bottom:350px;width:14px;height:900px;background:#fff}
+.lphole{position:absolute;left:104px;top:14px;width:42px;height:10px;border-radius:9px;background:#121214;pointer-events:none}
+.lpc{position:absolute;left:62px;top:-62px;width:270px;height:270px;border-radius:50%;background:var(--pb)}
+.lpcirc{position:absolute;left:66px;top:36px;width:164px;height:164px}
+.lpcirc path{fill:none;stroke:var(--pbi);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+.lpft{position:absolute;left:20px;right:16px;bottom:20px}
+.lpft b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px;font-weight:900;letter-spacing:-.04em}
+.lpbig{line-height:.98;letter-spacing:-.03em;margin:5px 0 9px;width:210px;white-space:nowrap}
+.lpft span{font-size:13px}
+.lpgp{position:absolute;left:20px;right:16px;top:44px;font-size:24px;font-weight:900;letter-spacing:-.05em;white-space:nowrap}
+.lpdr{position:absolute;left:20px;top:92px;font:italic 900 21px/1 TW,PT;letter-spacing:-.02em}
+.lppos{position:absolute;left:16px;top:112px;font-size:108px;line-height:1;letter-spacing:-.05em;white-space:nowrap}
+.lppos.tx{left:20px;top:126px;font-size:46px;font-weight:900}
+.lpbt{position:absolute;left:20px;right:16px;bottom:20px}
+.lpbt p{margin:0 0 12px;font-size:14px;font-weight:700;line-height:1.42;letter-spacing:-.025em;word-break:keep-all}
+.lpbt p.s{font-size:12.5px;line-height:1.4}
+.lptm{display:inline-flex;align-items:baseline;gap:7px;background:#121214;color:#fff;border-radius:99px;padding:7px 14px}
+.lptm b{font-size:17px}.lptm span{font-size:12.5px;font-weight:700;letter-spacing:-.02em}
 .lpbtn{position:absolute;left:50%;bottom:max(12px,env(safe-area-inset-bottom));height:44px;padding:0 20px;border-radius:99px;background:#fff;color:#121214;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;z-index:31;opacity:0;pointer-events:none;transform:translate(-50%,14px);transition:opacity .3s,transform .4s cubic-bezier(.2,1.3,.4,1)}
 .lpbtn.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .lpbtn small{font:700 11px SM,PT;opacity:.6;margin-left:4px}

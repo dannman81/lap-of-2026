@@ -1572,7 +1572,7 @@ html.xiab .blist .brx.on{background:rgba(18,14,20,.7)}
 .blist .brx.on .bp{margin-left:-46px;font-size:13.5px}
 /* v4.8 나연: 서킷은 처음 배치처럼 아래쪽에 크게, 사선으로(오른쪽이 화면 밖으로 조금 잘림), 박스 뒤로 비침 */
 .slide.bsel .bcirc{width:var(--bcw,440px);height:var(--bcw,440px);right:-70px;bottom:-40px;top:auto}
-.slide.bsel .bcirc .bci path{stroke-width:2.2;opacity:.8}
+.slide.bsel .bcirc .bci path{stroke-width:2.2;opacity:.45}
 /* v4.9 나연: 펼친 박스는 검은색에 가깝게 더 진하게(서킷은 은은하게 비침) */
-.blist .brx.on{background:rgba(10,9,12,.8)}
-html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(10,9,12,.85)}
+.blist .brx.on{background:rgba(12,10,14,.76)}
+html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}

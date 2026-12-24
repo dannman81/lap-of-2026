@@ -110,7 +110,6 @@ textarea.field{height:auto;padding:14px 16px;font-size:16px;resize:none;line-hei
 /* globe */
 .globewrap{position:relative;width:100%;aspect-ratio:1;max-width:360px;margin:0 auto;touch-action:none}
 .globewrap canvas{width:100%;height:100%;display:block;border-radius:50%}
-.globewrap .gbase{position:absolute;inset:0}.globewrap .gbase+canvas{position:relative}
 .globewrap.zoomed canvas{border-radius:22px}
 .gzoom{position:absolute;right:2px;bottom:2px;display:flex;flex-direction:column;gap:6px;z-index:3}
 .gzoom button{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,20,26,.75);color:#fff;font:800 18px/1 PT,sans-serif;backdrop-filter:blur(6px)}
@@ -1621,11 +1620,11 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 @keyframes bciDraw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
 html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!important}
 @keyframes bciFade{from{opacity:0}to{opacity:.45}}
-/* 나연: 박스는 1초 간격으로 하나씩, 자동으로 펼치지 않음 → 다 나온 뒤 아래에 작은 안내 */
+/* 나연: 박스는 1.25초 간격으로 하나씩, 자동으로 펼치지 않음 → 다 나온 뒤 아래에 작은 안내 */
 .slide.bsel.bintro .brx:nth-child(1){transition-delay:.45s!important}
-.slide.bsel.bintro .brx:nth-child(2){transition-delay:1.45s!important}
-.slide.bsel.bintro .brx:nth-child(3){transition-delay:2.45s!important}
-.blist .bhint{text-align:center;font-size:12px;font-weight:700;opacity:0;margin-top:10px;transition:opacity .6s ease 3.3s}
+.slide.bsel.bintro .brx:nth-child(2){transition-delay:1.7s!important}
+.slide.bsel.bintro .brx:nth-child(3){transition-delay:2.95s!important}
+.blist .bhint{text-align:center;font-size:12px;font-weight:700;opacity:0;margin-top:10px;transition:opacity .6s ease 3.8s}
 .slide.play .blist .bhint{opacity:.7}
 .slide.bopened .blist .bhint{opacity:0;transition:opacity .25s;transition-delay:0s}
 .slide.still .blist .bhint{display:none}

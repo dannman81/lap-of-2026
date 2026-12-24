@@ -39,7 +39,7 @@
         // 글 아래 남는 자리에 핀이 오도록 지구본 가운데를 맞춤
         const place2 = () => {
           const low = Math.max(...blocks.filter(b => !b.classList.contains('lgall')).map(b => b.offsetTop + b.offsetHeight)) + $('.lgbs', el).offsetTop + $('.lgtop', el).offsetTop;
-          const cy = Math.min(vh - 92 - xb, Math.max(vh * .79, low + 118)), d = Math.min(vw * 1.5, 660);
+          const cy = Math.min(vh - 78 - xb, Math.max(vh * .79, low + 118) + 14), d = Math.min(vw * 1.5, 660);
           Object.assign(box.style, { width: d + 'px', height: d + 'px', left: (vw - d) / 2 + 'px', top: cy - d / 2 + 'px' });
           const m0 = low - (cy - d / 2), mk = `linear-gradient(transparent ${m0 - 34}px,#000 ${m0 + 44}px)`; box.style.webkitMaskImage = mk; box.style.maskImage = mk; // 글 뒤로는 지구본이 흐려짐
           pin.style.left = vw / 2 + 'px'; pin.style.top = cy + 'px'; glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 36%,transparent),transparent ${d * .62}px)`;
@@ -90,7 +90,7 @@
           for (let i = 0; i < n; i++) { if (i >= cur && !(i === cur && isStatic)) break; const p = pt(list[i]); if (d3.geoDistance(p, pr.invert([W / 2, W / 2])) > 1.5) continue; const q = pr(p); g.beginPath(); g.arc(q[0], q[1], 8 * u, 0, 7); g.fillStyle = col; g.fill(); g.lineWidth = 3 * u; g.strokeStyle = '#fff'; g.stroke(); }
           g.restore();
         };
-        const gl = window.d3 ? globe(box, { selected: () => [], onTap: () => {}, label: () => '', still: true, over, cells: 112 }) : null;
+        const gl = window.d3 ? globe(box, { selected: () => [], onTap: () => {}, label: () => '', still: true, over }) : null;
         document.fonts.load('60px AB').then(() => { if (el.isConnected) { fit(); if (!isStatic || n === 1) place2(); } }, () => {});
         const endHead = () => { head.textContent = ko ? `올해 ${nm()}이(가) 직접 간 ${n}경기`.replace(`${nm()}이(가)`, josa(nm(), '이', '가')) : `${n} races ${nmIn()} went to`; };
 

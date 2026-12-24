@@ -573,40 +573,18 @@ const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 1
 // 글자가 길어지면 글씨 크기를 줄여서 카드 안에 다 들어가게
 function fitPx(txt, base) { const n = (txt || '').length; return n <= 30 ? base : n <= 60 ? base - 2 : n <= 90 ? base - 4 : base - 5; }
 function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
-function globe(container, { selected, onTap, label, still, over, cells }) {
+function globe(container, { selected, onTap, label, still, over }) {
   const wrap = h('<div class="globewrap"><canvas></canvas>' + (still ? '' : '<div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div>') + '</div>'); container.appendChild(wrap);
   if (still) wrap.classList.add('still');
   const cv = $('canvas', wrap), g = cv.getContext('2d');
   let rot = [-10, -25], W = 0, P, tip = null, zoom = 1;
   const ZMAX = 3;
-  // 잘게 쪼갠 지구본은 해상도를 2배까지만 (3배 화면에서 회전이 느려짐)
-  const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (cells ? Math.min(2, devicePixelRatio || 1) : devicePixelRatio || 1)); cv.width = cv.height = W; };
+  const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (devicePixelRatio || 1)); cv.width = cv.height = W; };
   const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45 * zoom).translate([W / 2, W / 2]).clipAngle(90);
-  // 잘게 쪼갠 지구본(cells = 가로 칸 수): 칸 하나를 점 하나로 작은 그림에 찍고 한 번에 키워서, 칸이 많아도 회전이 끊기지 않게
-  let fine = null;
-  function drawFine(c1) {
-    const mk = n => { const c = document.createElement('canvas'); c.width = c.height = n; return c; }, R0 = W * 0.45, m = W / 2;
-    if (!fine || fine.W !== W) {
-      const s = Math.max(4, Math.round(W / cells)), N = Math.ceil(W / s), gap = Math.max(1, Math.round(s * .12)), low = mk(N), lg = low.getContext('2d');
-      // 안 바뀌는 바다(동그란 바탕과 점)는 뒤에 한 번만 그려 둠
-      $$('.gbase', wrap).forEach(x => x.remove());
-      const base = mk(W), b = base.getContext('2d'); base.className = 'gbase'; wrap.insertBefore(base, cv); b.fillStyle = 'rgba(255,255,255,.05)'; b.beginPath(); b.arc(m, m, R0, 0, 7); b.fill();
-      b.fillStyle = 'rgba(255,255,255,.16)'; const q = Math.max(1, Math.round(W / 800));
-      for (let y = s * 1.5; y < W; y += s * 2) for (let x = s * 1.5; x < W; x += s * 2) if (Math.hypot(x - m, y - m) < R0) b.fillRect(Math.round(x - q / 2), Math.round(y - q / 2), q, q);
-      const at = []; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = ((i + .5) * s - m) / R0, y = (m - (j + .5) * s) / R0, d = x * x + y * y; if (d < 1) at.push([(j * N + i) * 4 + 3, x, y, Math.sqrt(1 - d), Math.round(255 * (.5 + .5 * Math.cos(Math.sqrt(d) * 1.2)))]); }
-      fine = { W, s, N, low, lg, img: lg.createImageData(N, N), gap, at };
-    }
-    const { s, N, low, lg, img, gap, at } = fine, D = 180 / Math.PI, sin = Math.sin(-rot[1] / D), cos = Math.cos(-rot[1] / D);
-    for (const [k, x, y, z, a] of at) img.data[k] = isLand(Math.atan2(x, z * cos - y * sin) * D - rot[0], Math.asin(y * cos + z * sin) * D) ? a : 0;
-    lg.globalCompositeOperation = 'source-over'; lg.putImageData(img, 0, 0); lg.globalCompositeOperation = 'source-in'; lg.fillStyle = c1; lg.fillRect(0, 0, N, N);
-    g.imageSmoothingEnabled = false; g.drawImage(low, 0, 0, N * s, N * s);
-    for (let i = 0; i < N; i++) { g.clearRect(i * s, 0, gap, W); g.clearRect(0, i * s, W, gap); }
-  }
   function draw() {
     if (!W) size(); P = proj();
     const c1 = getComputedStyle(app).getPropertyValue('--c1').trim();
     g.clearRect(0, 0, W, W);
-    if (cells) { drawFine(c1); if (over) over(g, P, W); return; }
     const R0 = W * 0.45 * zoom; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, R0, 0, 7); g.fill();
     const s = Math.max(8, Math.round(W / 56));
     for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {

@@ -1497,8 +1497,12 @@ html.iab .tk .front .holo,html.iab .tk .front:after{display:none}
 html.xiab{--xb:48px}
 html.xiab .snav{bottom:calc(12px + var(--xb))}
 html.xiab .t5hint{bottom:calc(26px + var(--xb))!important}
-html.xiab .view:not(#story){padding-bottom:calc(16px + var(--xb))}
+html.xiab .view:not(#story){padding-bottom:calc(var(--xb) - 6px)}
 /* 앱 안 브라우저: 카드팩 뜯을 때 렉 줄이기 (매 프레임 다시 그리는 효과 끔) */
 html.iab .pack2 .pbody{animation:none!important;background-size:100% 100%}
 html.iab .pack2:after{filter:none}
 html.iab .tk .face,html.iab .tk.one .front,html.iab .tk.one .back{box-shadow:0 8px 18px rgba(0,0,0,.45)}
+/* 나연 12-24: 슬롯머신 별 뿌리기, 한눈에 장면 뒤 도는 빛줄기 없앰 (모든 브라우저) */
+.jsp,.gbg b{display:none!important}
+/* X 앱: 마음속 1번 기록 칸이 화살표와 겹쳐서 칸과 캐릭터를 같이 올림 */
+html.xiab .slide .abs:has(> .drvst){bottom:calc(90px + 34px)!important}

@@ -439,11 +439,10 @@ function buildSlides() {
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
-    // 이모지 비 소리: 화면에 들어올 때 높은 음에서 낮은 음으로 퐁퐁, 바닥에 닿을 때쯤 낮게 몇 번. 실제 이모지의 시각과 좌우 위치를 따름
-    const drops = $$('.erain span', el).map(s => ({ s, d: parseFloat(s.style.animationDelay) * 1000, l: parseFloat(s.style.animationDuration) * 1000, x: parseFloat(s.style.left) / 48 - 1 })).sort((a, b) => a.d - b.d);
-    if (drops.length) { const N = [2093, 1760, 1568, 1319, 1175, 1047, 880, 784], hi = drops.filter((_, i) => i % 4 === 0), lo = drops.filter((_, i) => i % 10 === 5);
-      const ev = [...hi.map((o, i) => ({ t: o.d + 90, f: N[Math.min(7, Math.floor(i / hi.length * 6) + (i % 3 === 1 ? 2 : 0))], v: .055, x: o.x })), ...lo.map((o, i) => ({ t: o.d + o.l * .82, f: [523, 440, 392, 330, 392, 262, 330][i % 7], v: .06, x: o.x }))].sort((a, b) => a.t - b.t);
-      const last = drops.reduce((a, b) => a.d + a.l > b.d + b.l ? a : b); onAnim(last.s, ev.map(e => e.t), k => sfx.plink(ev[k].f, ev[k].v, ev[k].x)); }
+    // 이모지 비 소리(나연: 무난하고 조용하게): 쏟아지는 동안만 작게 사르르, 커졌다가 잦아듦. 짧은 조각을 이어 붙여서 일시정지·장면 넘김을 따라감
+    const drops = $$('.erain span', el).map(s => ({ s, a: parseFloat(s.style.animationDelay) * 1000, z: (parseFloat(s.style.animationDelay) + parseFloat(s.style.animationDuration)) * 1000 }));
+    if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), t0 = Math.min(...drops.map(o => o.a)), len = last.z - t0 - 250, n = Math.round(len / 110);
+      onAnim(last.s, Array.from({ length: n }, (_, i) => t0 + i * 110), k => { const x = k / (n - 1); sfx.hush(.028 * Math.pow(Math.sin(Math.PI * Math.min(1, .08 + x * .92)), .8), 2600 - 1500 * x); }); }
     el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
   }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>

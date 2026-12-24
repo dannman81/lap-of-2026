@@ -284,7 +284,7 @@ function buildSlides() {
     const allFit = () => boxes.every((b, i) => { setOn(i); return fits(); });
     const layout = () => { if (!lst) return; el.style.setProperty('--bs', 1); el.classList.add('bchip'); choose();
       if (!allFit()) { el.classList.remove('bchip'); choose(); }
-      let sc = 1; for (const t of [1.04, 1.08, 1.12, 1.16, 1.2]) { el.style.setProperty('--bs', t); if (allFit()) sc = t; else break; }
+      let sc = 1; if (!allFit()) { for (const t of [.96, .92]) { sc = t; el.style.setProperty('--bs', t); if (allFit()) break; } } else for (const t of [1.04, 1.08, 1.12, 1.16, 1.2]) { el.style.setProperty('--bs', t); if (allFit()) sc = t; else break; }
       el.style.setProperty('--bs', sc); setOn(0); };
     layout();
     pickBg(0); el._t2 = setTimeout(() => ding(0), 500);

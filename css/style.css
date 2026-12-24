@@ -1570,3 +1570,11 @@ html.xiab .blist .brx.on{background:rgba(18,14,20,.7)}
 .blist .brx .bp{line-height:1.55;margin-top:8px}
 .blist{top:142px}
 .blist .brx.on .bp{margin-left:-46px;font-size:13.5px}
+/* v4.7 나연: 화면 높이에 맞춰 꽉 차게 (--bs는 story.js가 정하는 배율, 1~1.2) */
+.slide.bchip .blist .brx:not(.on) .bc{display:flex;margin-top:5px}
+.blist .brx{padding:calc(10px * var(--bs,1)) 14px;margin-bottom:calc(7px * var(--bs,1))}
+.blist .brx.on .bp{font-size:calc(13.5px * var(--bs,1));line-height:calc(1.55 + (var(--bs,1) - 1) * .5);margin-top:calc(8px * var(--bs,1))}
+.blist .brx .bn{font-size:calc(16.5px * var(--bs,1))}
+.blist .brx.on .bn{font-size:calc(19px * var(--bs,1))}
+.blist .brx .bm{font-size:calc(11px * var(--bs,1))}
+.blist .brx:not(.on) .n{font-size:calc(30px * var(--bs,1))}

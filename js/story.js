@@ -230,7 +230,9 @@ function buildSlides() {
       sfx.ticks(2.2, 24);
       el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
     } });
-  out.push({ dur: 2000, tz: true, html: () => `<div class="slide tz tzc" style="background:var(--c1);color:var(--on)"><div class="fvtext tzfv"><div class="fv1">${ko ? '그 중에서도' : 'And above all'}</div><div class="fv2">${ko ? '잊을 수 없는 레이스는' : 'the races you can’t forget'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div></div></div>` });
+  // 짧은 연결 장면: 작은 윗줄 + 큰 아랫줄... (터치 없이 바로 다음 장면으로)
+  const tzc = (l1, l2, bg, cls) => out.push({ dur: 2200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};color:var(--on)"><div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div></div></div>` });
+  tzc(ko ? '그 중에서도' : 'And above all', ko ? '잊을 수 없는 레이스는' : 'the races you can’t forget', 'var(--c1)');
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {
     const r = R(rn), ln = raceLine(rn), desc = raceDesc(rn);
@@ -270,7 +272,7 @@ function buildSlides() {
     const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
     pickBg(0); el._t2 = setTimeout(() => ding(0), 500);
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); const pp = $('#pp'); if (pp && pp.textContent !== '▶') pp.click(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 6600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
@@ -352,6 +354,7 @@ function buildSlides() {
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div></div>
         <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
         ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };
+  tzc(ko ? '그리고' : 'And now', ko ? '올해 내 마음속 TOP 5는' : 'your top 5 drivers of the year', '#0B0B10', 'tzk');
   out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s${window.VIDEO_MODE || innerHeight < 720 ? ' t5m' : ''}" style="background:#0B0B10">
     <div class="abs t5bg" style="inset:0;background:radial-gradient(circle at 50% 40%,${P.c1}55,transparent 60%)"></div>
     <div class="abs t5dark"></div>
@@ -540,15 +543,19 @@ window.renderStory = function () {
       cardsS.forEach((c, k) => setupScratch(el, c, () => { n++; if (k === 0 && cardsS[1]) cardsS[1].classList.add('in'); if (n >= cardsS.length) { const ht = $('.hint', el); if (ht) ht.style.opacity = 0; el._done(3000); } }, false));
     }
     const ts = $('#toSum', el); if (ts) ts.onclick = e => { e.stopPropagation(); finish(); };
+    if (paused) { paused = false; $('#pp', v).textContent = '❚❚'; hasMusic && player.play().catch(() => {}); }
+    v.classList.remove('spaused');
     elapsed = 0; if (sd.dur) run(sd.dur); else { dur = 0; }
   }
   function run(ms) { dur = ms; elapsed = 0; start = performance.now(); tickBar(); clearTimeout(timer); if (!paused) timer = setTimeout(() => show(idx + 1 < slides.length ? idx + 1 : idx), ms); }
   function tickBar() { cancelAnimationFrame(raf); const b = $('b', segs[idx]); const f = () => { if (!dur) return; const e = paused ? elapsed : elapsed + (performance.now() - start); b.style.width = Math.min(100, e / dur * 100) + '%'; if (e < dur) raf = requestAnimationFrame(f); }; f(); }
-  function pause(p) {
+  function pause(p, auto) {
+    v.classList.toggle('spaused', p && !auto);
     if (p === paused) return; paused = p; $('#pp', v).textContent = p ? '▶' : '❚❚';
     if (p) { clearTimeout(timer); elapsed += performance.now() - start; hasMusic && player.pause(); }
     else { start = performance.now(); if (dur) timer = setTimeout(() => show(idx + 1), Math.max(300, dur - elapsed)); hasMusic && player.play().catch(() => {}); }
   }
+  window.storyAutoPause = () => { if (!paused) pause(true, true); };
   function finish() { clear(); go('summary'); }
   $('.tapzone.l', v).onclick = () => show(idx - 1);
   $('.tapzone.r', v).onclick = () => idx < slides.length - 1 ? show(idx + 1) : null;

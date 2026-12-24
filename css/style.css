@@ -1578,3 +1578,13 @@ html.xiab .blist .brx.on{background:rgba(18,14,20,.7)}
 html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 /* 나연: 스즈카만 서킷이 높게 떠 보여서 아래로 (아래 끝을 다른 서킷과 맞춤) */
 .slide.bsel .bcirc .bci[data-rn="3"]{transform:translateY(calc(var(--bcw,440px) * .115))}
+
+/* 직접 일시정지하면 장면 애니메이션도 멈춤(연결 장면 글자가 사라진 채 멈추지 않게). 베스트 레이스 박스 펼침은 그대로 움직임 */
+#story.spaused #stage .slide,#story.spaused #stage .slide *{animation-play-state:paused!important}
+#story.spaused #stage .slide.bsel,#story.spaused #stage .slide.bsel *{animation-play-state:running!important}
+
+/* 연결 장면(tzc): 두 줄 간격 좁게, 더 빨리 (tzc는 slide 자체에 붙어 있음) */
+.slide.tzc .tzfv{gap:6px}
+.slide.tzc.play .tzfv .fv1{animation:fvin .4s ease .1s both,tzOut .35s ease 1.8s forwards}
+.slide.tzc.play .tzfv .fv2{animation:fvin .5s cubic-bezier(.2,1.3,.4,1) .4s both,tzOut .35s ease 1.8s forwards}
+.slide.tzk .tzfv{color:#fff}

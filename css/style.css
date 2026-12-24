@@ -1843,3 +1843,19 @@ html.xiab .lgkm{bottom:calc(12px + var(--xb))}
 @keyframes lgRip{0%{transform:scale(.08);opacity:.95}100%{transform:scale(1.1);opacity:0}}
 .lgstill *{animation:none!important;transition:none!important}
 .lgstill .lgpin u{opacity:.5;transform:scale(.9)}.lgstill .lgpin u+u{opacity:1;transform:scale(.5)}
+/* 나연: 슬롯 숫자가 멈출 때 통 튀는 모션은 다시 살림(섬광·깜빡이는 전구·도는 빛줄기는 계속 없음) */
+.slide.slotsl.jack .machine{animation:jbump2 1.3s ease-in-out}
+/* 나연: 베스트 레이스 박스 위아래 여백 아주 조금 더 */
+.blist .brx{padding:13px 14px}
+.slide.bopened .blist .bhint{display:none}
+@media (max-height:679px){.blist .brx{padding:11px 14px}}
+/* 앱 안 브라우저: 카드 글씨 크기 잴 때 잠깐 붙이는 클래스(애니메이션 없이) */
+html.iab .tk.tkmeasure .front{animation:none!important}
+/* X 앱만: 팬 유형 관중석을 주소창 위로 올리고 조금 작게, 말풍선이 '16가지' 링크를 덮지 않게 캐릭터 머리 쪽으로 */
+html.xiab .crowd{bottom:calc(40px + 34px);height:96px}
+html.xiab .cc.bk{bottom:24px}
+html.xiab .ccb{bottom:62%}
+html.xiab .crowd{height:76px}
+html.xiab .cc.bk{bottom:18px}
+html.xiab .t5s .tkbl{font-size:12.5px;line-height:1.55}
+html.xiab .ccb{bottom:46%}

@@ -62,7 +62,7 @@ function crowdHTML(mine, P) {
   const keys = Object.keys(FAN_TYPES).filter(k => k !== mine && !FAN_TYPES[k].hidden);
   for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
   const cols = [P.c1, P.c2 || P.c1, '#9aa3b5', '#e9ecf3', '#FFE14D'];
-  const sm = window.VIDEO_MODE || innerHeight < 720, f = sm ? .62 : 1;
+  const sm = window.VIDEO_MODE || innerHeight < 720, xb = !sm && document.documentElement.classList.contains('xiab'), f = sm ? .62 : xb ? .76 : 1; // X 앱은 주소창 위로 올리면서 조금 작게
   return `<div class="crowd ${sm ? 'sm' : ''}">${keys.map((k, i) => {
     const back = i % 2 === 0, x = (i / (keys.length - 1)) * 92 - 4 + (Math.random() * 4 - 2), w = (back ? 64 + Math.random() * 11 : 78 + Math.random() * 13) * f;
     return `<div class="cc ${back ? 'bk' : 'fr'}" data-k="${k}" style="left:${x.toFixed(1)}%;width:${w.toFixed(0)}px;--d:${(3.3 + Math.random() * .9).toFixed(2)}s;--h:${(.5 + Math.random() * .5).toFixed(2)}s;--hd:${(Math.random() * .8).toFixed(2)}s"><div class="cci">${charSVG(FAN_TYPES[k].ch, cols[i % cols.length])}</div></div>`;
@@ -292,7 +292,7 @@ function buildSlides() {
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
   if (S.live.length) out.push(liveSlide());
-  tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 2900, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
+  tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 3700, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
   out.push({ dur: 0, scratch: true, html: () => `<div class="slide" style="background:#18181d">
@@ -378,9 +378,11 @@ function buildSlides() {
       cards.forEach(c => { const nm = c.querySelector('.tkname b'); if (!nm) return; let fs = parseFloat(getComputedStyle(nm).fontSize), n = 0;
         while (nm.scrollWidth > nm.clientWidth + 1 && fs > 11 && n++ < 30) { fs -= .5; nm.style.fontSize = fs + 'px'; } });
       cards.forEach(c => { const f = c.querySelector('.front'), b = c.querySelector('.tkbl'); if (!f || !b) return;
+        // 앱 안 브라우저는 뒤집기 전 앞면이 display:none이라 크기를 못 재서 글자가 9px까지 줄어들었음 → 잴 때만 잠깐 앞면을 보이게
+        const hid = !f.clientHeight && !c.classList.contains('flip'); if (hid) c.classList.add('flip', 'tkmeasure');
         b.style.webkitLineClamp = 'none'; b.style.overflow = 'visible'; let fs = parseFloat(getComputedStyle(b).fontSize), n = 0;
         const pb = parseFloat(getComputedStyle(f).paddingBottom) || 0, over = () => b.offsetTop + b.offsetHeight > f.clientHeight - pb + 1;
-        while (over() && fs > 9 && n++ < 30) { fs -= .5; b.style.fontSize = fs + 'px'; } });
+        while (over() && fs > 9 && n++ < 30) { fs -= .5; b.style.fontSize = fs + 'px'; } if (hid) c.classList.remove('flip', 'tkmeasure'); });
       const pile = () => cards.forEach((c, i) => { if (i < cur || cur < 0) { const k = cur < 0 ? cards.length - 1 - i : cur - 1 - i; c.style.setProperty('--k', Math.max(0, cards.length - 1 - i)); } });
       const setHint = t => { hint.textContent = t; hint.classList.toggle('on', !!t); };
       const show = i => {

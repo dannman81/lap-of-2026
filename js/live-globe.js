@@ -58,7 +58,7 @@
           let headPt = null;
           for (let i = 1; i < n; i++) { const k = io(clamp(prog - (i - 1))); if (k <= 0) break; const ip = d3.geoInterpolate(pts[i - 1], pts[i]);
             const ln = { type: 'LineString', coordinates: Array.from({ length: 25 }, (_, j) => ip(j / 24 * k)) };
-            g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 8 * u; g.beginPath(); path(ln); g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = 4 * u; g.beginPath(); path(ln); g.stroke(); if (k < 1) headPt = ip(k); }
+            g.strokeStyle = '#fff'; g.lineWidth = 3.5 * u; g.setLineDash([1 * u, 8 * u]); g.beginPath(); path(ln); g.stroke(); g.setLineDash([]); if (k < 1) headPt = ip(k); }
           if (headPt) { const q = pr(headPt); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(q[0], q[1], 13 * u, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(q[0], q[1], 7 * u, 0, 7); g.fill(); }
           const order = pts.map((p, i) => ({ p, i, q: pr(p) })).filter(o => d3.geoDistance(o.p, c) < 1.45).sort((a, b) => a.q[1] - b.q[1]);
           for (const { i, q } of order) { const age = ft - (T0 + i * hop); if (age < 0) continue;

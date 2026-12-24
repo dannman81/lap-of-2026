@@ -495,6 +495,7 @@ window.renderStory = function () {
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack));
+    v.classList.toggle('lastsl', idx === slides.length - 1);
     if (idx > 0) sfx.whoosh(); if (el.querySelector('.popin')) setTimeout(() => sfx.pop(), 250);
     fillPhotos(el);
     $('#sp', v).disabled = idx === 0;

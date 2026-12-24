@@ -1506,3 +1506,5 @@ html.iab .tk .face,html.iab .tk.one .front,html.iab .tk.one .back{box-shadow:0 8
 .jsp,.gbg b{display:none!important}
 /* X 앱: 마음속 1번 기록 칸이 화살표와 겹쳐서 칸과 캐릭터를 같이 올림 */
 html.xiab .slide .abs:has(> .drvst){bottom:calc(90px + 34px)!important}
+/* 마지막 장면(SEASON COMPLETE)은 앞뒤 버튼 없이 (나연 12-24) */
+#story.lastsl .snav{display:none}

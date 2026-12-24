@@ -808,12 +808,8 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .gbg b{animation:gray 1s cubic-bezier(.2,1.2,.4,1) 2.8s forwards,jspin 20s linear 2.8s infinite}
 @keyframes gray{to{opacity:1;scale:1}}
 .sumg .st{position:relative;overflow:hidden}
-.sumg .st:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
-.slide.play .sumg .st:after{animation:gshine .9s ease-out 2.85s forwards}
-.slide.play .sumg .st:nth-child(2):after,.slide.play .sumg .st:nth-child(3):after{animation-delay:2.95s}
-.slide.play .sumg .st:nth-child(4):after,.slide.play .sumg .st:nth-child(5):after{animation-delay:3.05s}
-.slide.play .sumg .st:nth-child(6):after,.slide.play .sumg .st:nth-child(7):after{animation-delay:3.15s}
-.slide.play .sumg .st:nth-child(n+8):after{animation-delay:3.25s}
+.sumg .st:after{content:'';position:absolute;left:var(--gx,0);top:var(--gy,0);width:var(--gw,100%);height:var(--gh,100%);background:linear-gradient(105deg,transparent 34%,rgba(255,255,255,.38) 50%,transparent 66%);transform:translateX(-120%);pointer-events:none}
+.slide.play .sumg .st:after{animation:gshine 1.25s cubic-bezier(.4,.1,.5,1) 4.75s forwards}
 @keyframes gshine{to{transform:translateX(120%)}}
 .slide.still .gbg b{opacity:1;scale:1}
 /* 빛줄기는 요약 박스 뒤로만 보이게 */
@@ -1892,9 +1888,6 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .slide.play:not(.still) .glh{animation:glIn .12s linear 2.26s forwards}
 @keyframes glIn{to{opacity:1}}
 .slide.still .glbig{display:none}
-.slide.play .sumg .st:nth-child(n):after{animation-delay:4.8s}
-.slide.play .sumg .st:nth-child(n+4):after{animation-delay:5s}
-.slide.play .sumg .st:nth-child(n+8):after{animation-delay:5.2s}
 
 /* 표지: 낮은 화면에서 닉네임 칸이 눌리지 않게, 대신 제목을 조금 줄임 */
 .cover .field{flex:none}

@@ -467,7 +467,9 @@ function buildSlides() {
     const room = () => btn.getBoundingClientRect().top - 8 - g.getBoundingClientRect().top;
     if (g.offsetHeight > room()) el.classList.add('gtight');
     const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
-  out.push({ dur: 11000, play(el, isStatic) { fitGlance(el); if (isStatic) return;
+  // 반짝임: 칸마다 전체 크기의 같은 빛을 두고 칸 위치만큼 당겨, 큰 판 하나를 한 번에 훑는 것처럼 보이게
+  const oneShine = el => { const g = $('.sumg', el); if (!g) return; g.style.setProperty('--gw', g.offsetWidth + 'px'); g.style.setProperty('--gh', g.offsetHeight + 'px'); $$('.st', g).forEach(x => { x.style.setProperty('--gx', -x.offsetLeft + 'px'); x.style.setProperty('--gy', -x.offsetTop + 'px'); }); };
+  out.push({ dur: 11000, play(el, isStatic) { fitGlance(el); oneShine(el); if (isStatic) return;
     // 큰 제목 두 줄이 각각 제목 자리로 줄어들며 날아가게, 옮길 거리와 배율을 재 둠
     const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
     while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
@@ -475,7 +477,7 @@ function buildSlides() {
     // 칸이 하나씩 뜰 때마다 낮고 둥근 음이 물결처럼 조금씩 올라감(나연: 너무 높거나 튀지 않게) → 다 뜨면 팡파레
     const N = [392, 440, 523, 440, 523, 587, 523, 587, 659, 587, 659, 784];
     el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.mallet(N[Math.min(i, N.length - 1)], .055, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
-    el._cts.push(setTimeout(() => sfx.pop(), 420), setTimeout(() => sfx.whoosh(.05), 1700));
+    el._cts.push(setTimeout(() => sfx.pop(), 420), setTimeout(() => sfx.whoosh(.05), 1700), setTimeout(() => oneShine(el), 4500));
     el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 4570); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};

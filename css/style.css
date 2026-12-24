@@ -1628,3 +1628,23 @@ html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!im
 .slide.play .blist .bhint{opacity:.7}
 .slide.bopened .blist .bhint{opacity:0;transition:opacity .25s;transition-delay:0s}
 .slide.still .blist .bhint{display:none}
+/* 나연: 오버테이크 장면도 차례로 — 제목 → 빈 트랙 카드 → 차가 추월하며 번호·라벨 → 이름 → 설명 → 라디오 버튼(4초쯤) */
+.slide.ovs.play .ovc{animation:ovIn .6s cubic-bezier(.2,.8,.3,1) .45s backwards}
+@keyframes ovIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.slide.ovs.play .ovcar.them{animation:ovThem 2.4s 1.05s linear both}
+.slide.ovs.play .ovcar.me{animation:ovMe 2.4s 1.05s cubic-bezier(.4,0,.6,1) both}
+.slide.ovs.play .ovbig{animation:ovPop .5s cubic-bezier(.2,1.4,.4,1) 1.95s backwards}
+@keyframes ovPop{from{opacity:0;transform:scale(.6)}to{opacity:.92;transform:none}}
+.slide.ovs.play .ovtag{animation:ovFade .45s ease 2.2s backwards}
+@keyframes ovFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slide.ovs.play .ovname{animation:ovFade .5s ease 2.65s backwards}
+.slide.ovs.play .ovdesc{animation:ovFade .55s ease 3.05s backwards}
+.slide.ovs.play .rnext{animation:ovFade .5s ease 4s backwards}
+.slide.ovs .rnext.gone{animation:none;opacity:0;pointer-events:none}
+/* 버튼 누르면 오버테이크가 살짝 물러난 뒤 라디오가 올라옴 */
+.slide.ovs .ovc{transition:height .6s cubic-bezier(.4,0,.2,1),filter .5s,opacity .5s,transform .6s cubic-bezier(.4,0,.2,1)}
+.slide.ovs:has(.rup.in:not(.settle)) .ovc{transform:scale(.95)}
+html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
+.slide.ovs.still .ovc,.slide.ovs.still .ovbig,.slide.ovs.still .ovtag,.slide.ovs.still .ovname,.slide.ovs.still .ovdesc{animation:none!important}
+.slide.ovs .bradio.rup.in:not(.settle){transition-delay:.18s}
+.slide.ovs .ovc.popin{opacity:1;transform:none}

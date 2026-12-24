@@ -314,7 +314,7 @@ function buildSlides() {
   const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
   const ovD = ov ? DRIVERS[ov.d] : D, ovT = TEAMS[ovD.team];
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, rdT = TEAMS[rdD.team], rcol = ['ferrari', 'redbull', 'cadillac'].includes(rdD.team);
-  out.push({ dur: 0, radio: true, html: () => `<div class="slide" style="background:${ovT.c3 || '#111'}">
+  out.push({ dur: 0, radio: true, html: () => `<div class="slide ovs" style="background:${ovT.c3 || '#111'}">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 18%,${ovT.c1}33,transparent 55%)"></div>
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
     <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}">
@@ -336,13 +336,13 @@ function buildSlides() {
       if (isStatic) { panel.classList.add('in', 'settle'); btn.remove(); tx.textContent = full; return; }
       let opened = false;
       const open = () => {
-        if (opened) return; opened = true; clearTimeout(el._auto); btn.style.opacity = 0; panel.classList.add('in');
+        if (opened) return; opened = true; clearTimeout(el._auto); btn.classList.add('gone'); panel.classList.add('in');
         radioSfx();
         tx.innerHTML = '<span></span><i class="caret"></i>'; const sp = $('span', tx); let i = 0;
         setTimeout(() => { const iv = setInterval(() => { sp.textContent = full.slice(0, ++i); if (full[i - 1] && full[i - 1] !== ' ') sfx.key(); if (i >= full.length) { clearInterval(iv); el._t9 = setTimeout(() => { panel.classList.add('settle'); sfx.whoosh(.07); setTimeout(() => { beep(220, .09, .07); beep(165, .12, .05); }, 560); const c = $('.caret', tx); if (c) c.remove(); }, 1300); el._done && el._done(4400); } }, 45); el._iv = iv; }, 1100);
       };
       btn.onclick = e => { e.stopPropagation(); open(); };
-      el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 5000);
+      el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 7000);
     } });
   // 9 카드팩 → 포디움 세리머니
   const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];

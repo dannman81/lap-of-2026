@@ -39,7 +39,7 @@
         // 글 아래 남는 자리에 핀이 오도록 지구본 가운데를 맞춤
         const place2 = () => {
           const low = Math.max(...blocks.filter(b => !b.classList.contains('lgall')).map(b => b.offsetTop + b.offsetHeight)) + $('.lgbs', el).offsetTop + $('.lgtop', el).offsetTop;
-          const cy = Math.min(vh - 78 - xb, Math.max(vh * .79, low + 118) + 14), d = Math.min(vw * 1.34, 590);
+          const cy = Math.min(vh - 92 - xb, Math.max(vh * .79, low + 118)), d = Math.min(vw * 1.39, 612);
           Object.assign(box.style, { width: d + 'px', height: d + 'px', left: (vw - d) / 2 + 'px', top: cy - d / 2 + 'px' });
           const m0 = low - (cy - d / 2), mk = `linear-gradient(transparent ${m0 - 34}px,#000 ${m0 + 44}px)`; box.style.webkitMaskImage = mk; box.style.maskImage = mk; // 글 뒤로는 지구본이 흐려짐
           pin.style.left = vw / 2 + 'px'; pin.style.top = cy + 'px'; glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 36%,transparent),transparent ${d * .62}px)`;
@@ -77,7 +77,7 @@
           rows.forEach((r, i) => r.classList.toggle('in', t >= T0 + i * hop)); kmEl.classList.toggle('in', t >= T1 + 500);
           $('b', kmEl).textContent = Math.round(km * (1 - Math.pow(1 - clamp((t - T1 - 550) / 900), 3))).toLocaleString('en-US') + 'km'; };
         // 지구본 상자를 줄이고 가운데로 옮김
-        const zoomOut = () => { const d = box.offsetWidth, a = blocks[n], low = $('.lgtop', el).offsetTop + $('.lgbs', el).offsetTop + a.offsetHeight + 14, bottom = vh - 72 - xb, room = bottom - low, dd = Math.max(190, Math.min(vw * .98, room * 1.08, 460));
+        const zoomOut = () => { const d = box.offsetWidth, a = blocks[n], low = $('.lgtop', el).offsetTop + $('.lgbs', el).offsetTop + a.offsetHeight + 14, bottom = vh - 72 - xb, room = bottom - low, dd = Math.max(190, Math.min(vw * .92, room * 1.01, 432));
           zs = dd / (d * .9); const cy = low + room / 2; box.style.maskImage = box.style.webkitMaskImage = 'none'; box.style.transition = isStatic ? 'none' : 'transform .9s cubic-bezier(.5,0,.2,1)'; box.style.transform = `translateY(${(cy - box.offsetTop - d / 2).toFixed(1)}px) scale(${zs.toFixed(4)})`;
           glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 40%,transparent),transparent ${dd * .8}px)`; };
         const over = (g, pr, W) => {

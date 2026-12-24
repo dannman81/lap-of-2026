@@ -1432,7 +1432,7 @@ html[lang=ko] .clab{font:800 11px PT;letter-spacing:.01em}
 .slide.play .drvch2 img,.slide.still .drvch2 img{transform:none}
 .slide.still .drvch2 img{transition:none}
 .drvch2{height:clamp(120px,22vh,170px)}
-.slide .abs:has(> .drvst){z-index:1}.drvname{z-index:3}
+.slide .abs:has(> .drvst){z-index:1}.drvname{z-index:0} /* 겹치면 캐릭터가 앞 */
 .drvch2{height:clamp(170px,30vh,230px);overflow:visible;clip-path:inset(-600px -600px 0 -600px)}.drvch2 img{max-width:none}
 .tk.one .in,.tk.one{will-change:transform}.tk.one .front,.tk.one .back{-webkit-backface-visibility:hidden;backface-visibility:hidden}
 @keyframes tkspin2{0%{transform:rotateY(0) scale(.4)}100%{transform:rotateY(720deg) scale(1)}}
@@ -1934,7 +1934,7 @@ html.xiab .scrs .hint{bottom:112px!important}
 
 /* 트위터(X) 앱: 화면이 길어 비는 만큼 "마음속 1번" 캐릭터를 크게, 이름은 위로 */
 html.xiab .slide:not(.still) .drvch2{height:clamp(155px,29.6vh,232px);right:5px}
-html.xiab .slide:not(.still) .drvname{top:clamp(290px,42.8vh,335px)!important;z-index:0}
+html.xiab .slide:not(.still) .drvname{top:clamp(290px,42.8vh,335px)!important}
 html.xiab .slide:not(.still) .abs:has(> .drvst){bottom:144px!important}
 html.xiab .lgme{bottom:calc(108px + var(--xb))}
 html.xiab .lgme.one{bottom:calc(50px + var(--xb))}

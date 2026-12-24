@@ -1536,3 +1536,13 @@ html.xiab .blist{bottom:calc(72px + var(--xb))}
 .slide.bsel .bcirc .bci.sel path{animation-delay:.35s!important}
 .blist .brx.on{background:rgba(16,14,20,.78);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .blist .brx:not(.on){background:rgba(0,0,0,.12)}
+
+/* 베스트 레이스 v4.2: 아이폰식 유리 블러 박스 + 서킷을 박스 뒤 가운데 크게 */
+.blist .brx:not(.on){background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.32),inset 0 1px 0 rgba(255,255,255,.45),0 6px 18px rgba(0,0,0,.08)}
+.blist .brx.on{background:rgba(18,14,20,.55);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.22),0 10px 26px rgba(0,0,0,.18)}
+html.iab .blist .brx:not(.on){background:rgba(255,255,255,.22)}
+html.iab .blist .brx.on{background:rgba(18,14,20,.72)}
+.slide.bsel .bcirc{width:150px;height:110px;aspect-ratio:auto;left:auto;right:12px;top:40px;bottom:auto}
+.slide.bsel .bcirc .bci svg{width:100%;height:100%}
+.slide.bsel .bcirc .bci path{stroke-width:4.2;opacity:.85}
+.slide.bsel .bclabs{display:none}

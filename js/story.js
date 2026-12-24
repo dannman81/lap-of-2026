@@ -92,7 +92,7 @@ function hiddenLockCard(host) {
     <p>${ko ? '올 시즌을 한 바퀴도 빠짐없이 달린 사람만 열 수 있는 숨은 유형이에요.<br>조건은… 비밀 🤫' : 'Only fans who never missed a lap this season can unlock it.<br>The conditions… are a secret 🤫'}</p></div></div>`);
   d.onclick = e => { e.stopPropagation(); if (e.target === d) d.remove(); };
   $('.ftdx', d).onclick = e => { e.stopPropagation(); d.remove(); };
-  host.appendChild(d); popFrom(d, host, 'FULL'); sfx.pop && sfx.pop();
+  host.appendChild(d); sfx.pop && sfx.pop();
 }
 // 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
 const FT_LONG = {
@@ -115,11 +115,6 @@ const FT_LONG = {
   FHPS: '여러 팀을 가볍게, 보고 싶은 경기만 하이라이트로 내키는 때 즐기는 사람이에요. 부담 없이 즐기는 게 진짜 팬심.'
 };
 const FT_AX = { L: ['일편단심', 'One team'], F: ['여러 팀', 'Many teams'], R: ['생중계', 'Live'], H: ['하이라이트', 'Highlights'], A: ['거의 전 경기', 'Almost every race'], P: ['골라보기', 'Picks races'], N: ['새벽 버팀', 'Stays up'], S: ['아침 확인', 'Checks in the morning'] };
-// 카드가 누른 칸 자리에서 커지며 나오게, 시작 자리를 재 둠
-function popFrom(d, host, k) {
-  const c = $('.ftdcard', d), t = $(`.ftc[data-k="${k}"]`, host); if (!t) return;
-  const a = t.getBoundingClientRect(), b = d.getBoundingClientRect(); c.style.setProperty('--ox', a.left + a.width / 2 - b.left - b.width / 2 + 'px'); c.style.setProperty('--oy', a.top + a.height / 2 - b.top - b.height / 2 + 'px');
-}
 // 유형 하나를 카드처럼 크게 (16유형 화면·관중석에서 탭)
 function fanTypeCard(k, host) {
   const ko = S.lang === 'ko', mine = fanType(), P = pal(), F = FAN_TYPES[k]; if (!F) return;
@@ -138,7 +133,7 @@ function fanTypeCard(k, host) {
   const close = () => d.remove();
   d.onclick = e => { e.stopPropagation(); if (e.target === d) close(); };
   $('.ftdx', d).onclick = e => { e.stopPropagation(); close(); };
-  host.appendChild(d); popFrom(d, host, k);
+  host.appendChild(d);
   sfx.pop && sfx.pop();
 }
 // 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)

@@ -1771,3 +1771,25 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .tkart .rig{position:absolute;left:-9.375%;top:-18.75%;width:118.75%;height:118.75%;aspect-ratio:auto;transform:scaleX(-1)}
 .tkart.tkimg .rig img{width:auto;height:auto;object-fit:fill;border-radius:0}
 .tk:not(.cur) .rig *{animation-play-state:paused!important}
+/* 나연: 슬롯머신 모션 정리 — 한 번에 하나씩. 숫자가 멈추면 전구가 한 번 반짝인 뒤 켜진 채로, 빛줄기는 천천히 퍼지기만(회전·섬광·흔들림 없음), 아래 글은 줄마다 차례로 */
+.slide.slotsl .machine{animation:none}
+.slide.slotsl.play .machine{animation:slIn .55s cubic-bezier(.2,.8,.3,1) .25s backwards}
+@keyframes slIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.slide.slotsl.jack .machine{animation:slBump .5s ease-out}
+@keyframes slBump{40%{transform:scale(1.02)}}
+.slide.slotsl.jack .machine .bulbs i,.slide.slotsl.jack .machine .bulbs i:nth-child(even){animation:bulbOnce .9s ease both;animation-delay:0s}
+@keyframes bulbOnce{0%{opacity:.35}20%{opacity:1}40%{opacity:.45}60%,100%{opacity:1}}
+.slide.slotsl .jflash{display:none}
+.slide.slotsl.jack .jrays{animation:jrays 1.6s ease forwards}
+.slide.slotsl.jack .jpop{animation:none;opacity:1}
+.slide.slotsl .jpop>*{opacity:0}
+.slide.slotsl.jack .jpop>*{animation:slLine .5s cubic-bezier(.2,.8,.3,1) both}
+.slide.slotsl.jack .jpop>:nth-child(1){animation-delay:.15s}
+.slide.slotsl.jack .jpop>:nth-child(2){animation-delay:.55s}
+.slide.slotsl.jack .jpop>:nth-child(3){animation-delay:.85s}
+.slide.slotsl.jack .jpop>:nth-child(4){animation-delay:1.25s}
+.slide.slotsl.jack .jpop>:nth-child(5){animation-delay:1.6s}
+@keyframes slLine{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.slide.slotsl.still .jpop>*{opacity:1;animation:none}
+.slide.slotsl.still .machine,.slide.slotsl.still .machine .bulbs i{animation:none}
+.slide.slotsl.still .machine .bulbs i{opacity:1}

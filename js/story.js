@@ -210,7 +210,7 @@ function buildSlides() {
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 2200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
   // 4 슬롯머신
-  out.push({ dur: 6000, html: () => `<div class="slide slotsl${window.VIDEO_MODE || innerHeight < 720 ? ' slm' : ''}" style="background:var(--c2);color:#111">
+  out.push({ dur: 7000, html: () => `<div class="slide slotsl${window.VIDEO_MODE || innerHeight < 720 ? ' slm' : ''}" style="background:var(--c2);color:#111">
     <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
     <div class="sl-title fadeup">${ko ? `올해 ${esc(nm())}${josa(nm(), '이', '가').slice(-1)}\n챙겨 본 레이스는` : `Races ${esc(nm())}\nwatched this year`}</div>
     <div class="jrays"></div>

@@ -1826,7 +1826,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .lgkm{left:50%;bottom:max(12px,env(safe-area-inset-bottom));height:44px;padding:0 17px;border-radius:99px;background:#fff;color:#121214;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;z-index:4;opacity:0;transform:translate(-50%,16px) scale(.8)}
 .lgkm b{font-size:16px;font-weight:400;letter-spacing:-.03em}
 .lgkm.in{opacity:1;transform:translate(-50%,0);transition:opacity .25s,transform .45s cubic-bezier(.2,1.5,.4,1)}
-html.xiab .lgkm{bottom:calc(12px + var(--xb))}
+html.xiab .lgkm{bottom:calc(50px + var(--xb))}
 .lgpin{width:0;height:0;z-index:2;visibility:hidden}
 .lgpin.in{visibility:visible}
 .lgpin svg{position:absolute;left:-29px;top:-74px;transform-origin:29px 74px}
@@ -1870,7 +1870,9 @@ html.xiab .ccb{bottom:46%}
 @keyframes scrHint{from{opacity:0;transform:translateY(8px)}}
 .t5hint.scnext{pointer-events:auto;border:0;cursor:pointer;animation:scNext .5s cubic-bezier(.2,1.5,.4,1) both,hintBob 1.2s ease-in-out .5s infinite}
 @keyframes scNext{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
-html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
+/* X 앱 주소 버튼(아래에서 52~87px)보다 위로 */
+html.xiab .t5hint.scnext{bottom:calc(52px + var(--xb))!important}
+html.xiab .scrs .hint{bottom:112px!important}
 /* 나연: 2027은 버튼을 눌러야 올라옴 (누르기 전에는 2027 쪽 애니메이션을 시작하지 않음) */
 .slide.w27:not(.go27):not(.still) :is(.y27pan,.y27pan *,.msgbig,.msgbig *){animation-name:none!important}
 .slide.w27:not(.go27):not(.still) :is(.y27pan,.msgbig){visibility:hidden}
@@ -1931,5 +1933,9 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 .rig.pet .all{scale:1.012 .985}
 
 /* 트위터(X) 앱: 화면이 길어 비는 만큼 "마음속 1번" 캐릭터를 크게, 이름은 위로 */
-html.xiab .slide:not(.still) .drvch2{height:clamp(165px,32.5vh,256px);right:-16px}
-html.xiab .slide:not(.still) .drvname{top:clamp(282px,38.4vh,302px)!important}
+html.xiab .slide:not(.still) .drvch2{height:clamp(160px,30.6vh,241px);right:-4px}
+html.xiab .slide:not(.still) .drvname{top:clamp(286px,40.8vh,319px)!important;z-index:0}
+html.xiab .slide:not(.still) .abs:has(> .drvst){bottom:144px!important}
+html.xiab .lgme{bottom:calc(108px + var(--xb))}
+html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
+@media (min-height:720px){html.xiab .view.cover:not(#story){padding-bottom:calc(var(--xb) + 34px)}}

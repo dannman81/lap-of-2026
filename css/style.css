@@ -1752,7 +1752,11 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig.tap .armf{animation-name:rgPaw}
 @keyframes rgPaw{0%,30%,46%,100%{transform:none}34%{transform:translateY(-1.5%)}60%,68%{transform:translateY(-1%)}64%{transform:none}}
 /* RUS: 팔은 한 번만 내렸다 올려 T로 계속 멈춰 있고, 통통 튀는 동작 없이 고개·귀만 천천히 */
-.rig.arms .armf,.rig.arms .armb{animation-duration:3.8s;animation-iteration-count:1;animation-fill-mode:forwards}
+/* T가 완성되면 눈을 감고 계속 그대로 */
+.rig.arms .eye img{animation:rgDoze 2.4s linear 1 forwards}.rig.arms .eye svg{animation:rgDozeS 2.4s linear 1 forwards}
+@keyframes rgDoze{0%,84%{transform:none;opacity:1}90%{transform:scaleY(.3);opacity:1}90.1%,100%{transform:scaleY(.3);opacity:0}}
+@keyframes rgDozeS{0%,90%{opacity:0}90.1%,100%{opacity:1}}
+.rig.arms .armf,.rig.arms .armb{animation-duration:2.1s;animation-iteration-count:1;animation-fill-mode:forwards}
 .rig.arms .all{animation-name:none}
 .rig.arms .head{animation-name:rgCalm}
 @keyframes rgCalm{0%,3%,100%{transform:none}25%{transform:rotate(-2.5deg)}65%{transform:rotate(2.5deg)}}

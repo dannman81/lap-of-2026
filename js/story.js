@@ -465,7 +465,11 @@ function buildSlides() {
     const room = () => btn.getBoundingClientRect().top - 8 - g.getBoundingClientRect().top;
     if (g.offsetHeight > room()) el.classList.add('gtight');
     const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
-  out.push({ dur: 9000, play(el, isStatic) { fitGlance(el); if (isStatic) return; el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2400); }, html: () => {
+  out.push({ dur: 9000, play(el, isStatic) { fitGlance(el); if (isStatic) return;
+    // 칸이 하나씩 뜰 때마다 한 음씩 올라가며 뿅 → 다 뜨면 팡파레
+    const N = [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568, 1760, 2093, 2349];
+    el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.plink(N[Math.min(i, N.length - 1)], .08, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
+    el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2620); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;

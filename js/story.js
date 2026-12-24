@@ -440,11 +440,12 @@ function buildSlides() {
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
-    // 이모지 비 소리(나연: 음정·노래 느낌 없이 툭툭 떨구는 소리): 이모지가 화면에 들어오는 때에 맞춰 불규칙하게. onAnim이라 일시정지·장면 넘김을 따라감
+    // 이모지 비 소리(나연: 음정 없이, 떨어져서 바닥에 모이는 소리): 이모지마다 바닥에 닿는 순간 톡, 작게 한두 번 튀며 토도독. onAnim이라 일시정지·장면 넘김을 따라감
     const drops = $$('.erain span', el).map(s => ({ s, a: parseFloat(s.style.animationDelay) * 1000, z: (parseFloat(s.style.animationDelay) + parseFloat(s.style.animationDuration)) * 1000, x: parseFloat(s.style.left) / 48 - 1 }));
     if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), hits = [];
-      drops.slice().sort((a, b) => a.a - b.a).forEach(o => { const t = o.a + 200; if (hits.length < 14 && (!hits.length || t - hits[hits.length - 1].t > 65 + (hits.length * 37 % 60))) hits.push({ t, x: o.x }); });
-      onAnim(last.s, hits.map(o => o.t), k => sfx.tuk(.09 + Math.random() * .05, Math.random(), hits[k].x)); }
+      drops.map(o => ({ t: o.a + (o.z - o.a) * .92, x: o.x, w: (parseFloat(o.s.style.fontSize) - 20) / 30 })).sort((a, b) => a.t - b.t).forEach(o => { if (!hits.length || o.t - hits[hits.length - 1].t > 80) hits.push(o); });
+      onAnim(last.s, hits.map(o => o.t), k => { const { x, w } = hits[k], v = (.07 + w * .05) * (1 - k / hits.length * .35), j = Math.random() * .03, r = .07 + w * .035 + Math.random() * .03; // 큰 이모지일수록 묵직하고 크게
+        sfx.tuk(v, w, x, j); if (k % 2 === 0) sfx.tuk(v * .42, w * .5, x, j + r); if (k % 4 === 0) sfx.tuk(v * .2, w * .3, x, j + r * 1.6); }); }
     el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
   }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>

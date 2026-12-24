@@ -1939,3 +1939,14 @@ html.xiab .slide:not(.still) .abs:has(> .drvst){bottom:144px!important}
 html.xiab .lgme{bottom:calc(108px + var(--xb))}
 html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 @media (min-height:720px){html.xiab .view.cover:not(#story){padding-bottom:calc(var(--xb) + 34px)}}
+
+/* 아직 안 보이는 것은 눌리지 않게: 등장하는 때(지연 시간)까지 숨겨 둠. 그 전에 누르면 평소처럼 다음 이야기로 넘어감 */
+@keyframes lateOn{from,to{visibility:hidden}}
+.slide.play:not(.still) .cc{animation:lateOn .01s linear var(--d) backwards}
+.slide.play:not(.still) .ftallbtn{animation:lateOn .01s linear 3.7s backwards}
+.slide.ovs.play:not(.still) .rnext:not(.gone){animation:ovFade .5s ease 4s backwards,lateOn .01s linear 4s backwards}
+.slide.play:not(.still) .cta.fadeup{animation:lateOn .01s linear .55s backwards}
+.slide.bsel.bintro.play:not(.still) .brx:nth-child(1){animation:lateOn .01s linear .45s backwards}
+.slide.bsel.bintro.play:not(.still) .brx:nth-child(2){animation:lateOn .01s linear 1.45s backwards}
+.slide.bsel.bintro.play:not(.still) .brx:nth-child(3){animation:lateOn .01s linear 2.45s backwards}
+.scrs.play:not(.still) .scratch.s2:first-child:not(.revealed){animation:scrIn .7s cubic-bezier(.2,.8,.2,1) .75s backwards,lateOn .01s linear .75s backwards}

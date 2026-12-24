@@ -304,19 +304,22 @@ const sfx = (() => {
       const n = noise(len), bp = ctx.createBiquadFilter(), ng = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = .6; bp.frequency.setValueCurveAtTime(cv(x => 1500 - 700 * Math.tanh(x / .15)), t0, len); ng.gain.value = 1.1; n.connect(bp).connect(ng).connect(out); n.start(t0); n.stop(t0 + len); },
     // 마음속 1번 캐릭터 소품 소리. 시각은 움직임(9.4초 반복)의 ms, story.js의 onAnim이 맞춰 부름
     prop: (() => {
-      const LOUD = { PIA: 2, BEA: 2, BOR: 2.2, LAW: 2.2, STR: 1.8, TSU: 2.2, BOT: 2, OCO: 2, LIN: 1.7, GAS: 1.3, ALB: 1.4 }; let G = 1; // 바스락 계열은 작게 들려서 키움
+      const LOUD = { PIA: 2, BEA: 2, BOR: 2.2, LAW: 2.2, STR: 1.8, BOT: 2, OCO: 2, LIN: 1.7, GAS: 1.3, ALB: 1.4 }; let G = 1; // 바스락 계열은 작게 들려서 키움
       const P = {}, at = () => audioCtx().currentTime, rnd = (a, b) => a + Math.random() * (b - a);
       const hiss = (t, len, f1, f2, q, pk, a = .008, type = 'bandpass') => { const ctx = audioCtx(), n = noise(len + .02), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = type; f.Q.value = q; f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pk * G, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + len); n.connect(f).connect(g).connect(ctx.destination); n.start(t); n.stop(t + len + .02); };
       const tone = (t, len, f1, f2, pk, type = 'sine', lp) => { const ctx = audioCtx(), o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + len); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(pk * G, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + len); if (lp) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; o.connect(f).connect(g); } else o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + len + .02); };
-      const grains = (n, span, lo, hi, pk) => { const t0 = at(); for (let i = 0; i < n; i++) hiss(t0 + span * i / n + rnd(0, span / n), rnd(.018, .04), rnd(lo, hi), rnd(lo, hi), 1.6, pk * rnd(.5, 1), .003); };
-      const crunch = (lo, hi, pk) => () => { grains(7, .13, lo, hi, pk); tone(at(), .06, 260, 150, pk * .4, 'triangle'); };
+      // 냠: 입을 오물거리는 말랑한 소리. 입이 열렸다 닫히듯 필터가 부드럽게 오르내리고, 딱딱한 잡음은 없음
+      const yum = (f0, pk = .08, len = .18) => () => { const ctx = audioCtx(), t = at(), o = ctx.createOscillator(), o2 = ctx.createOscillator(), g2 = ctx.createGain(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = 'triangle'; o2.type = 'sawtooth'; g2.gain.value = .22; [o, o2].forEach(x => { x.frequency.setValueAtTime(f0 * .86, t); x.frequency.linearRampToValueAtTime(f0 * 1.12, t + len * .4); x.frequency.linearRampToValueAtTime(f0 * .8, t + len); x.start(t); x.stop(t + len + .03); });
+        f.type = 'lowpass'; f.Q.value = 1.5; f.frequency.setValueAtTime(350, t); f.frequency.linearRampToValueAtTime(1250, t + len * .45); f.frequency.linearRampToValueAtTime(320, t + len);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + len * .35); g.gain.linearRampToValueAtTime(0, t + len); o.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(ctx.destination); };
       const gulp = () => sfx.gulp();
       const soft = (lo, hi) => { const t = at(); hiss(t, .1, lo, hi, .6, .05, .04); hiss(t + .07, .11, hi, lo, .6, .04, .04); };
       P.NOR = P.COL = [[1080, 1450], gulp]; // 나연: 모션보다 길지 않게 전부 2~3번에서 끝냄
-      P.PER = [[750, 1220], crunch(1800, 4600, .3)]; // 타코 바삭
-      P.SAI = [[750, 1220], crunch(2600, 6000, .24)]; // 고추 아삭
-      P.HIR = [[750, 1220], crunch(900, 2400, .3)]; // 주먹밥 냠냠
-      P.TSU = [[800, 990, 1180], () => { hiss(at(), .03, 3200, 2400, 2, .26, .002); tone(at(), .03, 900, 600, .06, 'triangle'); }]; // 해바라기씨 오독독
+      P.PER = [[750, 1220], yum(330)]; // 타코 냠냠
+      P.SAI = [[750, 1220], yum(300)]; // 고추 냠냠
+      P.HIR = [[750, 1220], yum(270)]; // 주먹밥 냠냠
+      P.TSU = [[800, 1180], yum(430, .07, .13)]; // 해바라기씨 옴뇸
       P.ANT = [[850], () => [784, 1046].forEach((f, k) => tone(at() + k * .1, k ? .26 : .1, f, f, .1, 'triangle'))]; // 트로피 짜잔
       P.GAS = [[660, 940], () => tone(at(), .07, 880, 880, .05, 'square', 3000)]; // 게임기 뿅뿅 (높낮이 없이)
       P.ALO = P.HUL = [[850, 1320], () => { tone(at(), .07, 620, 380, .2, 'triangle'); hiss(at(), .02, 1800, 1200, 1.5, .16, .002); }]; // 지팡이 톡톡

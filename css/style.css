@@ -1552,3 +1552,7 @@ html.iab .blist .brx.on{background:rgba(18,14,20,.72)}
 .blist .brx.on{background:rgba(18,14,20,.62);-webkit-backdrop-filter:none;backdrop-filter:none}
 .slide.bsel .bcirc{width:var(--bcw,215px);height:var(--bcw,215px);right:6px;top:36px}
 .slide.bsel .bcirc .bci path{stroke-width:3.6;opacity:.8}
+/* v4.4 나연: 뒤에 비치는 서킷에 아주 약간만 블러 (X 등 앱 안 브라우저는 꺼진 그대로) */
+.blist .brx:not(.on){-webkit-backdrop-filter:blur(1.5px);backdrop-filter:blur(1.5px)}
+.blist .brx.on{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+html.iab .blist .brx{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

@@ -43,7 +43,8 @@
         const gl = window.d3 ? globe($('.lpg', box), { selected: () => [], onTap: () => {}, label: () => '', still: true }) : null;
         const label = t => { btn.innerHTML = t; btn.classList.add('on'); };
 
-        $$('.lpbig', el).forEach(t => { let fs = 64; t.style.fontSize = fs + 'px'; while (fs > 24 && (t.scrollWidth > W - 40 || t.offsetHeight > 94)) t.style.fontSize = --fs + 'px'; });
+        const fit = () => $$('.lpbig', el).forEach(t => { let fs = 64; t.style.fontSize = fs + 'px'; while (fs > 24 && (t.scrollWidth > W - 40 || t.offsetHeight > 94)) t.style.fontSize = --fs + 'px'; });
+        fit(); document.fonts.load('64px AB').then(fit, () => {}); // 글꼴이 늦게 오면 다시 맞춤
 
         // 패스마다 위치(x,y,s)·흔들림(a)·회전(f)을 용수철처럼 움직임. f가 반 바퀴 넘을 때마다 앞뒷면이 바뀜
         const ps = $$('.lp', el).map((e, i) => ({ e, i, card: $('.lpcard', e), x: mainX, y: -H * big - 60, s: big, a: 0, f: 0, vx: 0, vy: 0, vs: 0, va: 0, vf: 0, tx: mainX, ty: -H * big - 60, ts: big, ta: 0, tf: 0, on: false, side: null }));

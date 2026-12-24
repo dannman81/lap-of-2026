@@ -290,17 +290,8 @@ function buildSlides() {
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>`}</div>` });
-  // 6 직관
-  if (S.live.length) out.push({ dur: 5600, play(el, isStatic) {
-      const box = $('.livglobe', el); if (!box || !window.d3) return;
-      const gl = globe(box, { selected: () => S.live, onTap: () => {}, label: () => '★', still: true });
-      if (isStatic) gl.show(S.live[0]); else gl.spinTo(S.live[0]);
-    }, html: () => `<div class="slide" style="background:var(--c3)">
-    <div class="abs" style="left:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:var(--c2);opacity:.9"></div>
-    <div class="sl-title fadeup">${ko ? `그리고 직접 가서\n본 경기 🎟` : `And you were\nthere 🎟`}</div>
-    <div class="abs livglobe fadeup d1"></div>
-    <div class="abs ab popin" style="left:22px;top:158px;font-size:96px;color:var(--c1);line-height:1">${S.live.length}</div>
-    <div class="abs" style="left:16px;right:16px;top:334px">${S.live.slice(0, 3).map((rn, i) => { const r = R(rn), ln = raceLine(rn), dsc = raceDesc(rn); return `<div class="fadeup" style="transition-delay:${(.9 + i * .55).toFixed(2)}s;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin-bottom:8px"><div style="font-size:11px;font-weight:700;opacity:.6">R${rn} · ${esc(r.venue)}</div><div style="font-size:18px;font-weight:900;margin-top:2px">${esc(raceName(r))}</div>${dsc ? `<div style="font-size:13px;font-weight:600;opacity:.85;margin-top:4px;line-height:1.4;word-break:keep-all">${esc(dsc)}</div>` : ''}<div style="font-size:12.5px;font-weight:800;margin-top:6px;color:var(--c1)">${ln.map(x => x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · ')}</div></div>`; }).join('')}</div></div>` });
+  // 6 직관 (패독 패스, js/live-pass.js)
+  if (S.live.length) out.push(liveSlide());
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 2900, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };

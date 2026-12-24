@@ -240,12 +240,43 @@ function buildSlides() {
       ${desc ? `<div class="bd">${esc(desc)}</div>` : ''}
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
-  out.push({ dur: 6600, play(el, isStatic) { if (isStatic) return; el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
+  // 펼친 박스 줄글: 팀 이야기(있으면) + 고른 드라이버 순위 한 문장, 없으면 기존 한 줄 설명
+  const raceStory = rn => {
+    const st = ko && window.RSTORY && RSTORY[rn] && RSTORY[rn][S.team];
+    if (!st) return raceDesc(rn);
+    const r = S.driver && R(rn).res[S.driver]; if (!r) return st;
+    const nmD = DRIVERS[S.driver].ko.split(' ').slice(-1)[0], who = josa(nmD, '은', '는'), p = r[0], n = +p;
+    const tail = p === 'NC' ? `${who} 이번엔 아쉽게 체커기를 받지 못했지만, 다음 레이스를 기약했어요.`
+      : n === 1 ? `${who} 이 경기 우승! 정말 최고의 하루였어요 🏆`
+      : n <= 3 ? `${who} ${n}위로 포디움에 올랐어요. 정말 멋진 레이스였어요!`
+      : n <= 6 ? `${who} ${n}위로 마치며 귀한 포인트를 챙겼어요. 잘했어요!`
+      : n <= 10 ? `${who} ${n}위로 포인트를 따냈어요. 끝까지 잘 싸웠어요!`
+      : n <= 15 ? `${who} ${n}위. 포인트는 아깝게 놓쳤지만 끝까지 달려 체커기를 받았어요.`
+      : `${who} ${n}위로 완주했어요. 쉽지 않은 날에도 끝까지 달린 게 멋졌어요.`;
+    return st + ' ' + tail;
+  };
+  const raceBox = (rn, i) => {
+    const r = R(rn), ln = raceLine(rn), on = i === 0;
+    return `<div class="brow brx fadeup${on ? ' big on' : ''}" data-i="${i}" style="transition-delay:${(.9 + i * 1.4).toFixed(2)}s">
+      <div class="ab n">${i + 1}</div>
+      <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
+      <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div>
+      <div class="bp">${esc(raceStory(rn))}</div></div><i class="chev">⌄</i></div>`;
+  };
+  const wireBest = el => {
+    const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
+    const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); };
+    const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
+    el._t2 = setTimeout(() => { if (!el.classList.contains('bsel')) pickBg(0); }, (.9 + S.best.length * 1.4 + .2) * 1000);
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); const pp = $('#pp'); if (pp && pp.textContent !== '▶') pp.click(); if (!b.classList.contains('on')) { sfx.whoosh(.03); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
+  };
+  out.push({ dur: 6600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
     html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
-    <div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div></div>` });
+    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div>`}</div>` });
   // 6 직관
   if (S.live.length) out.push({ dur: 5600, play(el, isStatic) {
       const box = $('.livglobe', el); if (!box || !window.d3) return;
@@ -494,7 +525,7 @@ window.renderStory = function () {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
-    v.classList.toggle('notap', !!(sd.scratch || sd.pack));
+    v.classList.toggle('notap', !!(sd.scratch || sd.pack || sd.sel));
     v.classList.toggle('lastsl', idx === slides.length - 1);
     if (idx > 0) sfx.whoosh(); if (el.querySelector('.popin')) setTimeout(() => sfx.pop(), 250);
     fillPhotos(el);

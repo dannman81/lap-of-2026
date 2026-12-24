@@ -156,7 +156,7 @@ function fanTypesOverlay(openK) {
 }
 // 아래 가운데에 떠오르는 흰 '다음' 버튼
 function nextPill(txt, fn) { const b = h(`<button class="t5hint scnext on">${txt}</button>`); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
-function emojiRain(e, n = 64) {
+function emojiRain(e, n = 48) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
   return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(1.1 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
 }

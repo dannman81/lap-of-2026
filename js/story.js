@@ -268,13 +268,22 @@ function buildSlides() {
     const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
     const bc = $('.bcirc', el);
     const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); if (bc) bc.style.setProperty('--bcw', Math.round(Math.min(440, innerWidth * 1.07)) + 'px'); };
-    const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
+    const lite = document.documentElement.classList.contains('iab');
+    const setOn = i => boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); });
+    // FLIP: 바뀌기 전후 위치·높이를 재서 부드럽게 이어 줌 (앱 안 브라우저는 transform·opacity만)
+    const flip = i => { const bf = boxes.map(b => b.getBoundingClientRect()); setOn(i); const af = boxes.map(b => b.getBoundingClientRect());
+      boxes.forEach((b, k) => { const dy = bf[k].top - af[k].top, dh = Math.abs(bf[k].height - af[k].height) > 1;
+        if (dh && !lite) { b.style.overflow = 'hidden'; const a = b.animate([{ height: bf[k].height + 'px', transform: `translateY(${dy}px)` }, { height: af[k].height + 'px', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); a.onfinish = a.oncancel = () => { b.style.overflow = ''; }; }
+        else if (Math.abs(dy) > 1) b.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); });
+      const ob = boxes[i]; if (ob) { ob.classList.remove('reveal'); void ob.offsetWidth; ob.classList.add('reveal'); } };
+    const open = i => { flip(i); pickBg(i); };
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
-    pickBg(0); el._t2 = setTimeout(() => ding(0), 500);
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
+    setOn(-1); el.classList.add('bintro'); pickBg(0); el._t2 = setTimeout(() => { el.classList.remove('bintro'); ding(0); flip(0); }, 2050);
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); clearTimeout(el._t2); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
-  out.push({ dur: 6600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
+  out.push({ dur: 9600, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
     html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
@@ -410,7 +419,7 @@ function buildSlides() {
       const lower = () => { if (stage !== 'intro') return; clearTimeout(el._low); pack.classList.add('low'); sfx.whoosh && sfx.whoosh(.04);
         el._low = setTimeout(() => { stage = 'pack'; setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'); el._auto = setTimeout(open, V ? 1100 : 3000); }, 650); };
       el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); if (stage === 'intro') return lower(); next(); };
-      el._low = setTimeout(lower, V ? 900 : 1300);
+      el._low = setTimeout(lower, V ? 900 : 1500);
     } });
   tzc(ko ? '마지막으로' : 'And finally,', ko ? '2026 시즌을 마무리하며' : 'wrapping up your 2026 season', 'var(--c3)', '#fff', 'tzw');
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴

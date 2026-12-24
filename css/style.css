@@ -1859,3 +1859,5 @@ html.xiab .crowd{height:76px}
 html.xiab .cc.bk{bottom:18px}
 html.xiab .t5s .tkbl{font-size:12.5px;line-height:1.55}
 html.xiab .ccb{bottom:46%}
+/* 영어 줄글은 한국어보다 길어서 좁은 화면에선 살짝 작게 */
+@media (max-width:399px){html[lang=en] .blist .brx.on .bp{font-size:12.5px;line-height:1.48}}

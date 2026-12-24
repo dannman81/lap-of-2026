@@ -92,7 +92,7 @@
         };
         const gl = window.d3 ? globe(box, { selected: () => [], onTap: () => {}, label: () => '', still: true, over }) : null;
         document.fonts.load('60px AB').then(() => { if (el.isConnected) { fit(); if (!isStatic || n === 1) place2(); } }, () => {});
-        const endHead = () => { head.textContent = ko ? `올해 ${nm()}이(가) 직접 간 ${n}경기`.replace(`${nm()}이(가)`, josa(nm(), '이', '가')) : `${n} races ${nm()} went to`; };
+        const endHead = () => { head.textContent = ko ? `올해 ${nm()}이(가) 직접 간 ${n}경기`.replace(`${nm()}이(가)`, josa(nm(), '이', '가')) : `${n} races ${nmIn()} went to`; };
 
         if (isStatic) {
           cur = n - 1; arc = 1; if (gl) gl.show(list[n - 1]); $$('.gptip', box).forEach(x => x.remove());

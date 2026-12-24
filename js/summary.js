@@ -23,7 +23,7 @@ function buildCards() {
   cards.push(`<div class="scard" style="background:var(--c3)">
     <div class="abs" style="left:0;right:0;top:0;height:190px;background:var(--c1)"></div>
     <div class="abs ab" style="right:-8px;top:82px;font-size:120px;line-height:.8;color:var(--c3)">${D.n}</div>
-    <div class="abs clab" style="left:20px;top:22px;color:var(--on)">${ko ? `${esc(nm())}의 2026` : `${esc(nm().toUpperCase())}'S 2026`}</div>
+    <div class="abs clab" style="left:20px;top:22px;color:var(--on)">${ko ? `${esc(nm())}의 2026` : `${esc(nmPos().toUpperCase())} 2026`}</div>
     <div class="abs" style="left:20px;top:46px;width:180px;color:var(--on)">
       <img src="${logo(S.team)}" alt="" style="display:block;height:40px;max-width:120px;object-fit:contain;object-position:left center;${lightLogo ? 'filter:brightness(0)' : ''}">
       <div class="ab" style="font-size:22px;line-height:1;margin-top:8px">${esc(TM.en.toUpperCase())}</div>

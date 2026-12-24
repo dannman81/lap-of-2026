@@ -110,7 +110,9 @@ const T = {
 };
 const t = (k, ...a) => { const v = L(T[k]); return typeof v === 'function' ? v(...a) : v; };
 const nm = () => S.name || (S.lang === 'ko' ? '나' : 'You');
-const josa = (w, a, b) => { const c = (w || '').charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return w + b; return w + ((c - 0xAC00) % 28 ? a : b); };
+// 닉네임이 비면 '나' → '내가', 영어는 'Your'·'you'로 자연스럽게
+const nmPos = () => S.name ? S.name + "'s" : 'Your', nmIn = () => S.name || 'you';
+const josa = (w, a, b) => { if (w === '나' && b === '가') return '내가'; const c = (w || '').charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return w + b; return w + ((c - 0xAC00) % 28 ? a : b); };
 
 /* ---------- 테마 ---------- */
 function theme(k) {
@@ -404,6 +406,7 @@ function renderCover() {
     <div class="sm" style="font-size:10px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px">${t('yourName')}</div>
     <input class="field" id="name" maxlength="12" placeholder="${t('namePh')}" value="${esc(S.name)}" autocomplete="off">
     <button class="cta ghost" id="music" style="flex:none;height:42px;margin-top:10px;font-size:13px">♪ ${hasMusic ? t('musicOn') + ' ✓' : t('music')} <span style="opacity:.55;font-weight:600;font-size:11px">${t('optional')}</span></button>
+    <div class="musichint" style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);text-align:center;margin-top:6px;line-height:1.45;word-break:keep-all">${L({ ko: '🎧 불러온 노래는 리캡이 재생될 때 배경음악으로 같이 나와요. 좋아하는 노래를 넣어 보세요!', en: '🎧 Your song plays in the background while your recap runs. Add a favorite!' })}</div>
     <button class="cta" id="go" style="flex:none;margin-top:10px">${started ? t('resume') : t('start')} <span style="font-size:18px">→</span></button>
     ${started ? `<button id="reset" style="margin-top:8px;font-size:12px;color:var(--dim);font-weight:700;padding:6px">${t('restart')}</button>` : ''}
     <div class="sm" style="text-align:center;font-size:8.5px;color:rgba(255,255,255,.4);margin-top:8px">${t('local')}</div>
@@ -430,7 +433,7 @@ function renderLights() {
     <div class="abs speed" style="inset:0;opacity:0;transition:opacity .3s"></div>
     <div class="lights" style="position:relative"></div>
     <div class="ab" id="lo" style="font-size:clamp(52px,17vw,64px);text-align:center;margin-top:60px;opacity:0;transition:opacity .2s;position:relative">LIGHTS<br>OUT</div>
-    <div id="aw" style="font-size:17px;font-weight:800;color:#fff;margin-top:20px;opacity:0;transition:opacity .4s .3s;position:relative">${esc(t('away', nm().toUpperCase()))}</div>
+    <div id="aw" style="font-size:17px;font-weight:800;color:#fff;margin-top:20px;opacity:0;transition:opacity .4s .3s;position:relative">${esc(S.name ? t('away', nm().toUpperCase()) : 'AND AWAY WE GO!')}</div>
   </section>`);
   const lg = $('.lights', v); for (let i = 0; i < 5; i++) lg.insertAdjacentHTML('beforeend', '<div><i></i><i></i></div>');
   const sp = $('.speed', v); for (let i = 0; i < 40; i++) sp.insertAdjacentHTML('beforeend', `<i style="position:absolute;display:block;left:${rnd() * 360 - 60}px;top:${rnd() * 100}%;width:${60 + rnd() * 220}px;height:${1 + rnd() * 2}px;background:#fff;opacity:${.1 + rnd() * .4}"></i>`);
@@ -445,10 +448,10 @@ function renderLights() {
         $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14); sfx.rev();
         $('#lo', v).style.opacity = 1; $('#aw', v).style.opacity = 1; sp.style.opacity = 1;
         if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); }
-        setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1300);
-      }, 450 + Math.random() * 400);
+        setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1050);
+      }, 220 + Math.random() * 200);
     }
-  }, 420);
+  }, 620);
   v.onclick = () => { clearInterval(tick); go('q', 0); };
 }
 

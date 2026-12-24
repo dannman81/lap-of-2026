@@ -140,7 +140,7 @@ function fanTypeCard(k, host) {
 function fanTypesOverlay(openK) {
   const ko = S.lang === 'ko', mine = fanType(), P = pal(), story = $('#story'), pp = $('#pp');
   const wasPaused = pp && pp.textContent === '▶';
-  if (pp && !wasPaused) pp.click();
+  if (pp && !wasPaused) storyAutoPause(true);
   if (story) story.classList.add('notap');
   const o = h(`<div class="ftall"><div class="fthead"><b>${ko ? '16가지 팬 유형' : 'All 16 fan types'}<small> + 1</small></b><button aria-label="close">✕</button></div>
     <p>${ko ? 'L/F 일편단심·여러 팀 · R/H 생중계·하이라이트 · A/P 거의 전 경기·골라보기 · N/S 새벽 버팀·아침 확인<br>👆 유형을 누르면 자세히 볼 수 있어요' : 'L/F loyal·multi · R/H live·highlights · A/P all·picky · N/S night owl·morning<br>👆 Tap a type for details'}</p>
@@ -464,11 +464,16 @@ function buildSlides() {
     const room = () => btn.getBoundingClientRect().top - 8 - g.getBoundingClientRect().top;
     if (g.offsetHeight > room()) el.classList.add('gtight');
     const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
-  out.push({ dur: 9000, play(el, isStatic) { fitGlance(el); if (isStatic) return;
+  out.push({ dur: 11000, play(el, isStatic) { fitGlance(el); if (isStatic) return;
+    // 큰 제목 두 줄이 각각 제목 자리로 줄어들며 날아가게, 옮길 거리와 배율을 재 둠
+    const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
+    while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
+    big.forEach((b, i) => { const a = b.getBoundingClientRect(), z = to[i].getBoundingClientRect(); b.style.setProperty('--fx', (z.left - a.left).toFixed(1) + 'px'); b.style.setProperty('--fy', (z.top - a.top).toFixed(1) + 'px'); b.style.setProperty('--fs', (z.width / a.width).toFixed(4)); });
     // 칸이 하나씩 뜰 때마다 낮고 둥근 음이 물결처럼 조금씩 올라감(나연: 너무 높거나 튀지 않게) → 다 뜨면 팡파레
     const N = [392, 440, 523, 440, 523, 587, 523, 587, 659, 587, 659, 784];
     el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.mallet(N[Math.min(i, N.length - 1)], .055, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
-    el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2620); }, html: () => {
+    el._cts.push(setTimeout(() => sfx.pop(), 420), setTimeout(() => sfx.whoosh(.05), 1700));
+    el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 4570); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
@@ -476,14 +481,15 @@ function buildSlides() {
     const b1 = S.best && S.best.length ? raceName(R(S.best[0])) : '-';
     const wt = wordFull();
     const wts = wt + (S.score ? ` · ${S.score}/10` : '');
-    let k = 0; const dl = () => `style="transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"`;
+    let k = 0; const dl = () => `style="transition-delay:${(2.15 + (k++) * .18).toFixed(2)}s"`;
     const tile = (cls, lab, val, extra = '') => `<div class="st fadeup ${cls}" ${dl()}${extra}><small>${lab}</small><b>${val}</b></div>`;
     return `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
-    <div class="abs fadeup" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7">${ko ? '한눈에 보는' : 'AT A GLANCE'}</div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px">${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</div></div>
+    <div class="abs glh" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span></div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px"><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</span></div></div>
+    <div class="abs glbig"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</span></div>
     <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
     <div class="sumg">
-      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(.2 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
+      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(2.15 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
       ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--c1)">${ft}</span> ${esc(L(F))}`)}
       ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
       ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
@@ -610,9 +616,10 @@ window.renderStory = function () {
   app.appendChild(v);
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
-  if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); } // 불러온 노래는 리캡 시작과 동시에 처음부터
+  musicPlay(true); // 불러온 노래는 리캡 시작과 동시에 처음부터
   function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t1); clearTimeout(old._t2); clearTimeout(old._low); (old._cts || []).forEach(clearTimeout); } }
   function show(i) {
+    if (!v.isConnected) return; // 닫힌 리캡에 남은 타이머가 노래를 다시 틀지 않게
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
@@ -632,19 +639,21 @@ window.renderStory = function () {
       el._cts = [setTimeout(() => sfx.pop(), 850)];
     }
     const ts = $('#toSum', el); if (ts) ts.onclick = e => { e.stopPropagation(); finish(); };
-    if (paused) { paused = false; $('#pp', v).textContent = '❚❚'; hasMusic && player.play().catch(() => {}); }
+    if (paused) { paused = false; $('#pp', v).textContent = '❚❚'; }
+    if (sd.outro) musicStop(); else musicPlay(); // 마지막 페이지에서는 멈추고, 앞으로 되돌아가면 이어서
     v.classList.remove('spaused');
     elapsed = 0; if (sd.dur) run(sd.dur); else { dur = 0; }
   }
   function run(ms) { dur = ms; elapsed = 0; start = performance.now(); tickBar(); clearTimeout(timer); if (!paused) timer = setTimeout(() => show(idx + 1 < slides.length ? idx + 1 : idx), ms); }
   function tickBar() { cancelAnimationFrame(raf); const b = $('b', segs[idx]); const f = () => { if (!dur) return; const e = paused ? elapsed : elapsed + (performance.now() - start); b.style.width = Math.min(100, e / dur * 100) + '%'; if (e < dur) raf = requestAnimationFrame(f); }; f(); }
-  function pause(p, auto) {
-    v.classList.toggle('spaused', p && !auto);
+  // auto: 이야기 박스나 팬 유형을 보느라 잠깐 멈춘 것 → 노래는 끊지 않음. freeze: 뒤 장면의 움직임도 멈춤
+  function pause(p, auto, freeze) {
+    v.classList.toggle('spaused', p && (!auto || !!freeze));
     if (p === paused) return; paused = p; $('#pp', v).textContent = p ? '▶' : '❚❚';
-    if (p) { clearTimeout(timer); elapsed += performance.now() - start; hasMusic && player.pause(); }
-    else { start = performance.now(); if (dur) timer = setTimeout(() => show(idx + 1), Math.max(300, dur - elapsed)); hasMusic && player.play().catch(() => {}); }
+    if (p) { clearTimeout(timer); elapsed += performance.now() - start; hasMusic && !auto && player.pause(); }
+    else { start = performance.now(); if (dur) timer = setTimeout(() => show(idx + 1), Math.max(300, dur - elapsed)); if (!slides[idx].outro) musicPlay(); }
   }
-  window.storyAutoPause = () => { if (!paused) pause(true, true); };
+  window.storyAutoPause = freeze => { if (!paused) pause(true, true, freeze); };
   function finish() { clear(); go('summary'); }
   $('.tapzone.l', v).onclick = () => show(idx - 1);
   // 장면 안에 아직 남은 단계(2027)가 있으면 그것부터 보여줌

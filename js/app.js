@@ -358,6 +358,10 @@ document.addEventListener('pointerdown', e => { if (e.target.closest('button, .t
 /* ---------- 음악 ---------- */
 const player = new Audio(); player.loop = true;
 let hasMusic = false;
+// 노래: 리캡이 시작되면 처음부터, 마지막 페이지에 오거나 리캡을 나가면 짧게 줄이며 멈춤
+let musicFade = 0;
+function musicPlay(fromStart) { if (!hasMusic) return; clearInterval(musicFade); player.volume = 1; if (fromStart) player.currentTime = 0; player.play().catch(() => {}); }
+function musicStop() { if (!hasMusic || player.paused) return; clearInterval(musicFade); let k = 10; musicFade = setInterval(() => { if (--k > 0) player.volume = k / 10; else { clearInterval(musicFade); player.pause(); player.volume = 1; } }, 50); }
 (async () => { const u = await fileURL('music'); if (u) { player.src = u; hasMusic = true; S.musicName = S.musicName || 'music'; } })();
 function pickMusic(after) {
   const inp = $('#musicInput'); inp.value = '';
@@ -385,7 +389,7 @@ function shrink(file, max = 1280) {
 
 /* ---------- 화면 전환 ---------- */
 let editReturn = false; // 요약 카드에서 수정하러 왔을 때
-function go(step, q) {
+function go(step, q) { if (step !== 'story') musicStop();
   S.step = step; if (q != null) S.q = q; save();
   app.innerHTML = '';
   if (step === 'cover') { theme(null); renderCover(); }

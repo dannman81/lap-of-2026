@@ -1878,3 +1878,20 @@ html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}
 /* 나연: 2027은 버튼을 눌러야 올라옴 (누르기 전에는 2027 쪽 애니메이션을 시작하지 않음) */
 .slide.w27:not(.go27):not(.still) :is(.y27pan,.y27pan *,.msgbig,.msgbig *){animation-name:none!important}
 .slide.w27:not(.go27):not(.still) :is(.y27pan,.msgbig){visibility:hidden}
+/* 나연: 한눈에 — 제목이 분리 장면처럼 크게 떴다가(1.7초) 제자리로 올라가고, 그 뒤 칸이 차례로 */
+.glbig{inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none}
+.glbig span{display:block;white-space:nowrap;transform-origin:0 0;opacity:0}
+.glbig span:nth-child(1){font-size:17px;font-weight:800}
+.glbig span:nth-child(2){font-size:clamp(38px,12vw,54px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+.slide.play .glbig span{animation:fvin .5s cubic-bezier(.2,1.3,.4,1) .1s forwards,glFly .6s cubic-bezier(.6,0,.2,1) 1.7s forwards,glOut .12s linear 2.3s forwards}
+.slide.play .glbig span:nth-child(2){animation-delay:.4s,1.7s,2.3s}
+@keyframes glFly{from{opacity:1;transform:none}to{opacity:1;transform:translate(var(--fx),var(--fy)) scale(var(--fs))}}
+@keyframes glOut{from{opacity:1}to{opacity:0}}
+.glh span{display:inline-block}
+.slide:not(.still) .glh{opacity:0}
+.slide.play:not(.still) .glh{animation:glIn .12s linear 2.26s forwards}
+@keyframes glIn{to{opacity:1}}
+.slide.still .glbig{display:none}
+.slide.play .sumg .st:nth-child(n):after{animation-delay:4.8s}
+.slide.play .sumg .st:nth-child(n+4):after{animation-delay:5s}
+.slide.play .sumg .st:nth-child(n+8):after{animation-delay:5.2s}

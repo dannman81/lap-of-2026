@@ -1865,3 +1865,13 @@ html.xiab .ccb{bottom:46%}
 /* 재생 전 잠깐 비치는 것 막기: 슬롯머신, 드라이버 큰 번호(인라인 opacity가 popin 시작값을 덮었음) */
 .slide.slotsl:not(.play):not(.still) .machine{opacity:0}
 .slide:not(.play):not(.still) .popin{opacity:0!important}
+/* 나연: 스크래치 장면은 차례로 — 제목 → 첫 카드 → 안내 문구, 둘 다 긁으면 '다음' 버튼 */
+.scrs .hint{opacity:.8;transition:opacity .3s}.scrs .hint.off{opacity:0!important;animation:none!important}
+.scrs:not(.play):not(.still) :is(.scratch,.hint){opacity:0}
+.scrs.play:not(.still) .scratch.s2:first-child:not(.revealed){animation:scrIn .7s cubic-bezier(.2,.8,.2,1) .75s backwards}
+@keyframes scrIn{from{opacity:0;transform:translateY(46px)}}
+.scrs.play .hint{animation:scrHint .6s ease 1.7s backwards}
+@keyframes scrHint{from{opacity:0;transform:translateY(8px)}}
+.t5hint.scnext{pointer-events:auto;border:0;cursor:pointer;animation:scNext .5s cubic-bezier(.2,1.5,.4,1) both,hintBob 1.2s ease-in-out .5s infinite}
+@keyframes scNext{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.8)}to{opacity:1;transform:translateX(-50%)}}
+html.xiab .t5hint.scnext{bottom:calc(14px + var(--xb))!important}

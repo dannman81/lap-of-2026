@@ -303,11 +303,11 @@ function buildSlides() {
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 3700, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
-  out.push({ dur: 0, scratch: true, html: () => `<div class="slide" style="background:#18181d">
+  out.push({ dur: 0, scratch: true, html: () => `<div class="slide scrs" style="background:#18181d">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 20%,${P.c2}66,transparent 50%),radial-gradient(circle at 10% 90%,${P.c1}88,transparent 55%)"></div>
     <div class="sl-title fadeup">${ko ? '올해 가장\n기뻤고, 아팠던 순간' : 'The moments that\nlifted & broke you'}</div>
     <div class="mstack">${mCard('happy', '😆', ko ? '😆 소리 질렀던 순간' : '😆 You screamed')}${mCard('sad', '💔', ko ? '💔 마음 아팠던 순간' : '💔 It hurt')}</div>
-    <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:14px;font-weight:700;opacity:.8">👆 ${ko ? '손가락으로 긁어서 확인하세요' : 'Scratch to reveal'}</div></div>` });
+    <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:14px;font-weight:700">👆 ${ko ? '손가락으로 긁어서 확인하세요' : 'Scratch to reveal'}</div></div>` });
   // 옆에서 본 F1 차 실루엣 (오른쪽으로 달림)
   const f1car = (body, acc) => `<svg viewBox="0 0 160 44" width="150" height="41"><path d="M4,30 L4,14 L18,14 L18,22 L40,22 L58,12 L74,12 L80,6 L90,6 L96,18 L132,22 L156,30 L156,34 L4,34Z" fill="${body}"/><path d="M2,10 L22,10 L22,16 L2,16Z" fill="${acc}"/><path d="M140,30 L158,30 L158,36 L136,36Z" fill="${acc}"/><path d="M74,12 Q84,4 96,16" fill="none" stroke="${acc}" stroke-width="3"/><circle cx="30" cy="33" r="10" fill="#111"/><circle cx="30" cy="33" r="4" fill="${acc}"/><circle cx="124" cy="34" r="9" fill="#111"/><circle cx="124" cy="34" r="3.5" fill="${acc}"/></svg>`;
   // 8 오버테이크 + 팀 라디오 (탭하면 라디오가 올라옴)
@@ -606,7 +606,10 @@ window.renderStory = function () {
     if (sd.play) sd.play(el, false);
     if (sd.scratch) {
       const cardsS = $$('.scratch', el); let n = 0;
-      cardsS.forEach((c, k) => setupScratch(el, c, () => { n++; if (k === 0 && cardsS[1]) cardsS[1].classList.add('in'); if (n >= cardsS.length) { const ht = $('.hint', el); if (ht) ht.style.opacity = 0; el._done(3000); } }, false));
+      cardsS.forEach((c, k) => setupScratch(el, c, () => { n++; if (k === 0 && cardsS[1]) cardsS[1].classList.add('in'); if (n >= cardsS.length) { const ht = $('.hint', el); if (ht) ht.classList.add('off');
+        // 둘 다 긁으면: 카드를 볼 틈을 준 뒤 '다음' 버튼이 떠오르고, 안 눌러도 위 막대가 다 차면 넘어감
+        el._done(8000); el._cts.push(setTimeout(() => { const nx = h(`<button class="t5hint scnext on">${S.lang === 'ko' ? '다음 이야기 보기 ›' : 'See what\'s next ›'}</button>`); nx.onclick = e => { e.stopPropagation(); show(idx + 1); }; el.appendChild(nx); sfx.pop(); }, 1300)); } }, false));
+      el._cts = [setTimeout(() => sfx.pop(), 850)];
     }
     const ts = $('#toSum', el); if (ts) ts.onclick = e => { e.stopPropagation(); finish(); };
     if (paused) { paused = false; $('#pp', v).textContent = '❚❚'; hasMusic && player.play().catch(() => {}); }

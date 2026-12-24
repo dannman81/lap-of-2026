@@ -1950,3 +1950,10 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .slide.bsel.bintro.play:not(.still) .brx:nth-child(2){animation:lateOn .01s linear 1.45s backwards}
 .slide.bsel.bintro.play:not(.still) .brx:nth-child(3){animation:lateOn .01s linear 2.45s backwards}
 .scrs.play:not(.still) .scratch.s2:first-child:not(.revealed){animation:scrIn .7s cubic-bezier(.2,.8,.2,1) .75s backwards,lateOn .01s linear .75s backwards}
+
+/* 오버테이크: 추월하는 차가 팀 색, 추월당하는 차는 회색. 팀 색 카드에 묻히지 않게 길은 아스팔트 색 */
+.ovc .ovtrack{background:#1b1c21}
+.ovc .ovtrack i{opacity:.55}
+.ovc .ovcar circle[fill="#111"]{stroke:rgba(255,255,255,.5);stroke-width:1.5}
+.ovc .ovcar.me svg{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}
+.slide.ovs.play .ovcar.them{animation:ovThem 1.05s 1.05s cubic-bezier(.6,.12,.85,.6) both} /* 화면 가운데에서 앞지르도록 앞차가 천천히 출발 */

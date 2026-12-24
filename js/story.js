@@ -290,7 +290,7 @@ function buildSlides() {
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nm())}'s\nbest races`}</div>
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>`}</div>` });
-  // 6 직관 (패독 패스, js/live-pass.js)
+  // 6 직관 (큰 지구본, js/live-globe.js)
   if (S.live.length) out.push(liveSlide());
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 2900, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)

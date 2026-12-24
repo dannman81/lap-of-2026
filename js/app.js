@@ -571,7 +571,7 @@ const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 1
 // 글자가 길어지면 글씨 크기를 줄여서 카드 안에 다 들어가게
 function fitPx(txt, base) { const n = (txt || '').length; return n <= 30 ? base : n <= 60 ? base - 2 : n <= 90 ? base - 4 : base - 5; }
 function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
-function globe(container, { selected, onTap, label, still }) {
+function globe(container, { selected, onTap, label, still, over }) {
   const wrap = h('<div class="globewrap"><canvas></canvas>' + (still ? '' : '<div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div>') + '</div>'); container.appendChild(wrap);
   if (still) wrap.classList.add('still');
   const cv = $('canvas', wrap), g = cv.getContext('2d');
@@ -593,7 +593,7 @@ function globe(container, { selected, onTap, label, still }) {
     }
     g.globalAlpha = 1;
     const sel = selected();
-    RACES.forEach(r => {
+    if (!over) RACES.forEach(r => {
       if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return;
       const p = P([r.lon, r.lat]), k = sel.indexOf(r.r), u = W / 360;
       if (k >= 0) {
@@ -604,6 +604,7 @@ function globe(container, { selected, onTap, label, still }) {
         g.fillStyle = '#fff'; g.fillRect(p[0] - 4 * u, p[1] - 4 * u, 8 * u, 8 * u); g.fillStyle = '#111'; g.fillRect(p[0] - 1.8 * u, p[1] - 1.8 * u, 3.6 * u, 3.6 * u);
       }
     });
+    if (over) over(g, P, W);
   }
   if (still) return stillApi();
   // 드래그로 돌리기 + 두 손가락 벌리기/휠/버튼으로 확대 (유럽처럼 핀이 몰린 곳을 고르기 쉽게)

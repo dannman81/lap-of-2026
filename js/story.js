@@ -497,7 +497,7 @@ const rigHTML = R => {
 async function playRig(el, code) {
   const still = $('.drvch2 img', el), t0 = performance.now(); if (!still) return;
   try {
-    const r = await fetch(`assets/motion/${code}.json?v=1`); if (!r.ok) return;
+    const r = await fetch(`assets/motion/${code}.json?v=2`); if (!r.ok) return;
     const rig = h(rigHTML(await r.json()));
     await Promise.all($$('img', rig).map(im => im.decode()));
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임

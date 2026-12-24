@@ -1663,7 +1663,7 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig.turn{--h:.8}
 .rig .all{animation-name:rgAll}
 @keyframes rgAll{0%,24%,46%,82%,100%{transform:none}12%,64%{transform:scaleY(1.01)}30%{transform:scale(1.02,.965)}34.5%{transform:translateY(-2%) scale(.993,1.02)}39%{transform:scale(1.014,.976)}42.5%{transform:scale(.998,1.006)}}
-.rig{--ha:-3.5deg}.rig.sip,.rig.sip2,.rig.lift{--ha:7deg}.rig.bite,.rig.bite2,.rig.munch,.rig.nibble{--ha:3deg}.rig.cool,.rig.wave,.rig.arms,.rig.swing{--ha:4deg}
+.rig{--ha:-3.5deg}.rig.sip,.rig.sip2,.rig.lift{--ha:7deg}.rig.bite,.rig.bite2,.rig.munch,.rig.nibble{--ha:3deg}.rig.cool,.rig.wave,.rig.swing{--ha:4deg}.rig.arms{--ha:-2.5deg}
 .rig .head{animation-name:rgHead}
 @keyframes rgHead{0%,2%,37%,44%,84%,100%{transform:none}9%,22%{transform:rotate(var(--ha))}15.5%{transform:rotate(calc(var(--ha)*1.2))}30%{transform:rotate(calc(var(--h,1)*-2.2deg))}51%,56%{transform:rotate(calc(var(--h,1)*-4.5deg))}66%,71%{transform:rotate(calc(var(--h,1)*3.8deg))}}
 .rig .ear{animation-name:rgEar}
@@ -1683,9 +1683,9 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig .pup{animation-name:rgPup}
 @keyframes rgPup{0%,5%,48%,100%{transform:none}10%,17%{transform:rotate(5deg)}13.5%,21%{transform:rotate(-3deg)}32%{transform:rotate(-5deg)}38%{transform:rotate(3deg)}60%,68%{transform:rotate(-4deg)}}
 .rig .armf{animation-name:rgArmF}
-@keyframes rgArmF{0%,3%,45%,100%{transform:none}8%,18%{transform:rotate(-9deg)}13%,23%{transform:rotate(3deg)}33%{transform:rotate(-8deg)}39%{transform:rotate(2deg)}62%{transform:rotate(-4deg)}72%{transform:none}}
+@keyframes rgArmF{0%,3%,100%{transform:none}14%,20%{transform:rotate(52deg)}46%,54%,90%{transform:rotate(-7deg)}50%{transform:rotate(-10deg)}}
 .rig .armb{animation-name:rgArmB}
-@keyframes rgArmB{0%,3%,45%,100%{transform:none}9%,19%{transform:rotate(9deg)}14%,24%{transform:rotate(-3deg)}33%{transform:rotate(8deg)}39%{transform:rotate(-2deg)}62%{transform:rotate(4deg)}72%{transform:none}}
+@keyframes rgArmB{0%,3%,100%{transform:none}14%,20%{transform:rotate(-66deg)}46%,54%,90%{transform:rotate(-22deg)}50%{transform:rotate(-18deg)}}
 .rig.sip .hand{animation-name:rgSip}
 @keyframes rgSip{0%,3%,28%,44%,100%{transform:none}9%,22%{transform:translate(-1.2%,-8%) rotate(9deg)}12.5%,19%{transform:translate(-1.2%,-8.8%) rotate(12deg)}15.5%{transform:translate(-1.2%,-8.2%) rotate(10deg)}33.5%{transform:translateY(-1%) rotate(2.5deg)}39%{transform:rotate(-1.5deg)}}
 .rig.sip2 .hand{animation-name:rgSip2}
@@ -1733,3 +1733,9 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .rig .eye img{animation-name:rgOpen}.rig .eye svg{animation-name:rgShut}
 .rig.sip .eye img,.rig.sip2 .eye img,.rig.bite .eye img,.rig.bite2 .eye img,.rig.munch .eye img,.rig.nibble .eye img,.rig.lift .eye img{animation-name:rgOpenY}
 .rig.sip .eye svg,.rig.sip2 .eye svg,.rig.bite .eye svg,.rig.bite2 .eye svg,.rig.munch .eye svg,.rig.nibble .eye svg,.rig.lift .eye svg{animation-name:rgShutY}
+/* PIA: 빈 봉지라 먹지 않고 품에 안고 좌우로 살랑 */
+.rig.hug .hand{animation-name:rgHug}
+@keyframes rgHug{0%,4%,46%,80%,100%{transform:none}10%,22%{transform:rotate(-4deg)}16%{transform:rotate(3deg)}28%{transform:rotate(1.5deg)}34%{transform:rotate(-2.5deg)}39%{transform:rotate(1.5deg)}56%{transform:rotate(-3deg)}68%{transform:rotate(2.5deg)}}
+/* HUL의 빈손은 RUS 팔과 다르게 살짝만 */
+.rig.tap .armf{animation-name:rgPaw}
+@keyframes rgPaw{0%,30%,46%,100%{transform:none}34%{transform:translateY(-1.5%)}60%,68%{transform:translateY(-1%)}64%{transform:none}}

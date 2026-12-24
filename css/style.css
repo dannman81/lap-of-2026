@@ -1861,3 +1861,6 @@ html.xiab .t5s .tkbl{font-size:12.5px;line-height:1.55}
 html.xiab .ccb{bottom:46%}
 /* 영어 줄글은 한국어보다 길어서 좁은 화면에선 살짝 작게 */
 @media (max-width:399px){html[lang=en] .blist .brx.on .bp{font-size:12.5px;line-height:1.48}}
+/* 재생 전 잠깐 비치는 것 막기: 슬롯머신, 드라이버 큰 번호(인라인 opacity가 popin 시작값을 덮었음) */
+.slide.slotsl:not(.play):not(.still) .machine{opacity:0}
+.slide:not(.play):not(.still) .popin{opacity:0!important}

@@ -288,7 +288,7 @@ function buildSlides() {
     const ding = i => { sfx.whoosh(.05); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .16, .08), 160 + k * 80)); };
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
     setOn(-1); el.classList.add('bintro', 'bsel');
-    el._cts = boxes.map((b, i) => setTimeout(() => { sfx.pop(); [523, 659, 784].slice(i, i + 1).forEach(f => { beep(f, .22, .08); setTimeout(() => beep(f * 1.5, .26, .06), 90); }); }, 480 + i * 750)); // 박스가 올라올 때마다 한 음씩 높게
+    el._cts = boxes.map((b, i) => setTimeout(() => { sfx.pop(); [523, 659, 784].slice(i, i + 1).forEach(f => { beep(f, .22, .08); setTimeout(() => beep(f * 1.5, .26, .06), 90); }); }, 480 + i * 1000)); // 박스가 올라올 때마다 한 음씩 높게
     boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
@@ -590,7 +590,7 @@ window.renderStory = function () {
   app.appendChild(v);
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
-  if (hasMusic && player.paused) { player.play().catch(() => {}); }
+  if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); } // 불러온 노래는 리캡 시작과 동시에 처음부터
   function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t1); clearTimeout(old._t2); clearTimeout(old._low); (old._cts || []).forEach(clearTimeout); } }
   function show(i) {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));

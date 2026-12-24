@@ -406,7 +406,7 @@ function renderCover() {
     <div class="sm" style="font-size:10px;letter-spacing:.1em;color:var(--dim);margin-bottom:6px">${t('yourName')}</div>
     <input class="field" id="name" maxlength="12" placeholder="${t('namePh')}" value="${esc(S.name)}" autocomplete="off">
     <button class="cta ghost" id="music" style="flex:none;height:42px;margin-top:10px;font-size:13px">♪ ${hasMusic ? t('musicOn') + ' ✓' : t('music')} <span style="opacity:.55;font-weight:600;font-size:11px">${t('optional')}</span></button>
-    <div class="musichint" style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);text-align:center;margin-top:6px;line-height:1.45;word-break:keep-all">${L({ ko: '🎧 불러온 노래는 리캡이 재생될 때 배경음악으로 같이 나와요. 좋아하는 노래를 넣어 보세요!', en: '🎧 Your song plays in the background while your recap runs. Add a favorite!' })}</div>
+    <div class="musichint" style="font-size:11px;font-weight:600;color:rgba(255,255,255,.55);text-align:center;margin-top:6px;line-height:1.45;word-break:keep-all">${L({ ko: '🎧 불러온 노래는 리캡이 재생될 때 배경음악으로 같이 나와요.<br>좋아하는 노래를 넣어 보세요!', en: '🎧 Your song plays in the background while your recap runs. Add a favorite!' })}</div>
     <button class="cta" id="go" style="flex:none;margin-top:10px">${started ? t('resume') : t('start')} <span style="font-size:18px">→</span></button>
     ${started ? `<button id="reset" style="margin-top:8px;font-size:12px;color:var(--dim);font-weight:700;padding:6px">${t('restart')}</button>` : ''}
     <div class="sm" style="text-align:center;font-size:8.5px;color:rgba(255,255,255,.4);margin-top:8px">${t('local')}</div>
@@ -447,7 +447,6 @@ function renderLights() {
       setTimeout(() => {
         $$('.lit', v).forEach(i => i.classList.remove('lit')); beep(1320, .3, .14); sfx.rev();
         $('#lo', v).style.opacity = 1; $('#aw', v).style.opacity = 1; sp.style.opacity = 1;
-        if (hasMusic) { player.currentTime = 0; player.play().catch(() => {}); }
         setTimeout(() => { if (S.step === 'lights') go('q', 0); }, 1050);
       }, 220 + Math.random() * 200);
     }

@@ -279,7 +279,7 @@ function buildSlides() {
     const open = i => { flip(i); pickBg(i); };
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
-    setOn(-1); el.classList.add('bintro'); pickBg(0); el._t2 = setTimeout(() => { el.classList.remove('bintro'); ding(0); flip(0); }, 2050);
+    setOn(-1); el.classList.add('bintro', 'bsel'); el._t2 = setTimeout(() => { el.classList.remove('bintro'); ding(0); open(0); }, 2050);
     boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); clearTimeout(el._t2); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };

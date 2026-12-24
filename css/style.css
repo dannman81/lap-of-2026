@@ -1615,3 +1615,8 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 .slide.bsel.bintro .brx:nth-child(1){transition-delay:.45s!important}
 .slide.bsel.bintro .brx:nth-child(2){transition-delay:.68s!important}
 .slide.bsel.bintro .brx:nth-child(3){transition-delay:.91s!important}
+/* 나연: 박스가 다 접혀 있을 땐 서킷 없음 → 펼칠 때 그 경기 서킷이 선으로 그려짐(앱 안 브라우저는 서서히 나타남) */
+.slide.bsel .bcirc .bci.sel path{animation:bciDraw 1s cubic-bezier(.45,0,.3,1) .15s both!important}
+@keyframes bciDraw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!important}
+@keyframes bciFade{from{opacity:0}to{opacity:.45}}

@@ -440,10 +440,11 @@ function buildSlides() {
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
-    // 이모지 비 소리(나연: 귀여운 뿅뿅뿅, 조용하게): 이모지 몇 개가 화면에 들어올 때마다 하나씩. onAnim이라 일시정지·장면 넘김을 따라감
+    // 이모지 비 소리(나연: 음정·노래 느낌 없이 툭툭 떨구는 소리): 이모지가 화면에 들어오는 때에 맞춰 불규칙하게. onAnim이라 일시정지·장면 넘김을 따라감
     const drops = $$('.erain span', el).map(s => ({ s, a: parseFloat(s.style.animationDelay) * 1000, z: (parseFloat(s.style.animationDelay) + parseFloat(s.style.animationDuration)) * 1000, x: parseFloat(s.style.left) / 48 - 1 }));
-    if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), t0 = Math.min(...drops.map(o => o.a)) + 200, N = [659, 784, 880, 784, 1047, 880, 1047, 784, 880, 659];
-      onAnim(last.s, N.map((_, i) => t0 + i * 165), k => sfx.pyong(N[k], .034 - Math.max(0, k - 5) * .004, drops[k * 6 % drops.length].x)); }
+    if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), hits = [];
+      drops.slice().sort((a, b) => a.a - b.a).forEach(o => { const t = o.a + 200; if (hits.length < 14 && (!hits.length || t - hits[hits.length - 1].t > 65 + (hits.length * 37 % 60))) hits.push({ t, x: o.x }); });
+      onAnim(last.s, hits.map(o => o.t), k => sfx.tuk(.09 + Math.random() * .05, Math.random(), hits[k].x)); }
     el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
   }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>

@@ -1631,8 +1631,8 @@ html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!im
 /* 나연: 오버테이크 장면도 차례로 — 제목 → 빈 트랙 카드 → 차가 추월하며 번호·라벨 → 이름 → 설명 → 라디오 버튼(4초쯤) */
 .slide.ovs.play .ovc{animation:ovIn .6s cubic-bezier(.2,.8,.3,1) .45s backwards}
 @keyframes ovIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.slide.ovs.play .ovcar.them{animation:ovThem 2.4s 1.05s linear both}
-.slide.ovs.play .ovcar.me{animation:ovMe 2.4s 1.05s cubic-bezier(.4,0,.6,1) both}
+.slide.ovs.play .ovcar.them{animation:ovThem 1.5s 1.05s linear both}
+.slide.ovs.play .ovcar.me{animation:ovMe .8s 1.33s cubic-bezier(.45,.1,.6,.95) both}
 .slide.ovs.play .ovbig{animation:ovPop .5s cubic-bezier(.2,1.4,.4,1) 1.95s backwards}
 @keyframes ovPop{from{opacity:0;transform:scale(.6)}to{opacity:.92;transform:none}}
 .slide.ovs.play .ovtag{animation:ovFade .45s ease 2.2s backwards}
@@ -1652,6 +1652,18 @@ html.iab .slide.ovs:has(.rup.in:not(.settle)) .ovc{filter:none;opacity:.35}
 .slide.ovs:not(.play):not(.still) :is(.ovc,.ovtx,.rnext){opacity:0}
 .slide.t5s:not(.play):not(.still) :is(.pack2,.t5bg,.t5hint){opacity:0}
 .slide.outro:not(.play):not(.still) :is(.otitle span,.osub,.cta){opacity:0}
+
+/* 카드팩 자체가 빛남: 팩 둘레에 팀 색 빛이 번지고, 떠오른 직후 표면을 홀로그램 빛이 한 번 훑고 지나감(이후 느리게 반복). transform·opacity만 움직임 */
+.pack2 .pglow{position:absolute;inset:3px;z-index:-1;border-radius:14px;opacity:0;box-shadow:0 0 14px 3px #fff,0 0 38px 10px var(--c1),0 0 84px 22px color-mix(in srgb,var(--c2) 70%,transparent)}
+.pack2 .pshine{position:absolute;inset:0;z-index:2;border-radius:14px 14px 16px 16px;overflow:hidden;pointer-events:none}
+.pack2 .pshine u{position:absolute;top:-20%;bottom:-20%;left:0;width:75%;opacity:0;transform:translateX(-150%) rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,120,200,.35) 22%,rgba(255,240,140,.5) 38%,rgba(255,255,255,.95) 50%,rgba(130,245,255,.5) 62%,rgba(170,130,255,.35) 78%,transparent)}
+.slide.t5s.play .pglow{animation:pglowIn 1.1s ease-out .7s backwards,pglow 2.6s ease-in-out 1.8s infinite;opacity:.5}
+@keyframes pglowIn{from{opacity:0;transform:scale(.94)}45%{opacity:1;transform:none}to{opacity:.5;transform:none}}
+@keyframes pglow{0%,100%{opacity:.5}50%{opacity:.85}}
+.slide.t5s.play .pshine u{animation:pshine 3.6s linear .85s infinite}
+@keyframes pshine{0%{opacity:1;transform:translateX(-150%) rotate(18deg)}26%{opacity:1;transform:translateX(230%) rotate(18deg)}27%,100%{opacity:0;transform:translateX(230%) rotate(18deg)}}
+.pack2.tearing .pshine,.pack2.open .pshine{display:none}
+.slide.t5s.play .pack2:is(.tearing,.open) .pglow{animation:none;opacity:0;transition:opacity .4s}
 
 /* 마음속 1번 캐릭터 움직임: 부위별 그림(assets/motion/<코드>.json)을 겹쳐 transform·opacity만 움직임. 9.4초 반복 */
 .rig{position:relative;flex:none;height:100%;aspect-ratio:1/1}

@@ -277,10 +277,11 @@ function buildSlides() {
         else if (Math.abs(dy) > 1) b.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); });
       const ob = boxes[i]; if (ob) { ob.classList.remove('reveal'); void ob.offsetWidth; ob.classList.add('reveal'); } };
     const open = i => { flip(i); pickBg(i); };
-    const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
+    const ding = i => { sfx.whoosh(.05); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .16, .08), 160 + k * 80)); };
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
     setOn(-1); el.classList.add('bintro', 'bsel');
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); el.classList.remove('bintro'); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    el._cts = boxes.map((b, i) => setTimeout(() => { sfx.pop(); [523, 659, 784].slice(i, i + 1).forEach(f => { beep(f, .22, .08); setTimeout(() => beep(f * 1.5, .26, .06), 90); }); }, 480 + i * 750)); // 박스가 올라올 때마다 한 음씩 높게
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(i); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 8400, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
@@ -335,6 +336,7 @@ function buildSlides() {
       const panel = $('.rup', el), btn = $('.rnext', el), tx = $('.txt', el), full = tx.dataset.full;
       if (isStatic) { panel.classList.add('in', 'settle'); btn.remove(); tx.textContent = full; return; }
       let opened = false;
+      onAnim($('.ovcar.me', el), [1330, 2000], k => k ? sfx.pop() : sfx.flyby(.4)); // 차 지나감 → 번호
       const open = () => {
         if (opened) return; opened = true; clearTimeout(el._auto); btn.classList.add('gone'); panel.classList.add('in');
         radioSfx();
@@ -370,7 +372,7 @@ function buildSlides() {
     <div class="abs t5one"><small>${ko ? '그리고 대망의' : 'And your'}</small><b>${ko ? '올해의 나의 드라이버 🏆' : 'No.1 driver of the year 🏆'}</b></div>
     <div class="tkdeck">${T5.map(tkCard).join('')}</div>
     <div class="t5sp">${Array.from({ length: 16 }, (_, k) => `<i style="left:${[8, 88, 14, 80, 4, 94, 20, 74, 10, 90, 26, 68, 6, 84, 16, 78][k]}%;top:${[22, 26, 40, 44, 58, 62, 74, 78, 32, 52, 86, 30, 48, 70, 64, 88][k]}%;animation-delay:${(k * .17).toFixed(2)}s;font-size:${14 + (k % 3) * 6}px">✦</i>`).join('')}</div>
-    <div class="pack2"><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><em>${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}</em><b class="ab">TOP 5<br>DRIVERS</b><span>2026</span></div></div>
+    <div class="pack2"><i class="pglow"></i><div class="ptop"></div><div class="pbody"><small>TRADING CARD PACK</small><em>${ko ? `${esc(nm())}의` : esc(nm()) + "'s"}</em><b class="ab">TOP 5<br>DRIVERS</b><span>2026</span></div><i class="pshine"><u></u></i></div>
     <div class="t5hint">${ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'}</div>
     <div class="podium">${confetti()}
       <div class="ptitle2"><div class="ab" style="font-size:44px;color:#fff;text-shadow:0 4px 0 var(--c1)">PODIUM!</div><div style="font-size:16px;font-weight:900;margin-top:6px">${ko ? '올해의 TOP 5, 다 같이 세리머니 🍾' : 'Your TOP 5 take the podium 🍾'}</div></div>
@@ -415,7 +417,7 @@ function buildSlides() {
       };
       cards.forEach((c, i) => c.style.setProperty('--k', cards.length - 1 - i));
       // 팩을 먼저 가운데 보여주고 → 아래로 내려가 화면 아래에 걸친 다음 → 뜯기
-      stage = 'intro';
+      stage = 'intro'; onAnim($('.pshine u', el), [900], () => sfx.shimmer());
       const lower = () => { if (stage !== 'intro') return; clearTimeout(el._low); pack.classList.add('low'); sfx.whoosh && sfx.whoosh(.04);
         el._low = setTimeout(() => { stage = 'pack'; setHint(ko ? '탭해서 뜯기 ✂' : 'Tap to open ✂'); el._auto = setTimeout(open, V ? 1100 : 3000); }, 650); };
       el.onclick = e => { if (e.target.closest('button,.snav,#sn,#sp')) return; e.stopPropagation(); if (stage === 'intro') return lower(); next(); };
@@ -488,6 +490,18 @@ function buildSlides() {
 }
 window.buildSlides = buildSlides;
 
+/* 움직임에 소리 맞추기: node의 애니메이션 시각(ms)이 times를 지날 때 fn 실행. 일시정지·장면 넘김을 그대로 따라감 (loop: 반복 길이) */
+function onAnim(node, times, fn, loop) {
+  let last = -1, a = null;
+  const iv = setInterval(() => {
+    if (!node.isConnected) return clearInterval(iv);
+    a = a || node.getAnimations()[0]; if (!a || a.currentTime == null) return;
+    const t = loop ? a.currentTime % loop : a.currentTime; if (t < last) last = -1;
+    times.forEach((x, k) => { if (x > last && x <= t && t - x < 250) fn(k); });
+    last = t; if (!loop && t > times[times.length - 1]) clearInterval(iv);
+  }, 30);
+}
+
 /* 마음속 1번 캐릭터 움직임. 부위별 그림을 다 읽은 뒤에만 멈춘 그림과 바꿔 끼우고, 실패하면 멈춘 그림 그대로 둠 */
 const rigHTML = R => {
   const box = b => `left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%`;
@@ -501,7 +515,7 @@ async function playRig(el, code) {
     const rig = h(rigHTML(await r.json()));
     await Promise.all($$('img', rig).map(im => im.decode()));
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
-    setTimeout(() => { if (still.isConnected) still.replaceWith(rig); }, Math.max(0, 1800 - (performance.now() - t0)));
+    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.rig.sip .hand,.rig.sip2 .hand', el); if (hd) onAnim(hd, [1080, 1450, 1820], () => sfx.gulp(), 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
 }
 
@@ -556,7 +570,7 @@ window.renderStory = function () {
   const stage = $('#stage', v), segs = $$('.segs i', v);
   let idx = 0, timer = null, start = 0, dur = 0, paused = false, raf, elapsed = 0;
   if (hasMusic && player.paused) { player.play().catch(() => {}); }
-  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t2); clearTimeout(old._low); (old._cts || []).forEach(clearTimeout); } }
+  function clear() { clearTimeout(timer); cancelAnimationFrame(raf); const old = stage.firstElementChild; if (old) { clearInterval(old._iv); clearTimeout(old._auto); clearTimeout(old._t1); clearTimeout(old._t2); clearTimeout(old._low); (old._cts || []).forEach(clearTimeout); } }
   function show(i) {
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });

@@ -1588,3 +1588,8 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 .slide.tzc.play .tzfv .fv1{animation:fvin .4s ease .1s both,tzOut .35s ease 1.8s forwards}
 .slide.tzc.play .tzfv .fv2{animation:fvin .5s cubic-bezier(.2,1.3,.4,1) .4s both,tzOut .35s ease 1.8s forwards}
 .slide.tzk .tzfv{color:#fff}
+/* 한눈에: 라디오는 영어 원문 전체 + 아래 한글 해석 (잘리지 않게) */
+.st.rad b{display:block;-webkit-line-clamp:unset;overflow:visible}
+.st.rad .rko{display:block;font-style:normal;font-size:.78em;font-weight:600;letter-spacing:-.02em;opacity:.72;margin-top:3px;line-height:1.35}
+.slide.gtight .sumg{gap:4px}
+.slide.gtight .sumg .st{padding:5px 9px 6px}

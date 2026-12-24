@@ -430,7 +430,12 @@ function buildSlides() {
         <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
     <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${(S.msg || '').split(' ').map((wd, k) => `<span class="mw" style="animation-delay:${(4.15 + k * .09).toFixed(2)}s">${esc(wd)}</span>`).join(' ')}</b></div><i class="mring"></i></div>${emojiRain(wordEmoji())}</div>` });
   // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
-  out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2400); }, html: () => {
+  // 한눈에: 아래 버튼과 겹치면 먼저 여백을 줄이고, 그래도 넘치면 칸 전체를 살짝 작게
+  const fitGlance = el => { const g = $('.sumg', el), btn = $('#sn'); if (!g || !btn) return;
+    const room = () => btn.getBoundingClientRect().top - 8 - g.getBoundingClientRect().top;
+    if (g.offsetHeight > room()) el.classList.add('gtight');
+    const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
+  out.push({ dur: 9000, play(el, isStatic) { fitGlance(el); if (isStatic) return; el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 2400); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
@@ -453,7 +458,7 @@ function buildSlides() {
       ${tile('', ko ? '😆 기쁜 순간' : '😆 HAPPY', esc(hm.what || ''))}
       ${tile('', ko ? '💔 슬픈 순간' : '💔 SAD', esc(sm.what || ''))}
       ${tile('w', ko ? '🏎 오버테이크' : '🏎 OVERTAKE', ov2 ? `${esc(DRIVERS[ov2.d].last)} · ${esc(ko ? ov2.tko : ov2.ten)}` : esc((S.overtake && S.overtake.text) || ''))}
-      ${tile('w one', `📻 ${esc(rd2D.last)} RADIO`, `"${esc(ko && rd2.ko ? rd2.ko : (rd2.q || ''))}"`)}
+      ${tile('w rad', `📻 ${esc(rd2D.last)} RADIO`, `"${esc(rd2.q || '')}"${ko && rd2.ko ? `<em class="rko">${esc(rd2.ko)}</em>` : ''}`)}
       <div class="st fadeup" ${dl()}><small>TOP 5</small><div style="display:flex;gap:3px;margin-top:5px">${(S.top5 || []).map(c => { const d2 = DRIVERS[c], t2 = TEAMS[d2.team]; return `<span class="ab" style="flex:1;text-align:center;border-radius:5px;background:${t2.c1};color:${t2.on};font-size:12px;padding:4px 0">${d2.n}</span>`; }).join('')}</div></div>
       ${tile('', ko ? '한 단어 · 점수' : 'WORD · SCORE', esc(wts))}
       ${tile('w', '📻 → 2027', esc(S.msg || ''), '')}

@@ -265,14 +265,8 @@ function buildSlides() {
   };
   const wireBest = el => {
     const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
-    // 서킷이 제목 글자에 닿지 않는 가장 큰 크기로 맞춤 (서킷마다 모양이 달라서 매번 잼)
-    const bc = $('.bcirc', el), ttl = $('.sl-title', el);
-    const fit = i => { const pth = circ[i] && $('path', circ[i]); if (!pth || !bc || !ttl) return;
-      const rg = document.createRange(); rg.selectNodeContents(ttl); const op = ttl.offsetParent, dy = op ? ttl.getBoundingClientRect().top - op.getBoundingClientRect().top - ttl.offsetTop : 0; const rects = [...rg.getClientRects()].filter(q => q.width > 2).map(q => ({ left: q.left, right: q.right, top: q.top - dy, bottom: q.bottom - dy }));
-      const W = el.getBoundingClientRect().right, L = pth.getTotalLength();
-      const bad = () => { const M = pth.getScreenCTM(); if (!M) return false; for (let k = 0; k <= 120; k++) { const p0 = pth.getPointAtLength(L * k / 120), pt = new DOMPoint(p0.x, p0.y).matrixTransform(M); if (pt.x > W - 2) return true; for (const q of rects) if (pt.x > q.left - 10 && pt.x < q.right + 10 && pt.y > q.top - 6 && pt.y < q.bottom + 6) return true; } return false; };
-      for (let w = Math.min(250, Math.round(innerWidth * .6)); w >= 120; w -= 10) { bc.style.setProperty('--bcw', w + 'px'); if (!bad()) return; } };
-    const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); fit(i); };
+    const bc = $('.bcirc', el);
+    const pickBg = i => { el.classList.add('bsel'); [circ, labs].forEach(a => { a.forEach(c => c.classList.remove('sel')); void el.offsetWidth; a[i] && a[i].classList.add('sel'); }); if (bc) bc.style.setProperty('--bcw', Math.round(Math.min(440, innerWidth * 1.07)) + 'px'); };
     const open = i => { boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); }); pickBg(i); };
     const ding = i => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); };
     pickBg(0); el._t2 = setTimeout(() => ding(0), 500);

@@ -110,8 +110,8 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2700, gap: 0, reels: [[27, 2050], [31, 2330], [35, 2610]], ease: [.4, 0, .85, .9] };
-const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 끝까지 빠르게 돌다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
+const RL = { t0: 2700, gap: 0, reels: [[24, 1900], [35, 2900], [48, 4100]], ease: [.3, 0, .6, .9] };
+const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 한 칸씩 1초 남짓 사이를 두고 느려지다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
@@ -123,7 +123,8 @@ window.titleSlide = () => {
   return { dur: RLHIT + 8500, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
       const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
-      onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 250) / 80) }, (_, i) => RL.t0 + 120 + i * 80), () => { const f = run[rk++ % run.length]; sfx.blip(f, f * 1.12, .05, .017); });
+      const ticks = []; for (let x = RL.t0 + 120; x < RLHIT - 160;) { ticks.push(x); const left = RLHIT - x; x += left > 1300 ? 80 : 80 + (1300 - left) * .13; } // 마지막 칸이 느려질 때 소리 간격도 벌어짐
+      onAnim($$('.slr', el)[2], ticks, () => { const f = run[rk++ % run.length]; sfx.blip(f, f * 1.12, .05, .017); });
       $$('.slr', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 20], () => { sfx.tick(.18); sfx.blip([330, 392, 494][i], [660, 784, 988][i], .13, .045); }));
       onAnim($('.tmfl', el), [RLHIT - 20], () => { sfx.bang(); [523, 659, 784, 1047].forEach((f, i) => sfx.blip(f, f, i > 2 ? .2 : .07, .036, .07 + i * .075)); });
       onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.blip(196, 98, .1, .06); }); // 레버 철컥

@@ -2122,8 +2122,8 @@ html.iab .tgc:before{animation:none!important}
 @keyframes trUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes trInL{from{transform:rotate(-7deg) translateX(-105%)}to{transform:rotate(-7deg)}}
 @keyframes slSpin{from{transform:none}to{transform:translateY(calc(var(--n) * -82px))}}
-@keyframes slSharp{0%,14%{opacity:1}24%,86%{opacity:0}95%,100%{opacity:1}}
-@keyframes slBlur{0%,10%{opacity:0}20%,88%{opacity:1}97%,100%{opacity:0}}
+@keyframes slSharp{0%,10%{opacity:1}18%,70%{opacity:0}80%,100%{opacity:1}}
+@keyframes slBlur{0%,7%{opacity:0}15%,72%{opacity:1}83%,100%{opacity:0}}
 @keyframes slStop{0%{transform:none}35%{transform:translateY(3px)}100%{transform:none}}
 @keyframes slWin{0%{transform:none}40%{transform:scale(1.035)}100%{transform:none}}
 @keyframes ttGone{to{opacity:0}}

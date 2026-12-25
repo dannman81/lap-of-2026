@@ -2312,3 +2312,4 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .slide.ttl.play:not(.still) .trp{animation:trLamp .6s linear calc(var(--hit) + 1s) both}
 @keyframes trLamp{0%{opacity:0;transform:translateX(-50%)}12%{opacity:.85}24%{opacity:.15}40%{opacity:.95}52%{opacity:.45}100%{opacity:1;transform:translateX(-50%)}}
 .slide.ttl .tmbase b{top:3px;height:28px;border-radius:14px} /* 불이 켜지기 전의 어두운 홈도 같은 크기로 */
+.rcl b.rcgp{font-size:17px;font-weight:900;letter-spacing:-.04em}

@@ -73,10 +73,11 @@ function buildSlides() {
   out.push({ dur: 8200, html: () => {
     const H = window.VIDEO_MODE ? 700 : innerHeight - (document.documentElement.classList.contains('xiab') ? 48 : 0), n = S.races, ts = rcTimes(n), hit = (n ? ts[n - 1] : 750) + 240, end = hit + (n ? 760 : 310); // hit: 마지막 칸이 다 차서 숫자가 톡 커지는 순간
     const rows = [[ko ? '함께한 시즌' : 'Of the season', `<b class="ab">${Math.round(n / 23 * 100)}</b><i>%</i>`], [ko ? '새벽 경기' : 'Late-night races', `<b class="ab">${S.dawn}</b><i>/ ${DAWN.length}${ko ? '번' : ''}</i>`],
+      ...(S.live.length ? [[ko ? '직관 간 경기' : 'Trackside', S.live.length === 1 ? `<b class="rcgp">${esc(raceName(R(S.live[0])))}</b>` : `<b class="ab">${S.live.length}</b><i>${ko ? '경기' : 'races'}</i>`]] : []),
       [isHL() ? (ko ? '하이라이트 시청 시간 (약)' : 'Highlights (approx.)') : ko ? '레이스 + 퀄리파잉 시청 시간' : 'Races + qualifying', hmHTML(watchMins())]];
     if (fanType() === 'FULL') rows.push([ko ? '연습주행·스프린트까지' : 'With practice & sprints', hmHTML(fullMins())]);
-    const xs = H < (rows.length > 3 ? 670 : 640), cols = xs ? 10 : 8;
-    return `<div class="slide rcs${xs ? ' rcxs' : H < 740 ? ' rcsm' : ''}" style="background:var(--c2);color:#111;--end:${end}ms;--rch:${hit}ms">
+    const xs = H < (rows.length > 4 ? 720 : rows.length > 3 ? 675 : 640), cols = xs ? 10 : 8;
+    return `<div class="slide rcs${xs ? ' rcxs' : H < (rows.length > 4 ? 790 : 740) ? ' rcsm' : ''}" style="background:var(--c2);color:#111;--end:${end}ms;--rch:${hit}ms">
     <div class="sl-title fadeup">${ko ? `올해 ${esc(josa(nm(), '이', '가'))}\n챙겨 본 레이스는` : `Races ${esc(nmIn())}\nwatched this year`}</div>
     <div class="abs rcm"><div class="rcn${n ? ' hit' : ''}"><b class="ab">${n}</b><span class="ab">/ 23 ROUNDS</span></div>
       <div class="rcg">${Array.from({ length: 23 }, (_, k) => `<i${k < n ? ` class="on" style="--w:${k % cols + Math.floor(k / cols)}"` : ''}>${k < n ? `<u style="animation-delay:${ts[k]}ms"></u>` : ''}</i>`).join('')}</div></div>
@@ -174,7 +175,8 @@ function buildSlides() {
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nmPos())}\nbest races`}</div>
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true" style="--db:${DRV_BG[S.driver] || '#FFF3D6'}"><i></i><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
-  if (S.live.length) out.push(liveSlide());
+  // 나연 요청으로 보류: 지금은 본 레이스 수 장면에 한 줄로만. 되살리려면 아래 줄의 주석을 풀면 됨
+  // if (S.live.length) out.push(liveSlide());
   seal('races');
   // 올해의 팬 유형 (js/titles.js): 한 해를 다 돌아본 뒤의 결론
   out.push(titleSlide());
@@ -241,6 +243,8 @@ function buildSlides() {
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div></div>
         <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
         ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };
+  // 바로 앞 '마음속 1번은' 장면과 같은 배경에서 말을 이어받아 카드팩으로 넘어감
+  tzc(ko ? '1번만 있는 건 아니죠' : 'And not just number one,', ko ? '올해 내 마음속 TOP 5는' : 'here is your top 5', 'var(--c3)', '#fff', 'tzk');
   out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s${window.VIDEO_MODE || innerHeight < 720 ? ' t5m' : ''}" style="background:var(--c3)">
     <div class="abs t5dark"></div>
     <div class="abs ptitle" style="left:0;right:0;top:58px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ct)">DRIVER PACK · 2026</div><div class="t5t1" style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nmPos())} driver TOP 5`}</div></div>

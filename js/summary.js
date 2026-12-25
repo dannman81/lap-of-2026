@@ -143,6 +143,10 @@ async function slideCanvas(sd, ratio = 2) {
   const ts = $('#toSum', el); if (ts) ts.remove();
   $$('.hint', el).forEach(x => x.remove());
   await fillPhotos(el); await waitImgs(el); await document.fonts.ready;
+  // 저장 사진은 늘 360×640이라, 큰 폰 화면 기준으로 만든 배치를 작은 화면용으로 맞춤
+  if (el.matches('.rcs')) { el.classList.remove('rcsm'); el.classList.add('rcxs'); }
+  const bl = $('.blist', el);
+  if (bl) { el.classList.add('bsel', 'bopened'); for (const px of [15, 14, 13, 12, 11]) { el.style.setProperty('--bpf', px + 'px'); if (bl.scrollHeight <= bl.clientHeight + 1) break; } }
   return snap(el, ratio);
 }
 const toBlob = (cv, type = 'image/png', q) => new Promise(r => cv.toBlob(r, type, q));

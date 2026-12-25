@@ -2196,7 +2196,7 @@ html.xiab .tml{bottom:160px}
 .lgme.one.mid{bottom:auto!important}
 .lgme.one b{font-size:18px}.lgme.one small{font-size:12px}
 /* 나연: "다음으로..."가 먼저 떴다 사라진 뒤 울고 웃었던 → 나머지는 전부 1.5초 뒤로 */
-.tzpre{position:absolute;left:0;right:0;top:50%;margin-top:-20px;text-align:center;font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:40px;color:#fff;opacity:0;z-index:6}
+.tzpre{position:absolute;left:0;right:0;top:50%;margin-top:-20px;text-align:center;font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:40px;color:var(--tzi,#fff);opacity:0;z-index:6}
 .slide.tzf.play .tzpre{animation:fvin .6s ease .2s both,tzOut .35s ease 1.6s forwards}
 .slide.tzf{--tzo:4.9s}
 .slide.tzf.play .tzfv .fv1{animation-delay:2.05s,var(--tzo)}

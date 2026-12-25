@@ -131,14 +131,13 @@ window.titleSlide = () => {
       onAnim($('.trp', el), [RLHIT + 1000], () => sfx.pop());
       onAnim($('.ttn span', el), [RLHIT + 1500], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
       onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
-    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;--t0:${RL.t0}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 10}ms`).join(';')}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
+    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;--t0:${RL.t0}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 10}ms`).join(';')}"><div class="ttbox">
     <div class="trb"${S.team === 'cadillac' ? ' style="background:var(--c2)"' : ''}>${t.t === 2 || t.t === 3 ? '<u class="tth"></u>' : ''}</div>
     <div class="tmw" style="--mz:${mz.toFixed(3)};--rat:${Math.round((RLSTOP[2] - RL.t0) / 90)}"><div class="tmsp">${Array.from({ length: 16 }, (_, i) => `<s style="--a:${i * 22.5 + 11}deg"></s>`).join('')}</div><div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>
     <svg width="0" height="0" style="position:absolute"><filter id="slmb" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
     <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div><i class="tmfl"></i>
     <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['var(--c1)', 'var(--c2)', '#fff'][i % 3]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
-    ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
     <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 28, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 28, 320)}px">${esc(who2)}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>

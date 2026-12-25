@@ -2254,3 +2254,21 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 #story.lastsl .shead>span{background:#fff;border-radius:99px}
 #story.lastsl .shead>span:first-child{padding:5px 9px}
 #story.w27h .shead>span:first-child{visibility:hidden} /* 비스듬한 판 경계에 걸려 안 읽힘 */
+/* 칭호 장면 톤 맞추기(나연 12-25): 큰 색은 팀 컬러(c1)·보조 컬러(c2)만, 등급 색은 알약과 체크에만 */
+.slide.ttl .tth,.slide.ttl.tier3 .tts1,.tmr:before{display:none!important}
+.slide.ttl .slw:before{border:0;background:none;-webkit-mask:none;mask:none;box-shadow:inset 0 0 0 4px var(--c2)}
+.slide.ttl .tmbody{box-shadow:inset 0 3px 0 rgba(255,255,255,.6);animation:none!important}
+.slide.ttl .ttn{text-shadow:none}
+.slide.ttl .tts1{color:var(--c2);text-shadow:none}
+.slide.ttl .tmsp s{background:var(--c1)}.slide.ttl .tmsp s:nth-child(even){background:var(--c2)}
+.slide.ttl .trray{background:repeating-conic-gradient(color-mix(in srgb,var(--c2) 17%,transparent) 0 7deg,transparent 7deg 20deg)}
+.slide.ttl .trp{box-shadow:0 4px 0 color-mix(in srgb,var(--pe,#17994d),#000 8%),0 9px 14px rgba(0,0,0,.45)}.slide.ttl .trp:before{display:none}
+.tmore .tmr{border:0;box-shadow:none;background:linear-gradient(rgba(255,255,255,.11),rgba(255,255,255,.11)),var(--c3)}
+.tmore .tmr em{color:var(--nc,var(--ct,var(--c1)))}.tmore .tmr em i{color:#fff;opacity:.72} /* 페라리는 어두운 줄 위 빨간 숫자가 안 읽혀서 노랑 */
+.t1{--dt:#FFD400}.t2{--dt:#22D36B}.t3{--dt:#B65CFF}.t4{--dt:#E3B04B}
+.tmore .tmr small i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;font-size:9px;line-height:1;color:#151318;background:var(--dt);vertical-align:1px}
+.tgall .tgc:before{display:none!important}
+.tgall .tgc.got{border:0;background:rgba(255,255,255,.14);box-shadow:none}
+.tgall .tgc.t4:not(.got){border:0;background:rgba(255,255,255,.07)}
+.tgall .tgc.got i{background:var(--dt);color:#151318}
+.tgall .tgc.me{box-shadow:inset 0 0 0 2.5px var(--ct,var(--c1))}.tgall .tgc.me i{background:var(--c1);color:var(--on)}

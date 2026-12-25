@@ -2340,21 +2340,20 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 @keyframes fnUp{from{transform:translateY(420px)}}
 @keyframes fnUpR{from{transform:translateY(420px) scale(.82)}}
 @keyframes fnDrop{0%{opacity:0;transform:translateY(-190px)}12%{opacity:1}46%{transform:translateY(0) scale(1.12,.84);animation-timing-function:ease-out}66%{transform:translateY(-14px) scale(.97,1.04);animation-timing-function:ease-in}84%{transform:translateY(0) scale(1.04,.95)}100%{transform:none}}
-/* ---------- 순간 장면: 위 기쁨 / 아래 아픔, 체커 띠로 나눔. 동그란 액자에 사진이나 이모지가 통째로 ---------- */
+/* ---------- 순간 장면: 위 기쁨 / 아래 아픔, 체커 띠로 나눔. 팀 장면과 같은 큰 원과 고리, 사진이 있으면 원이 액자 ---------- */
 .slide.mom{--d:min(73vw,calc(50vh - 58px),330px)}.slide.mom.still{--d:252px}
 .moh{left:0;right:0;height:50%;display:flex;flex-direction:column}.mo1{top:0;padding:67px 22px 14px}.mo2{top:50%;padding:30px 22px 66px;background:var(--c3);color:#fff}
 .mo2::before{content:'';position:absolute;left:0;right:0;top:-8px;height:16px;z-index:2;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/16px 16px}
 .moh h4{flex:none;position:relative;z-index:1;margin:0;font-size:clamp(21px,6.4vw,25px);font-weight:900;letter-spacing:-.05em;line-height:1.25}.mo2 h4{text-align:right}
 .mor{flex:1;min-height:0;display:flex;align-items:center}
-/* 액자는 화면 밖으로 28% 잘림. 사진·이모지는 보이는 72% 안에서 가운데 */
-.mof{position:absolute;box-sizing:border-box;width:var(--d);height:var(--d);border:12px solid var(--c2);border-radius:50%;overflow:hidden;background:var(--c3)}
+/* 액자는 화면 밖으로 28% 잘림. 사진은 보이는 72% 안에서 가운데 */
+.mof{position:absolute;box-sizing:border-box;width:var(--d);height:var(--d);border-radius:50%;overflow:hidden;background:var(--c3)}
 .mo1 .mof{right:calc(var(--d) * -.28);top:104px}.mo2 .mof{left:calc(var(--d) * -.28);top:68px;background:var(--c1)}
 .mop,[data-photo].mop.hasph{position:absolute;top:0;bottom:0;width:77%}.mo1 .mop{left:0}.mo2 .mop{right:0}
-.mop span{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));font-size:calc(var(--d) * var(--z) / 300);line-height:1.17}
+.mof i{position:absolute;inset:8%;border:calc(var(--d) * .046) solid var(--c2);border-radius:50%}.mop.hasph+i{inset:0;border-width:12px}
 .mot{position:relative;z-index:1;flex:1;min-width:0;margin-right:calc(var(--d) * .72 - 10px)}.mo2 .mot{margin:0 0 0 calc(var(--d) * .72 - 10px);text-align:right}
 .mot .ab{font-size:min(calc(var(--f)*1.18px),calc(var(--f)*100vw/360));line-height:1;letter-spacing:-.035em;white-space:nowrap}.mo2 .mot .ab{color:var(--ct,var(--c1))}
 .mot b{display:block;margin-top:9px;font-weight:800;line-height:1.42;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.slide.mom.red .mo2 .mof{background:#fff} /* 빨간 팀은 빨간 하트가 묻히지 않게 */
 .slide.mom.still .mot .ab{font-size:calc(var(--f)*1px)}
 html.xiab .slide.mom:not(.still) .mo2{padding-bottom:96px}
 .slide.mom:not(.play):not(.still) :is(.moh h4,.mof,.mot>*,.mo2){opacity:0}
@@ -2362,7 +2361,5 @@ html.xiab .slide.mom:not(.still) .mo2{padding-bottom:96px}
 .slide.mom.play:not(.still) .mof{animation:moPop .65s cubic-bezier(.2,1.3,.4,1) calc(var(--t,.25s) + .35s) backwards}
 .slide.mom.play:not(.still) .mot>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--t,.25s) + .75s) backwards}.slide.mom.play:not(.still) .mot b{animation-delay:calc(var(--t,.25s) + .95s)}
 .slide.mom.play:not(.still) .mo2{--t:3.75s;animation:moUp .8s cubic-bezier(.6,0,.15,1) 3.35s backwards}
-.slide.mom.play:not(.still) .mop span{animation:moEm .5s cubic-bezier(.2,1.5,.4,1) calc(var(--t,.25s) + .75s + var(--i) * .07s) backwards}
-@keyframes moEm{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.2)}}
 @keyframes moPop{from{opacity:0;transform:scale(.5)}}
 @keyframes moUp{from{transform:translateY(calc(100% + 10px))}}

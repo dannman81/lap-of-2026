@@ -2341,18 +2341,21 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 @keyframes fnUpR{from{transform:translateY(420px) scale(.82)}}
 @keyframes fnDrop{0%{opacity:0;transform:translateY(-190px)}12%{opacity:1}46%{transform:translateY(0) scale(1.12,.84);animation-timing-function:ease-out}66%{transform:translateY(-14px) scale(.97,1.04);animation-timing-function:ease-in}84%{transform:translateY(0) scale(1.04,.95)}100%{transform:none}}
 /* ---------- 순간 장면: 위 기쁨 / 아래 아픔, 체커 띠로 나눔. 동그란 액자에 사진이나 이모지가 통째로 ---------- */
-.moh{left:0;right:0;height:50%;display:flex;flex-direction:column}.mo1{top:0;padding:67px 22px 12px}.mo2{top:50%;padding:30px 22px 66px;background:var(--c3);color:#fff}
-.mo2::before{content:'';position:absolute;left:0;right:0;top:-8px;height:16px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/16px 16px}
-.moh h4{flex:none;margin:0;font-size:clamp(21px,6.4vw,25px);font-weight:900;letter-spacing:-.05em;line-height:1.25}.mo2 h4{text-align:right}
-.mor{flex:1;min-height:0;display:flex;align-items:center;gap:16px}.mo1 .mor{flex-direction:row-reverse}
-.mof{flex:none;position:relative;box-sizing:border-box;width:min(53%,calc(50vh - 122px));aspect-ratio:1;border:11px solid var(--c2);border-radius:50%;overflow:hidden;background:var(--c3);container-type:size}.mo2 .mof{background:var(--c1)}
-.mop,[data-photo].mop.hasph{position:absolute;inset:0;border-radius:50%}
-.mop span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:84cqw;line-height:1.17}.mo2 .mop span{font-size:68cqw;top:52%}
-.mot{flex:1;min-width:0}.mo2 .mot{text-align:right}
+.slide.mom{--d:min(73vw,calc(50vh - 58px),330px)}.slide.mom.still{--d:252px}
+.moh{left:0;right:0;height:50%;display:flex;flex-direction:column}.mo1{top:0;padding:67px 22px 14px}.mo2{top:50%;padding:30px 22px 66px;background:var(--c3);color:#fff}
+.mo2::before{content:'';position:absolute;left:0;right:0;top:-8px;height:16px;z-index:2;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/16px 16px}
+.moh h4{flex:none;position:relative;z-index:1;margin:0;font-size:clamp(21px,6.4vw,25px);font-weight:900;letter-spacing:-.05em;line-height:1.25}.mo2 h4{text-align:right}
+.mor{flex:1;min-height:0;display:flex;align-items:center}
+/* 액자는 화면 밖으로 28% 잘림. 사진·이모지는 보이는 72% 안에서 가운데 */
+.mof{position:absolute;box-sizing:border-box;width:var(--d);height:var(--d);border:12px solid var(--c2);border-radius:50%;overflow:hidden;background:var(--c3)}
+.mo1 .mof{right:calc(var(--d) * -.28);top:104px}.mo2 .mof{left:calc(var(--d) * -.28);top:68px;background:var(--c1)}
+.mop,[data-photo].mop.hasph{position:absolute;top:0;bottom:0;width:77%}.mo1 .mop{left:0}.mo2 .mop{right:0}
+.mop span{position:absolute;left:48%;top:47%;transform:translate(-50%,-50%);font-size:calc(var(--d) * .47);line-height:1.17}.mo2 .mop span{left:50%;top:50%}
+.mot{position:relative;z-index:1;flex:1;min-width:0;margin-right:calc(var(--d) * .72 - 10px)}.mo2 .mot{margin:0 0 0 calc(var(--d) * .72 - 10px);text-align:right}
 .mot .ab{font-size:min(calc(var(--f)*1.18px),calc(var(--f)*100vw/360));line-height:1;letter-spacing:-.035em;white-space:nowrap}.mo2 .mot .ab{color:var(--ct,var(--c1))}
 .mot b{display:block;margin-top:9px;font-weight:800;line-height:1.42;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
-.slide.mom.still .mof{width:164px}.slide.mom.still .mot .ab{font-size:calc(var(--f)*1px)}
-html.xiab .slide.mom:not(.still) .mo2{padding-bottom:104px}html.xiab .slide.mom:not(.still) .mof{width:min(53%,calc(50vh - 160px))}
+.slide.mom.still .mot .ab{font-size:calc(var(--f)*1px)}
+html.xiab .slide.mom:not(.still) .mo2{padding-bottom:96px}
 .slide.mom:not(.play):not(.still) :is(.moh h4,.mof,.mot>*,.mo2){opacity:0}
 .slide.mom.play:not(.still) .moh h4{animation:trUp .7s cubic-bezier(.16,1,.3,1) var(--t,.25s) backwards}
 .slide.mom.play:not(.still) .mof{animation:moPop .65s cubic-bezier(.2,1.3,.4,1) calc(var(--t,.25s) + .35s) backwards}

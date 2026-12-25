@@ -182,7 +182,7 @@ function buildSlides() {
     const m = momentData(k) || {}, w = (m.what || '').replace(/\)(?=[가-힣])/g, ')\u2060'), big = (m.custom ? 'My moment' : ko ? whenEn(m.when || '') : m.when || '').replace(/\s*\([^)]*\)/g, '').replace(/ GPs?\b/g, '').toUpperCase();
     const ls = big.replace(/ & /g, ' &~').split(/ |(?<=–)/).map(x => x.replace('~', ' ')), n = w.length * (ko ? 1 : .55), z = n <= 26 ? 18 : n <= 44 ? 16 : 14;
     return `<div class="abs moh ${c}"><h4>${lab}</h4><div class="mor"><div class="mof"><div class="mop" data-photo="${k}"><span>${e}</span></div></div>
-      <div class="mot"><div class="ab" style="--f:${abFit(ls, 38, 130)}">${ls.map(esc).join('<br>')}</div><b style="font-size:${z}px">${esc(w)}</b></div></div></div>`;
+      <div class="mot"><div class="ab" style="--f:${abFit(ls, 38, 128)}">${ls.map(esc).join('<br>')}</div><b style="font-size:${z}px">${esc(w).replace(/[A-Za-z]+(-[A-Za-z]+)+/g, x => x.length < 15 ? `<span style="white-space:nowrap">${x}</span>` : x)}</b></div></div></div>`;
   };
   out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return;
       onAnim($('.mo1 .mof', el), [650], () => { sfx.pop(); sfx.mallet(523, .05); });

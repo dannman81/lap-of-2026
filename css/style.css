@@ -2290,3 +2290,6 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 .cgl i{position:absolute;inset:0;background:#fff;opacity:0}
 .cgl b{position:absolute;top:-5%;bottom:-5%;left:0;width:42%;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 22%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.55) 54%,rgba(255,255,255,.12) 74%,transparent)}
 #summary .cards{overflow:visible}#summary .sumtop{z-index:0}
+/* X 앱: 긴 이름(베르스타펜 등) 끝을 캐릭터가 가리지 않게 이름은 조금 위로, 캐릭터는 조금 작게 */
+html.xiab .slide:not(.still) .drvch2{height:clamp(145px,26.4vh,206px)}
+html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}

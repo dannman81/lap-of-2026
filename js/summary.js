@@ -57,7 +57,7 @@ function heroBack() {
   const lab = t => `<div style="font-size:10.5px;font-weight:700;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</div>`;
   const pan = (inner, st = '') => `<div style="border-radius:13px;background:${box};padding:9px 12px 10px;min-width:0;${st}">${inner}</div>`;
   const stat = (t, n, u) => pan(`${lab(t)}<div style="font-size:18px;line-height:22px;font-weight:900;letter-spacing:-.03em;margin-top:2px;white-space:nowrap">${n}<span style="font-size:11px;margin-left:1px;opacity:.8">${u}</span></div>`, 'flex:1;padding-left:10px;padding-right:4px');
-  const best = S.best.map((n, i) => { const ln = raceLine(n).map(x => x.team ? `${esc(TM.en.toUpperCase())} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · '); return `<div style="display:flex;align-items:baseline;gap:8px;margin-top:5px;white-space:nowrap"><b class="ab" style="font-size:14px;width:12px">${i + 1}</b><b style="font-size:14px;font-weight:900;letter-spacing:-.01em">${esc(raceName(R(n)))}</b><span class="sm" style="margin-left:auto;font-size:9px;opacity:.7">${ln}</span></div>`; }).join('');
+  const best = S.best.map((n, i) => { const ln = raceLine(n).map(x => x.team ? `${esc(TM.en.toUpperCase())} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · '); return `<div style="display:flex;align-items:baseline;gap:8px;margin-top:5px;white-space:nowrap"><b class="ab" style="font-size:14px;width:12px">${i + 1}</b><b style="font-size:14px;font-weight:900;letter-spacing:-.01em">${esc(raceName(R(n)).replace('-Catalunya', ''))}</b><span class="sm" style="margin-left:auto;font-size:9px;opacity:.7">${ln}</span></div>`; }).join('');
   const mom = (t, m) => pan(`${lab(`${t} ${esc(m.when || '')}`)}<div style="font-size:12px;font-weight:800;line-height:16px;margin-top:3px;word-break:keep-all;${clamp(3)}">${esc(m.what || '')}</div>`, 'flex:1');
   return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk};color:#fff">
     <div class="abs ab" style="right:-6px;top:-8px;font-size:120px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.32">${D.n}</div>
@@ -77,7 +77,7 @@ function heroBack() {
 window.renderSummary = function () {
   const ko = S.lang === 'ko';
   const v = h(`<section class="view" id="summary">
-    <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay recap'}</button><div class="sumhd"><b>${ko ? '나의 2026 최종 정리' : 'My 2026 wrap-up'}</b><small>${ko ? '리캡을 카드 한 장에 담았어요' : 'Your whole recap on one card'}</small></div><button id="home" aria-label="home">⌂</button></div>
+    <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay'}</button><div class="sumhd"><b>${ko ? '나의 2026 최종 정리' : 'My 2026 wrap-up'}</b><small>${ko ? '리캡을 카드 한 장에 담았어요' : 'Your whole recap on one card'}</small></div><button id="home" aria-label="home">⌂</button></div>
     <div class="cards"><div class="cardbox">${heroCard()}${heroBack()}<div class="cgl"><i></i><b></b></div></div></div>
     <button class="flipb" id="flip"></button>
     <div class="editbar"><span>✎ ${ko ? '수정' : 'Edit'}</span>${SUM_EDIT.map(([q, lb]) => `<button class="chip" data-q="${q}">${esc(L(lb))}</button>`).join('')}</div>

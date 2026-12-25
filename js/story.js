@@ -317,6 +317,8 @@ function buildSlides() {
   const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
   const ovD = ov ? DRIVERS[ov.d] : D, ovT = TEAMS[ovD.team];
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, rdT = TEAMS[rdD.team], rcol = ['ferrari', 'redbull', 'cadillac'].includes(rdD.team);
+  // 앞차: 길 위에 반투명 검정을 얹은 색(진짜 투명하게 하면 차선이 비쳐 보여서 섞은 색으로)
+  const road = mixHex('#000000', ovT.c1, ovD.team === 'cadillac' ? .18 : .32), shade = k => mixHex('#08080A', road, k);
   out.push({ dur: 0, radio: true, html: () => `<div class="slide ovs" style="background:${ovT.c3 || '#111'}">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 18%,${ovT.c1}33,transparent 55%)"></div>
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
@@ -324,7 +326,7 @@ function buildSlides() {
       ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
       <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
       <div class="ovtrack"><i></i></div>
-      <div class="ovcar them">${f1car('#8f939e', '#b9bdc7')}</div>
+      <div class="ovcar them">${f1car(shade(.62), shade(.3))}</div>
       <div class="ovcar me">${f1car(ovT.c1, ovT.c2 || '#fff')}</div></div>
     <div class="abs ovtx fadeup d2">
       ${ov ? `<div class="tw ovname" style="color:${ctOf(ovT)}">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`

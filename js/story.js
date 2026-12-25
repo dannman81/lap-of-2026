@@ -34,6 +34,7 @@ function buildSlides() {
   const P = pal(), D = DRIVERS[S.driver], TM = TEAMS[S.team], ko = S.lang === 'ko';
   const out = [];
   // 만든 장면을 묶음으로 떼어 두었다가 맨 아래 ORDER 순서로 이어 붙임. 큰 연출(카드팩·긁기·슬롯)이 몰리지 않게 순서만 여기서 바꾸면 됨
+  // 묶음마다 배경색 하나(나연): 시작 = 어두운 팀 색(c3), 레이스 = 보조색(c2), 순간 = 팀 컬러(c1), 슬롯머신 = c3, 마무리 = c1
   const part = {}, seal = k => { part[k] = out.splice(0); };
   // 0 인트로
   out.push({ dur: 4200, html: () => `<div class="slide" style="background:var(--c3)">
@@ -43,16 +44,16 @@ function buildSlides() {
     <div class="abs ab fadeup d1" style="left:20px;top:140px;font-size:clamp(70px,22vw,96px);line-height:.88">LAP<br>OF<br><span style="color:var(--ct)">2026</span></div>
     <div class="abs fadeup d2" style="left:22px;bottom:170px;font-size:15px;font-weight:700;opacity:.85">${ko ? '23라운드, 한 바퀴 돌아볼까요? 🏁' : '23 rounds. Shall we take a lap? 🏁'}</div></div>` });
   // 1 팀
-  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
-    <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c3)"></div>
+  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
+    <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c1)"></div>
     <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;border:22px solid var(--c2);transform:scale(.82)"></div>
     <div class="abs checker" style="left:0;right:0;top:calc(52% - 30px);height:16px;opacity:.85"></div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}${josa(nm(), '은', '는').slice(-1)} 올해\n이 팀과 달렸어요` : `This year, ${esc(nmIn())}\nraced with`}</div>
-    <img class="abs popin" src="${logo(S.team)}" style="left:22px;top:150px;height:96px;max-width:60%;object-fit:contain;${['mercedes', 'mclaren', 'alpine', 'rb', 'williams', 'aston', 'audi', 'haas'].includes(S.team) && P.on !== '#ffffff' ? 'filter:brightness(0)' : ''}">
-    <div class="abs ab fadeup d1" style="left:22px;top:258px;font-size:clamp(34px,11vw,44px)">${esc(TM.en.toUpperCase())}</div>
-    <div class="abs fadeup d3" style="left:0;right:0;top:calc(52% + 80px);text-align:center;color:#fff">
+    <img class="abs popin" src="${logo(S.team)}" style="left:22px;top:150px;height:96px;max-width:60%;object-fit:contain;">
+    <div class="abs ab fadeup d1" style="left:22px;top:258px;font-size:clamp(34px,11vw,44px);color:var(--ct)">${esc(TM.en.toUpperCase())}</div>
+    <div class="abs fadeup d3" style="left:0;right:0;top:calc(52% + 80px);text-align:center;color:var(--on)">
       <div style="font-size:14px;font-weight:700;opacity:.8">${ko ? '전 세계' : 'Together with'}</div>
-      <div class="ab" style="font-size:clamp(48px,16vw,64px);color:var(--ct);margin:6px 0 8px">${folHTML(TM.fol)}</div>
+      <div class="ab" style="font-size:clamp(48px,16vw,64px);margin:6px 0 8px">${folHTML(TM.fol)}</div>
       <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div></div></div>` });
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);
@@ -79,6 +80,14 @@ function buildSlides() {
   };
   // 2 드라이버. 아래 작은 얼굴(TOP 5)을 누르면 그 드라이버의 한 해 설명이 떠오름
   const miniRow = cls => `<div class="${cls} t5mini">${T5.map((c, i) => `<button data-i="${i}" aria-label="${esc(DRIVERS[c].last)}"><i style="background:${(window.DRV_BG || {})[c] || '#eee'}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt=""></i><span><b class="ab">${i + 1}</b>${c}</span></button>`).join('')}</div>`;
+  // 박스 위 캐릭터: 멈춘 그림이 올라온 뒤 움직이는 그림으로 바꿔 끼움(소리 없음). 못 읽으면 멈춘 그림 그대로
+  const rigs = {}, loadRig = c => rigs[c] = rigs[c] || fetch(`assets/motion/${c}.json?v=3`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const moveIn = async (holder, c) => {
+    const t0 = performance.now(), R = await loadRig(c); if (!R) { rigs[c] = null; return; }
+    const rig = h(rigHTML(R)); if (c === 'RUS') rig.classList.add('tpose');
+    try { await Promise.all($$('img', rig).map(im => im.decode())); } catch (e) { return; }
+    setTimeout(() => { if (holder.isConnected) $('img', holder).replaceWith(rig); }, Math.max(0, 720 - (performance.now() - t0)));
+  };
   const openCard = i0 => {
     const v = $('#story'), pp = $('#pp', v), was = pp.textContent === '▶'; if (!was) storyAutoPause(true);
     const o = h(`<div class="dcpop"><div class="dcbox"></div>${miniRow('')}<button class="dcx" aria-label="close">✕</button></div>`), box = $('.dcbox', o);
@@ -91,7 +100,7 @@ function buildSlides() {
         <div class="dph"><b class="ab">${i + 1}</b><div><small>${esc(L(tm))} · No.${d.n}</small><strong>${esc(ko ? d.ko : d.en)}</strong></div></div>
         <div class="dpc"><span>P${q.pos} · ${q.pts}${ko ? '점' : ' pts'}</span><span>${ko ? '우승' : 'Wins'} ${q.w}</span><span>${ko ? '포디움' : 'Podiums'} ${q.pod}</span></div>
         ${bl ? `<div class="dpt">${storyParas(bl).map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</div>`;
-      sfx.whoosh(.04); sfx.mallet([784, 659, 587, 523, 440][i], .06); };
+      sfx.whoosh(.04); sfx.mallet([784, 659, 587, 523, 440][i], .06); moveIn($('.dpch', box), c); };
     ['touchstart', 'touchend'].forEach(k => o.addEventListener(k, e => e.stopPropagation(), { passive: true }));
     o.onclick = e => { e.stopPropagation(); const b = e.target.closest('.t5mini button'); if (b) { if (!b.classList.contains('on')) pick(+b.dataset.i); } else if (!e.target.closest('.dpb')) close(); };
     v.appendChild(o); pick(i0);
@@ -220,7 +229,7 @@ function buildSlides() {
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 8400, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
-    html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
+    html: () => `<div class="slide" style="background:var(--c2);color:#111">
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nmPos())}\nbest races`}</div>
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true" style="--db:${DRV_BG[S.driver] || '#FFF3D6'}"><i></i><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
@@ -234,7 +243,7 @@ function buildSlides() {
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', 'var(--c1)', 'var(--on)', 'tzf', { dur: 3500, inner: `${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
-  out.push({ dur: 0, scratch: true, html: () => `<div class="slide scrs" style="background:var(--c3)">
+  out.push({ dur: 0, scratch: true, html: () => `<div class="slide scrs" style="background:var(--c1);color:var(--on)">
     <div class="sl-title fadeup">${ko ? '올해 가장\n기뻤고, 아팠던 순간' : 'The moments that\nlifted & broke you'}</div>
     <div class="mstack">${mCard('happy', '😆', ko ? '😆 소리 질렀던 순간' : '😆 You screamed')}${mCard('sad', '💔', ko ? '💔 마음 아팠던 순간' : '💔 It hurt')}</div>
     <div class="abs hint" style="left:0;right:0;bottom:84px;text-align:center;font-size:14px;font-weight:700">👆 ${ko ? '손가락으로 긁어서 확인하세요' : 'Scratch to reveal'}</div></div>` });
@@ -244,18 +253,18 @@ function buildSlides() {
   const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
   const ovD = ov ? DRIVERS[ov.d] : D, ovT = TEAMS[ovD.team];
   const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, rdT = TEAMS[rdD.team], rcol = ['ferrari', 'redbull', 'cadillac'].includes(rdD.team);
-  // 앞차: 길 위에 반투명 검정을 얹은 색(진짜 투명하게 하면 차선이 비쳐 보여서 섞은 색으로)
-  const road = mixHex('#000000', ovT.c1, ovD.team === 'cadillac' ? .18 : .32), shade = k => mixHex('#08080A', road, k);
-  out.push({ dur: 0, radio: true, html: () => `<div class="slide ovs" style="background:${ovT.c3 || '#111'}">
+  // 장면 바탕이 팀 컬러라 카드는 그 팀의 어두운 색. 앞차는 그 위에 흐리게 보이는 회색
+  const shade = k => mixHex('#ffffff', ovT.c3, k);
+  out.push({ dur: 0, radio: true, html: () => `<div class="slide ovs" style="background:var(--c1);color:var(--on)">
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
-    <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}${ovD.team === 'cadillac' ? ';--trk:.18' : ''}">
+    <div class="abs ovc popin" style="--tc:${ovT.c3};--to:${ctOf(ovT)}">
       ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
       <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
       <div class="ovtrack"><i></i></div>
-      <div class="ovcar them">${f1car(shade(.62), shade(.3))}</div>
+      <div class="ovcar them">${f1car(shade(.42), shade(.22))}</div>
       <div class="ovcar me">${f1car(ovT.c1, ovT.c2 || '#fff')}</div></div>
     <div class="abs ovtx fadeup d2">
-      ${ov ? `<div class="tw ovname" style="color:${ctOf(ovT)}">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`
+      ${ov ? `<div class="tw ovname">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`
       : `<div class="ovdesc" style="font-size:20px;font-weight:900">${esc(S.overtake ? S.overtake.text : '')}</div>`}</div>
     <button class="abs rnext" style="left:28px;right:28px;bottom:84px">📻 ${ko ? '그리고 올해의 팀 라디오 듣기' : 'And your team radio of the year'}</button>
     <div class="bradio rup"><div class="top"><div class="num" style="color:${ctOf(rdT)}">${rdD.n}</div><div class="nm"><span style="color:${ctOf(rdT)}">${esc(rdD.last)}</span><br>RADIO</div></div>
@@ -347,7 +356,7 @@ function buildSlides() {
     if (wd) onAnim(wd, [1850], () => { sfx.pop(); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .2, .06), 60 + k * 90)); });
     const go27 = () => { if (went) return false; went = true; clearTimeout(el._t1); $$('.scnext', el).forEach(b => b.remove());
       const pp = $('#story.spaused #pp'); if (pp) pp.click();
-      el.classList.add('go27'); const sv = el.closest('#story'); if (sv) { sv.style.setProperty('--hi', '#fff'); sv.classList.remove('w27h'); } el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
+      el.classList.add('go27'); el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
@@ -357,7 +366,7 @@ function buildSlides() {
       drops.map(o => ({ t: o.a + (o.z - o.a) * .92, x: o.x, w: (parseFloat(o.s.style.fontSize) - 20) / 30 })).sort((a, b) => a.t - b.t).forEach(o => { if (!hits.length || o.t - hits[hits.length - 1].t >= 100) hits.push(o); });
       onAnim(last.s, hits.map(o => o.t), k => sfx.ppok(hits[k].w, hits[k].x)); }
     el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 5200);
-  }, html: () => `<div class="slide w27" style="background:var(--c3)">
+  }, html: () => `<div class="slide w27" style="background:var(--c1)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
     <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="w1lab" style="font-size:14px;font-weight:800"><span>${ko ? `${esc(nm())}의 2026을 한 단어로 하면` : `${esc(nmPos())} 2026 in one word`}</span></div>
       <div class="popin w1wd" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
@@ -374,10 +383,10 @@ function buildSlides() {
   out.push({ dur: 0, outro: true, play(el, isStatic) {
       if (isStatic) return;
       setTimeout(() => { sfx.chime && sfx.chime(); }, 1300);
-    }, html: () => `<div class="slide outro" style="background:#fff;color:#111">
+    }, html: () => `<div class="slide outro" style="background:var(--c1);color:var(--on)">
     <div class="abs checker oflag" style="left:-20px;right:-20px;top:-10px;height:46%;background-size:40px 40px"></div>
     <div class="ofin"></div>
-    <div class="ocar">${f1car(P.c1, P.c2 || '#111')}</div>
+    <div class="ocar">${f1car(P.c3, P.c2 || '#111')}</div>
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nmPos())} 2026 season<br>takes the chequered flag 🏁`}</div></div>
@@ -551,7 +560,7 @@ window.renderStory = function () {
     $$('.petz,.dcpop', v).forEach(x => x.remove());
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
     // 위쪽 아이콘 색: 장면 글씨색과 같은 흰색/검정
-    const cs = getComputedStyle(el); v.classList.toggle('w27h', el.classList.contains('w27')); v.style.setProperty('--hi', el.classList.contains('w27') ? cs.getPropertyValue('--on') : cs.getPropertyValue('--tzi') || cs.color);
+    const cs = getComputedStyle(el); v.style.setProperty('--hi', el.classList.contains('w27') ? cs.getPropertyValue('--on') : cs.getPropertyValue('--tzi') || cs.color);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack || sd.sel));
     v.classList.toggle('lastsl', idx === slides.length - 1);
     if (idx > 0) sfx.whoosh(); if (el.querySelector('.popin')) setTimeout(() => sfx.pop(), 250);

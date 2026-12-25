@@ -2349,3 +2349,8 @@ html.xiab .slide.drv1:not(.still) .t5try{bottom:calc(46px + var(--xb))}
 html.xiab .slide.drv1:not(.still) .t5mini,html.xiab .dcpop .t5mini{bottom:calc(92px + var(--xb))}
 html.xiab .slide.drv1:not(.still) .abs:has(> .drvst){bottom:calc(172px + var(--xb))!important}
 html.xiab .dcbox{bottom:calc(174px + var(--xb))}
+.dpch{display:flex;justify-content:flex-end;overflow:visible;clip-path:inset(-60px -40px 0 -200px)}
+.dpch>img{display:block}
+.slide.outro .osum,.slide.outro .osum b{color:inherit}
+.slide.ovs .bradio{color:#fff} /* 장면 글씨가 어두운 팀(맥라렌·메르세데스 등)에서도 검은 패널 글씨는 흰색 */
+#story.lastsl{--hi:#111!important} /* 체커 무늬 위 흰 알약 안 아이콘은 늘 검정 */

@@ -633,7 +633,7 @@ function globe(container, { selected, onTap, label, still, over }) {
   const cv = $('canvas', wrap), g = cv.getContext('2d');
   let rot = [-10, -25], W = 0, P, tip = null, zoom = 1;
   const ZMAX = 3;
-  const size = () => { const r = wrap.getBoundingClientRect(); W = Math.round(r.width * (devicePixelRatio || 1)); cv.width = cv.height = W; };
+  const size = () => { W = Math.round(wrap.offsetWidth * (devicePixelRatio || 1)); cv.width = cv.height = W; };
   const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45 * zoom).translate([W / 2, W / 2]).clipAngle(90);
   function draw() {
     if (!W) size(); P = proj();

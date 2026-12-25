@@ -20,7 +20,7 @@ function heroCard() {
   const H = 398, cs = 300; // 위 칸 높이, 캐릭터 크기
   const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), mt = myTitle();
   const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86); // tx: 아래쪽 색이 살짝 비치는 느낌의 글씨색(글자가 겹친 곳이 진해지지 않게 섞은 색)
-  const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 39, S.score ? 188 : 240);
+  const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 44, S.score ? 188 : 240);
   const live = S.live.slice().sort((a, b) => a - b), rn = n => ko ? R(n).ko : R(n).en.replace('-Catalunya', '');
   // 직관 경기는 3개까지 이름을 다 보여줌: 한 줄에 안 들어가면 두 줄로, 그래도 길면 글자를 줄임
   const LW = 142, lp = live.slice(0, 3).map(rn), more = live.length > 3 ? (ko ? ` 외 ${live.length - 3}` : ` +${live.length - 3}`) : '';
@@ -35,7 +35,7 @@ function heroCard() {
       <div class="abs ab" style="left:0;right:-4px;top:108px;text-align:${D.n > 9 ? 'center' : 'right'};font-size:225px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.22">${D.n}</div>
       <div class="heroch abs" style="left:${166 - cs / 2}px;top:${H + 4 - cs}px;width:${cs}px;height:${cs}px"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt="" style="width:100%;height:100%;display:block"></div>
       <div class="abs" style="left:20px;right:20px;top:18px;font-size:14px;font-weight:800;white-space:nowrap">${ko ? `${esc(nm())}의 2026은` : `${esc(nmPos())} 2026 was`}</div>
-      <div class="abs" style="left:19px;top:37px;height:50px;display:flex;align-items:center;gap:7px;font-size:${ws}px;font-weight:900;letter-spacing:-.06em;white-space:nowrap">${esc(wd)}<span style="font-size:${Math.max(28, ws * .76)}px;letter-spacing:0">${wordEmoji()}</span>${S.score ? `<span class="ab" style="font-size:19px;line-height:1;letter-spacing:0;padding:7px 9px 6px;border-radius:9px;background:${ik};color:${ik === P.c1 ? 'var(--on)' : '#111'}">${S.score}<span style="font-size:11px;opacity:.75">/10</span></span>` : ''}</div></div>
+      <div class="abs" style="left:19px;top:37px;height:54px;display:flex;align-items:center;gap:7px;font-size:${ws}px;font-weight:900;letter-spacing:-.06em;white-space:nowrap">${esc(wd)}<span style="font-size:${Math.max(28, ws * .76)}px;letter-spacing:0">${wordEmoji()}</span>${S.score ? `<span class="ab" style="font-size:19px;line-height:1;letter-spacing:0;padding:7px 9px 6px;border-radius:9px;background:${ik};color:${ik === P.c1 ? 'var(--on)' : '#111'}">${S.score}<span style="font-size:11px;opacity:.75">/10</span></span>` : ''}</div></div>
     <div class="abs" style="left:18px;right:18px;top:${H + 15}px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px">
         ${cell(`${mt.e} ${ko ? '올해의 나는' : 'My fan type'}`, titleName(mt))}${live.length ? cell(`🎟 ${ko ? `직관 ${live.length}경기` : `Trackside ${live.length}`}`, one, lvHTML) : cell(ko ? '🏆 베스트 레이스' : '🏆 Best race', S.best.length ? raceName(R(S.best[0])).replace('-Catalunya', '') : '-')}</div>

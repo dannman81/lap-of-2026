@@ -41,15 +41,19 @@
         const fit = () => blocks.forEach(b => { const t = $('.lgn', b); if (!t) return; const two = t.children.length > 1, max = Math.min(vw - 38, 420); let fs = two ? 46 : 74; t.style.fontSize = fs + 'px'; while (fs > 22 && [...t.children].some(c => c.scrollWidth > max)) t.style.fontSize = --fs + 'px'; });
         fit();
         // 글 아래 남는 자리에 핀이 오도록 지구본 가운데를 맞춤
+        // 처음에는 지구본 전체가 빈자리 가운데에서 돌고(wide), 나라에 다가가며 제자리로 내려옴(settle)
+        let wide = !isStatic, mY = 0, mI = '';
         const place2 = () => {
           const low = Math.max(...blocks.filter(b => !b.classList.contains('lgall')).map(b => b.offsetTop + b.offsetHeight)) + $('.lgbs', el).offsetTop + $('.lgtop', el).offsetTop;
           const cy = n > 1 ? Math.min(vh - 92 - xb, Math.max(vh * .79, low + 118)) : Math.min(vh - 112 - xb, Math.max(vh * .78, low + 118)), d = Math.min(vw * 1.39, 612);
           Object.assign(box.style, { width: d + 'px', height: d + 'px', left: (vw - d) / 2 + 'px', top: cy - d / 2 + 'px' });
-          const m0 = low - (cy - d / 2), mk = `linear-gradient(transparent ${m0 - 34}px,#000 ${m0 + 44}px)`; box.style.webkitMaskImage = mk; box.style.maskImage = mk; // 글 뒤로는 지구본이 흐려짐
+          const m0 = low - (cy - d / 2), mk = 'linear-gradient(transparent calc(var(--lgm) - 34px),#000 calc(var(--lgm) + 44px))'; box.style.setProperty('--lgm', (wide ? -60 : m0) + 'px'); mY = m0; mI = mk; box.style.webkitMaskImage = box.style.maskImage = wide ? 'none' : mk; // 글 뒤로는 지구본이 흐려짐
           // 한 경기뿐이면 총평 스티커를 글과 핀 사이 빈자리에 (자리가 모자라면 맨 아래)
           if (n < 2) { const st = $('.lgme', el); st.classList.add('mid'); st.style.top = Math.round(cy + 32 + Math.max(0, vh - xb - 12 - cy - 32 - st.offsetHeight) * .45) + 'px'; } // 총평 스티커는 핀 아래
-          pin.style.left = vw / 2 + 'px'; pin.style.top = cy + 'px'; glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 36%,transparent),transparent ${d * .62}px)`;
+          pin.style.left = vw / 2 + 'px'; pin.style.top = cy + 'px'; glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 22%,transparent),transparent ${d * .62}px)`;
+          if (wide) { const top = $('.lgtop', el).offsetTop + $('.lgh', el).offsetHeight, bot = vh - 76 - xb, dd = Math.min(vw * .86, (bot - top) * .8), dy = (top + bot) / 2 - cy; box.style.transform = `translateY(${dy.toFixed(1)}px) scale(${(dd / (d * .9)).toFixed(4)})`; glow.style.transform = `translateY(${dy.toFixed(1)}px)`; }
         };
+        const settle = () => { if (!wide) return; wide = false; box.style.webkitMaskImage = box.style.maskImage = mI; void box.offsetWidth; const ez = '.95s cubic-bezier(.5,0,.15,1)'; box.style.transition = `transform ${ez},--lgm ${ez}`; glow.style.transition = `transform ${ez}`; box.style.transform = glow.style.transform = 'none'; box.style.setProperty('--lgm', mY + 'px'); };
         place2();
         // 지구본 위에 그리는 것: 다녀온 곳의 작은 핀과 그 사이 비행 선
         let cur = -1, arc = 0;
@@ -85,7 +89,7 @@
         // 지구본 상자를 줄이고 가운데로 옮김
         const zoomOut = () => { const d = box.offsetWidth, a = blocks[n], low = $('.lgtop', el).offsetTop + $('.lgbs', el).offsetTop + a.offsetHeight + 14, bottom = vh - 72 - (xb ? 86 : 0), room = bottom - low, dd = Math.max(190, Math.min(vw * .94, room * 1.03, 441));
           zs = dd / (d * .9); const cy = low + room / 2; box.style.maskImage = box.style.webkitMaskImage = 'none'; box.style.transition = isStatic ? 'none' : 'transform .9s cubic-bezier(.5,0,.2,1)'; box.style.transform = `translateY(${(cy - box.offsetTop - d / 2).toFixed(1)}px) scale(${zs.toFixed(4)})`;
-          glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 40%,transparent),transparent ${dd * .8}px)`; };
+          glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 28%,transparent),transparent ${dd * .8}px)`; };
         const over = (g, pr, W) => {
           if (ft >= 0) return overEnd(g, pr, W);
           const u = W / box.offsetWidth, col = P.c2, path = d3.geoPath(pr, g), pt = rn => [R(rn).lon, R(rn).lat];
@@ -108,11 +112,12 @@
         const evs = [], at = (ms, f) => evs.push([ms, f]), root = el.closest('#story');
         let pos = 0, goBack = false; const leave = () => blocks.forEach(b => { if (b.classList.contains('on')) { b.classList.remove('on'); b.classList.add('off'); } }), enter = b => { b.classList.remove('off'); b.classList.add('on'); };
         list.forEach((rn, i) => { const t0 = start(i) + (i ? 0 : 150 + LEAD), spin = i ? 1700 : 1900;
-          at(t0, () => { const jb = goBack; goBack = false; cur = pos = i; arc = jb ? 1 : 0; leave(); pin.classList.remove('in'); if (gl) gl.spinTo(rn, spin, i > 0 || jb, true); sfx.whoosh(.07);
+          if (!i) at(t0 + 750, settle);
+          at(t0, () => { if (i) settle(); const jb = goBack; goBack = false; cur = pos = i; arc = jb ? 1 : 0; leave(); pin.classList.remove('in'); if (gl) gl.spinTo(rn, spin, i > 0 || jb, true); sfx.whoosh(.07);
             if (i && !jb) { const s0 = performance.now(), st = () => { if (!el.isConnected || cur !== i) return; arc = Math.min(1, (performance.now() - s0) / (spin * .8)); if (arc < 1) requestAnimationFrame(st); }; st(); } });
           at(t0 + spin - 330, () => { pin.classList.add('in'); });
           at(t0 + spin - 130, () => { beep(150, .2, .26); beep(1320, .22, .06); navigator.vibrate && navigator.vibrate(18); });
-          at(t0 + spin + 20, () => { enter(blocks[i]); [523, 659, 784].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .16, .06), k * 80))); });
+          at(t0 + spin - 100, () => { enter(blocks[i]); [523, 659, 784].forEach((f, k) => el._cts.push(setTimeout(() => beep(f, .16, .06), k * 80))); });
           at(t0 + spin + 520, () => sfx.pop()); });
         if (n > 1) at(finale, () => { pos = n; cur = n - 1; arc = 1; leave(); enter(blocks[n]); pin.classList.remove('in'); endHead(); zoomOut(); sfx.whoosh(.08); });
         if (n > 1) { list.forEach((_, i) => at(finale + T0 + i * hop, () => { beep(523 * Math.pow(1.0595, [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24][i % 11]), .2, .08); if (i < n - 1) sfx.whoosh(.06); }));

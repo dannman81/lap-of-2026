@@ -517,7 +517,7 @@ function buildSlides() {
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
-    <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '요약 카드 보기 →' : 'See my cards →'}</button></div>` });
+    <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '나의 2026 카드 보기 →' : 'See my card →'}</button></div>` });
   return out;
 }
 window.buildSlides = buildSlides;
@@ -570,7 +570,7 @@ async function playHero(v) {
 }
 window.playHero = playHero;
 
-/* 쓰다듬기: 대표 카드 캐릭터의 머리를 만지면 하던 동작을 멈추고 눈을 감은 채 손가락을 따라 머리를 기울임. 머리 바깥은 그대로 카드 넘기기 */
+/* 쓰다듬기: 대표 카드 캐릭터의 머리를 만지면 하던 동작을 멈추고 눈을 감은 채 손가락을 따라 머리를 기울임. */
 function wirePet(cb, rig) {
   const ko = S.lang === 'ko', headBox = () => $$('.head img', rig).map(x => x.getBoundingClientRect()).reduce((a, b) => ({ l: Math.min(a.l, b.left), t: Math.min(a.t, b.top), r: Math.max(a.r, b.right), b: Math.max(a.b, b.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
   const V = cb.getBoundingClientRect(), hd = headBox(), pc = (x, d) => (x / d * 100).toFixed(2) + '%';
@@ -702,7 +702,7 @@ window.renderStory = function () {
   // 화면을 나간 동안 위 막대의 시간도 멈춤 (넘김 타이머는 app.js awayTimers가 맡음)
   window.storyAway = out => { if (paused || !v.isConnected) return; if (out) { elapsed += performance.now() - start; cancelAnimationFrame(raf); } else { start = performance.now(); tickBar(); } };
   window.storyAutoPause = freeze => { if (!paused) pause(true, true, freeze); };
-  function finish() { clear(); S.card = 0; go('summary'); } // 리캡이 끝나면 대표 카드부터
+  function finish() { clear(); go('summary'); }
   const back = () => { const e = stage.firstElementChild; if (!(e && e._prev && e._prev())) show(idx - 1); };
   $('.tapzone.l', v).onclick = back;
   // 장면 안에 아직 남은 단계(2027)가 있으면 그것부터 보여줌

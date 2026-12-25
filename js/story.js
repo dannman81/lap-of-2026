@@ -1,41 +1,6 @@
 /* Lap of 2026 — 스토리형 리캡 */
 'use strict';
 
-/* 팬 유형 캐릭터 (도형 + 소품, 팀 컬러) */
-function charSVG(ch, c1, c2) {
-  const eyes = `<ellipse cx="86" cy="96" rx="11" ry="14" fill="#fff"/><ellipse cx="126" cy="96" rx="11" ry="14" fill="#fff"/><circle cx="89" cy="99" r="6" fill="#111"/><circle cx="129" cy="99" r="6" fill="#111"/>`;
-  const smile = `<path d="M96,126 Q108,138 120,126" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`;
-  const legs = `<ellipse cx="105" cy="212" rx="60" ry="7" fill="rgba(0,0,0,.18)"/><path d="M85,165 L80,205 M125,165 L130,205" stroke="#111" stroke-width="7" stroke-linecap="round"/><ellipse cx="74" cy="207" rx="12" ry="6" fill="#111"/><ellipse cx="136" cy="207" rx="12" ry="6" fill="#111"/>`;
-  const circle = `<circle cx="105" cy="105" r="70" fill="${c1}"/>`;
-  const B = {
-    headset: legs + circle + `<path d="M45,92 A62,62 0 0 1 165,92" fill="none" stroke="#111" stroke-width="11" stroke-linecap="round"/><rect x="24" y="82" width="26" height="44" rx="11" fill="#111"/><rect x="160" y="82" width="26" height="44" rx="11" fill="#111"/><path d="M36,122 C40,150 62,152 84,140" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="86" cy="139" r="6" fill="#111"/>` + eyes + smile + `<path d="M150,150 L178,140 L186,168 L158,178 Z" fill="#fff" stroke="#111" stroke-width="3"/><path d="M160,155 L176,150 M162,162 L178,157" stroke="#111" stroke-width="2"/><text x="168" y="36" font-family="AB" font-size="15" fill="#111">3AM</text>`,
-    sun: legs + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<path d="M${105 + Math.cos(a) * 78},${105 + Math.sin(a) * 78} L${105 + Math.cos(a) * 98},${105 + Math.sin(a) * 98}" stroke="${c1}" stroke-width="9" stroke-linecap="round"/>`; }).join('') + circle + eyes + smile + `<ellipse cx="72" cy="120" rx="9" ry="5" fill="#ff7aa8" opacity=".6"/><ellipse cx="140" cy="120" rx="9" ry="5" fill="#ff7aa8" opacity=".6"/>`,
-    halo: legs + `<ellipse cx="105" cy="22" rx="46" ry="11" fill="none" stroke="#FFE14D" stroke-width="7"/>` + `<path d="M35,120 Q35,38 105,38 Q175,38 175,120 L175,150 Q175,170 155,170 L55,170 Q35,170 35,150Z" fill="${c1}"/><rect x="50" y="78" width="110" height="44" rx="20" fill="#111"/><ellipse cx="86" cy="100" rx="10" ry="12" fill="#fff"/><ellipse cx="124" cy="100" rx="10" ry="12" fill="#fff"/>` + `<path d="M90,145 Q105,155 120,145" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
-    cloud: legs + `<path d="M50,150 Q20,150 22,122 Q24,96 52,98 Q56,58 96,60 Q120,34 150,58 Q190,62 186,104 Q204,120 190,140 Q182,152 160,150Z" fill="${c1}"/>` + eyes + smile,
-    owl: legs + `<path d="M48,60 L40,22 L78,44Z M162,60 L170,22 L132,44Z" fill="${c1}"/>` + circle + `<circle cx="84" cy="98" r="22" fill="#fff"/><circle cx="126" cy="98" r="22" fill="#fff"/><circle cx="84" cy="98" r="10" fill="#111"/><circle cx="126" cy="98" r="10" fill="#111"/><path d="M98,118 L105,132 L112,118Z" fill="#FFB000"/>`,
-    blind: legs + `<rect x="35" y="35" width="140" height="135" rx="26" fill="${c1}"/><rect x="55" y="80" width="46" height="34" rx="14" fill="#111"/><rect x="109" y="80" width="46" height="34" rx="14" fill="#111"/>` + `<path d="M92,140 Q105,148 118,140" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
-    moon: legs + `<path d="M140,40 A72,72 0 1 0 150,170 A56,56 0 1 1 140,40Z" fill="${c1}"/><circle cx="80" cy="96" r="9" fill="#111"/><path d="M70,128 Q82,138 94,128" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><text x="150" y="60" font-size="22" fill="#FFE14D">★</text><text x="168" y="100" font-size="14" fill="#FFE14D">★</text>`,
-    shield: legs + `<path d="M105,30 L172,52 Q172,140 105,180 Q38,140 38,52Z" fill="${c1}"/>` + eyes + `<path d="M98,128 L112,128" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
-    cape: legs + `<path d="M40,90 L20,190 L190,190 L170,90Z" fill="#111"/><path d="M40,90 L20,190 L190,190 L170,90Z" fill="url(#chk)" opacity=".9"/>` + circle + eyes + smile,
-    croissant: legs + `<path d="M25,130 Q30,50 105,48 Q180,50 185,130 Q160,110 140,128 Q120,100 105,124 Q90,100 70,128 Q50,110 25,130Z" fill="${c1}"/><path d="M70,70 Q80,95 72,120 M105,52 Q112,85 105,120 M140,70 Q130,95 138,120" stroke="rgba(0,0,0,.25)" stroke-width="4" fill="none"/><circle cx="88" cy="84" r="7" fill="#111"/><circle cx="122" cy="84" r="7" fill="#111"/>`,
-    popcorn: legs + `<circle cx="70" cy="58" r="22" fill="#FFF6D8"/><circle cx="105" cy="46" r="24" fill="#FFF6D8"/><circle cx="140" cy="58" r="22" fill="#FFF6D8"/><path d="M45,70 L165,70 L150,175 L60,175Z" fill="${c1}"/><path d="M70,70 L76,175 M105,70 L105,175 M140,70 L134,175" stroke="#fff" stroke-width="10" opacity=".55"/>` + `<ellipse cx="86" cy="112" rx="10" ry="13" fill="#fff"/><ellipse cx="124" cy="112" rx="10" ry="13" fill="#fff"/><circle cx="88" cy="115" r="5.5" fill="#111"/><circle cx="126" cy="115" r="5.5" fill="#111"/><path d="M96,140 Q105,148 114,140" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
-    car: `<ellipse cx="105" cy="200" rx="85" ry="8" fill="rgba(0,0,0,.18)"/><path d="M20,160 L30,120 L70,110 L95,70 L150,70 L175,110 L195,120 L195,160Z" fill="${c1}"/><rect x="100" y="80" width="44" height="28" rx="6" fill="#fff"/><circle cx="60" cy="168" r="24" fill="#111"/><circle cx="160" cy="168" r="24" fill="#111"/><circle cx="60" cy="168" r="9" fill="#bbb"/><circle cx="160" cy="168" r="9" fill="#bbb"/><circle cx="114" cy="92" r="6" fill="#111"/><circle cx="132" cy="92" r="6" fill="#111"/>`,
-    graph: legs + `<rect x="35" y="35" width="140" height="135" rx="20" fill="${c1}"/><path d="M52,150 L80,118 L104,132 L132,86 L158,100" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="56" width="34" height="22" rx="6" fill="#111"/><rect x="114" y="56" width="34" height="22" rx="6" fill="#111"/><path d="M96,66 L114,66" stroke="#111" stroke-width="4"/>`,
-    earbuds: legs + `<path d="M105,25 L185,165 L25,165Z" fill="${c1}" stroke-linejoin="round"/><circle cx="62" cy="118" r="9" fill="#fff"/><circle cx="148" cy="118" r="9" fill="#fff"/><path d="M62,127 L62,150 M148,127 L148,150" stroke="#fff" stroke-width="3"/>` + `<circle cx="92" cy="112" r="6" fill="#111"/><circle cx="118" cy="112" r="6" fill="#111"/><path d="M96,136 Q105,144 114,136" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>`,
-    laugh: legs + circle + `<path d="M74,96 Q86,84 98,96 M112,96 Q124,84 136,96" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M72,118 Q105,170 138,118Z" fill="#111"/><path d="M84,140 Q105,158 126,140" fill="#ff7aa8"/><path d="M56,90 Q50,104 56,112" stroke="#47C7FC" stroke-width="5" fill="none"/>`,
-    balloon: `<path d="M105,160 Q95,180 110,200 Q120,215 105,230" fill="none" stroke="#111" stroke-width="3"/><ellipse cx="105" cy="92" rx="66" ry="76" fill="${c1}"/><path d="M98,166 L112,166 L105,156Z" fill="${c1}"/><ellipse cx="78" cy="62" rx="12" ry="18" fill="#fff" opacity=".35"/>` + eyes + smile,
-    trophy: `<ellipse cx="105" cy="214" rx="60" ry="7" fill="rgba(0,0,0,.18)"/><path d="M88,188 L82,206 M122,188 L128,206" stroke="#111" stroke-width="7" stroke-linecap="round"/><ellipse cx="76" cy="208" rx="12" ry="6" fill="#111"/><ellipse cx="134" cy="208" rx="12" ry="6" fill="#111"/>`
-      + `<path d="M58,62 Q22,60 26,92 Q30,120 66,122" fill="none" stroke="${c1}" stroke-width="11" stroke-linecap="round"/><path d="M152,62 Q188,60 184,92 Q180,120 144,122" fill="none" stroke="${c1}" stroke-width="11" stroke-linecap="round"/>`
-      + `<path d="M50,44 L160,44 L154,112 Q146,160 105,164 Q64,160 56,112 Z" fill="${c1}"/><path d="M70,52 L78,52 L74,120 Q74,140 84,152 Q66,140 66,112 Z" fill="rgba(255,255,255,.45)"/>`
-      + `<rect x="94" y="162" width="22" height="14" fill="${c1}"/><rect x="68" y="174" width="74" height="16" rx="4" fill="#111"/><rect x="68" y="174" width="74" height="16" rx="4" fill="url(#chk)"/>`
-      + `<rect x="44" y="36" width="122" height="14" rx="6" fill="#111"/><rect x="44" y="36" width="122" height="14" rx="6" fill="url(#chk)"/>`
-      + eyes + smile
-      + `<path d="M24,30 l4,10 l10,4 l-10,4 l-4,10 l-4,-10 l-10,-4 l10,-4z M186,14 l3,7 l7,3 l-7,3 l-3,7 l-3,-7 l-7,-3 l7,-3z" fill="#FFE14D"/>`
-  };
-  return `<svg viewBox="0 0 210 235" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="chk" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#fff"/><rect x="10" y="10" width="10" height="10" fill="#fff"/></pattern></defs>${B[ch] || B.headset}</svg>`;
-}
-window.charSVG = charSVG;
-
 /* 공통 장식 */
 const deco = {
   track: (style, col = 'var(--c3)') => `<svg class="abs" style="${style}" viewBox="0 0 460 300"><path d="M30,170 C30,90 120,60 190,90 S300,20 360,80 S420,220 330,240 S210,200 150,250 S30,250 30,170Z" fill="none" stroke="${col}" stroke-width="14" stroke-linejoin="round"/></svg>`,
@@ -57,103 +22,6 @@ const wordText = () => S.word ? (S.word.i != null ? WORDS[S.word.i] : null) : nu
 const wordEmoji = () => { const w = wordText(); return w ? w.e : ((S.word && S.word.e) || '🏁'); };
 const wordFull = () => { const w = wordText(); return w ? L(w) + ' ' + w.e : (S.word && S.word.text ? S.word.text + ' ' + wordEmoji() : ''); };
 // 한 단어 이모지 비 (위에서 우수수)
-// 관중석: 나머지 15개 유형 캐릭터가 아래에서 와글와글 (자리는 매번 랜덤)
-function crowdHTML(mine, P) {
-  const keys = Object.keys(FAN_TYPES).filter(k => k !== mine && !FAN_TYPES[k].hidden);
-  for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
-  const cols = [P.c1, P.c2 || P.c1, '#9aa3b5', '#e9ecf3', '#FFE14D'];
-  const sm = window.VIDEO_MODE || innerHeight < 720, xb = !sm && document.documentElement.classList.contains('xiab'), f = sm ? .62 : xb ? .76 : 1; // X 앱은 주소창 위로 올리면서 조금 작게
-  return `<div class="crowd ${sm ? 'sm' : ''}">${keys.map((k, i) => {
-    const back = i % 2 === 0, x = (i / (keys.length - 1)) * 92 - 4 + (Math.random() * 4 - 2), w = (back ? 64 + Math.random() * 11 : 78 + Math.random() * 13) * f;
-    return `<div class="cc ${back ? 'bk' : 'fr'}" data-k="${k}" style="left:${x.toFixed(1)}%;width:${w.toFixed(0)}px;--d:${(3.3 + Math.random() * .9).toFixed(2)}s;--h:${(.5 + Math.random() * .5).toFixed(2)}s;--hd:${(Math.random() * .8).toFixed(2)}s"><div class="cci">${charSVG(FAN_TYPES[k].ch, cols[i % cols.length])}</div></div>`;
-  }).join('')}</div>`;
-}
-function wireCrowd(el) {
-  $$('.cc', el).forEach(c => c.onclick = e => {
-    e.stopPropagation();
-    $$('.ccb', el).forEach(b => b.remove());
-    const F = FAN_TYPES[c.dataset.k];
-    c.insertAdjacentHTML('beforeend', `<div class="ccb">${esc(L(F))}<small>${c.dataset.k} · ${S.lang === 'ko' ? '자세히 ›' : 'more ›'}</small></div>`);
-    const b = $('.ccb', c), sr = el.getBoundingClientRect(), br = b.getBoundingClientRect();
-    const sx = br.left < sr.left + 6 ? sr.left + 6 - br.left : br.right > sr.right - 6 ? sr.right - 6 - br.right : 0;
-    b.style.setProperty('--sx', sx + 'px'); b.style.setProperty('--ax', -sx + 'px');
-    b.onclick = ev => { ev.stopPropagation(); b.remove(); fanTypesOverlay(c.dataset.k); };
-    c.classList.remove('jump'); void c.offsetWidth; c.classList.add('jump');
-    sfx.pop && sfx.pop();
-  });
-}
-const me0 = k => k === fanType();
-function hiddenLockCard(host) {
-  const ko = S.lang === 'ko';
-  $$('.ftdet', host).forEach(x => x.remove());
-  const d = h(`<div class="ftdet"><div class="ftdcard lock"><button class="ftdx" aria-label="close">✕</button>
-    <div class="ftdart" style="background:#22242b"><div class="ftdch">${charSVG('trophy', '#3a3d47')}</div><div class="ftdq">?</div></div>
-    <div class="ftdcode ab">????</div><div class="ftdname">${ko ? '히든 유형' : 'Hidden type'}</div>
-    <p>${ko ? '올 시즌을 한 바퀴도 빠짐없이 달린 사람만 열 수 있는 숨은 유형이에요.<br>조건은… 비밀 🤫' : 'Only fans who never missed a lap this season can unlock it.<br>The conditions… are a secret 🤫'}</p></div></div>`);
-  d.onclick = e => { e.stopPropagation(); if (e.target === d) d.remove(); };
-  $('.ftdx', d).onclick = e => { e.stopPropagation(); d.remove(); };
-  host.appendChild(d); sfx.pop && sfx.pop();
-}
-// 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
-const FT_LONG = {
-  LRAN: '한 팀만 바라보고, 거의 모든 경기를 새벽에도 생중계로 지키는 사람이에요. 라디오 한 마디, 피트스톱 타이밍까지 놓치지 않는 진짜 피트월 멤버.',
-  LRAS: '한 팀만 바라보며 거의 전 경기를 생중계로 보지만, 새벽 경기는 아침에 확인하는 사람이에요. 잠은 지켜도 응원은 늘 진심.',
-  LRPN: '한 팀만 응원하고, 중요한 경기는 골라서 새벽에도 생중계로 지키는 사람이에요. 결정적인 순간엔 꼭 화면 앞에 있어요.',
-  LRPS: '한 팀을 응원하며 볼 수 있는 경기는 생중계로 보지만, 새벽엔 무리하지 않는 사람이에요. 자주는 못 봐도 볼 땐 누구보다 진심.',
-  LHAN: '한 팀만 보고 거의 모든 경기를 챙기는데, 하이라이트로 새벽에 정주행하는 사람이에요. 장면 하나하나를 차곡차곡 모아요.',
-  LHAS: '한 팀의 거의 전 경기를 하이라이트로 챙기고, 새벽 경기는 아침에 보는 사람이에요. 결과를 모른 채 보려고 알림부터 꺼요.',
-  LHPN: '응원 팀 경기 중 끌리는 경기만 골라, 새벽에도 바로 하이라이트를 챙겨 보는 사람이에요. 우리 팀 일이라면 잠이 안 와요.',
-  LHPS: '한 팀을 응원하며 골라 본 경기를 하이라이트로 조용히 챙기는 사람이에요. 티는 안 내도 소식은 다 알고 있어요.',
-  FRAN: '여러 팀을 두루 응원하며 거의 모든 경기를 새벽에도 생중계로 보는 사람이에요. 패독 소식이라면 모르는 게 없어요.',
-  FRAS: '여러 팀을 즐기며 거의 전 경기를 생중계로 보지만, 새벽 경기는 아침에 챙기는 사람이에요. 레이스는 브런치와 함께.',
-  FRPN: '여러 팀의 이야기를 즐기고, 재밌을 것 같은 경기만 골라 새벽에도 생중계로 보는 사람이에요. 드라마의 냄새를 귀신같이 맡아요.',
-  FRPS: '여러 팀을 가볍게 응원하며 시간 될 때 생중계를 즐기는 사람이에요. 새벽은 무리하지 않고, 주말 오후의 레이스를 사랑해요.',
-  FHAN: '여러 팀을 넓게 보고, 거의 모든 경기를 하이라이트와 분석 영상으로 새벽에도 챙기는 사람이에요. 기록과 그래프가 제일 재밌어요.',
-  FHAS: '여러 팀 소식을 거의 전 경기 하이라이트로 챙기는데, 주로 아침 출근길에 보는 사람이에요. 짧고 굵게, 핵심만 쏙쏙.',
-  FHPN: '여러 팀을 즐기며 화제가 된 경기만 골라, 새벽에 클립과 밈으로 챙기는 사람이에요. 오늘의 밈은 이 사람이 제일 먼저 알아요.',
-  FULL: '23경기 전부, 새벽 경기 6번까지 다 버티고 스프린트와 연습주행까지 챙겨 본 사람이에요. 2026 시즌을 처음부터 끝까지, 풀 레이스 디스턴스로 완주한 진짜 광팬.',
-  FHPS: '여러 팀을 가볍게, 보고 싶은 경기만 하이라이트로 내키는 때 즐기는 사람이에요. 부담 없이 즐기는 게 진짜 팬심.'
-};
-const FT_AX = { L: ['일편단심', 'One team'], F: ['여러 팀', 'Many teams'], R: ['생중계', 'Live'], H: ['하이라이트', 'Highlights'], A: ['거의 전 경기', 'Almost every race'], P: ['골라보기', 'Picks races'], N: ['새벽 버팀', 'Stays up'], S: ['아침 확인', 'Checks in the morning'] };
-// 유형 하나를 카드처럼 크게 (16유형 화면·관중석에서 탭)
-function fanTypeCard(k, host) {
-  const ko = S.lang === 'ko', mine = fanType(), P = pal(), F = FAN_TYPES[k]; if (!F) return;
-  $$('.ftdet', host).forEach(x => x.remove());
-  if (F.hidden && !me0(k)) return hiddenLockCard(host);
-  const me = k === mine, cols = ['#6EC6FF', '#FFB86B', '#A8E6A1', '#F7A8D8', '#C9B8FF', '#FFE14D'];
-  const bg = F.hidden ? 'linear-gradient(135deg,#FFE9A8,#F5C542 45%,#FFB3E6 70%,#9FE6FF)' : me ? P.c2 : cols[Object.keys(FAN_TYPES).indexOf(k) % cols.length], fg = F.hidden ? '#F5C542' : me ? P.c1 : '#2a2d36';
-  const d = h(`<div class="ftdet"><div class="ftdcard${me ? ' me' : ''}${F.hidden ? ' gold' : ''}">
-    <button class="ftdx" aria-label="close">✕</button>
-    ${me ? `<div class="ftdme">${F.hidden ? (ko ? '🔓 히든 유형' : '🔓 HIDDEN') : (ko ? '나의 유형' : 'MY TYPE')}</div>` : ''}
-    <div class="ftdart" style="background:${bg}"><div class="ftdch">${charSVG(F.ch, fg)}</div></div>
-    <div class="ftdcode ab">${k}</div>
-    <div class="ftdname">${esc(L(F))}</div>
-    <div class="ftdax">${F.hidden ? [['23/23', ko ? '전 경기' : 'Races'], ['6/6', ko ? '새벽 경기' : 'Late nights'], ['✓', ko ? '스프린트' : 'Sprints'], ['✓', ko ? '연습주행' : 'Practice']].map(([a, c]) => `<span><b>${a}</b>${c}</span>`).join('') : k.split('').map(c => `<span><b>${c}</b>${FT_AX[c][ko ? 0 : 1]}</span>`).join('')}</div>
-    <p>${ko ? esc(FT_LONG[k]) : esc(F.den) + '.'}</p></div></div>`);
-  const close = () => d.remove();
-  d.onclick = e => { e.stopPropagation(); if (e.target === d) close(); };
-  $('.ftdx', d).onclick = e => { e.stopPropagation(); close(); };
-  host.appendChild(d);
-  sfx.pop && sfx.pop();
-}
-// 16가지 팬 유형 한눈에 (리캡 중 버튼으로 열기, 열려 있는 동안 리캡 일시정지)
-function fanTypesOverlay(openK) {
-  const ko = S.lang === 'ko', mine = fanType(), P = pal(), story = $('#story'), pp = $('#pp');
-  const wasPaused = pp && pp.textContent === '▶';
-  if (pp && !wasPaused) storyAutoPause(true);
-  if (story) story.classList.add('notap');
-  const o = h(`<div class="ftall"><div class="fthead"><b>${ko ? '16가지 팬 유형' : 'All 16 fan types'}<small> + 1</small></b><button aria-label="close">✕</button></div>
-    <p>${ko ? 'L/F 일편단심·여러 팀 · R/H 생중계·하이라이트 · A/P 거의 전 경기·골라보기 · N/S 새벽 버팀·아침 확인<br>👆 유형을 누르면 자세히 볼 수 있어요' : 'L/F loyal·multi · R/H live·highlights · A/P all·picky · N/S night owl·morning<br>👆 Tap a type for details'}</p>
-    <div class="ftgrid">${Object.keys(FAN_TYPES).filter(k => !FAN_TYPES[k].hidden).concat('FULL').map(k => { const F = FAN_TYPES[k];
-      if (F.hidden) return k === mine ? `<div class="ftc hid me" data-k="${k}"><div class="ftch">${charSVG(F.ch, '#F5C542')}</div><div><b>${k}</b><span>${esc(L(F))}</span><em>${ko ? '🔓 히든 유형' : '🔓 HIDDEN TYPE'}</em></div><i>${ko ? '나' : 'ME'}</i></div>`
-        : `<div class="ftc hid lock" data-k="${k}"><div class="ftch">${charSVG(F.ch, '#3a3d47')}</div><div><b>????</b><span>${ko ? '히든 유형' : 'Hidden type'}</span><em>🔒 ${ko ? '누르면 힌트' : 'Tap for a hint'}</em></div></div>`;
-      return `<div class="ftc ${k === mine ? 'me' : ''}" data-k="${k}"><div class="ftch">${charSVG(F.ch, k === mine ? P.c1 : '#8a8f9c')}</div><b>${k}</b><span>${esc(L(F))}</span>${k === mine ? `<i>${ko ? '나' : 'ME'}</i>` : ''}</div>`; }).join('')}</div></div>`);
-  o.onclick = e => e.stopPropagation();
-  $$('.ftc', o).forEach(c => c.onclick = e => { e.stopPropagation(); fanTypeCard(c.dataset.k, o); });
-  $('.fthead button', o).onclick = () => { o.remove(); if (story) story.classList.remove('notap'); if (pp && !wasPaused) pp.click(); };
-  (story || document.body).appendChild(o);
-  if (openK) fanTypeCard(openK, o);
-}
 // 아래 가운데에 떠오르는 흰 '다음' 버튼
 function nextPill(txt, fn) { const b = h(`<button class="t5hint scnext on">${txt}</button>`); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
 function emojiRain(e, n = 48) {
@@ -194,20 +62,6 @@ function buildSlides() {
     <div class="abs fadeup d3" style="left:22px;right:22px;bottom:90px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center">
       <div class="drvch2"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""></div>
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--ct)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
-  // 3 팬 유형
-  const ft = fanType(), F = FAN_TYPES[ft];
-  out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return; el._t1 = setTimeout(() => sfx.chime(), 3000); const bt = $('.ftallbtn', el); if (bt) bt.onclick = e => { e.stopPropagation(); fanTypesOverlay(); }; wireCrowd(el); }, html: () => `<div class="slide" style="background:#0B0B0D">
-    <div class="abs fadeup" style="left:0;right:0;top:64px;text-align:center;transition-delay:3.1s"><div style="font-size:12px;font-weight:800;opacity:${F.hidden ? 1 : .6};color:${F.hidden ? '#F5C542' : 'inherit'}">${F.hidden ? (ko ? '🔓 히든 유형을 찾았어요!' : '🔓 You unlocked the hidden type!') : (ko ? '나의 팬 유형은' : 'YOUR FAN TYPE IS')}</div><div class="ab ${F.hidden ? 'goldtx' : ''}" style="font-size:44px;margin-top:8px;color:var(--ct);letter-spacing:.04em">${ft}</div></div>
-    <div class="abs fanpop ${F.hidden ? 'goldcard' : ''}" style="left:30px;right:30px;top:140px;height:260px;border-radius:24px;background:${F.hidden ? 'linear-gradient(135deg,#FFE9A8,#F5C542 40%,#FFB3E6 70%,#9FE6FF)' : 'var(--c2)'};overflow:hidden">
-      <div class="abs" style="left:-30px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.35)"></div>
-      <div class="abs" style="left:50%;top:14px;width:210px;height:235px;margin-left:-105px;animation:floaty 3s ease-in-out infinite">${charSVG(F.ch, F.hidden ? '#F5C542' : P.c1)}</div></div>
-    ${F.hidden ? `<div class="hidglow"></div>` : ''}
-    <div class="abs fadeup" style="left:16px;right:16px;top:418px;text-align:center;transition-delay:3.4s"><div style="font-size:26px;font-weight:900;letter-spacing:-.04em">${esc(L(F))}</div><div style="font-size:13px;opacity:.65;margin-top:6px;font-weight:500">${esc(S.lang === 'ko' ? F.dko : F.den)}</div></div>
-    <div class="abs fadeup" style="left:24px;right:24px;top:484px;transition-delay:3.7s">${F.hidden ? `<div class="hidstats">${[['23/23', ko ? '전 경기' : 'Races'], ['6/6', ko ? '새벽 경기' : 'Late nights'], ['✓', ko ? '스프린트' : 'Sprints'], ['✓', ko ? '연습주행' : 'Practice']].map(([a, c]) => `<div><b class="ab">${a}</b><small>${c}</small></div>`).join('')}</div>` : fanBarsHTML()}<div style="font-size:9.5px;font-weight:600;opacity:.45;text-align:center;margin-top:12px">${ko ? '* 설문 답변 기준으로 계산했어요' : '* Calculated from your answers'}</div>${window.VIDEO_MODE ? '' : `<div style="text-align:center;margin-top:10px"><button class="ftallbtn">${ko ? '👀 16가지 유형 전부 보기 ›' : '👀 See all 16 types ›'}</button></div>`}</div>
-    <div class="fanveil"></div><div class="fvtext"><div class="fv1">${ko ? '그리고, 설문 답변을 분석한 결과' : 'And after analysing your answers'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div><div class="fv2">${ko ? '나의 팬 유형은 과연…?' : 'Your fan type is…?'}</div></div>
-    <div class="fanfog"></div><div class="fanclouds"><div class="cld l" style="left:-30%;top:-6%;width:300px;animation-delay:1.45s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:18%;top:-6%;width:330px;animation-delay:1.50s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:58%;top:-6%;width:360px;animation-delay:1.55s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-12%;top:8%;width:390px;animation-delay:1.60s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:38%;top:8%;width:300px;animation-delay:1.65s,2.87s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:72%;top:8%;width:330px;animation-delay:1.70s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-30%;top:22%;width:360px;animation-delay:1.45s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:18%;top:22%;width:390px;animation-delay:1.50s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:58%;top:22%;width:300px;animation-delay:1.55s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-12%;top:36%;width:330px;animation-delay:1.60s,2.87s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:38%;top:36%;width:360px;animation-delay:1.65s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:72%;top:36%;width:390px;animation-delay:1.70s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-30%;top:50%;width:300px;animation-delay:1.45s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:18%;top:50%;width:330px;animation-delay:1.50s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:58%;top:50%;width:360px;animation-delay:1.55s,2.87s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-12%;top:64%;width:390px;animation-delay:1.60s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:38%;top:64%;width:300px;animation-delay:1.65s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:72%;top:64%;width:330px;animation-delay:1.70s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-30%;top:78%;width:360px;animation-delay:1.45s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:18%;top:78%;width:390px;animation-delay:1.50s,2.87s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:58%;top:78%;width:300px;animation-delay:1.55s,2.75s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld l" style="left:-12%;top:90%;width:330px;animation-delay:1.60s,2.78s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:38%;top:90%;width:360px;animation-delay:1.65s,2.81s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div><div class="cld r" style="left:72%;top:90%;width:390px;animation-delay:1.70s,2.84s"><svg viewBox="0 0 190 110"><path d="M40,100 Q8,100 8,76 Q8,52 34,50 Q38,20 70,20 Q90,20 100,36 Q110,26 126,28 Q152,30 154,56 Q184,58 184,80 Q184,100 156,100 Z" fill="#EEF0F5"/><path d="M40,100 Q8,100 8,76 Q8,64 18,57 Q20,88 52,90 L160,90 Q178,88 184,80 Q184,100 156,100 Z" fill="#D3D7E1"/></svg></div></div>
-    <div class="fansp"><span style="--dx:150px;--dy:0px;font-size:18px">⭐</span><span style="--dx:162px;--dy:62px;font-size:24px">✨</span><span style="--dx:131px;--dy:131px;font-size:30px">⭐</span><span style="--dx:33px;--dy:117px;font-size:18px">✨</span><span style="--dx:-40px;--dy:140px;font-size:24px">⭐</span><span style="--dx:-131px;--dy:131px;font-size:30px">✨</span><span style="--dx:-135px;--dy:52px;font-size:18px">⭐</span><span style="--dx:-180px;--dy:0px;font-size:24px">✨</span><span style="--dx:-189px;--dy:-73px;font-size:30px">⭐</span><span style="--dx:-94px;--dy:-94px;font-size:18px">✨</span><span style="--dx:-40px;--dy:-140px;font-size:24px">⭐</span><span style="--dx:47px;--dy:-164px;font-size:30px">✨</span><span style="--dx:94px;--dy:-94px;font-size:18px">⭐</span><span style="--dx:162px;--dy:-62px;font-size:24px">✨</span></div>
-    ${crowdHTML(ft, P)}</div>` });
   // 연결 장면(주제가 바뀔 때 한 번씩): 작은 윗줄 + 큰 아랫줄, 터치 없이 바로 다음 장면으로
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 2200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
@@ -316,6 +170,8 @@ function buildSlides() {
     ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
   if (S.live.length) out.push(liveSlide());
+  // 6-2 올해의 칭호 (js/titles.js): 앞에서 본 레이스 기록의 결론
+  out.push(titleSlide());
   const momBg = `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>`; // 순간들 연결 장면과 긁기 장면이 같은 배경을 씀
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 3700, inner: `${momBg}${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
@@ -365,9 +221,6 @@ function buildSlides() {
       el._auto = setTimeout(open, window.VIDEO_MODE ? 2600 : 7000);
     } });
   // 9 카드팩 → 포디움 세리머니
-  const CHARS = ['headset', 'sun', 'halo', 'cloud', 'owl', 'blind', 'moon', 'shield', 'cape', 'croissant', 'popcorn', 'graph', 'earbuds', 'laugh', 'balloon'];
-  const myCh = (FAN_TYPES[fanType()] || {}).ch || 'headset';
-  const chFor = (c, rank) => { if (rank === 1) return myCh; const pool = CHARS.filter(x => x !== myCh); let hsh = 0; for (const ch of c) hsh = (hsh * 31 + ch.charCodeAt(0)) % 997; return pool[(hsh + rank * 3) % pool.length]; };
   const podChar = (c, rank) => { const d = DRIVERS[c], tm = TEAMS[d.team]; return `<div class="pchar r${rank}" style="--tc:${tm.c1};--to:${tm.on}"><div class="pn">${d.n} ${esc(d.last)}</div><img class="pimg cut" src="assets/chars-cut-w/${c}.webp?v=16" alt=""></div>`; };
   const confetti = () => { let s2 = ''; const cols = [P.c1, P.c2, '#fff', '#FFE14D', '#ff7aa8']; for (let i = 0, nC = window.VIDEO_MODE ? 36 : 70; i < nC; i++) s2 += `<i style="left:${rnd() * 100}%;background:${cols[i % cols.length]};animation-delay:${(rnd() * 1.6).toFixed(2)}s;animation-duration:${(2.2 + rnd() * 1.8).toFixed(2)}s;transform:rotate(${Math.round(rnd() * 360)}deg);width:${6 + Math.round(rnd() * 6)}px;height:${8 + Math.round(rnd() * 8)}px"></i>`; return `<div class="confetti">${s2}</div>`; };
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
@@ -498,7 +351,7 @@ function buildSlides() {
     el.style.setProperty('--fin', fin + 'ms');
     el._cts = ts.map(t => setTimeout(() => sfx.tick(), t + 90));
     el._cts.push(setTimeout(() => oneShine(el), fin - 200)); el._t1 = setTimeout(() => sfx.clear(), fin); }, html: () => {
-    const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
+    const mt = myTitle();
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
     const rd2 = radioData() || {}, rd2D = DRIVERS[rd2.d] || D;
@@ -514,7 +367,7 @@ function buildSlides() {
     <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
     <div class="sumg">
       <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
-      ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--ct)">${ft}</span> ${esc(L(F))}`)}
+      ${tile('', ko ? '올해의 칭호' : 'MY TITLE', `${mt.e} ${esc(titleName(mt))}`)}
       ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
       ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
       ${tile('', ko ? '직관' : 'TRACKSIDE', S.live.length ? (ko ? `${S.live.length}경기 · ${esc(raceName(R(S.live[0])))}` : `${S.live.length} · ${esc(raceName(R(S.live[0])))}`) : (ko ? '소파에서 🛋' : 'Sofa 🛋'))}

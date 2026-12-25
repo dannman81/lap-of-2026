@@ -210,37 +210,6 @@ function fanType() {
   return fullEligible() && S.extra === 'all' ? 'FULL' : b;
 }
 
-// 팬 유형 비율: 이지선다 답을 기본으로 깔고, 다른 답변 수치로 세부 비율을 정함 (설문 답변 기준)
-function fanBars() {
-  const ft = baseFanType(); if (!ft) return [];
-  const clampSide = (v, left) => Math.round(left ? Math.max(55, Math.min(95, v)) : Math.max(5, Math.min(45, v)));
-  const myTeam = c => c && DRIVERS[c] && DRIVERS[c].team === S.team;
-  // ① 일편단심/여러 팀: 고른 선택지가 내 팀·내 드라이버에 얼마나 몰렸는지
-  let own = 0, tot = 0;
-  ['happy', 'sad'].forEach(k => { const v = S[k]; if (v && v.src !== 'C') { tot++; own++; } });
-  const ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null; if (ov) { tot++; if (myTeam(ov.d)) own++; }
-  const rd = S.radio ? (S.radio.id ? RADIOS.find(r => r.id === S.radio.id).d : S.radio.d) : null; if (rd) { tot++; if (myTeam(rd)) own++; }
-  S.top5.slice(1).forEach(c => { tot++; if (myTeam(c)) own++; });
-  const conc = tot ? own / tot : .5;
-  const lf = clampSide((S.status === 'L' ? 70 : 30) * .6 + conc * 100 * .4, S.status === 'L');
-  // ② 생중계/하이라이트: 본 경기 수 + 직관 수
-  const rh = clampSide((S.watch === 'R' ? 70 : 30) * .6 + ((S.races / 23) * .75 + Math.min(S.live.length, 3) / 3 * .25) * 100 * .4, S.watch === 'R');
-  // ③ 거의 전 경기/골라보기: 본 경기 수
-  const ap = clampSide(S.races / 23 * 100, ft[2] === 'A');
-  // ④ 새벽 버팀/아침 확인: 새벽 경기 수 + 앞의 수치 종합
-  const nightShare = Math.min(1, S.dawn / DAWN.length);
-  const ns = clampSide((ft[3] === 'N' ? 65 : 35) * .5 + (nightShare * .7 + (rh / 100) * .15 + (S.races / 23) * .15) * 100 * .5, ft[3] === 'N');
-  const ko = S.lang === 'ko';
-  return [
-    [ko ? '일편단심' : 'One team', ko ? '여러 팀' : 'Many teams', lf, S.status === 'L'],
-    [ko ? '생중계' : 'Live', ko ? '하이라이트' : 'Highlights', rh, S.watch === 'R'],
-    [ko ? '거의 전 경기' : 'Nearly all', ko ? '골라보기' : 'Picky', ap, ft[2] === 'A'],
-    [ko ? '새벽 버팀' : 'Night owl', ko ? '아침 확인' : 'Morning', ns, ft[3] === 'N']
-  ];
-}
-function fanBarsHTML() {
-  return `<div class="fbars">${fanBars().map(([a, b, v, left]) => `<div class="fbar"><span class="${left ? 'on' : ''}">${esc(a)}</span><i><b style="${left ? `left:0;width:${v}%` : `right:0;width:${100 - v}%`}"></b></i><span class="${left ? '' : 'on'}">${esc(b)}</span></div>`).join('')}</div>`;
-}
 // 팔로워 숫자: '만'은 같은 굵기 한글 글꼴로 따로
 const folHTML = n => { const s = fmtFol(n), m = s.match(/^([\d,.]+)(.*)$/); return m ? `${m[1]}<span class="unit">${m[2]}</span>` : s; };
 
@@ -524,7 +493,7 @@ function renderLights() {
 }
 
 /* ---------- 질문 ---------- */
-const CH = { ko: ['나는 누구 팬?', '나의 팬 유형', '레이스', '순간', '하이라이트', '마무리'], en: ['Who I cheer for', 'My fan type', 'Races', 'Moments', 'Highlights', 'Finish'] };
+const CH = { ko: ['나는 누구 팬?', '나의 팬 생활', '레이스', '순간', '하이라이트', '마무리'], en: ['Who I cheer for', 'My fan life', 'Races', 'Moments', 'Highlights', 'Finish'] };
 const chap = i => `CHAPTER ${i + 1} · ${L({ ko: CH.ko[i], en: CH.en[i] })}`;
 const Q = []; // {ch, title, sub, render(body), ok(), opt}
 
@@ -577,11 +546,11 @@ Q.push({ ch: 0, title: { ko: '올해 응원한 드라이버는?', en: 'Your driv
 function binary(key, a, b2) {
   return (b) => {
     [a, b2].forEach(o => {
-      const c = h(`<button class="choice ${S[key] === o.v ? 'on' : ''}"><div class="big">${o.v}</div><div class="emo">${o.e}</div><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span></button>`);
+      const c = h(`<button class="choice ${S[key] === o.v ? 'on' : ''}"><div class="emo">${o.e}</div><b>${esc(L(o.t))}</b><span>${esc(L(o.d))}</span></button>`);
       c.onclick = () => { S[key] = o.v; save(); rerenderQ(); };
       b.appendChild(c);
     });
-    b.insertAdjacentHTML('beforeend', `<p class="sm" style="font-size:10px;color:var(--dim);margin-top:6px">${L({ ko: '4개 질문으로 16가지 팬 유형을 찾아요', en: '4 questions → one of 16 fan types' })}</p>`);
+    b.insertAdjacentHTML('beforeend', `<p class="sm" style="font-size:10px;color:var(--dim);margin-top:6px">${L({ ko: '고른 답으로 올해의 칭호를 찾아드려요', en: 'Your answers decide your 2026 title' })}</p>`);
   };
 }
 Q.push({ ch: 1, title: { ko: '올해 나는\n어떤 팬이었나요?', en: 'What kind of fan\nwere you this year?' }, ok: () => !!S.status,

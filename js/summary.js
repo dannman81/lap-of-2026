@@ -18,7 +18,7 @@ const fitW = (t, max, w) => Math.min(max, Math.floor(w / Math.max(.1, emW(t)) * 
 /* 위는 연한 팀 색 + 캐릭터, 아래는 어두운 팀 색 + 핵심 기록 */
 function heroCard() {
   const H = 398, cs = 300; // 위 칸 높이, 캐릭터 크기
-  const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN;
+  const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), mt = myTitle();
   const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86); // tx: 아래쪽 색이 살짝 비치는 느낌의 글씨색(글자가 겹친 곳이 진해지지 않게 섞은 색)
   const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 54, S.score ? 188 : 240);
   const live = S.live.slice().sort((a, b) => a - b), rn = n => ko ? R(n).ko : R(n).en.replace('-Catalunya', '');
@@ -38,7 +38,7 @@ function heroCard() {
       <div class="abs" style="left:19px;top:36px;height:62px;display:flex;align-items:center;gap:7px;font-size:${ws}px;font-weight:900;letter-spacing:-.06em;white-space:nowrap">${esc(wd)}<span style="font-size:${Math.max(28, ws * .76)}px;letter-spacing:0">${wordEmoji()}</span>${S.score ? `<span class="ab" style="font-size:19px;line-height:1;letter-spacing:0;padding:7px 9px 6px;border-radius:9px;background:${ik};color:${ik === P.c1 ? 'var(--on)' : '#111'}">${S.score}<span style="font-size:11px;opacity:.75">/10</span></span>` : ''}</div></div>
     <div class="abs" style="left:18px;right:18px;top:${H + 15}px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px">
-        ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${live.length ? cell(`🎟 ${ko ? `직관 ${live.length}경기` : `Trackside ${live.length}`}`, one, lvHTML) : cell(ko ? '🏆 베스트 레이스' : '🏆 Best race', S.best.length ? raceName(R(S.best[0])).replace('-Catalunya', '') : '-')}</div>
+        ${cell(`${mt.e} ${ko ? '올해의 칭호' : 'My title'}`, titleName(mt))}${live.length ? cell(`🎟 ${ko ? `직관 ${live.length}경기` : `Trackside ${live.length}`}`, one, lvHTML) : cell(ko ? '🏆 베스트 레이스' : '🏆 Best race', S.best.length ? raceName(R(S.best[0])).replace('-Catalunya', '') : '-')}</div>
       <div style="font-size:11px;font-weight:700;opacity:.65;margin-bottom:8px">${ko ? '올해의 드라이버 TOP 5' : 'My driver TOP 5'}</div>
       <div style="display:flex;justify-content:space-between">${S.top5.map(face).join('')}</div></div>
     <div class="abs" style="left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;font:700 9.5px SM,PT;letter-spacing:.08em;opacity:.6"><span>LAP OF 2026</span><span>${esc(D.last)} ${D.n}</span></div></div></div>`;

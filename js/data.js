@@ -89,27 +89,6 @@ window.RADIOS = [
   { id: 'r29', d: 'LAW', cat: 'rage', q: "Last f***ing time I'm listening, man.", ko: '내가 말 듣는 건 진짜 이번이 마지막이야.', who: { ko: '로슨 · 오스트리아 GP, 팀 오더와 달리 린드블라드에게 추월당한 뒤', en: 'Lawson · Austrian GP, after Lindblad passed him despite team orders' } }
 ];
 
-// 16가지 팬 유형: L/F · R/H · A/P · N/S
-window.FAN_TYPES = {
-  LRAN: { ko: '피트월 상주러', en: 'Pit Wall Resident', dko: '새벽 3시에도 팀 라디오를 받아 적는 사람', den: 'Taking notes on team radio at 3AM', ch: 'headset' },
-  LRAS: { ko: '아침형 순정파', en: 'Morning Loyalist', dko: '생중계 보다 잠들어도 마음은 늘 그 팀', den: 'Falls asleep live, but the heart never leaves', ch: 'sun' },
-  LRPN: { ko: '결승전 수호천사', en: 'Race Day Guardian Angel', dko: '중요한 경기엔 반드시 밤을 새우는 사람', den: 'Pulls an all-nighter for the big ones', ch: 'halo' },
-  LRPS: { ko: '마음만은 그리드', en: 'On the Grid at Heart', dko: '자주는 못 봐도 볼 땐 진심', den: "Doesn't watch every race, but means it", ch: 'cloud' },
-  LHAN: { ko: '올빼미 아카이버', en: 'Night Owl Archivist', dko: '새벽에 하이라이트를 정주행하는 사람', den: 'Binges highlights before dawn', ch: 'owl' },
-  LHAS: { ko: '스포 차단 장인', en: 'Spoiler Dodger', dko: '결과를 모른 채 하이라이트로 직행', den: 'Straight to highlights, zero spoilers', ch: 'blind' },
-  LHPN: { ko: '밤샘 팬보이·팬걸', en: 'All-nighter Superfan', dko: '응원 팀 경기만 골라 밤을 새우는 사람', den: "Stays up only for their team's races", ch: 'moon' },
-  LHPS: { ko: '조용한 수호자', en: 'Quiet Guardian', dko: '티는 안 내도 은근 다 알고 있는 사람', den: 'Low-key, but knows everything', ch: 'shield' },
-  FRAN: { ko: '패독 마당발', en: 'Paddock Socialite', dko: '모든 팀, 모든 경기를 다 챙기는 사람', den: 'Every team, every race', ch: 'cape' },
-  FRAS: { ko: '브런치 레이서', en: 'Brunch Racer', dko: '생중계 감성은 아침에 즐기는 사람', den: 'Live-race vibes, served with breakfast', ch: 'croissant' },
-  FRPN: { ko: '드라마 헌터', en: 'Drama Hunter', dko: '재밌을 것 같은 경기만 골라 밤새는 사람', den: 'Stays up for the spicy ones', ch: 'popcorn' },
-  FRPS: { ko: '주말 드라이버', en: 'Weekend Driver', dko: '여유될 때 생중계를 즐기는 사람', den: 'Live when life allows', ch: 'car' },
-  FHAN: { ko: '데이터 덕후', en: 'Data Nerd', dko: '새벽에 전 경기 분석 영상까지 보는 사람', den: 'Analysis videos for every race, at night', ch: 'graph' },
-  FHAS: { ko: '출근길 요약러', en: 'Commute Recapper', dko: '아침 지하철에서 하이라이트를 챙기는 사람', den: 'Highlights on the morning commute', ch: 'earbuds' },
-  FHPN: { ko: '밈 수집가', en: 'Meme Collector', dko: '새벽에 클립과 밈을 모으는 사람', den: 'Collects clips and memes at night', ch: 'laugh' },
-  FULL: { ko: '풀 레이스 디스턴스', en: 'Full Race Distance', dko: '연습주행부터 체커기까지, 한 바퀴도 놓치지 않은 사람', den: 'From FP1 to the chequered flag, never missed a lap', ch: 'trophy', hidden: true },
-  FHPS: { ko: '자유로운 관람객', en: 'Free Spirit', dko: '내키는 대로 가볍게 즐기는 사람', den: 'Enjoys it however, whenever', ch: 'balloon' }
-};
-
 window.WORDS = [
   { ko: '롤러코스터', en: 'Rollercoaster', e: '🎢' }, { ko: '성장통', en: 'Growing pains', e: '🌱' },
   { ko: '기다림', en: 'Waiting', e: '⏳' }, { ko: '반전', en: 'Plot twist', e: '🔄' },

@@ -27,7 +27,7 @@ const TITLES = [
     c: ['새벽 경기 전부 + 직관 3경기 이상', 'Every late night + 3 races trackside'], dko: ['새벽에도 서킷에서도', '늘 레이스 시간에 살았어요'], den: ['At 3AM or trackside,', 'you live on race time'], w: wDawn },
 
   { t: 3, g: 'globe', e: '🌏', ko: ['지구 한 바퀴', '직관러'], en: ['Round-the-World', 'Fan'], on: () => new Set(S.live.map(tArea)).size >= 3,
-    c: ['3개 대륙 이상에서 직관', 'Trackside on 3+ continents'], dko: ['레이스를 따라다녔더니', '지구가 한 바퀴 돌았어요'], den: ['You followed the race', 'all around the globe'], w: () => [new Set(S.live.map(tArea)).size, tL('대륙', 'areas'), tList(tLive())] },
+    c: ['3개 대륙 이상에서 직관', 'Trackside on 3+ continents'], dko: ['레이스를 따라다녔더니', '지구가 한 바퀴 돌았어요'], den: ['You followed the race', 'all around the globe'], w: () => [new Set(S.live.map(tArea)).size, tL('대륙', 'regions'), tList(tLive())] },
   { t: 3, g: 'live', e: '✈️', ko: ['여권 도장', '수집가'], en: ['Passport', 'Stamp Collector'], on: () => S.live.length >= 5,
     c: ['직관 5경기 이상', 'Trackside at 5+ races'], dko: ['화면으로는 모자라서', '직접 서킷까지 다녀왔어요'], den: ['The screen was not enough,', 'so you went trackside'], w: wLive },
   { t: 3, g: 'dawn', e: '🌌', ko: ['잠을', '잊은 그대'], en: ['Sleep Is', 'for Winter Break'], on: () => S.dawn >= DAWN.length,
@@ -71,7 +71,7 @@ const TITLES = [
   { t: 1, g: 'races', e: '🔥', ko: ['꾸준함이', '무기'], en: ['Slow Burn,', 'Never Out'], on: () => S.races >= 15,
     c: ['본 경기 15번 이상', '15+ races'], dko: ['화려하진 않아도', '매주 자리를 지켰어요'], den: ['No fuss, no drama,', 'just there every weekend'], w: wRaces('꾸준히 챙긴 경기', 'races watched') },
   { t: 1, g: 'dawn', e: '😴', ko: ['꿀잠', '사수대'], en: ['Sleep', 'Comes First'], on: () => S.dawn === 0,
-    c: ['새벽 경기 0번', '0 late-night races'], dko: ['레이스는 아침에 봐도', '충분히 재밌으니까요'], den: ['Races are just as good', 'after breakfast'], w: wDawn },
+    c: ['새벽 경기 0번', '0 late-night races'], dko: ['레이스는 아침에 봐도', '충분히 재밌으니까요'], den: ['Races are just as good', 'after breakfast'], w: () => [0, '/' + DAWN.length, tL('새벽 경기 대신 꿀잠', 'late nights, slept through')] },
   { t: 1, g: 'team', e: '⛏️', ko: ['한 우물', '장인'], en: ['One-Team', 'Purist'], on: () => S.status !== 'F',
     c: ['한 팀만 응원하기', 'Cheer for one team only'], dko: ['이 팀 저 팀 기웃거리지 않고', '올해도 한 팀만 팠어요'], den: ['No flirting with other garages,', 'just the one'], w: () => [1, tL('팀', 'team'), tL(`오직 ${TEAMS[S.team].ko}`, `${TEAMS[S.team].en} only`)] },
   { t: 1, g: 'team', e: '🌈', ko: ['응원', '부자'], en: ['Big-Hearted', 'Supporter'], on: () => S.status === 'F',
@@ -94,33 +94,44 @@ function titlesOverlay() {
     // 같은 묶음의 더 높은 칭호를 받았으면 낮은 것도 이룬 셈이라 공개
     const have = got.includes(t), open = have || t.on(), c = t.c[ko ? 0 : 1], nm1 = ko ? t.ko : t.en;
     const name = open || t.t < 3 ? titleName(t) : t.t === 3 ? `${nm1[0].split(' ')[0]} ???` : '?????';
-    const cond = open || t.t === 1 ? c : t.t === 4 ? (ko ? '조건도 비밀 🤫' : 'A secret 🤫') : t.m ? t.m[ko ? 0 : 1] : q(c);
+    const cond = open || t.t === 1 ? c : t.t === 4 ? (ko ? '달성하면 열려요' : 'Unlock to reveal') : t.m ? t.m[ko ? 0 : 1] : q(c);
     return `<div class="tgc t${t.t}${open ? ' got' : ''}${t === main ? ' me' : ''}"><span class="tge${!open && t.t > 2 ? ' dark' : ''}">${!open && t.t === 4 ? '🔒' : t.e}</span><b>${esc(name)}</b><small>${esc(cond)}</small>${t === main ? `<i>${ko ? '대표' : '★'}</i>` : open ? '<i>✓</i>' : ''}</div>`;
   };
   const o = h(`<div class="ftall tgall"><div class="fthead"><b>${ko ? '칭호 구경하기' : 'All titles'}<small> ${TITLES.filter(t => t.on()).length}/${TITLES.length}</small></b><button aria-label="close">✕</button></div>
-    <p>${ko ? 'F1 섹터 색처럼 옐로, 그린, 퍼플 순서로 어려워요.<br>어려운 칭호일수록 조건이 숨어 있어요.' : 'Like F1 sector colours: yellow, green, then purple.<br>The harder the title, the less we tell you.'}</p>
+    <p>${ko ? '받기 어려운 칭호일수록 조건이 숨어 있어요.' : 'The harder the title, the less we tell you.'}</p>
     ${[4, 3, 2, 1].map(k => { const l = TITLES.filter(t => t.t === k); return `<h5 style="--tc:${TIERS[k].c}">${TIERS[k][ko ? 'ko' : 'en']}<span>${l.filter(t => t.on()).length}/${l.length}</span></h5><div class="tgg">${l.map(tile).join('')}</div>`; }).join('')}</div>`);
   o.onclick = e => e.stopPropagation();
   $('.fthead button', o).onclick = () => { o.remove(); if (story) story.classList.remove('notap'); if (!wasPaused) pp.click(); };
   (story || document.body).appendChild(o); sfx.pop();
 }
 
+const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('칭호 구경하기 ›', 'See all titles ›')}</button>`;
+const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
+
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit, why] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 66 : 54, 300)));
-  // 이것도 달성: 두 줄까지만 보여주고 나머지는 개수로
-  const chips = []; let rows = 1, w = 0;
-  for (const x of all.slice(1)) { const cw = emW(titleName(x)) * 12 + 44; if (w + cw > 316) { rows++; w = 0; } if (rows > 2 || (rows === 2 && w + cw > 250 && all.length - 2 > chips.length)) break; w += cw + 6; chips.push(x); }
-  const more = all.length - 1 - chips.length, T = TIERS[t.t];
-  return { dur: 11500, play(el, isStatic) { if (isStatic) return;
+  const T = TIERS[t.t];
+  return { dur: 8500, play(el, isStatic) { if (isStatic) return;
       const lb = $('.w1lab span', el); if (lb) lb.style.setProperty('--ls', Math.min(1.75, (el.clientWidth - 48) / lb.offsetWidth).toFixed(3));
       onAnim($('.ttn', el), [1900], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(.02); }); onAnim($('.ttw', el), [3580], () => sfx.tick());
-      $('.ftallbtn', el).onclick = e => { e.stopPropagation(); titlesOverlay(); }; },
+      titlesBtn(el); },
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3)">${deco.speed(26)}<div class="ttbox">
     <div class="ttpan">${t.t > 1 ? '<u class="tth"></u>' : ''}${t.t > 2 ? '<u class="tth2"></u>' : ''}</div><div class="ttchk checker"></div>
     ${t.t > 2 ? [[62, 132, 20], [88, 262, 15], [50, 316, 13], [92, 330, 22], [38, 98, 12]].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}<div class="tte">${t.e}</div>
     <div class="ttt"><div class="w1lab"><span>${ko ? `그래서, ${esc(nm())}의 2026 칭호는` : `So, ${esc(nmPos())} 2026 title is`}</span></div>
       <div class="ttn" style="font-size:${fs}px">${nm2.map(esc).join('<br>')}</div><div class="tts">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>
-    <div class="ttw"><em style="--tc:${T.c}">${T[ko ? 'ko' : 'en']}${ko ? ' 칭호' : ' title'}</em><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 160)}px">${esc(why)}</b></div>
-    ${chips.length ? `<div class="ttm"><small>${ko ? '그리고 이것도 달성했어요' : 'You also earned'}</small><div>${chips.map(x => `<span class="t${x.t}">${x.e} ${esc(titleName(x))}</span>`).join('')}${more ? `<span>+${more}</span>` : ''}</div></div>` : ''}</div>
-    <button class="ftallbtn ttbtn">${ko ? '칭호 구경하기 ›' : 'See all titles ›'}</button></div>` };
+    <div class="ttw" style="--tc:${T.c}"><em>${T[ko ? 'ko' : 'en']}</em><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 160)}px">${esc(why)}</b></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+};
+
+// 나머지 칭호: 하나씩 크게 짚은 뒤 목록으로 자리 잡음. 대표 하나뿐이면 장면 없음
+const TM0 = 1300, TMGAP = 1000;
+window.titleMoreSlide = () => {
+  const l = gotTitles().slice(1), n = l.length; if (!n) return null;
+  return { dur: TM0 + n * TMGAP + 3600, play(el, isStatic) { if (isStatic) return;
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 60], () => { sfx.tick(); if (l[i].t > 2) sfx.shimmer(.012); }));
+      onAnim($('.ttbtn', el), [1600 + n * TMGAP], () => sfx.clear()); titlesBtn(el); },
+    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">${deco.speed(26)}
+    <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
+    <div class="tml">${l.map((t, i) => { const [big, unit, why] = t.w(), nm1 = titleName(t); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 6 ? 16 : n < 5 ? 21 : 19, 184)}px">${esc(nm1)}</b><small style="font-size:${fitW(why, 12.5, 180)}px">${esc(why)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
+    ${TTBTN()}</div>` };
 };

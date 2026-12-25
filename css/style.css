@@ -2013,11 +2013,10 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 @media (max-height:699px){.slide:not(.still) .ttbox{transform:scale(.92)}}
 @media (max-height:639px){.slide:not(.still) .ttbox{transform:scale(.84)}}
 .trb{position:absolute;left:-60px;right:-60px;top:86px;height:174px;background:var(--c1);transform:rotate(-7deg);overflow:hidden}
-/* 기계: 간판(tmcap) + 몸통(tmbody) + 어두운 창틀(tmpan) + 받침대와 배출구(tmbase) + 레버(tmlv, tmbl) */
+/* 기계: 몸통(tmbody) + 어두운 창틀(tmpan) + 받침대와 배출구(tmbase) + 레버(tmlv, tmbl) */
+.tmw{position:absolute;left:0;right:0;top:0;height:294px;transform:scale(var(--mz));transform-origin:50% 100%}
 .trm{position:absolute;left:50%;top:0;width:0;height:0}
 .trm>*{position:absolute;display:block;overflow:hidden;text-decoration:none;font-style:normal}
-.tmcap{left:-70px;top:50px;width:120px;height:40px;border-radius:16px 16px 0 0;background:#8D9099;text-align:center}
-.tmcap b{position:relative;display:block;font-size:13px;line-height:25px;letter-spacing:.06em;color:#fff}
 .tmbody{left:-168px;top:74px;width:316px;height:196px;border-radius:28px 28px 14px 14px;background:linear-gradient(#CDD0D6,#A9ACB5);box-shadow:inset 0 3px 0 rgba(255,255,255,.6)}
 .tmpan{left:-157px;top:86px;width:294px;height:166px;border-radius:20px;background:#1B1920}
 .tmbase{left:-176px;top:260px;width:332px;height:34px;border-radius:10px 10px 16px 16px;background:linear-gradient(#92959E,#7B7E88);box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 12px 24px rgba(0,0,0,.35)}
@@ -2025,7 +2024,7 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .trm .tmlv{left:142px;top:98px;width:28px;height:98px;overflow:visible}
 .tmlv:before{content:'';position:absolute;left:0;top:66px;width:20px;height:50px;border-radius:0 12px 12px 0;background:#7B7E88}
 .tmlv:after{content:'';position:absolute;left:14px;top:0;width:9px;height:92px;border-radius:5px;background:#DADCE1;transform-origin:50% 100%}
-.trm .tmbl{left:145px;top:80px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fff 20%,#C3C6CE 78%)}
+.trm .tmbl{left:145px;top:80px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 29%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.35) 13%,transparent 42%),radial-gradient(circle at 50% 45%,transparent 52%,rgba(0,0,0,.28) 72%),var(--c1);box-shadow:0 0 0 3px #1B1920}
 .slm3{position:absolute;left:0;right:0;top:94px;display:flex;justify-content:center;gap:6px;transform:translateX(-10px)}
 .slw{position:relative;width:88px;height:150px;border-radius:13px;background:#fff;overflow:hidden}
 .slw:before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--tc);pointer-events:none}
@@ -2036,7 +2035,9 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .slr span b{font-weight:400}
 .slr span{display:grid;place-items:center;height:82px;font-size:55px;line-height:1}
 .slr .ab{font-size:58px;color:#16141a}
-.trp{position:absolute;left:50%;top:261px;z-index:2;margin-left:-10px;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
+.trp{position:absolute;left:50%;top:256px;z-index:2;margin-left:-10px;transform:translateX(-50%);font:900 18px PT;letter-spacing:-.02em;padding:7px 22px 8px;border-radius:99px;background:var(--tc);color:#151318;box-shadow:inset 0 2px 1px rgba(255,255,255,.65),inset 0 -4px 5px rgba(0,0,0,.2),0 4px 0 var(--pe,#17994d),0 9px 14px rgba(0,0,0,.45)}
+.trp:before{content:'';position:absolute;left:12px;right:12px;top:4px;height:9px;border-radius:9px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
+.tier1 .trp{--pe:#B08F00}.tier3 .trp{--pe:#7A32B8}.tier4 .trp{--pe:#7A4E0C}
 .tier3 .trp{color:#fff}
 .trq{position:absolute;left:0;right:0;top:346px;white-space:nowrap}
 .trq small,.trq b{display:block}
@@ -2055,7 +2056,7 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .trray{position:absolute;left:50%;top:173px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(246,219,140,.24) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 52%);mask:radial-gradient(circle,#000 14%,transparent 52%)}
 .tier4 .tmbody{box-shadow:0 0 36px rgba(246,205,110,.35)}
 .tier4 .slw:before{box-shadow:none;border:4px solid transparent;background:var(--gold) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
-.tier4 .trp{color:#2a1b02;box-shadow:0 0 0 1px rgba(255,244,204,.7)}
+.tier4 .trp{color:#2a1b02}
 .tier4 .ttn{text-shadow:0 0 26px rgba(246,205,110,.45)}
 .trcf{position:absolute;left:50%;top:190px;width:9px;height:13px;margin:-6px;border-radius:2px;opacity:0;text-decoration:none}
 .slide.ttl.tier4.play:not(.still) .trray{animation:bpkFade .6s ease calc(var(--hit) + 50ms) both,trSpin 40s linear infinite}
@@ -2083,6 +2084,8 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.75s both}
 .slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.9s both,var(--thud)}
 .slide.ttl.play:not(.still) .slm3{animation:var(--thud)}
+.slide.ttl.play:not(.still) .tmw{animation:tmGrow .7s cubic-bezier(.3,1.5,.45,1) var(--hit) both}
+@keyframes tmGrow{from{transform:scale(calc(var(--mz) * .87))}}
 /* 한 칸 멈출 때마다 기계 전체가 살짝 덜컹 */
 .slide.ttl{--thud:tmThud .24s ease-out var(--s1),tmThud .24s ease-out var(--s2),tmThud .24s ease-out var(--s3)}
 @keyframes tmThud{30%{translate:0 5px}}

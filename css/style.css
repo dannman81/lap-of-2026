@@ -2275,3 +2275,6 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 /* 슬롯머신: 레버 빼고 가운데 창이 화면 정중앙(나연 12-25). 안쪽은 원래 -10px 치우쳐 있어 통째로 10px 옮김 */
 .tmw{left:10px;right:-10px;transform-origin:calc(50% - 10px) 100%}
 .tmsp{left:calc(50% - 10px)}
+/* 등급 색 체크 작게(나연 12-25) */
+.tmore .tmr small i{width:11px;height:11px;font-size:7px;margin-right:5px}
+.tgall .tgc.got:not(.me) i{font-size:8.5px;padding:2px 4.5px}

@@ -577,6 +577,7 @@ function wirePet(cb, rig) {
   // 화면 크기가 바뀌어도 맞게 카드 대비 %로 둠. 말풍선은 한 단어 글씨(카드 위 112/640)를 가리지 않게 내림
   const up = Math.min(6, hd.t - V.top - V.height * 112 / 640 - 30);
   const z = h(`<div class="petz" style="left:${pc(hd.l - V.left, V.width)};top:${pc(hd.t - V.top, V.height)};width:${pc(hd.r - hd.l, V.width)};height:${pc(hd.b - hd.t, V.height)}"><div class="pethint" style="left:50%;bottom:calc(100% + ${up.toFixed(1)}px)"><span>${ko ? '만져보세요 👋' : 'Pet me 👋'}</span></div></div>`);
+  z.style.setProperty('--tx', getComputedStyle($('.heroch', cb).parentNode).color); // 말풍선 글씨는 카드 글씨와 같은 색
   cb.appendChild(z);
   let on = false, down = false, until = 0, t0 = 0, moved = 0, tgt = 0, pr = 0, dir = 0, cnt = 0, cx = 0, hw = 1;
   const stroke = () => { cnt++; sfx.rub(); if (cnt % 2) navigator.vibrate && navigator.vibrate(7);

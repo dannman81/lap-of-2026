@@ -1916,8 +1916,8 @@ html.xiab .scrs .hint{bottom:112px!important}
 /* 나연: 대표 카드 캐릭터 쓰다듬기 */
 .petz{position:absolute;z-index:21;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .pethint{position:absolute;transform:translateX(-50%);pointer-events:none;transition:opacity .25s}
-.pethint span{position:relative;display:block;padding:6px 11px;border-radius:99px;background:#121214;color:#fff;font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;animation:petIn .45s cubic-bezier(.2,1.6,.4,1) .35s both,petBob 1.5s ease-in-out .9s infinite}
-.pethint span:after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#121214;border-radius:2px;transform:rotate(45deg)}
+.pethint span{position:relative;display:block;padding:6px 11px;border-radius:99px;background:#fff;color:var(--tx,#121214);box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;animation:petIn .45s cubic-bezier(.2,1.6,.4,1) .35s both,petBob 1.5s ease-in-out .9s infinite}
+.pethint span:after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
 .petz.used .pethint{opacity:0}
 @keyframes petIn{from{opacity:0;transform:scale(.4)}}
 @keyframes petBob{50%{transform:translateY(-4px)}}

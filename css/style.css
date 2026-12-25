@@ -2272,3 +2272,6 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 .tgall .tgc.t4:not(.got){border:0;background:rgba(255,255,255,.07)}
 .tgall .tgc.got i{background:var(--dt);color:#151318}
 .tgall .tgc.me{box-shadow:inset 0 0 0 2.5px var(--ct,var(--c1))}.tgall .tgc.me i{background:var(--c1);color:var(--on)}
+/* 슬롯머신: 레버 빼고 가운데 창이 화면 정중앙(나연 12-25). 안쪽은 원래 -10px 치우쳐 있어 통째로 10px 옮김 */
+.tmw{left:10px;right:-10px;transform-origin:calc(50% - 10px) 100%}
+.tmsp{left:calc(50% - 10px)}

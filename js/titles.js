@@ -112,7 +112,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 const abW = s => { const c = abW.c || (abW.c = document.createElement('canvas').getContext('2d')); c.font = '100px AB'; return c.measureText(s).width / 100 - s.length * .035; };
 const abFit = (lines, max, w) => Math.min(max, ...lines.map(x => Math.floor(w / abW(x))));
 function bigName(en) {
-  const two = en.map(x => x.toUpperCase()), ws = two.join(' ').split(/ |(?<=-)/); let best = [two, abFit(two, 58, 316)];
+  const two = en.map(x => x.toUpperCase()), ws = two.join(' ').split(/ |(?<=-)/); let best = [two, abFit(two, 58, 318)];
   for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) {
     const l = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)].map(a => a.join(' ').replace(/- /g, '-')), f = abFit(l, 42, 316);
     const wd = Math.max(...l.map(abW));
@@ -121,18 +121,18 @@ function bigName(en) {
   return best;
 }
 
-// 대표 유형: 팀 장면과 똑같은 구성. 이모지(로고 자리) + 큰 영문 이름 / 체커 띠 / 검은 원과 고리 안에 숫자
+// 대표 유형: 팀 장면과 똑같은 구성. 큰 영문 이름 + 체커 띠를 바닥 삼아 선 큰 이모지 / 검은 원과 고리 안에 숫자
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), [lines, fs] = bigName(t.en);
   const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : `In 2026, ${S.name ? S.name + ' was' : 'you were'}`;
-  return { dur: 8000, play(el, isStatic) { titlesBtn(el); if (isStatic) return;
-      onAnim($('.fne', el), [700], () => sfx.pop());
-      $$('.fnn span', el).forEach((x, i) => onAnim(x, [1100 + i * 160], () => sfx.mallet([330, 392, 440][i], .05)));
-      onAnim($('.fnk', el), [2650], () => sfx.clear(.045)); },
+  return { dur: 8200, play(el, isStatic) { titlesBtn(el); if (isStatic) return;
+      onAnim($('.fne', el), [2000], () => sfx.pop());
+      $$('.fnn span', el).forEach((x, i) => onAnim(x, [700 + i * 160], () => sfx.mallet([330, 392, 440][i], .05)));
+      onAnim($('.fnk', el), [3050], () => sfx.clear(.045)); },
     html: () => `<div class="slide ftn t${t.t}${all.length > 1 ? '' : ' solo'}${lines.length > 2 ? ' l3' : ''}" style="background:var(--c1);color:var(--on)">
-    <div class="abs fnd1"></div><div class="abs fnd1 rg"></div><div class="abs checker fnst"></div>
+    <div class="abs fnd1"></div><div class="abs fnd1 rg"></div><div class="abs checker fnst"></div><div class="abs fne">${t.e}</div>
     <div class="sl-title">${esc(who)}</div>
-    <div class="abs fnt"><div class="fne">${t.e}</div><div class="fnn ab" style="font-size:${fs}px">${lines.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>${ko ? `<div class="fnko">${esc(t.ko.join(' '))}</div>` : ''}</div>
+    <div class="abs fnt"><div class="fnn ab" style="font-size:${fs}px">${lines.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>${ko ? `<div class="fnko">${esc(t.ko.join(' '))}</div>` : ''}</div>
     <div class="abs fnc"><div class="fnk ab">${big}<small>${unit}</small></div><div class="fnw">${esc(tL(...t.c))}</div><div class="fnd">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 

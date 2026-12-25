@@ -633,58 +633,33 @@ function globeTiles(step) {
   if (TILES[step]) return TILES[step];
   const land = [], sea = [], rad = Math.PI / 180, vec = (lon, lat) => { const c = Math.cos(lat * rad); return [c * Math.cos(lon * rad), c * Math.sin(lon * rad), Math.sin(lat * rad)]; };
   const rows = Math.round(180 / step), dy = 180 / rows;
-  for (let r = 0; r < rows; r++) {
-    const lat = -90 + (r + .5) * dy, n = Math.max(3, Math.round(360 * Math.cos(lat * rad) / dy)), dx = 360 / n;
+  for (let r = 0; r < rows; r++) { // 한 줄의 칸 수는 몇 줄씩 같게 두어 세로줄이 반듯하게 맞음
+    const lat = -90 + (r + .5) * dy, n = Math.max(3, Math.round(360 / dy * Math.pow(.8, Math.round(Math.log(Math.cos(lat * rad)) / Math.log(.8))))), dx = 360 / n;
     for (let k = 0; k < n; k++) {
       const lon = -180 + (k + .5) * dx; let hit = 0;
       for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (isLand(lon + a * dx * .33, lat + b * dy * .33)) hit++;
-      if (hit >= 4) { const x = dx * .43, y = dy * .43; land.push([...vec(lon, lat), ...vec(lon - x, lat - y), ...vec(lon + x, lat - y), ...vec(lon + x, lat + y), ...vec(lon - x, lat + y)]); }
-      else if (!hit && r % 2 && k % 2) sea.push(vec(lon, lat));
+      if (hit >= 4) { const x = dx * .465, y = dy * .465; land.push([...vec(lon, lat), ...vec(lon - x, lat - y), ...vec(lon + x, lat - y), ...vec(lon + x, lat + y), ...vec(lon - x, lat + y)]); }
+      else if (!hit) sea.push(vec(lon, lat));
     }
   }
   return TILES[step] = { land, sea };
 }
-// 공처럼 보이게: 빛은 왼쪽 위에서 오고, 반대쪽과 가장자리는 어두워지며, 육지는 살짝 솟아 있음
-const SUN = [-.46, .5, .734], BANDS = 12;
-// 공의 몸통과 테두리 빛은 돌려도 그대로라 크기와 색이 바뀔 때만 다시 그림
-let BALL = { key: '' };
-function ballLayers(W, R0, rgb) {
-  const key = [W, R0, rgb].join(); if (BALL.key === key) return BALL.cv;
-  const m = W / 2, H = 1.018, cv = [0, 1].map(() => { const c = document.createElement('canvas'); c.width = c.height = W; return c; }); let g = cv[0].getContext('2d');
-  const disc = (fill, r = R0) => { g.fillStyle = fill; g.beginPath(); g.arc(m, m, r, 0, 7); g.fill(); };
-  const radial = (x, y, r0, r1, stops) => { const q = g.createRadialGradient(x, y, r0, x, y, r1); stops.forEach(([o, c]) => q.addColorStop(o, c)); return q; };
-  const lx = m + SUN[0] * R0 * .8, ly = m - SUN[1] * R0 * .8, tint = a => `rgba(${rgb.join()},${a})`;
-  disc(radial(m, m, R0 * .97, R0 * 1.1, [[0, tint(.34)], [1, tint(0)]]), R0 * 1.1); // 바깥으로 번지는 빛
-  disc('#17171c'); disc(tint(.13));
-  disc(radial(lx, ly, 0, R0 * 1.75, [[0, 'rgba(255,255,255,.2)'], [.4, 'rgba(255,255,255,.07)'], [.68, 'rgba(0,0,0,.12)'], [1, 'rgba(0,0,0,.5)']]));
-  g = cv[1].getContext('2d');
-  // 가장자리 테두리 빛: 해 쪽만 밝게
-  g.beginPath(); g.arc(m, m, R0 * H, 0, 7); g.clip();
-  g.fillStyle = radial(m - SUN[0] * R0 * .16, m + SUN[1] * R0 * .16, R0 * .98, R0 * 1.14, [[0, 'rgba(255,255,255,0)'], [1, 'rgba(255,255,255,.34)']]); g.fillRect(0, 0, W, W);
-  BALL = { key, cv }; return cv;
-}
-function paintBall(g, W, R0, rot, c1, zoom) {
-  const { land, sea } = globeTiles(zoom < 1.5 ? 2.4 : zoom < 2.3 ? 1.6 : 1.2), m = W / 2, rad = Math.PI / 180, l = -rot[0] * rad, p = -rot[1] * rad;
-  const sl = Math.sin(l), cl = Math.cos(l), sp = Math.sin(p), cp = Math.cos(p);
-  const X = (v, i) => cl * v[i + 1] - sl * v[i], Y = (v, i) => cp * v[i + 2] - sp * (cl * v[i] + sl * v[i + 1]), Z = (v, i) => sp * v[i + 2] + cp * (cl * v[i] + sl * v[i + 1]);
-  const num = parseInt(c1.slice(1), 16), rgb = [num >> 16, num >> 8 & 255, num & 255], mix = (to, k) => `rgb(${rgb.map(v => Math.round(v + (to - v) * k)).join()})`;
-  const [ball, rim] = ballLayers(W, R0, rgb), H = 1.018;
-  g.globalAlpha = 1; g.drawImage(ball, 0, 0);
-  const u = Math.max(1, W / 620);
-  g.fillStyle = '#fff';
-  for (const v of sea) { const z = Z(v, 0); if (z < .06) continue; const x = m + X(v, 0) * R0, y = m - Y(v, 0) * R0; if (x < 0 || y < 0 || x > W || y > W) continue; g.globalAlpha = .05 + .2 * z; g.fillRect(x - u, y - u * z, 2 * u, 2 * u * z); }
-  g.globalAlpha = 1;
-  // 칸을 하나씩 그리는 편이 큰 경로 하나로 묶는 것보다 폰에서 가벼움. 같은 밝기끼리 모아 색 바꾸는 횟수를 줄임
-  const top = Array.from({ length: BANDS }, () => []), pad = R0 * .05;
-  const quad = (v, r) => { g.beginPath(); g.moveTo(m + X(v, 3) * r, m - Y(v, 3) * r); for (let i = 6; i < 15; i += 3) g.lineTo(m + X(v, i) * r, m - Y(v, i) * r); g.closePath(); g.fill(); };
-  g.fillStyle = mix(0, .72);
+// 납작한 단색 픽셀 지구본. 칸이 땅과 함께 돌고 가장자리에서 넘어감 (빛·그림자·솟은 땅은 나연이 뺌)
+function paintGlobe(g, W, R0, rot, c1, zoom) {
+  const { land, sea } = globeTiles(zoom < 1.5 ? 2.3 : zoom < 2.3 ? 1.6 : 1.2), m = W / 2, rad = Math.PI / 180, l = -rot[0] * rad, p = -rot[1] * rad;
+  const sl = Math.sin(l), cl = Math.cos(l), sp = Math.sin(p), cp = Math.cos(p), pad = R0 * .05, u = Math.max(1, W / 750);
+  const X = (v, i) => m + (cl * v[i + 1] - sl * v[i]) * R0, Y = (v, i) => m - (cp * v[i + 2] - sp * (cl * v[i] + sl * v[i + 1])) * R0, Z = v => sp * v[2] + cp * (cl * v[0] + sl * v[1]);
+  const seen = (x, y) => x > -pad && y > -pad && x < W + pad && y < W + pad;
+  g.globalAlpha = 1; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(m, m, R0, 0, 7); g.fill();
+  g.fillStyle = '#fff'; g.globalAlpha = .16;
+  for (const v of sea) { if (Z(v) < .05) continue; const x = X(v, 0), y = Y(v, 0); if (seen(x, y)) g.fillRect(x - u, y - u, 2 * u, 2 * u); }
+  g.fillStyle = c1;
   for (const v of land) {
-    const z = Z(v, 0); if (z < .02) continue; const x = X(v, 0), y = Y(v, 0), px = m + x * R0, py = m - y * R0; if (px < -pad || py < -pad || px > W + pad || py > W + pad) continue;
-    const lit = Math.max(0, x * SUN[0] + y * SUN[1] + z * SUN[2]) * .82 + Math.min(1, z * 1.6) * .18;
-    quad(v, R0); top[Math.min(BANDS - 1, Math.floor(lit * BANDS))].push(v);
+    const z = Z(v); if (z < .02 || !seen(X(v, 0), Y(v, 0))) continue;
+    g.globalAlpha = .5 + .5 * Math.cos(Math.sqrt(1 - Math.min(1, z * z)) * 1.2);
+    g.beginPath(); g.moveTo(X(v, 3), Y(v, 3)); for (let i = 6; i < 15; i += 3) g.lineTo(X(v, i), Y(v, i)); g.closePath(); g.fill();
   }
-  top.forEach((list, i) => { const k = i / (BANDS - 1); g.fillStyle = k < .72 ? mix(0, .62 * Math.pow(1 - k / .72, 1.15)) : mix(255, (k - .72) / .28 * .24); for (const v of list) quad(v, R0 * H); });
-  g.drawImage(rim, 0, 0);
+  g.globalAlpha = 1;
 }
 function globe(container, { selected, onTap, label, still, over }) {
   const wrap = h('<div class="globewrap"><canvas></canvas>' + (still ? '' : '<div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div>') + '</div>'); container.appendChild(wrap);
@@ -696,7 +671,7 @@ function globe(container, { selected, onTap, label, still, over }) {
   const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45 * zoom).translate([W / 2, W / 2]).clipAngle(90);
   function draw() {
     if (!W) size(); P = proj();
-    g.clearRect(0, 0, W, W); paintBall(g, W, W * 0.45 * zoom, rot, getComputedStyle(app).getPropertyValue('--c1').trim(), zoom);
+    g.clearRect(0, 0, W, W); paintGlobe(g, W, W * 0.45 * zoom, rot, getComputedStyle(app).getPropertyValue('--c1').trim(), zoom);
     const sel = selected();
     if (!over) RACES.forEach(r => {
       if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return;

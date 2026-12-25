@@ -2304,3 +2304,6 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 @keyframes rcNudge{0%{transform:none}32%{transform:translateX(22px)}68%{transform:translateX(-2px)}100%{transform:none}}
 @keyframes rcHop{0%{transform:none}35%{transform:translateY(-5px) scale(1.07)}100%{transform:none}}
 @keyframes rcFlash{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
+/* 등급 표시: 볼록한 버튼 대신 배출구 자리에 딱 맞는 납작한 단색 라벨 */
+.slide.ttl .trp{top:263px;box-sizing:border-box;min-width:128px;height:28px;padding:0 18px;font-size:16px;line-height:28px;text-align:center;letter-spacing:0;box-shadow:none}
+.slide.ttl.tier4 .trp{background:#1B1920;color:#F6D06A} /* 옐로와 헷갈리지 않게 검정에 금색 글씨 */

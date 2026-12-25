@@ -177,12 +177,14 @@ function buildSlides() {
   { const more = titleMoreSlide(); if (more) out.push(more); }
   const momBg = `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>`; // 순간들 연결 장면과 긁기 장면이 같은 배경을 씀
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 5900, inner: `${momBg}<div class="tzpre">${ko ? '다음으로' : 'Up next'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
-  // 7 기쁜 + 슬픈 순간: 화면을 반으로. 글은 단색 위에, 그 아래에 큰 영어 외침(YES!/NO!) 또는 넣은 사진을 그대로
-  const half = (k, c, word, lab) => { const m = momentData(k) || {}, w = m.what || ''; return `<div class="abs moh ${c}"><div class="mot"><h4>${lab}</h4><small>${esc(m.when || '')}</small><b style="font-size:${fitPx(w, 18)}px">${esc(w)}</b></div><div class="mop" data-photo="${k}"><span class="ab">${word}</span></div></div>`; };
+  // 7 기쁜 + 슬픈 순간: 화면을 반으로. 글은 단색 위에, 내용을 가장 크게. 그 아래에 납작한 하트(온전한/금 간) 또는 넣은 사진을 그대로
+  const HT = 'M150 272L38 160a68 68 0 0 1 96-98l16 16 16-16a68 68 0 0 1 96 98z';
+  const HEART = { mo1: `<path d="${HT}" fill="var(--c3)"/>`, mo2: `<path d="${HT}" fill="var(--ct,var(--c1))"/><path d="M150 60l-26 52 44 34-38 48 20 90" fill="none" stroke="var(--c3)" stroke-width="15" stroke-linejoin="miter"/>` };
+  const half = (k, c, lab) => { const m = momentData(k) || {}, w = m.what || '', n = w.length * (ko ? 1 : .58), z = n <= 14 ? 34 : n <= 26 ? 29 : n <= 46 ? 24 : n <= 66 ? 20 : 17; return `<div class="abs moh ${c}"><div class="mot"><h4>${lab}</h4><b style="font-size:${z}px">${esc(w).replace(/[A-Za-z]+(-[A-Za-z]+)+/g, x => x.length < 17 ? `<span style="white-space:nowrap">${x}</span>` : x)}</b><small>${esc(m.when || '')}</small></div><div class="mop" data-photo="${k}"><svg viewBox="16 40 268 236">${HEART[c]}</svg></div></div>`; };
   out.push({ dur: 9500, play(el, isStatic) { if (isStatic) return;
       onAnim($('.mo1 .mop', el), [1150], () => { sfx.pop(); sfx.mallet(523, .05); });
       onAnim($('.mo2', el), [3650], () => sfx.whoosh(.06)); onAnim($('.mo2 .mop', el), [4750], () => sfx.mallet(196, .07)); },
-    html: () => `<div class="slide mom" style="background:var(--c1);color:var(--on)">${half('happy', 'mo1', 'YES!', ko ? '소리 질렀던 순간' : 'You screamed')}${half('sad', 'mo2', 'NO!', ko ? '마음 아팠던 순간' : 'It hurt')}</div>` });
+    html: () => `<div class="slide mom" style="background:var(--c1);color:var(--on)">${half('happy', 'mo1', ko ? '소리 질렀던 순간' : 'You screamed')}${half('sad', 'mo2', ko ? '마음 아팠던 순간' : 'It hurt')}</div>` });
   // 옆에서 본 F1 차 실루엣 (오른쪽으로 달림)
   const f1car = (body, acc) => `<svg viewBox="0 0 160 44" width="150" height="41"><path d="M4,30 L4,14 L18,14 L18,22 L40,22 L58,12 L74,12 L80,6 L90,6 L96,18 L132,22 L156,30 L156,34 L4,34Z" fill="${body}"/><path d="M2,10 L22,10 L22,16 L2,16Z" fill="${acc}"/><path d="M140,30 L158,30 L158,36 L136,36Z" fill="${acc}"/><path d="M74,12 Q84,4 96,16" fill="none" stroke="${acc}" stroke-width="3"/><circle cx="30" cy="33" r="10" fill="#111"/><circle cx="30" cy="33" r="4" fill="${acc}"/><circle cx="124" cy="34" r="9" fill="#111"/><circle cx="124" cy="34" r="3.5" fill="${acc}"/></svg>`;
   // 8 오버테이크 + 팀 라디오 (탭하면 라디오가 올라옴)

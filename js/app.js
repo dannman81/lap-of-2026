@@ -770,9 +770,10 @@ function momentQ(key, emoji) {
       const arr = (src && src[key === 'happy' ? 'happy' : 'sad']) || [];
       if (!arr.length) list.innerHTML = `<p class="empty">${L({ ko: '예시가 없어요. 직접 입력해 주세요', en: 'No examples here — write your own' })}</p>`;
       if (arr.length) list.insertAdjacentHTML('beforeend', `<p class="ainote">${L({ ko: '✨ AI가 기사들을 확인해서 추천한 예시예요.<br>나만의 순간이 있다면 아래에 직접 적고 사진도 첨부할 수 있어요', en: '✨ These examples were suggested by AI from news reports.<br>Got your own moment? Write it below and add a photo too' })}</p>`);
-      arr.forEach((m0, i) => { const m = locM(m0);
+      // off = 목록에서만 숨김(전에 고른 답과 경기 설명은 유지), ord = 보여줄 순서. 저장되는 번호 i는 원래 자리 그대로
+      arr.map((m0, i) => ({ m0, i, o: m0.ord ?? i })).filter(x => !x.m0.off).sort((a, b) => a.o - b.o).forEach(({ m0, i }, no) => { const m = locM(m0);
         const on = S[key] && S[key].src === tab && S[key].i === i;
-        const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${i + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);
+        const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab">${no + 1}</span><span class="t"><small>${esc(m.when)}</small><b>${esc(m.what)} ${m.hot ? '<span class="hot">🔥</span>' : ''}</b></span>${on ? '<i class="check" style="position:static">✓</i>' : ''}</button>`);
         el.onclick = () => { S[key] = { src: tab, i, text: '' }; ta.value = ''; cu.classList.remove('on'); save(); draw(); updateFoot(); };
         list.appendChild(el);
       });

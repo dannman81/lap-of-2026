@@ -130,6 +130,8 @@ function buildSlides() {
       let top = .1; // 그림 위쪽 빈 여백 비율: 말풍선을 머리 바로 위에 붙이려고 잼
       try { const c = document.createElement('canvas'); c.width = c.height = 60; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 60, 60); const d = x.getImageData(0, 0, 60, 60).data; let k = 3; while (k < d.length && d[k] < 60) k += 4; if (k < d.length) top = Math.floor(k / 240) / 60; } catch (e) {}
       const room = el.clientHeight - last.parentElement.offsetTop - last.offsetTop - last.offsetHeight - 72, vis = .88 - top;
+      // X 앱은 아래를 주소 알약이 덮으므로, 빼꼼 대신 동그라미째 알약 위로 올림
+      if (document.documentElement.classList.contains('xiab')) { const lift = 98, d = Math.min(300, room - lift), w = d / 1.14, no = w < 110; pk.classList.toggle('nochar', no); pk.classList.toggle('bup', !no); pk.style.setProperty('--lift', lift + 'px'); pk.style.setProperty('--pw', Math.round(w) + 'px'); pk.style.setProperty('--ph', Math.round(no ? Math.max(0, room - 4) : lift + d - 10) + 'px'); pk.classList.add('ready'); return; }
       const w = Math.min(290, room / vis);
       pk.classList.toggle('nochar', w < 130);
       pk.style.setProperty('--pw', Math.round(w) + 'px'); pk.style.setProperty('--ph', Math.round(w < 130 ? Math.max(0, room - 4) : w * vis) + 'px');

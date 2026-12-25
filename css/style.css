@@ -2220,3 +2220,9 @@ html.xiab .tml{bottom:160px}
 /* 재생이 시작되기 직전 한두 프레임 동안 글과 칸이 미리 비치지 않게 */
 .slide.rcs:not(.play):not(.still) :is(.rcm,.rcl){opacity:0}
 .slide.tmore:not(.play):not(.still) .ttbtn{opacity:0}
+/* X 앱: 베스트 레이스 캐릭터를 온전한 동그라미로 주소 알약 위에 */
+.bpeek.bup i{bottom:var(--lift)}
+.bpeek.bup img{bottom:var(--lift);clip-path:circle(calc(var(--pw) * .57) at 50% calc(100% - var(--pw) * .57))}
+.bpeek.bup :is(i,img){--dn:calc(100% + var(--lift))}
+@keyframes bpkUp{from{transform:translateY(var(--dn,110%))}to{transform:none}}
+@keyframes bpkDown{from{transform:none}to{transform:translateY(var(--dn,110%))}}

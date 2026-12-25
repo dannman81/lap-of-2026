@@ -1,62 +1,126 @@
-/* Lap of 2026 — 올해의 칭호: 이미 고른 답 중 가장 튀는 점 하나로 정함 */
+/* Lap of 2026 — 올해의 칭호: 이미 고른 답으로만 정함. 가장 어려운 칭호가 대표, 나머지는 '이것도 달성' */
 'use strict';
 
-// 위에서부터 먼저 맞는 칭호를 받음(드문 기록일수록 위). near: 아쉽게 못 미친 경우 '아깝게 놓친 칭호'에 씀. g: 같은 묶음은 한 번만
-const TITLES = [
-  { k: 'stamp', g: 'live', e: '✈️', ko: ['여권 도장', '수집가'], en: ['Passport', 'Stamp Collector'], on: () => S.live.length >= 3, near: () => S.live.length === 2,
-    dko: ['화면으로는 모자라서', '직접 서킷까지 다녀왔어요'], den: ['The screen was not enough,', 'so you went trackside'], ev: 'live' },
-  { k: 'night', g: 'dawn', e: '🌙', ko: ['새벽반', '반장'], en: ['Night Shift', 'Captain'], on: () => S.dawn >= 5, near: () => S.dawn === 4,
-    dko: ['다들 잘 때 혼자 소리 없이', '환호한 밤이 이만큼이에요'], den: ['While everyone slept,', 'you cheered in silence'], ev: 'dawn', u: ['버텨 낸 새벽 경기', 'late nights survived'] },
-  { k: 'loyal', g: 'score', e: '🤝', ko: ['의리로', '완주한 팬'], en: ['Ride or Die', 'Fan'], on: () => S.score && S.score <= 4, near: () => S.score === 5,
-    dko: ['쉽지 않은 시즌이었는데도', '끝까지 자리를 지켰어요'], den: ['Not an easy season,', 'but you never left'], ev: 'races', u: ['그래도 챙겨 본 경기', 'races watched anyway'] },
-  { k: 'sofa', g: 'races', e: '🛋️', ko: ['거실', '지정석 주인'], en: ['Sofa Seat', 'Regular'], on: () => S.watch === 'R' && S.races >= 20, near: () => S.watch === 'R' && S.races >= 15,
-    dko: ['라이트가 꺼질 때마다', '늘 그 자리에 있었어요'], den: ['Every time the lights went out,', 'you were in your seat'], ev: 'races', u: ['생중계로 챙긴 경기', 'races watched live'] },
-  { k: 'spoiler', g: 'races', e: '🙈', ko: ['스포', '방어전 고수'], en: ['Spoiler', 'Defender'], on: () => S.watch === 'H' && S.races >= 17, near: () => S.watch === 'H' && S.races >= 12,
-    dko: ['결과를 피해 다니며', '하이라이트로 다 챙겼어요'], den: ['You dodged every result', 'and caught up on highlights'], ev: 'races', u: ['하이라이트로 챙긴 경기', 'races via highlights'] },
-  { k: 'track', g: 'live', e: '🎫', ko: ['서킷 공기', '마셔 본 사람'], en: ['Been There,', 'Heard That'], on: () => S.live.length >= 1,
-    dko: ['그 소리와 그 냄새는', '가 본 사람만 알아요'], den: ['That sound, that smell:', 'you had to be there'], ev: 'live' },
-  { k: 'alarm', g: 'dawn', e: '⏰', ko: ['알람 세 개', '맞춘 사람'], en: ['Three-Alarm', 'Fan'], on: () => S.dawn >= 3, near: () => S.dawn >= 1,
-    dko: ['이불 밖은 위험하지만', '레이스는 못 참았어요'], den: ['The bed was warm,', 'but the race was on'], ev: 'dawn', u: ['버텨 낸 새벽 경기', 'late nights survived'] },
-  { k: 'gourmet', g: 'races', e: '🍽️', ko: ['골라 보는', '미식가'], en: ['Race', 'Connoisseur'], on: () => S.races <= 8, near: () => S.races <= 12,
-    dko: ['많이보다 맛있게,', '좋은 경기만 쏙쏙 골랐어요'], den: ['Quality over quantity,', 'only the good ones'], ev: 'races', u: ['엄선해서 본 경기', 'hand-picked races'] },
-  { k: 'sleep', g: 'dawn', e: '😴', ko: ['꿀잠', '사수대'], en: ['Sleep', 'Comes First'], on: () => S.dawn === 0,
-    dko: ['레이스는 아침에 봐도', '충분히 재밌으니까요'], den: ['Races are just as good', 'after breakfast'], ev: 'dawn', u: ['버텨 낸 새벽 경기', 'late nights survived'] },
-  { k: 'purist', g: 'team', e: '⛏️', ko: ['한 우물', '장인'], en: ['One-Team', 'Purist'], on: () => S.status !== 'F',
-    dko: ['이 팀 저 팀 기웃거리지 않고', '올해도 한 팀만 팠어요'], den: ['No flirting with other garages,', 'just the one'], ev: 'team' },
-  { k: 'rich', g: 'team', e: '🌈', ko: ['응원', '부자'], en: ['Big-Hearted', 'Supporter'], on: () => true, never: true,
-    dko: ['좋아하는 팀이 많아서', '기쁜 일도 많았어요'], den: ['More teams to love,', 'more reasons to cheer'], ev: 'teams' }
-];
-const TITLE_FULL = { k: 'full', full: true, e: '🏆', ko: ['풀 레이스', '디스턴스'], en: ['Full Race', 'Distance'], dko: ['연습주행부터 체커기까지', '한 바퀴도 놓치지 않았어요'], den: ['From FP1 to the flag,', 'you never missed a lap'], ev: 'races', u: ['2026 시즌 전 경기', 'every race of 2026'] };
+// 등급: F1 섹터 색처럼 옐로 < 그린 < 퍼플, 그 위에 히든(골드)
+const TIERS = { 1: { ko: '옐로', en: 'Yellow', c: '#FFD400' }, 2: { ko: '그린', en: 'Green', c: '#22D36B' }, 3: { ko: '퍼플', en: 'Purple', c: '#B65CFF' }, 4: { ko: '히든', en: 'Hidden', c: '#F5C542' } };
 
-const myTitle = () => fanType() === 'FULL' ? TITLE_FULL : TITLES.find(t => t.on());
+// 칭호 이유: [큰 숫자, 단위, 설명]
+const tL = (a, b) => S.lang === 'ko' ? a : b;
+const tRace = n => S.lang === 'ko' ? R(n).ko : R(n).en.replace('-Catalunya', '');
+const tList = l => l.slice(0, 3).map(tRace).join(' · ') + (l.length > 3 ? tL(` 외 ${l.length - 3}`, ` +${l.length - 3}`) : '');
+const tRaces = l => [l.length, tL('경기', l.length > 1 ? 'races' : 'race'), tList(l)];
+const tLive = () => S.live.slice().sort((a, b) => a - b);
+const tPos = n => { const x = R(n).res[S.driver]; return x ? +x[0] || 99 : 99; };
+const tTeams = () => new Set(S.top5.map(c => DRIVERS[c].team)).size;
+const tArea = n => { const lon = R(n).lon; return lon > 140 ? 'O' : lon > 45 ? 'A' : lon < -30 ? 'M' : 'E'; };
+const wRaces = (ko, en) => () => [S.races, '/23', tL(ko, en)], wDawn = () => [S.dawn, '/' + DAWN.length, tL('버텨 낸 새벽 경기', 'late nights survived')], wLive = () => tRaces(tLive());
+const wDrv = () => ['P' + DRIVERS[S.driver].pos, '', tL(DRIVERS[S.driver].ko, DRIVERS[S.driver].en)];
+
+/* 같은 등급에서는 위에 있을수록 먼저. g: 같은 묶음은 가장 높은 것만 받음
+   c: 조건, m: 가린 조건(없으면 숫자만 ?로 가림), d: 두 줄 설명, w: 이유 */
+const TITLES = [
+  { t: 4, g: 'full', e: '🏆', ko: ['풀 레이스', '디스턴스'], en: ['Full Race', 'Distance'], on: () => fanType() === 'FULL',
+    c: ['전 경기, 새벽 경기, 연습주행까지 전부', 'Every race, late night and practice'], dko: ['연습주행부터 체커기까지', '한 바퀴도 놓치지 않았어요'], den: ['From FP1 to the flag,', 'you never missed a lap'], w: wRaces('2026 시즌 전 경기', 'every race of 2026') },
+  { t: 4, g: 'live', e: '🏠', ko: ['서킷이', '본가인 사람'], en: ['Lives at', 'the Circuit'], on: () => S.live.length >= 10,
+    c: ['직관 10경기 이상', 'Trackside at 10+ races'], dko: ['집보다 그랜드스탠드에서', '보낸 주말이 더 많았어요'], den: ['More weekends in the stands', 'than on the sofa'], w: wLive },
+  { t: 4, g: 'zone', e: '🌐', ko: ['시차', '없는 사람'], en: ['No Such Thing', 'as Jet Lag'], on: () => S.dawn >= DAWN.length && S.live.length >= 3,
+    c: ['새벽 경기 전부 + 직관 3경기 이상', 'Every late night + 3 races trackside'], dko: ['새벽에도 서킷에서도', '늘 레이스 시간에 살았어요'], den: ['At 3AM or trackside,', 'you live on race time'], w: wDawn },
+
+  { t: 3, g: 'globe', e: '🌏', ko: ['지구 한 바퀴', '직관러'], en: ['Round-the-World', 'Fan'], on: () => new Set(S.live.map(tArea)).size >= 3,
+    c: ['3개 대륙 이상에서 직관', 'Trackside on 3+ continents'], dko: ['레이스를 따라다녔더니', '지구가 한 바퀴 돌았어요'], den: ['You followed the race', 'all around the globe'], w: () => [new Set(S.live.map(tArea)).size, tL('대륙', 'areas'), tList(tLive())] },
+  { t: 3, g: 'live', e: '✈️', ko: ['여권 도장', '수집가'], en: ['Passport', 'Stamp Collector'], on: () => S.live.length >= 5,
+    c: ['직관 5경기 이상', 'Trackside at 5+ races'], dko: ['화면으로는 모자라서', '직접 서킷까지 다녀왔어요'], den: ['The screen was not enough,', 'so you went trackside'], w: wLive },
+  { t: 3, g: 'dawn', e: '🌌', ko: ['잠을', '잊은 그대'], en: ['Sleep Is', 'for Winter Break'], on: () => S.dawn >= DAWN.length,
+    c: ['새벽 경기 6번 전부', 'All 6 late-night races'], dko: ['새벽 경기를 하나도', '그냥 보내지 않았어요'], den: ['Not one late-night race', 'got past you'], w: wDawn },
+  { t: 3, g: 'races', e: '📅', ko: ['개근상', '수상자'], en: ['Perfect', 'Attendance'], on: () => S.races >= 23,
+    c: ['23경기 전부 보기', 'All 23 races'], dko: ['개막전부터 최종전까지', '빠진 날이 없어요'], den: ['From opener to finale,', 'never absent'], w: wRaces('빠짐없이 본 경기', 'races, none missed') },
+  { t: 3, g: 'fairy', e: '🧚', ko: ['승리', '요정'], en: ['Lucky', 'Charm'], on: () => S.live.some(n => tPos(n) <= 3),
+    c: ['직관 간 경기에서 내 드라이버가 포디움', 'Your driver on the podium at a race you attended'], m: ['직관 간 경기에서 내 드라이버가 ???', 'Your driver ??? at a race you attended'], dko: ['내가 간 날, 내 드라이버가', '포디움에 올랐어요'], den: ['You showed up,', 'and your driver hit the podium'], w: () => tRaces(tLive().filter(n => tPos(n) <= 3)) },
+
+  { t: 2, g: 'live', e: '💸', ko: ['통장보다', '서킷'], en: ['Circuit Over', 'Savings'], on: () => S.live.length >= 3,
+    c: ['직관 3경기 이상', 'Trackside at 3+ races'], dko: ['잔고는 줄었지만', '추억은 가득 채웠어요'], den: ['The balance went down,', 'the memories went up'], w: wLive },
+  { t: 2, g: 'dawn', e: '🌙', ko: ['새벽반', '반장'], en: ['Night Shift', 'Captain'], on: () => S.dawn >= 4,
+    c: ['새벽 경기 4번 이상', '4+ late-night races'], dko: ['다들 잘 때 혼자 소리 없이', '환호한 밤이 이만큼이에요'], den: ['While everyone slept,', 'you cheered in silence'], w: wDawn },
+  { t: 2, g: 'score', e: '🤝', ko: ['의리로', '완주한 팬'], en: ['Ride or Die', 'Fan'], on: () => S.score && S.score <= 3,
+    c: ['시즌 점수 3점 이하', 'Season score of 3 or less'], dko: ['쉽지 않은 시즌이었는데도', '끝까지 자리를 지켰어요'], den: ['Not an easy season,', 'but you never left'], w: wRaces('그래도 챙겨 본 경기', 'races watched anyway') },
+  { t: 2, g: 'score', e: '💯', ko: ['만점 시즌', '수령인'], en: ['Perfect Ten', 'Season'], on: () => S.score === 10,
+    c: ['시즌 점수 10점', 'Season score of 10'], dko: ['더 바랄 게 없는', '한 해였어요'], den: ['You could not have', 'asked for more'], w: () => [10, '/10', tL('내가 준 시즌 점수', 'your season score')] },
+  { t: 2, g: 'races', e: '🛋️', ko: ['거실', '지정석 주인'], en: ['Sofa Seat', 'Regular'], on: () => S.watch === 'R' && S.races >= 20,
+    c: ['생중계로 20경기 이상', '20+ races live'], dko: ['라이트가 꺼질 때마다', '늘 그 자리에 있었어요'], den: ['Every time the lights went out,', 'you were in your seat'], w: wRaces('생중계로 챙긴 경기', 'races watched live') },
+  { t: 2, g: 'races', e: '🙈', ko: ['스포', '방어전 고수'], en: ['Spoiler', 'Defender'], on: () => S.watch === 'H' && S.races >= 17,
+    c: ['하이라이트로 17경기 이상', '17+ races on highlights'], dko: ['결과를 피해 다니며', '하이라이트로 다 챙겼어요'], den: ['You dodged every result', 'and caught up on highlights'], w: wRaces('하이라이트로 챙긴 경기', 'races via highlights') },
+  { t: 2, g: 'live', e: '🎫', ko: ['서킷 공기', '마셔 본 사람'], en: ['Been There,', 'Heard That'], on: () => S.live.length >= 1,
+    c: ['직관 1경기 이상', 'Trackside at 1+ race'], dko: ['그 소리와 그 냄새는', '가 본 사람만 알아요'], den: ['That sound, that smell:', 'you had to be there'], w: wLive },
+  { t: 2, g: 'write', e: '✍️', ko: ['나만의', '명장면 작가'], en: ['Moment', 'Writer'], on: () => ['happy', 'sad'].some(k => S[k] && S[k].src === 'C' && S[k].text),
+    c: ['기쁜·슬픈 순간을 직접 적기', 'Write your own happy or sad moment'], m: ['순간을 ??? 적기', 'Write ??? moment'], dko: ['남이 고른 명장면 말고', '내 장면을 직접 적었어요'], den: ['No ready-made highlights,', 'you wrote your own'], w: () => { const n = ['happy', 'sad'].filter(k => S[k] && S[k].src === 'C' && S[k].text).length; return [n, tL('장면', n > 1 ? 'moments' : 'moment'), tL('직접 적은 순간', 'in your own words')]; } },
+
+  { t: 1, g: 'rewind', e: '⏪', ko: ['우승 장면', '무한 재생'], en: ['Win on', 'Repeat'], on: () => S.best.some(n => tPos(n) === 1),
+    c: ['베스트 레이스에 내 드라이버 우승 경기 넣기', 'A win by your driver in your best races'], dko: ['그 우승은 몇 번을 봐도', '처음처럼 좋아요'], den: ['That win never gets old,', 'however many replays'], w: () => tRaces(S.best.filter(n => tPos(n) === 1)) },
+  { t: 1, g: 'dawn', e: '⏰', ko: ['알람 세 개', '맞춘 사람'], en: ['Three-Alarm', 'Fan'], on: () => S.dawn >= 2,
+    c: ['새벽 경기 2번 이상', '2+ late-night races'], dko: ['이불 밖은 위험하지만', '레이스는 못 참았어요'], den: ['The bed was warm,', 'but the race was on'], w: wDawn },
+  { t: 1, g: 'races', e: '🍽️', ko: ['골라 보는', '미식가'], en: ['Race', 'Connoisseur'], on: () => S.races <= 8,
+    c: ['본 경기 8번 이하', '8 races or fewer'], dko: ['많이보다 맛있게,', '좋은 경기만 쏙쏙 골랐어요'], den: ['Quality over quantity,', 'only the good ones'], w: wRaces('엄선해서 본 경기', 'hand-picked races') },
+  { t: 1, g: 'drv', e: '💎', ko: ['숨은 보석', '발굴단'], en: ['Hidden Gem', 'Finder'], on: () => DRIVERS[S.driver].pos >= 13,
+    c: ['시즌 13위 아래 드라이버 응원하기', 'Cheer for a driver ranked P13 or lower'], dko: ['남들이 몰라볼 때부터', '진가를 알아봤어요'], den: ['You saw the talent', 'before everyone else'], w: wDrv },
+  { t: 1, g: 'drv', e: '👑', ko: ['챔피언의', '편'], en: ["Champion's", 'Corner'], on: () => DRIVERS[S.driver].pos === 1,
+    c: ['시즌 1위 드라이버 응원하기', 'Cheer for the P1 driver'], dko: ['올해의 주인공을', '처음부터 응원했어요'], den: ['You backed the star', 'of the season'], w: wDrv },
+  { t: 1, g: 'top5', e: '🥗', ko: ['편식 없는', '팬'], en: ['Balanced', 'Diet Fan'], on: () => tTeams() === 5,
+    c: ['TOP 5를 5개 팀에서 고르기', 'TOP 5 from 5 different teams'], dko: ['최애 다섯 명이', '전부 다른 팀이에요'], den: ['Five favourites,', 'five different garages'], w: () => [5, tL('팀', 'teams'), tL('TOP 5에 담은 팀', 'in your TOP 5')] },
+  { t: 1, g: 'top5', e: '🔧', ko: ['차고 통째로', '응원단'], en: ['Whole-Garage', 'Supporter'], on: () => S.top5.filter(c => DRIVERS[c].team === S.team).length >= 2,
+    c: ['TOP 5에 우리 팀 드라이버 2명 넣기', '2 drivers from your team in your TOP 5'], dko: ['한 명만 고르기엔', '우리 팀이 너무 좋아요'], den: ['Picking just one driver', 'was never an option'], w: () => { const n = S.top5.filter(c => DRIVERS[c].team === S.team).length; return [n, tL('명', 'drivers'), tL('TOP 5에 넣은 우리 팀', 'from your team')]; } },
+  { t: 1, g: 'races', e: '🔥', ko: ['꾸준함이', '무기'], en: ['Slow Burn,', 'Never Out'], on: () => S.races >= 15,
+    c: ['본 경기 15번 이상', '15+ races'], dko: ['화려하진 않아도', '매주 자리를 지켰어요'], den: ['No fuss, no drama,', 'just there every weekend'], w: wRaces('꾸준히 챙긴 경기', 'races watched') },
+  { t: 1, g: 'dawn', e: '😴', ko: ['꿀잠', '사수대'], en: ['Sleep', 'Comes First'], on: () => S.dawn === 0,
+    c: ['새벽 경기 0번', '0 late-night races'], dko: ['레이스는 아침에 봐도', '충분히 재밌으니까요'], den: ['Races are just as good', 'after breakfast'], w: wDawn },
+  { t: 1, g: 'team', e: '⛏️', ko: ['한 우물', '장인'], en: ['One-Team', 'Purist'], on: () => S.status !== 'F',
+    c: ['한 팀만 응원하기', 'Cheer for one team only'], dko: ['이 팀 저 팀 기웃거리지 않고', '올해도 한 팀만 팠어요'], den: ['No flirting with other garages,', 'just the one'], w: () => [1, tL('팀', 'team'), tL(`오직 ${TEAMS[S.team].ko}`, `${TEAMS[S.team].en} only`)] },
+  { t: 1, g: 'team', e: '🌈', ko: ['응원', '부자'], en: ['Big-Hearted', 'Supporter'], on: () => S.status === 'F',
+    c: ['여러 팀 응원하기', 'Cheer for many teams'], dko: ['좋아하는 팀이 많아서', '기쁜 일도 많았어요'], den: ['More teams to love,', 'more reasons to cheer'], w: () => { const n = new Set([S.team, ...S.top5.map(c => DRIVERS[c].team)]).size; return [n, tL('팀', n > 1 ? 'teams' : 'team'), tL('올해 마음을 준 팀', 'in your heart')]; } }
+];
+
+// 받은 칭호 전부(어려운 순). 첫 번째가 대표
+const gotTitles = () => TITLES.filter(t => t.on()).filter((t, i, a) => a.findIndex(x => x.g === t.g) === i);
+const myTitle = () => gotTitles()[0];
 const titleName = t => (S.lang === 'ko' ? t.ko : t.en).join(' ');
-// 칭호 이유: [큰 글자, 단위, 설명]
-function titleWhy(t) {
-  const ko = S.lang === 'ko';
-  if (t.ev === 'live') { const l = S.live.slice().sort((a, b) => a - b), nms = l.slice(0, 3).map(n => ko ? R(n).ko : R(n).en.replace('-Catalunya', '')).join(' · ');
-    return [l.length, ko ? '경기' : l.length > 1 ? 'races' : 'race', nms + (l.length > 3 ? (ko ? ` 외 ${l.length - 3}` : ` +${l.length - 3}`) : '')]; }
-  if (t.ev === 'team') return [1, ko ? '팀' : 'team', ko ? `오직 ${TEAMS[S.team].ko}` : `${TEAMS[S.team].en} only`];
-  if (t.ev === 'teams') return [new Set([S.team, ...S.top5.map(c => DRIVERS[c].team)]).size, ko ? '팀' : 'teams', ko ? '올해 마음을 준 팀' : 'with a place in your heart'];
-  const u = t.u[ko ? 0 : 1];
-  return t.ev === 'dawn' ? [S.dawn, '/' + DAWN.length, u] : [S.races, '/23', u];
-}
-// 아깝게 놓친 칭호 두 개: 조건은 맞았지만 밀린 것 먼저, 모자라면 조금만 더 했으면 받았을 것
-function titleMissed(me) {
-  const got = [], add = t => { if (got.length < 2 && t !== me && !t.never && ![me, ...got].some(x => x.g === t.g)) got.push(t); };
-  TITLES.filter(t => t.on()).forEach(add); TITLES.filter(t => !t.on() && t.near && t.near()).forEach(add);
-  return got;
+
+/* 칭호 구경 창: 받은 것은 전부 공개. 못 받은 것은 어려울수록 숨김
+   옐로 = 다 보임, 그린 = 숫자만 ?, 퍼플 = 이름 일부와 그림도 가림, 히든 = 전부 비밀 */
+function titlesOverlay() {
+  const ko = S.lang === 'ko', got = gotTitles(), story = $('#story'), pp = $('#pp'), wasPaused = !pp || pp.textContent === '▶';
+  const main = got[0], q = x => x.replace(/\d+/g, '?');
+  if (!wasPaused) storyAutoPause(true);
+  if (story) story.classList.add('notap');
+  const tile = t => {
+    // 같은 묶음의 더 높은 칭호를 받았으면 낮은 것도 이룬 셈이라 공개
+    const have = got.includes(t), open = have || t.on(), c = t.c[ko ? 0 : 1], nm1 = ko ? t.ko : t.en;
+    const name = open || t.t < 3 ? titleName(t) : t.t === 3 ? `${nm1[0].split(' ')[0]} ???` : '?????';
+    const cond = open || t.t === 1 ? c : t.t === 4 ? (ko ? '조건도 비밀 🤫' : 'A secret 🤫') : t.m ? t.m[ko ? 0 : 1] : q(c);
+    return `<div class="tgc t${t.t}${open ? ' got' : ''}${t === main ? ' me' : ''}"><span class="tge${!open && t.t > 2 ? ' dark' : ''}">${!open && t.t === 4 ? '🔒' : t.e}</span><b>${esc(name)}</b><small>${esc(cond)}</small>${t === main ? `<i>${ko ? '대표' : '★'}</i>` : open ? '<i>✓</i>' : ''}</div>`;
+  };
+  const o = h(`<div class="ftall tgall"><div class="fthead"><b>${ko ? '칭호 구경하기' : 'All titles'}<small> ${TITLES.filter(t => t.on()).length}/${TITLES.length}</small></b><button aria-label="close">✕</button></div>
+    <p>${ko ? 'F1 섹터 색처럼 옐로, 그린, 퍼플 순서로 어려워요.<br>어려운 칭호일수록 조건이 숨어 있어요.' : 'Like F1 sector colours: yellow, green, then purple.<br>The harder the title, the less we tell you.'}</p>
+    ${[4, 3, 2, 1].map(k => { const l = TITLES.filter(t => t.t === k); return `<h5 style="--tc:${TIERS[k].c}">${TIERS[k][ko ? 'ko' : 'en']}<span>${l.filter(t => t.on()).length}/${l.length}</span></h5><div class="tgg">${l.map(tile).join('')}</div>`; }).join('')}</div>`);
+  o.onclick = e => e.stopPropagation();
+  $('.fthead button', o).onclick = () => { o.remove(); if (story) story.classList.remove('notap'); if (!wasPaused) pp.click(); };
+  (story || document.body).appendChild(o); sfx.pop();
 }
 
 window.titleSlide = () => {
-  const ko = S.lang === 'ko', t = myTitle(), [big, unit, why] = titleWhy(t), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 66 : 54, 300)));
-  const miss = t.full ? [[`🌙 ${ko ? '새벽 6/6' : 'Nights 6/6'}`], [`⚡ ${ko ? '스프린트' : 'Sprints'}`], [`🔧 ${ko ? '연습주행' : 'Practice'}`]].map(x => x[0]) : titleMissed(t).map(x => `${x.e} ${esc(titleName(x))}`);
-  return { dur: 9500, play(el, isStatic) { if (isStatic) return;
+  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit, why] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 66 : 54, 300)));
+  // 이것도 달성: 두 줄까지만 보여주고 나머지는 개수로
+  const chips = []; let rows = 1, w = 0;
+  for (const x of all.slice(1)) { const cw = emW(titleName(x)) * 12 + 44; if (w + cw > 316) { rows++; w = 0; } if (rows > 2 || (rows === 2 && w + cw > 250 && all.length - 2 > chips.length)) break; w += cw + 6; chips.push(x); }
+  const more = all.length - 1 - chips.length, T = TIERS[t.t];
+  return { dur: 11500, play(el, isStatic) { if (isStatic) return;
       const lb = $('.w1lab span', el); if (lb) lb.style.setProperty('--ls', Math.min(1.75, (el.clientWidth - 48) / lb.offsetWidth).toFixed(3));
-      onAnim($('.ttn', el), [1900], () => { sfx.pop(); sfx.clear(); }); onAnim($('.ttw', el), [3580], () => sfx.tick()); },
-    html: () => `<div class="slide ttl${t.full ? ' full' : ''}" style="background:var(--c3)">${deco.speed(26)}<div class="ttbox">
-    <div class="ttpan"></div><div class="ttchk checker"></div><div class="tte">${t.e}</div>
+      onAnim($('.ttn', el), [1900], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(.02); }); onAnim($('.ttw', el), [3580], () => sfx.tick());
+      $('.ftallbtn', el).onclick = e => { e.stopPropagation(); titlesOverlay(); }; },
+    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3)">${deco.speed(26)}<div class="ttbox">
+    <div class="ttpan">${t.t > 1 ? '<u class="tth"></u>' : ''}${t.t > 2 ? '<u class="tth2"></u>' : ''}</div><div class="ttchk checker"></div>
+    ${t.t > 2 ? [[62, 132, 20], [88, 262, 15], [50, 316, 13], [92, 330, 22], [38, 98, 12]].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}<div class="tte">${t.e}</div>
     <div class="ttt"><div class="w1lab"><span>${ko ? `그래서, ${esc(nm())}의 2026 칭호는` : `So, ${esc(nmPos())} 2026 title is`}</span></div>
       <div class="ttn" style="font-size:${fs}px">${nm2.map(esc).join('<br>')}</div><div class="tts">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>
-    <div class="ttw"><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 168)}px">${esc(why)}</b></div>
-    ${miss.length ? `<div class="ttm"><small>${t.full ? (ko ? '🔓 히든 칭호를 찾았어요!' : '🔓 You unlocked the hidden title!') : ko ? '아깝게 놓친 칭호' : 'So close to'}</small><div style="font-size:${fitW(miss.join(''), 12.5, 276)}px">${miss.map(x => `<span>${x}</span>`).join('')}</div></div>` : ''}</div></div>` };
+    <div class="ttw"><em style="--tc:${T.c}">${T[ko ? 'ko' : 'en']}${ko ? ' 칭호' : ' title'}</em><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 160)}px">${esc(why)}</b></div>
+    ${chips.length ? `<div class="ttm"><small>${ko ? '그리고 이것도 달성했어요' : 'You also earned'}</small><div>${chips.map(x => `<span class="t${x.t}">${x.e} ${esc(titleName(x))}</span>`).join('')}${more ? `<span>+${more}</span>` : ''}</div></div>` : ''}</div>
+    <button class="ftallbtn ttbtn">${ko ? '칭호 구경하기 ›' : 'See all titles ›'}</button></div>` };
 };

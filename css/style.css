@@ -2016,14 +2016,54 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .ttw .ab{font-size:44px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .ttw small{font:900 18px PT;letter-spacing:-.03em;opacity:.5;margin-left:3px}
 .ttw b{font-weight:900;line-height:1.3;letter-spacing:-.04em;white-space:nowrap}
-.ttm{position:absolute;left:0;right:0;top:544px;text-align:center;color:#fff}
+.ttm{position:absolute;left:0;right:0;top:532px;text-align:center;color:#fff}
 .ttm small{display:table;margin:0 auto 7px;padding:2px 10px;border-radius:8px;background:var(--c3);font-size:12.5px;font-weight:700;color:rgba(255,255,255,.68)}
-.ttm div{display:flex;gap:7px;justify-content:center;flex-wrap:nowrap}
-.ttm span{font-weight:800;letter-spacing:-.03em;padding:8px 11px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),var(--c3);white-space:nowrap}
-.ttl.full .ttpan{background:linear-gradient(115deg,#FFE9A8,#F5C542 45%,#FFB3E6 78%,#9FE6FF)}.ttl.full .ttt{color:#17130a}
-.ttl.full .ttm small{color:#F5C542}
-@media (max-height:649px){.slide:not(.still) .ttbox{top:-22px}}
-@media (max-height:619px){.slide:not(.still) .ttm{display:none}}
+.ttm div{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 18px}
+.ttm span{font-size:12px;font-weight:800;letter-spacing:-.03em;padding:7px 10px;border-radius:99px;background:linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.15)),var(--c3);white-space:nowrap}
+/* 등급별 빛: 그린 = 흰 빛 한 줄기, 퍼플 = 홀로그램, 히든 = 금빛 홀로그램 */
+.ttpan{overflow:hidden}.ttpan u{position:absolute;inset:0;pointer-events:none}
+.tier2 .tth{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-110%)}
+.tier3 .tth,.tier4 .tth,.tgc.t3.got:before,.tgc.t4.got:before{background:linear-gradient(115deg,rgba(255,0,128,0) 8%,rgba(255,80,160,.62) 22%,rgba(255,220,90,.55) 34%,rgba(90,255,170,.55) 46%,rgba(80,200,255,.62) 58%,rgba(170,110,255,.6) 70%,rgba(255,0,128,0) 86%);background-size:260% 260%;background-position:42% 42%}
+.tier3 .tth{opacity:.72}.tier4 .tth{opacity:.6}
+.tth2{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px) 7px 7px/14px 14px;opacity:.4;-webkit-mask:linear-gradient(115deg,transparent 25%,#000 55%,transparent 85%);mask:linear-gradient(115deg,transparent 25%,#000 55%,transparent 85%)}
+.tier4 .ttpan{background:linear-gradient(115deg,#FFE9A8,#F5C542 55%,#FFDf80)}.tier4 .ttt{color:#17130a}
+.slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.6s ease-in-out 2.3s infinite}
+.slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:ttHoloIn .8s ease 1.9s both,holoMove 5s ease-in-out infinite alternate}
+.slide.ttl.play:not(.still) .tth2{animation:bpkFade .8s ease 2s backwards}
+@keyframes ttSweep{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
+@keyframes ttHoloIn{from{opacity:0}}
+.tts1{position:absolute;color:#fff;text-decoration:none;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.9)}
+.slide.ttl.play:not(.still) .tts1{animation:ttTw 1.9s ease-in-out calc(2.1s + var(--d)) infinite backwards}
+@keyframes ttTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
+.ttw em{position:absolute;left:14px;top:-13px;font:900 12px PT;letter-spacing:-.02em;padding:6px 11px;border-radius:99px;background:var(--tc);color:#151318}
+.tier3 .ttw em{color:#fff}
+.ttm span.t2{box-shadow:inset 0 0 0 1.5px #22D36B}.ttm span.t3{box-shadow:inset 0 0 0 1.5px #B65CFF}.ttm span.t4{box-shadow:inset 0 0 0 1.5px #F5C542}
+.ftallbtn.ttbtn{position:absolute;left:50%;right:auto;top:auto;bottom:32px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#151318;font-size:14px;font-weight:900;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.slide.play .ftallbtn.ttbtn{opacity:1}
+.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease 5.2s backwards}
+html.xiab .ttbox{top:8px}html.xiab .ftallbtn.ttbtn{bottom:104px}
+html.iab .slide.ttl.play:not(.still) .tth{animation:none}html.iab .slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.6s ease-in-out 2.3s infinite}html.iab .tgc:before{animation:none!important}
+/* 칭호 구경 창 */
+.tgall h5{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font-size:15px;font-weight:900;letter-spacing:-.03em}
+.tgall h5:before{content:'';width:11px;height:11px;border-radius:50%;background:var(--tc)}
+.tgall h5 span{font-size:12.5px;font-weight:700;opacity:.6}
+.tgall.ftall>p{font-size:12.5px;opacity:.7;margin-bottom:0}
+.tgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tgc{position:relative;overflow:hidden;isolation:isolate;border-radius:14px;background:rgba(255,255,255,.07);padding:13px 7px 12px;text-align:center;word-break:keep-all}
+.tgc>*{display:block}.tgc .tge{font-size:29px;line-height:1.15}
+.tgc b{font-size:13px;font-weight:900;letter-spacing:-.04em;line-height:1.25;margin-top:6px}
+.tgc small{font-size:11px;font-weight:600;line-height:1.35;letter-spacing:-.02em;opacity:.72;margin-top:4px}
+.tgc:not(.got) .tge{opacity:.55;filter:grayscale(1)}.tgc:not(.got) .tge.dark{filter:brightness(0) invert(1);opacity:.28}.tgc.t4:not(.got) .tge{filter:none;opacity:.6}
+.tgc:not(.got) b{opacity:.7}
+.tgc i{position:absolute;top:7px;right:7px;font:900 10.5px PT;border-radius:99px;padding:3px 6px;background:rgba(255,255,255,.2)}
+.tgc.got{background:rgba(255,255,255,.16)}
+.tgc.t1.got{box-shadow:inset 0 0 0 1.5px #FFD400}.tgc.t2.got{box-shadow:inset 0 0 0 1.5px #22D36B}.tgc.t3.got{background:#3A1D5C;box-shadow:inset 0 0 0 1.5px #B65CFF}.tgc.t4.got{background:#5A430C;box-shadow:inset 0 0 0 1.5px #F5C542}
+.tgc.t4:not(.got){background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(255,255,255,.04))}
+.tgc:is(.t3,.t4).got:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.6;animation:holoMove 5s ease-in-out infinite alternate}
+.tgc.me i{background:var(--c1);color:var(--on)}
+@media (max-height:699px){.slide:not(.still) .ttbox{top:-12px}.ftallbtn.ttbtn{bottom:22px}}
+@media (max-height:659px){.slide:not(.still) .ttbox{top:-22px}.slide:not(.still) .ttm div{max-height:31px;overflow:hidden}}
+@media (max-height:629px){.slide:not(.still) .ttm{display:none}}
 .slide.ttl:not(.play):not(.still) :is(.ttn,.tts,.tte,.ttw,.ttm){opacity:0}
 .slide.ttl.play:not(.still) .ttpan{animation:ttPan .6s cubic-bezier(.2,.9,.2,1) both}
 .slide.ttl.play:not(.still) .ttchk{animation:ttPan .6s cubic-bezier(.2,.9,.2,1) .12s both}
@@ -2037,3 +2077,4 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 @keyframes ttEmo{from{opacity:0;transform:rotate(-30deg) scale(.2)}to{opacity:1;transform:rotate(9deg)}}
 @keyframes ttStamp{from{opacity:0;transform:rotate(-7deg) scale(1.35)}to{opacity:1;transform:rotate(-2deg)}}
 @keyframes bpkFade{from{opacity:0}to{opacity:1}}
+.tgall.ftall{background:rgba(10,9,13,.97)}

@@ -108,41 +108,21 @@ function titlesOverlay() {
 const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('다른 팬 유형 구경하기 ›', 'See other fan types ›')}</button>`;
 const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
 
-// 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
-// 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2700, gap: 0, reels: [[24, 1900], [35, 2900], [48, 4100]], ease: [.3, 0, .6, .9] };
-const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 한 칸씩 1초 남짓 사이를 두고 느려지다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
+// 대표 유형: 팀 장면과 짝. 팀 컬러 바탕에 이름을 크게, 아래에서 올라온 큰 원 안에 그림과 이유
 window.titleSlide = () => {
-  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 46 : 39, 300))), cond = tL(...t.c);
-  const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
-  const reel = (n, k) => `<span class="ab slq">?</span><span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : i === 0 ? '<b class="ab">?</b>' : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
-  const shine = t.t > 3 ? '<u class="tth"></u>' : ''; // 히든이면 기계 몸통이 금색으로
-  // 결과가 나오면 기계가 커짐(--mz = 다 큰 크기). 좁은 화면에서는 레버가 잘리지 않을 만큼만
-  const mz = Math.min(innerHeight >= 700 ? 1.1 : 1, (Math.min(innerWidth, 430) / (innerHeight >= 700 ? 1 : innerHeight >= 640 ? .92 : .84) - 14) / 352);
-  const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : 'What kind of fan', who2 = ko ? '어떤 팬...?' : `${S.name ? "was" : "were"} ${nmIn()}...?`;
-  return { dur: RLHIT + 8500, play(el, isStatic) { if (isStatic) return;
-      // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
-      const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
-      const ticks = []; for (let x = RL.t0 + 120; x < RLHIT - 160;) { ticks.push(x); const left = RLHIT - x; x += left > 1300 ? 80 : 80 + (1300 - left) * .13; } // 마지막 칸이 느려질 때 소리 간격도 벌어짐
-      onAnim($$('.slr', el)[2], ticks, () => { const f = run[rk++ % run.length]; sfx.blip(f, f * 1.12, .05, .017); });
-      $$('.slr', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 20], () => { sfx.tick(.18); sfx.blip([330, 392, 494][i], [660, 784, 988][i], .13, .045); }));
-      onAnim($('.tmfl', el), [RLHIT - 20], () => { sfx.bang(); [523, 659, 784, 1047].forEach((f, i) => sfx.blip(f, f, i > 2 ? .2 : .07, .036, .07 + i * .075)); });
-      onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.blip(196, 98, .1, .06); }); // 레버 철컥
-      onAnim($('.trp', el), [RLHIT + 1000], () => sfx.pop());
-      onAnim($('.ttn span', el), [RLHIT + 1500], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
-      onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
-    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;--t0:${RL.t0}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 10}ms`).join(';')}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
-    <div class="trb"${S.team === 'cadillac' ? ' style="background:var(--c2)"' : ''}>${t.t === 2 || t.t === 3 ? '<u class="tth"></u>' : ''}</div>
-    <div class="tmw" style="--mz:${mz.toFixed(3)};--rat:${Math.round((RLSTOP[2] - RL.t0) / 90)}"><div class="tmsp">${Array.from({ length: 16 }, (_, i) => `<s style="--a:${i * 22.5 + 11}deg"></s>`).join('')}</div><div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>
-    <svg width="0" height="0" style="position:absolute"><filter id="slmb" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
-    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div><i class="tmfl"></i>
-    <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
-    ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['var(--c1)', 'var(--c2)', '#fff'][i % 3]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
-    ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
-    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 28, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 28, 320)}px">${esc(who2)}</b></div>
-    <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
-    <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
-    <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 200)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), name = ko ? t.ko : t.en, cond = tL(...t.c);
+  const fs = Math.min(...name.map(x => fitW(x, ko ? 66 : 54, 316)));
+  const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : `In 2026, ${S.name ? S.name + ' was' : 'you were'}`;
+  return { dur: 8500, play(el, isStatic) { titlesBtn(el); if (isStatic) return;
+      $$('.fnn span', el).forEach((x, i) => onAnim(x, [900 + i * 200], () => sfx.mallet([330, 440][i], .05)));
+      onAnim($('.fnc', el), [2050], () => sfx.whoosh(.05));
+      onAnim($('.fne', el), [2800], () => { sfx.pop(); sfx.clear(.045); }); },
+    html: () => `<div class="slide ftn t${t.t}${all.length > 1 ? '' : ' solo'}" style="background:var(--c1);color:var(--on)">
+    <div class="sl-title">${esc(who)}</div>
+    <div class="abs fnt"><div class="fnn" style="font-size:${fs}px">${name.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>
+      <div class="fnd">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>
+    <div class="abs fnc"><i></i></div>
+    <div class="abs fnb"><div class="fne">${t.e}</div><div class="fnk ab">${big}<small>${unit}</small></div><div class="fnw" style="font-size:${fitW(cond, 15, 250)}px"><i>✓</i>${esc(cond)}</div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
 // 나머지 칭호: 카드 펼치듯 촤라락. 어둡게 올라오며 한 줄씩 밝아짐. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음

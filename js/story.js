@@ -386,7 +386,7 @@ function buildSlides() {
   out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s${window.VIDEO_MODE || innerHeight < 720 ? ' t5m' : ''}" style="background:#0B0B10">
     <div class="abs t5bg" style="inset:0;background:radial-gradient(circle at 50% 40%,${P.c1}55,transparent 60%)"></div>
     <div class="abs t5dark"></div>
-    <div class="abs ptitle" style="left:0;right:0;top:58px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ct)">DRIVER PACK · 2026</div><div class="t5t1" style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nm())}'s driver TOP 5`}</div></div>
+    <div class="abs ptitle" style="left:0;right:0;top:58px;text-align:center"><div style="font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--ct)">DRIVER PACK · 2026</div><div class="t5t1" style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:6px">${ko ? `${esc(nm())}의 올해의 드라이버 TOP 5` : `${esc(nmPos())} driver TOP 5`}</div></div>
     <div class="abs t5one"><small>${ko ? '그리고 대망의' : 'And your'}</small><b>${ko ? '올해의 나의 드라이버 🏆' : 'No.1 driver of the year 🏆'}</b></div>
     <div class="tkdeck">${T5.map(tkCard).join('')}</div>
     <div class="t5sp">${Array.from({ length: 16 }, (_, k) => `<i style="left:${[8, 88, 14, 80, 4, 94, 20, 74, 10, 90, 26, 68, 6, 84, 16, 78][k]}%;top:${[22, 26, 40, 44, 58, 62, 74, 78, 32, 52, 86, 30, 48, 70, 64, 88][k]}%;animation-delay:${(k * .17).toFixed(2)}s;font-size:${14 + (k % 3) * 6}px">✦</i>`).join('')}</div>
@@ -488,16 +488,16 @@ function buildSlides() {
     const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
   // 반짝임: 칸마다 전체 크기의 같은 빛을 두고 칸 위치만큼 당겨, 큰 판 하나를 한 번에 훑는 것처럼 보이게
   const oneShine = el => { const g = $('.sumg', el); if (!g) return; g.style.setProperty('--gw', g.offsetWidth + 'px'); g.style.setProperty('--gh', g.offsetHeight + 'px'); $$('.st', g).forEach(x => { x.style.setProperty('--gx', -x.offsetLeft + 'px'); x.style.setProperty('--gy', -x.offsetTop + 'px'); }); };
-  out.push({ dur: 11000, play(el, isStatic) { fitGlance(el); oneShine(el); if (isStatic) return;
+  out.push({ dur: 13500, play(el, isStatic) { fitGlance(el); oneShine(el); if (isStatic) return;
     // 큰 제목 두 줄이 각각 제목 자리로 줄어들며 날아가게, 옮길 거리와 배율을 재 둠
     const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
     while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
     big.forEach((b, i) => { const a = b.getBoundingClientRect(), z = to[i].getBoundingClientRect(); b.style.setProperty('--fx', (z.left - a.left).toFixed(1) + 'px'); b.style.setProperty('--fy', (z.top - a.top).toFixed(1) + 'px'); b.style.setProperty('--fs', (z.width / a.width).toFixed(4)); });
-    // 칸이 하나씩 뜰 때마다 낮고 둥근 음이 물결처럼 조금씩 올라감(나연: 너무 높거나 튀지 않게) → 다 뜨면 팡파레
-    const N = [392, 440, 523, 440, 523, 587, 523, 587, 659, 587, 659, 784];
-    el._cts = $$('.sumg .fadeup', el).map((x, i) => setTimeout(() => sfx.mallet(N[Math.min(i, N.length - 1)], .055, i ? (i % 2 ? -.4 : .4) : 0), parseFloat(x.style.transitionDelay) * 1000 + 90));
-    el._cts.push(setTimeout(() => sfx.pop(), 420), setTimeout(() => sfx.whoosh(.05), 1700), setTimeout(() => oneShine(el), 4500));
-    el._t1 = setTimeout(() => { [392, 523, 659, 784].forEach((f, k) => setTimeout(() => beep(f, .22, .07), k * 110)); setTimeout(() => { beep(523, .9, .05); beep(659, .9, .05); beep(784, .9, .05); beep(1046, .9, .05); }, 480); }, 4570); }, html: () => {
+    // 소리는 짧고 깔끔하게: 칸마다 같은 높이의 작은 "톡", 다 뜨면 맑은 화음 한 번 (제목은 소리 없음)
+    const ts = $$('.sumg .fadeup', el).map(x => parseFloat(x.style.transitionDelay) * 1000), fin = Math.max(...ts) + 550;
+    el.style.setProperty('--fin', fin + 'ms');
+    el._cts = ts.map(t => setTimeout(() => sfx.tick(), t + 90));
+    el._cts.push(setTimeout(() => oneShine(el), fin - 200)); el._t1 = setTimeout(() => sfx.clear(), fin); }, html: () => {
     const F = FAN_TYPES[fanType()] || FAN_TYPES.LRAN, ft = fanType() || '';
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
@@ -505,15 +505,15 @@ function buildSlides() {
     const b1 = S.best && S.best.length ? raceName(R(S.best[0])) : '-';
     const wt = wordFull();
     const wts = wt + (S.score ? ` · ${S.score}/10` : '');
-    let k = 0; const dl = () => `style="transition-delay:${(2.15 + (k++) * .18).toFixed(2)}s"`;
+    let k = 0; const dl = () => `style="transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"`;
     const tile = (cls, lab, val, extra = '') => `<div class="st fadeup ${cls}" ${dl()}${extra}><small>${lab}</small><b>${val}</b></div>`;
     return `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
-    <div class="abs glh" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span></div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px"><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</span></div></div>
-    <div class="abs glbig"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nm())}'s 2026 🏁`}</span></div>
+    <div class="abs glh" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span></div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px"><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div></div>
+    <div class="abs glbig"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div>
     <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
     <div class="sumg">
-      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(2.15 + (k++) * .18).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
+      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
       ${tile('', ko ? '팬 유형' : 'FAN TYPE', `<span style="color:var(--ct)">${ft}</span> ${esc(L(F))}`)}
       ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
       ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
@@ -536,7 +536,7 @@ function buildSlides() {
     <div class="ocar">${f1car(P.c1, P.c2 || '#111')}</div>
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
-    <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
+    <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nmPos())} 2026 season<br>takes the chequered flag 🏁`}</div></div>
     <div class="abs osum hint">${ko ? '이제 리캡을 <b>카드 한 장으로 최종 정리</b>해 드릴게요' : 'Last up: <b>your whole recap on one card</b>'}</div>
     <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:var(--ob);height:52px;background:#111;color:#fff;z-index:40">${ko ? '최종 정리 카드 보기 →' : 'See my final card →'}</button></div>` });
   return out;
@@ -585,7 +585,7 @@ async function playHero(v) {
     const r = await fetch(`assets/motion/${S.driver}.json?v=3`); if (!r.ok) return;
     const rig = h(rigHTML(await r.json())); await Promise.all($$('img', rig).map(im => im.decode()));
     if (!box.isConnected) return;
-    rig.style.setProperty('--ad', '-5s'); // RUS는 팔을 다 올린 자세(멈춘 그림과 같음)에서 시작
+    rig.classList.add('tpose'); // RUS: 카드에서는 처음부터 T 자세로 고정, 눈은 다른 캐릭터처럼 깜빡임
     box.replaceChildren(rig); const cb = box.closest('.cardbox'); wirePet(cb, rig, { hint: true, tx: getComputedStyle(box.parentNode).color });
   } catch (e) { /* 멈춘 그림 유지 */ }
 }

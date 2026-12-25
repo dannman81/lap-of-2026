@@ -2316,17 +2316,17 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .fnd1{left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c3)}.fnd1.rg{background:none;border:22px solid var(--c2);transform:scale(.82)}
 .fnst{left:0;right:0;top:calc(52% - 30px);height:16px;opacity:.85}
 .fnt{left:22px;right:22px;top:112px}
-.fne{right:16px;bottom:calc(48% + 33px);--fe:132px;font-size:var(--fe);line-height:1;height:var(--fe);transform-origin:50% 100%}
+.fne{right:24px;bottom:calc(48% + 33px);--fe:84px;font-size:var(--fe);line-height:1;height:var(--fe);transform-origin:50% 100%}
 .fnn{line-height:.98;letter-spacing:-.035em}.fnn span{display:block;white-space:nowrap}
 .fnko{margin-top:9px;font-size:18px;font-weight:900;letter-spacing:-.04em}
 .fnc{left:0;right:0;top:calc(52% + 83px);text-align:center;color:#fff}
 .fnw{font-size:14px;font-weight:700;opacity:.8;letter-spacing:-.02em}
 .fnk{margin:0 0 3px;font-size:clamp(48px,16vw,64px);line-height:1.1;letter-spacing:-.05em;color:var(--ct,var(--c1))}.fnk small{font-family:AB,PT,sans-serif;font-weight:900;font-synthesis:none;margin-left:6px;font-size:23px;letter-spacing:-.02em;color:#fff;opacity:.7}
 .fnd{margin-top:8px;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.03em}
-.l3 .fne{--fe:98px}
-@media (max-height:699px){.fnt{top:102px}.fnn{zoom:.9}.fne{--fe:92px}.l3 .fne{--fe:78px}.fnko{font-size:16px}.fnc{top:calc(52% + 81px)}.fnw{font-size:13px}.fnk{font-size:48px;margin:0 0 1px}.fnd{font-size:14px}}
+.l3 .fne{--fe:80px}
+@media (max-height:699px){.fnt{top:102px}.fnn{zoom:.9}.fne{--fe:76px}.l3 .fne{--fe:72px}.fnko{font-size:16px}.fnc{top:calc(52% + 81px)}.fnw{font-size:13px}.fnk{font-size:48px;margin:0 0 1px}.fnd{font-size:14px}}
 @media (max-height:610px){.fnt{top:97px}.fnn{zoom:.82}.fne,.l3 .fne{--fe:76px}.fnko{margin-top:6px;font-size:15px}}
-.slide.ftn.still .fnt{top:112px}.slide.ftn.still .fnn{zoom:.92}.slide.ftn.still .fnk{font-size:56px}.slide.ftn.still .fne{--fe:88px}.slide.ftn.l3.still .fne{--fe:72px}
+.slide.ftn.still .fnt{top:112px}.slide.ftn.still .fnn{zoom:.92}.slide.ftn.still .fnk{font-size:56px}.slide.ftn.still .fne{--fe:78px}.slide.ftn.l3.still .fne{--fe:72px}
 @media (max-height:799px){html.xiab .slide.ftn.solo:not(.still) .fnd{display:none}}
 .slide.ftn:not(.play):not(.still) :is(.sl-title,.fne,.fnn span,.fnko,.fnd1,.fnst,.fnc>*,.ttbtn){opacity:0}
 .slide.ftn.play:not(.still) .sl-title{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
@@ -2350,10 +2350,11 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .mof{position:absolute;box-sizing:border-box;width:var(--d);height:var(--d);border:12px solid var(--c2);border-radius:50%;overflow:hidden;background:var(--c3)}
 .mo1 .mof{right:calc(var(--d) * -.28);top:104px}.mo2 .mof{left:calc(var(--d) * -.28);top:68px;background:var(--c1)}
 .mop,[data-photo].mop.hasph{position:absolute;top:0;bottom:0;width:77%}.mo1 .mop{left:0}.mo2 .mop{right:0}
-.mop span{position:absolute;left:48%;top:47%;transform:translate(-50%,-50%);font-size:calc(var(--d) * .47);line-height:1.17}.mo2 .mop span{left:50%;top:50%}
+.mop span{position:absolute;transform:translate(-50%,-50%) rotate(var(--r));font-size:calc(var(--d) * var(--z) / 300);line-height:1.17}
 .mot{position:relative;z-index:1;flex:1;min-width:0;margin-right:calc(var(--d) * .72 - 10px)}.mo2 .mot{margin:0 0 0 calc(var(--d) * .72 - 10px);text-align:right}
 .mot .ab{font-size:min(calc(var(--f)*1.18px),calc(var(--f)*100vw/360));line-height:1;letter-spacing:-.035em;white-space:nowrap}.mo2 .mot .ab{color:var(--ct,var(--c1))}
 .mot b{display:block;margin-top:9px;font-weight:800;line-height:1.42;letter-spacing:-.045em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+.slide.mom.red .mo2 .mof{background:#fff} /* 빨간 팀은 빨간 하트가 묻히지 않게 */
 .slide.mom.still .mot .ab{font-size:calc(var(--f)*1px)}
 html.xiab .slide.mom:not(.still) .mo2{padding-bottom:96px}
 .slide.mom:not(.play):not(.still) :is(.moh h4,.mof,.mot>*,.mo2){opacity:0}
@@ -2361,5 +2362,7 @@ html.xiab .slide.mom:not(.still) .mo2{padding-bottom:96px}
 .slide.mom.play:not(.still) .mof{animation:moPop .65s cubic-bezier(.2,1.3,.4,1) calc(var(--t,.25s) + .35s) backwards}
 .slide.mom.play:not(.still) .mot>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--t,.25s) + .75s) backwards}.slide.mom.play:not(.still) .mot b{animation-delay:calc(var(--t,.25s) + .95s)}
 .slide.mom.play:not(.still) .mo2{--t:3.75s;animation:moUp .8s cubic-bezier(.6,0,.15,1) 3.35s backwards}
+.slide.mom.play:not(.still) .mop span{animation:moEm .5s cubic-bezier(.2,1.5,.4,1) calc(var(--t,.25s) + .75s + var(--i) * .07s) backwards}
+@keyframes moEm{from{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(.2)}}
 @keyframes moPop{from{opacity:0;transform:scale(.5)}}
 @keyframes moUp{from{transform:translateY(calc(100% + 10px))}}

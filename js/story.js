@@ -178,16 +178,20 @@ function buildSlides() {
   const momBg = `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>`; // 순간들 연결 장면과 긁기 장면이 같은 배경을 씀
   tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', '#18181d', '#fff', 'tzf', { dur: 5900, inner: `${momBg}<div class="tzpre">${ko ? '다음으로' : 'Up next'}<span class="fvdots"><b>.</b><b>.</b><b>.</b></span></div>${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
   // 7 기쁜 + 슬픈 순간: 위 기쁨 / 아래 아픔. 동그란 액자 하나에 사진(없으면 이모지)이 통째로, 옆에 큰 영문 그랑프리 이름
-  const half = (k, c, e, lab) => {
+  // [이모지, x%, y%, 크기, 기울기]. 폰 이모지는 그림 파일이라 60px을 넘기면 깨져 보임
+  const EMS = {
+    happy: [['😆', 50, 46, 58, -8], ['🎉', 21, 35, 34, -18], ['🙌', 77, 23, 34, 14], ['🔥', 82, 65, 34, 10], ['👏', 25, 69, 34, -12], ['😆', 49, 14, 26, 12], ['🎉', 55, 83, 28, 8]],
+    sad: [['💔', 50, 48, 58, 8], ['😭', 79, 33, 34, 14], ['🥲', 23, 26, 34, -12], ['🌧️', 21, 67, 34, -8], ['💔', 77, 68, 30, -12], ['😭', 50, 15, 26, -8], ['🥲', 51, 83, 28, 10]] };
+  const half = (k, c, lab) => {
     const m = momentData(k) || {}, w = (m.what || '').replace(/\)(?=[가-힣])/g, ')\u2060'), big = (m.custom ? 'My moment' : ko ? whenEn(m.when || '') : m.when || '').replace(/\s*\([^)]*\)/g, '').replace(/ GPs?\b/g, '').toUpperCase();
     const ls = big.replace(/ & /g, ' &~').split(/ |(?<=–)/).map(x => x.replace('~', ' ')), n = w.length * (ko ? 1 : .55), z = n <= 26 ? 18 : n <= 44 ? 16 : 14;
-    return `<div class="abs moh ${c}"><h4>${lab}</h4><div class="mor"><div class="mof"><div class="mop" data-photo="${k}"><span>${e}</span></div></div>
+    return `<div class="abs moh ${c}"><h4>${lab}</h4><div class="mor"><div class="mof"><div class="mop" data-photo="${k}">${EMS[k].map(([e, x, y, z, r], i) => `<span style="left:${x}%;top:${y}%;--z:${z};--r:${r}deg;--i:${i}">${e}</span>`).join('')}</div></div>
       <div class="mot"><div class="ab" style="--f:${abFit(ls, 38, 128)}">${ls.map(esc).join('<br>')}</div><b style="font-size:${z}px">${esc(w).replace(/[A-Za-z]+(-[A-Za-z]+)+/g, x => x.length < 15 ? `<span style="white-space:nowrap">${x}</span>` : x)}</b></div></div></div>`;
   };
   out.push({ dur: 9000, play(el, isStatic) { if (isStatic) return;
       onAnim($('.mo1 .mof', el), [650], () => { sfx.pop(); sfx.mallet(523, .05); });
       onAnim($('.mo2', el), [3400], () => sfx.whoosh(.06)); onAnim($('.mo2 .mof', el), [4150], () => sfx.mallet(196, .07)); },
-    html: () => `<div class="slide mom" style="background:var(--c1);color:var(--on)">${half('happy', 'mo1', '😆', ko ? '소리 질렀던 순간' : 'You screamed')}${half('sad', 'mo2', '💔', ko ? '마음 아팠던 순간' : 'It hurt')}</div>` });
+    html: () => `<div class="slide mom${['ferrari', 'audi', 'haas'].includes(S.team) ? ' red' : ''}" style="background:var(--c1);color:var(--on)">${half('happy', 'mo1', ko ? '소리 질렀던 순간' : 'You screamed')}${half('sad', 'mo2', ko ? '마음 아팠던 순간' : 'It hurt')}</div>` });
   // 옆에서 본 F1 차 실루엣 (오른쪽으로 달림)
   const f1car = (body, acc) => `<svg viewBox="0 0 160 44" width="150" height="41"><path d="M4,30 L4,14 L18,14 L18,22 L40,22 L58,12 L74,12 L80,6 L90,6 L96,18 L132,22 L156,30 L156,34 L4,34Z" fill="${body}"/><path d="M2,10 L22,10 L22,16 L2,16Z" fill="${acc}"/><path d="M140,30 L158,30 L158,36 L136,36Z" fill="${acc}"/><path d="M74,12 Q84,4 96,16" fill="none" stroke="${acc}" stroke-width="3"/><circle cx="30" cy="33" r="10" fill="#111"/><circle cx="30" cy="33" r="4" fill="${acc}"/><circle cx="124" cy="34" r="9" fill="#111"/><circle cx="124" cy="34" r="3.5" fill="${acc}"/></svg>`;
   // 8 오버테이크 + 팀 라디오 (탭하면 라디오가 올라옴)

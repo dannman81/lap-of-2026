@@ -324,7 +324,7 @@ function buildSlides() {
       ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
       <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
       <div class="ovtrack"><i></i></div>
-      <div class="ovcar them">${f1car('#7d818c', '#a9adb7')}</div>
+      <div class="ovcar them">${f1car('#8f939e', '#b9bdc7')}</div>
       <div class="ovcar me">${f1car(ovT.c1, ovT.c2 || '#fff')}</div></div>
     <div class="abs ovtx fadeup d2">
       ${ov ? `<div class="tw ovname" style="color:${ovT.c1}">${esc(ovD.last)}</div><div class="ovdesc">${esc(ko ? ov.dko : ov.den)}</div>`

@@ -1621,8 +1621,8 @@ html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!im
 @keyframes bciFade{from{opacity:0}to{opacity:.45}}
 /* 나연: 박스는 촤라락 빠르게 이어서, 자동으로 펼치지 않음 → 다 나온 뒤 아래에 작은 안내 */
 .slide.bsel.bintro .brx:nth-child(1){transition-delay:.45s!important}
-.slide.bsel.bintro .brx:nth-child(2){transition-delay:.56s!important}
-.slide.bsel.bintro .brx:nth-child(3){transition-delay:.67s!important}
+.slide.bsel.bintro .brx:nth-child(2){transition-delay:.64s!important}
+.slide.bsel.bintro .brx:nth-child(3){transition-delay:.83s!important}
 /* 나연: 오버테이크 장면도 차례로 — 제목 → 빈 트랙 카드 → 차가 추월하며 번호·라벨 → 이름 → 설명 → 라디오 버튼(4초쯤) */
 .slide.ovs.play .ovc{animation:ovIn .6s cubic-bezier(.2,.8,.3,1) .45s backwards}
 @keyframes ovIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
@@ -1950,8 +1950,8 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .slide.ovs.play:not(.still) .rnext:not(.gone){animation:ovFade .5s ease 4s backwards,lateOn .01s linear 4s backwards}
 .slide.play:not(.still) .cta.fadeup{animation:lateOn .01s linear .55s backwards}
 .slide.bsel.bintro.play:not(.still) .brx:nth-child(1){animation:lateOn .01s linear .45s backwards}
-.slide.bsel.bintro.play:not(.still) .brx:nth-child(2){animation:lateOn .01s linear .56s backwards}
-.slide.bsel.bintro.play:not(.still) .brx:nth-child(3){animation:lateOn .01s linear .67s backwards}
+.slide.bsel.bintro.play:not(.still) .brx:nth-child(2){animation:lateOn .01s linear .64s backwards}
+.slide.bsel.bintro.play:not(.still) .brx:nth-child(3){animation:lateOn .01s linear .83s backwards}
 .scrs.play:not(.still) .scratch.s2:first-child:not(.revealed){animation:scrIn .7s cubic-bezier(.2,.8,.2,1) .75s backwards,lateOn .01s linear .75s backwards}
 
 /* 오버테이크: 추월하는 차가 팀 색, 추월당하는 차는 회색. 길은 카드 색이 비치는 어두운 톤 */
@@ -1975,9 +1975,9 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .bpeek i{position:absolute;left:50%;bottom:calc(var(--ph) + 14px - var(--pw) * 1.14);width:calc(var(--pw) * 1.14);height:calc(var(--pw) * 1.14);margin-left:calc(var(--pw) * -.57);border-radius:50%;background:var(--db);transform:translateY(110%)}
 .bpeek span{position:absolute;left:50%;bottom:calc(var(--ph) + 24px);transform:translateX(-50%) scale(0);transform-origin:50% 120%;background:#fff;color:#222;font:800 13px PT;letter-spacing:-.01em;padding:8px 13px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .bpeek span::after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
-.slide.bsel.play:not(.bopened) .bpeek.ready img{animation:bpkUp .6s cubic-bezier(.3,1.35,.5,1) 1.35s both,bpkSway 3.2s ease-in-out 2.15s infinite}
-.slide.bsel.play:not(.bopened) .bpeek.ready span{animation:bpkSay .35s cubic-bezier(.3,1.5,.5,1) 1.85s both}
-.slide.bsel.play:not(.bopened) .bpeek.ready i{animation:bpkUp .6s cubic-bezier(.3,1.2,.5,1) 1.25s both}
+.slide.bsel.play:not(.bopened) .bpeek.ready img{animation:bpkUp .6s cubic-bezier(.3,1.35,.5,1) 1.55s both,bpkSway 3.2s ease-in-out 2.35s infinite}
+.slide.bsel.play:not(.bopened) .bpeek.ready span{animation:bpkSay .35s cubic-bezier(.3,1.5,.5,1) 2.05s both}
+.slide.bsel.play:not(.bopened) .bpeek.ready i{animation:bpkUp .6s cubic-bezier(.3,1.2,.5,1) 1.45s both}
 .slide.bopened .bpeek :is(img,i){animation:bpkDown .32s ease-in both}
 .slide.bopened .bpeek span{display:none}
 @keyframes bpkUp{from{transform:translateY(110%)}to{transform:none}}

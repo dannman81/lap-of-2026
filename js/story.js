@@ -66,8 +66,8 @@ function buildSlides() {
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
   // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
-  const RCT = { t0: 750, gap: 65 };
-  out.push({ dur: 7200, html: () => {
+  const RCT = { t0: 750, gap: 90 };
+  out.push({ dur: 7800, html: () => {
     const H = window.VIDEO_MODE ? 700 : innerHeight - (document.documentElement.classList.contains('xiab') ? 48 : 0), n = S.races, end = RCT.t0 + n * RCT.gap + 350;
     const rows = [[ko ? '함께한 시즌' : 'Of the season', `<b class="ab">${Math.round(n / 23 * 100)}</b><i>%</i>`], [ko ? '새벽 경기' : 'Late-night races', `<b class="ab">${S.dawn}</b><i>/ ${DAWN.length}${ko ? '번' : ''}</i>`],
       [isHL() ? (ko ? '하이라이트 시청 시간 (약)' : 'Highlights (approx.)') : ko ? '레이스 + 퀄리파잉 시청 시간' : 'Races + qualifying', hmHTML(watchMins())]];
@@ -156,7 +156,7 @@ function buildSlides() {
     const ding = () => { sfx.whoosh(.05); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 160 + k * 80)); }; // 나연: 세 박스 모두 같은 높이, 살짝 낮게
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
     setOn(-1); el.classList.add('bintro', 'bsel'); peekBest(el, boxes);
-    el._cts = boxes.map((b, i) => setTimeout(() => { if (!i) sfx.rub(.035); sfx.mallet([523, 659, 784][i], .07, i - 1); }, 480 + i * 110)); // 박스가 올라올 때마다 한 음씩 높게
+    el._cts = boxes.map((b, i) => setTimeout(() => { if (!i) sfx.rub(.035); sfx.mallet([523, 659, 784][i], .07, i - 1); }, 480 + i * 190)); // 박스가 올라올 때마다 한 음씩 높게
     boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };

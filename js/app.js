@@ -723,7 +723,7 @@ Q.push({ ch: 2, title: { ko: '직관 간 경기가 있나요?', en: 'Did you go 
   render(b) {
     const tog = n => { const i = S.live.indexOf(n); i >= 0 ? S.live.splice(i, 1) : S.live.push(n); S.liveNone = false; save(); refresh(); };
     const gl = globe(b, { selected: () => S.live, onTap: tog, label: () => '★' });
-    const none = h(`<button class="chip ${S.liveNone ? 'on' : ''}" style="margin-top:12px">🛋 ${L({ ko: '올해는 직관 안 갔어요', en: "Didn't go this year" })}</button>`);
+    const none = h(`<button class="chip gnone ${S.liveNone ? 'on' : ''}">🛋 ${L({ ko: '올해는 직관 안 갔어요', en: "Didn't go this year" })}</button>`);
     none.onclick = () => { S.liveNone = !S.liveNone; if (S.liveNone) S.live = []; save(); refresh(); };
     b.appendChild(none);
     gpChips(b, n => { gl.focus(n); tog(n); }, n => S.live.includes(n));

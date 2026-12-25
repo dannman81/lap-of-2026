@@ -35,7 +35,7 @@ const TITLES = [
   { t: 3, g: 'races', e: '📅', ko: ['개근상', '수상자'], en: ['Perfect', 'Attendance'], on: () => S.races >= 23,
     c: ['23경기 전부 보기', 'All 23 races'], dko: ['개막전부터 최종전까지', '빠진 날이 없어요'], den: ['From opener to finale,', 'never absent'], w: wRaces('빠짐없이 본 경기', 'races, none missed') },
   { t: 3, g: 'fairy', e: '🧚', ko: ['승리', '요정'], en: ['Lucky', 'Charm'], on: () => S.live.some(n => tPos(n) <= 3),
-    c: ['직관 간 경기에서 내 드라이버가 포디움', 'Your driver on the podium at a race you attended'], m: ['직관 간 경기에서 내 드라이버가 ???', 'Your driver ??? at a race you attended'], dko: ['내가 간 날, 내 드라이버가', '포디움에 올랐어요'], den: ['You showed up,', 'and your driver hit the podium'], w: () => tRaces(tLive().filter(n => tPos(n) <= 3)) },
+    c: ['직관 간 경기에서 내 드라이버가 포디움', 'Driver podium while you were there'], m: ['직관 간 경기에서 내 드라이버가 ???', 'Driver ??? while you were there'], dko: ['내가 간 날, 내 드라이버가', '포디움에 올랐어요'], den: ['You showed up,', 'and your driver hit the podium'], w: () => tRaces(tLive().filter(n => tPos(n) <= 3)) },
 
   { t: 2, g: 'live', e: '💸', ko: ['통장보다', '서킷'], en: ['Circuit Over', 'Savings'], on: () => S.live.length >= 3,
     c: ['직관 3경기 이상', 'Trackside at 3+ races'], dko: ['잔고는 줄었지만', '추억은 가득 채웠어요'], den: ['The balance went down,', 'the memories went up'], w: wLive },
@@ -55,7 +55,7 @@ const TITLES = [
     c: ['기쁜·슬픈 순간을 직접 적기', 'Write your own happy or sad moment'], m: ['순간을 ??? 적기', 'Write ??? moment'], dko: ['남이 고른 명장면 말고', '내 장면을 직접 적었어요'], den: ['No ready-made highlights,', 'you wrote your own'], w: () => { const n = ['happy', 'sad'].filter(k => S[k] && S[k].src === 'C' && S[k].text).length; return [n, tL('장면', n > 1 ? 'moments' : 'moment'), tL('직접 적은 순간', 'in your own words')]; } },
 
   { t: 1, g: 'rewind', e: '⏪', ko: ['우승 장면', '무한 재생'], en: ['Win on', 'Repeat'], on: () => S.best.some(n => tPos(n) === 1),
-    c: ['베스트 레이스에 내 드라이버 우승 경기 넣기', 'A win by your driver in your best races'], dko: ['그 우승은 몇 번을 봐도', '처음처럼 좋아요'], den: ['That win never gets old,', 'however many replays'], w: () => tRaces(S.best.filter(n => tPos(n) === 1)) },
+    c: ['베스트 레이스에 내 드라이버 우승 경기 넣기', 'Their win in your best races'], dko: ['그 우승은 몇 번을 봐도', '처음처럼 좋아요'], den: ['That win never gets old,', 'however many replays'], w: () => tRaces(S.best.filter(n => tPos(n) === 1)) },
   { t: 1, g: 'dawn', e: '⏰', ko: ['알람 세 개', '맞춘 사람'], en: ['Three-Alarm', 'Fan'], on: () => S.dawn >= 2,
     c: ['새벽 경기 2번 이상', '2+ late-night races'], dko: ['이불 밖은 위험하지만', '레이스는 못 참았어요'], den: ['The bed was warm,', 'but the race was on'], w: wDawn },
   { t: 1, g: 'races', e: '🍽️', ko: ['골라 보는', '미식가'], en: ['Race', 'Connoisseur'], on: () => S.races <= 8,
@@ -67,7 +67,7 @@ const TITLES = [
   { t: 1, g: 'top5', e: '🥗', ko: ['편식 없는', '팬'], en: ['Balanced', 'Diet Fan'], on: () => tTeams() === 5,
     c: ['TOP 5를 5개 팀에서 고르기', 'TOP 5 from 5 different teams'], dko: ['최애 다섯 명이', '전부 다른 팀이에요'], den: ['Five favourites,', 'five different garages'], w: () => [5, tL('팀', 'teams'), tL('TOP 5에 담은 팀', 'in your TOP 5')] },
   { t: 1, g: 'top5', e: '🔧', ko: ['차고 통째로', '응원단'], en: ['Whole-Garage', 'Supporter'], on: () => S.top5.filter(c => DRIVERS[c].team === S.team).length >= 2,
-    c: ['TOP 5에 우리 팀 드라이버 2명 넣기', '2 drivers from your team in your TOP 5'], dko: ['한 명만 고르기엔', '우리 팀이 너무 좋아요'], den: ['Picking just one driver', 'was never an option'], w: () => { const n = S.top5.filter(c => DRIVERS[c].team === S.team).length; return [n, tL('명', 'drivers'), tL('TOP 5에 넣은 우리 팀', 'from your team')]; } },
+    c: ['TOP 5에 우리 팀 드라이버 2명 넣기', '2 of your team in TOP 5'], dko: ['한 명만 고르기엔', '우리 팀이 너무 좋아요'], den: ['Picking just one driver', 'was never an option'], w: () => { const n = S.top5.filter(c => DRIVERS[c].team === S.team).length; return [n, tL('명', 'drivers'), tL('TOP 5에 넣은 우리 팀', 'from your team')]; } },
   { t: 1, g: 'races', e: '🔥', ko: ['꾸준함이', '무기'], en: ['Slow Burn,', 'Never Out'], on: () => S.races >= 15,
     c: ['본 경기 15번 이상', '15+ races'], dko: ['화려하진 않아도', '매주 자리를 지켰어요'], den: ['No fuss, no drama,', 'just there every weekend'], w: wRaces('꾸준히 챙긴 경기', 'races watched') },
   { t: 1, g: 'dawn', e: '😴', ko: ['꿀잠', '사수대'], en: ['Sleep', 'Comes First'], on: () => S.dawn === 0,
@@ -118,20 +118,21 @@ window.titleSlide = () => {
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3)">${deco.speed(26)}<div class="ttbox">
     <div class="ttpan">${t.t > 1 ? '<u class="tth"></u>' : ''}${t.t > 2 ? '<u class="tth2"></u>' : ''}</div><div class="ttchk checker"></div>
     ${t.t > 2 ? [[62, 132, 20], [88, 262, 15], [50, 316, 13], [92, 330, 22], [38, 98, 12]].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}<div class="tte">${t.e}</div>
-    <div class="ttt"><div class="w1lab"><span>${ko ? `그래서, ${esc(nm())}의 2026 칭호는` : `So, ${esc(nmPos())} 2026 title is`}</span></div>
+    <div class="ttt"><div class="w1lab"><span>${ko ? `그래서, ${esc(nm())}의 2026 칭호는...???` : `So, ${esc(nmPos())} 2026 title is...???`}</span></div>
       <div class="ttn" style="font-size:${fs}px">${nm2.map(esc).join('<br>')}</div><div class="tts">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>
-    <div class="ttw" style="--tc:${T.c}"><em>${T[ko ? 'ko' : 'en']}</em><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 160)}px">${esc(why)}</b></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+    <div class="ttw" style="--tc:${T.c}"><em>${T[ko ? 'ko' : 'en']}</em><div class="ab">${big}<small>${unit}</small></div><b style="font-size:${fitW(why, 17, String(big).length > 1 ? 142 : 160)}px">${esc(why)}<small style="font-size:${fitW(tL(...t.c), 12, 146)}px">✓ ${esc(tL(...t.c))}</small></b></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
-// 나머지 칭호: 하나씩 크게 짚은 뒤 목록으로 자리 잡음. 대표 하나뿐이면 장면 없음
-const TM0 = 1300, TMGAP = 1000;
+// 나머지 칭호: 카드 펼치듯 촤라락 뜬 뒤 빛이 한 줄씩 훑고 감. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
+const TM0 = 900, TMGAP = 110;
 window.titleMoreSlide = () => {
   const l = gotTitles().slice(1), n = l.length; if (!n) return null;
-  return { dur: TM0 + n * TMGAP + 3600, play(el, isStatic) { if (isStatic) return;
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 60], () => { sfx.tick(); if (l[i].t > 2) sfx.shimmer(.012); }));
-      onAnim($('.ttbtn', el), [1600 + n * TMGAP], () => sfx.clear()); titlesBtn(el); },
+  const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
+  return { dur: 5200 + n * 700, play(el, isStatic) { if (isStatic) return;
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 60], () => sfx.tick()));
+      onAnim($('.ttbtn', el), [TM0 + n * TMGAP + 500], () => { sfx.clear(); if (l[0].t > 2) sfx.shimmer(.012); }); titlesBtn(el); },
     html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">${deco.speed(26)}
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
-    <div class="tml">${l.map((t, i) => { const [big, unit, why] = t.w(), nm1 = titleName(t); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 6 ? 16 : n < 5 ? 21 : 19, 184)}px">${esc(nm1)}</b><small style="font-size:${fitW(why, 12.5, 180)}px">${esc(why)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
+    <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };
 };

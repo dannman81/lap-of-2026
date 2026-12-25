@@ -34,7 +34,7 @@ function buildSlides() {
   const P = pal(), D = DRIVERS[S.driver], TM = TEAMS[S.team], ko = S.lang === 'ko';
   const out = [];
   // 만든 장면을 묶음으로 떼어 두었다가 맨 아래 ORDER 순서로 이어 붙임. 큰 연출(카드팩·긁기·슬롯)이 몰리지 않게 순서만 여기서 바꾸면 됨
-  // 묶음마다 배경색 하나(나연): 시작 = 어두운 팀 색(c3), 레이스 = 보조색(c2), 순간 = 팀 컬러(c1), 슬롯머신 = c3, 마무리 = c1
+  // 묶음마다 배경색 하나(나연): 팀·드라이버 = 팀 컬러(c1), 레이스 = 보조색(c2), 순간 = c1, 슬롯머신 = c3, 마무리 = c1, 맨 끝 SEASON COMPLETE만 늘 흰색
   const part = {}, seal = k => { part[k] = out.splice(0); };
   // 0 인트로
   out.push({ dur: 4200, html: () => `<div class="slide" style="background:var(--c3)">
@@ -44,16 +44,16 @@ function buildSlides() {
     <div class="abs ab fadeup d1" style="left:20px;top:140px;font-size:clamp(70px,22vw,96px);line-height:.88">LAP<br>OF<br><span style="color:var(--ct)">2026</span></div>
     <div class="abs fadeup d2" style="left:22px;bottom:170px;font-size:15px;font-weight:700;opacity:.85">${ko ? '23라운드, 한 바퀴 돌아볼까요? 🏁' : '23 rounds. Shall we take a lap? 🏁'}</div></div>` });
   // 1 팀
-  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c3)">
-    <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c1)"></div>
+  out.push({ dur: 5600, html: () => `<div class="slide" style="background:var(--c1);color:var(--on)">
+    <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c3)"></div>
     <div class="abs" style="left:-80px;top:52%;width:520px;height:520px;border-radius:50%;border:22px solid var(--c2);transform:scale(.82)"></div>
     <div class="abs checker" style="left:0;right:0;top:calc(52% - 30px);height:16px;opacity:.85"></div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}${josa(nm(), '은', '는').slice(-1)} 올해\n이 팀과 달렸어요` : `This year, ${esc(nmIn())}\nraced with`}</div>
-    <img class="abs popin" src="${logo(S.team)}" style="left:22px;top:150px;height:96px;max-width:60%;object-fit:contain;">
-    <div class="abs ab fadeup d1" style="left:22px;top:258px;font-size:clamp(34px,11vw,44px);color:var(--ct)">${esc(TM.en.toUpperCase())}</div>
-    <div class="abs fadeup d3" style="left:0;right:0;top:calc(52% + 80px);text-align:center;color:var(--on)">
+    <img class="abs popin" src="${logo(S.team)}" style="left:22px;top:150px;height:96px;max-width:60%;object-fit:contain;${['mercedes', 'mclaren', 'alpine', 'rb', 'williams', 'aston', 'audi', 'haas'].includes(S.team) && P.on !== '#ffffff' ? 'filter:brightness(0)' : ''}">
+    <div class="abs ab fadeup d1" style="left:22px;top:258px;font-size:clamp(34px,11vw,44px)">${esc(TM.en.toUpperCase())}</div>
+    <div class="abs fadeup d3" style="left:0;right:0;top:calc(52% + 80px);text-align:center;color:#fff">
       <div style="font-size:14px;font-weight:700;opacity:.8">${ko ? '전 세계' : 'Together with'}</div>
-      <div class="ab" style="font-size:clamp(48px,16vw,64px);margin:6px 0 8px">${folHTML(TM.fol)}</div>
+      <div class="ab" style="font-size:clamp(48px,16vw,64px);color:var(--ct);margin:6px 0 8px">${folHTML(TM.fol)}</div>
       <div style="font-size:15px;font-weight:800">${ko ? '명의 팬과 함께 응원했어요' : 'fans around the world'}</div></div></div>` });
   // 올해의 드라이버 TOP 5: 카드팩 → #5~#2 한 장씩 넘김 → #1 단독 등장 → 포디움
   const T5 = S.top5.filter(c => DRIVERS[c]);
@@ -111,8 +111,8 @@ function buildSlides() {
     T5.forEach(c => { new Image().src = `assets/chars-left-w/${c}.webp?v=16`; });
   };
   const st = drvStats(S.driver);
-  out.push({ dur: 9600, play(el, isStatic) { if (isStatic) return; wireMini(el); if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide drv1" style="background:var(--c3)">
-    ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--ct);opacity:.95;line-height:.8">${D.n}</div>
+  out.push({ dur: 9600, play(el, isStatic) { if (isStatic) return; wireMini(el); if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide drv1" style="background:var(--c1);color:var(--on)"><div class="abs drvp"><div class="checker"></div></div>
+    ${deco.speed(26)}<div class="abs ab popin drvno">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `${fmtFol(D.fol)} 명의 팔로워와 함께` : `with ${fmtFol(D.fol)} followers`}</div>` : ''}</div>
@@ -383,10 +383,10 @@ function buildSlides() {
   out.push({ dur: 0, outro: true, play(el, isStatic) {
       if (isStatic) return;
       setTimeout(() => { sfx.chime && sfx.chime(); }, 1300);
-    }, html: () => `<div class="slide outro" style="background:var(--c1);color:var(--on)">
+    }, html: () => `<div class="slide outro" style="background:#fff;color:#111">
     <div class="abs checker oflag" style="left:-20px;right:-20px;top:-10px;height:46%;background-size:40px 40px"></div>
     <div class="ofin"></div>
-    <div class="ocar">${f1car(P.c3, P.c2 || '#111')}</div>
+    <div class="ocar">${f1car(P.c1, P.c2 || '#111')}</div>
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nmPos())} 2026 season<br>takes the chequered flag 🏁`}</div></div>

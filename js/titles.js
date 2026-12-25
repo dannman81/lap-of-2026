@@ -1,8 +1,8 @@
 /* Lap of 2026 — 올해의 칭호: 이미 고른 답으로만 정함. 가장 어려운 칭호가 대표, 나머지는 '이것도 달성' */
 'use strict';
 
-// 등급: F1 섹터 색처럼 옐로 < 그린 < 퍼플, 그 위에 히든(오로라)
-const TIERS = { 1: { ko: '옐로', en: 'Yellow', c: '#FFD400' }, 2: { ko: '그린', en: 'Green', c: '#22D36B' }, 3: { ko: '퍼플', en: 'Purple', c: '#B65CFF' }, 4: { ko: '히든', en: 'Hidden', c: 'linear-gradient(115deg,#3DFFC0,#38B6FF 32%,#8A5CFF 64%,#FF4FD8)' } };
+// 등급: F1 섹터 색처럼 옐로 < 그린 < 퍼플, 그 위에 히든(금)
+const TIERS = { 1: { ko: '옐로', en: 'Yellow', c: '#FFD400' }, 2: { ko: '그린', en: 'Green', c: '#22D36B' }, 3: { ko: '퍼플', en: 'Purple', c: '#B65CFF' }, 4: { ko: '히든', en: 'Hidden', c: 'linear-gradient(125deg,#9A6516,#F6DB8C 20%,#C48A28 40%,#FFF4CC 54%,#B97C20 70%,#F1CC6C 86%,#94600F)' } };
 
 // 칭호 이유: [큰 숫자, 단위, 설명]
 const tL = (a, b) => S.lang === 'ko' ? a : b;
@@ -124,10 +124,10 @@ window.titleSlide = () => {
   return { dur: 10800, play(el, isStatic) { if (isStatic) return;
       onAnim($('.trin', el), reelTicks(), () => sfx.tick(.05));
       onAnim($('.ttn', el), [3950], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); }); titlesBtn(el); },
-    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--from:${-RL.lead};--to:${-last}">${t.t > 3 ? '<div class="traur"><i></i></div>' : ''}<div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
+    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--from:${-RL.lead};--to:${-last}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb"><div class="trr">${reel}</div>${t.t > 1 ? '<u class="tth"></u>' : ''}</div>
     <div class="trc"><div class="trw"><div class="trr trin">${reel}</div></div></div>
-    ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#3DFFC0', '#38B6FF', '#B79BFF', '#FF4FD8', '#FFE14D', '#fff'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
+    ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#F6DB8C', '#C48A28', '#FFF4CC', '#E3B04B', '#fff', '#A87420'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
     ${t.t > 2 ? [[20, 82, 22], [80, 104, 26], [14, 262, 16], [86, 270, 18], [70, 66, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
     <em class="trp">${T[ko ? 'ko' : 'en']}</em>
     <div class="trq" style="font-size:${fitW(who, 42, 330)}px">${who}<br><span style="font-size:${ko ? 42 : 36}px">${ko ? '2026 칭호는...???' : '2026 title is...???'}</span></div>

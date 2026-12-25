@@ -113,7 +113,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 const RL = { t0: 2700, gap: 0, reels: [[24, 1900], [35, 2900], [48, 4100]], ease: [.3, 0, .6, .9] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 한 칸씩 1초 남짓 사이를 두고 느려지다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
 window.titleSlide = () => {
-  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
+  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 46 : 39, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
   const reel = (n, k) => `<span class="ab slq">?</span><span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : i === 0 ? '<b class="ab">?</b>' : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
   const shine = t.t > 3 ? '<u class="tth"></u>' : ''; // 히든이면 기계 몸통이 금색으로
@@ -139,7 +139,7 @@ window.titleSlide = () => {
     <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['var(--c1)', 'var(--c2)', '#fff'][i % 3]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
     ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
-    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 44, 320)}px">${esc(who2)}</b></div>
+    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 28, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 28, 320)}px">${esc(who2)}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 200)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };

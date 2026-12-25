@@ -2306,4 +2306,9 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 @keyframes rcFlash{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}
 /* 등급 표시: 볼록한 버튼 대신 배출구 자리에 딱 맞는 납작한 단색 라벨 */
 .slide.ttl .trp{top:263px;box-sizing:border-box;min-width:128px;height:28px;padding:0 18px;font-size:16px;line-height:28px;text-align:center;letter-spacing:0;box-shadow:none}
-.slide.ttl.tier4 .trp{background:#1B1920;color:#F6D06A} /* 옐로와 헷갈리지 않게 검정에 금색 글씨 */
+/* 홈 안에서 등급 색 불이 켜짐: 두 번 깜빡이고 환해짐 */
+.slide.ttl .trp,.slide.ttl.tier4 .trp{--lc:var(--tc);background:radial-gradient(ellipse 62% 130% at 50% 50%,color-mix(in srgb,var(--lc),#fff 62%),var(--lc) 72%,color-mix(in srgb,var(--lc),#000 14%));color:#151318;box-shadow:0 0 10px color-mix(in srgb,var(--lc) 85%,transparent),0 0 30px color-mix(in srgb,var(--lc) 60%,transparent)}
+.slide.ttl.tier4 .trp{--lc:#FFB52E}
+.slide.ttl.play:not(.still) .trp{animation:trLamp .6s linear calc(var(--hit) + 1s) both}
+@keyframes trLamp{0%{opacity:0;transform:translateX(-50%)}12%{opacity:.85}24%{opacity:.15}40%{opacity:.95}52%{opacity:.45}100%{opacity:1;transform:translateX(-50%)}}
+.slide.ttl .tmbase b{top:3px;height:28px;border-radius:14px} /* 불이 켜지기 전의 어두운 홈도 같은 크기로 */

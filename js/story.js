@@ -65,28 +65,23 @@ function buildSlides() {
   // 연결 장면(주제가 바뀔 때 한 번씩): 작은 윗줄 + 큰 아랫줄, 터치 없이 바로 다음 장면으로
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
-  // 4 슬롯머신
-  out.push({ dur: 7000, html: () => `<div class="slide slotsl${window.VIDEO_MODE || innerHeight < 720 ? ' slm' : ''}" style="background:var(--c2);color:#111">
-    <div class="abs" style="right:-60px;top:70px;width:200px;height:200px;border-radius:50%;background:var(--c1)"></div>
+  // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
+  const RCT = { t0: 750, gap: 65 };
+  out.push({ dur: 7200, html: () => {
+    const H = window.VIDEO_MODE ? 700 : innerHeight - (document.documentElement.classList.contains('xiab') ? 48 : 0), n = S.races, end = RCT.t0 + n * RCT.gap + 350;
+    const rows = [[ko ? '함께한 시즌' : 'Of the season', `<b class="ab">${Math.round(n / 23 * 100)}</b><i>%</i>`], [ko ? '새벽 경기' : 'Late-night races', `<b class="ab">${S.dawn}</b><i>/ ${DAWN.length}${ko ? '번' : ''}</i>`],
+      [isHL() ? (ko ? '하이라이트 시청 시간 (약)' : 'Highlights (approx.)') : ko ? '레이스 + 퀄리파잉 시청 시간' : 'Races + qualifying', hmHTML(watchMins())]];
+    if (fanType() === 'FULL') rows.push([ko ? '연습주행·스프린트까지' : 'With practice & sprints', hmHTML(fullMins())]);
+    return `<div class="slide rcs${H < (rows.length > 3 ? 670 : 640) ? ' rcxs' : H < 740 ? ' rcsm' : ''}" style="background:var(--c2);color:#111;--end:${end}ms">
     <div class="sl-title fadeup">${ko ? `올해 ${esc(josa(nm(), '이', '가'))}\n챙겨 본 레이스는` : `Races ${esc(nmIn())}\nwatched this year`}</div>
-    <div class="jrays"></div>
-    <div class="machine"><div class="bulbs">${Array.from({ length: 22 }, (_, k) => { const top = k < 11, x = (k % 11) * 10; return `<i style="left:${x}%;${top ? 'top:-7px' : 'bottom:-7px'}"></i>`; }).join('')}</div><div class="jflash"></div><div class="sm" style="text-align:center;color:var(--ct);font-size:10px;letter-spacing:.3em">★ LAP·O·MATIC ★</div><div class="reels"><div class="reel"><div class="strip" data-v="${Math.floor(S.races / 10)}"></div></div><div class="reel"><div class="strip" data-v="${S.races % 10}"></div></div></div></div>
-    <div class="jsp">${Array.from({ length: 18 }, (_, k) => { const a = k * 20 * Math.PI / 180, r = 150 + (k % 3) * 40; return `<span style="--dx:${Math.round(Math.cos(a) * r)}px;--dy:${Math.round(Math.sin(a) * r)}px;font-size:${18 + (k % 3) * 6}px">${k % 3 ? '✨' : '⭐'}</span>`; }).join('')}</div>
-    <div class="abs jpop" style="left:0;right:0;top:468px;text-align:center"><div class="ab" style="font-size:30px">${S.races} / 23 ROUNDS</div>
-      <div style="font-size:14px;font-weight:700;margin-top:10px">${ko ? `시즌의 ${Math.round(S.races / 23 * 100)}%를 함께 달렸어요 🏁` : `${Math.round(S.races / 23 * 100)}% of the season, together 🏁`}</div>
-      <div style="font-size:13px;font-weight:700;margin-top:6px;opacity:.75">${ko ? `새벽 경기 ${DAWN.length}번 중 ${S.dawn}번을 버텼어요 🌙` : `Stayed up for ${S.dawn} of ${DAWN.length} late-night races 🌙`}</div>
-      <div class="hrsbox"><div class="hrsic">⏱</div><div class="hrsr"><small>${isHL() ? (ko ? '하이라이트 시청 시간 (약)' : 'Highlights watched (approx.)') : ko ? '레이스 + 퀄리파잉 총 시청 시간' : 'Races + qualifying watched'}</small><div class="hrsn">${hmHTML(watchMins())}</div></div></div>${fanType() === 'FULL' ? `<div class="hrsfull">🔥 ${ko ? '연습주행·스프린트까지' : 'With practice & sprints'} <b>${hmHTML(fullMins())}</b></div>` : ''}</div></div></div>`,
-    play(el, isStatic) {
-      $$('.strip', el).forEach((s, i) => {
-        const v = +s.dataset.v, n = 20 + i * 10; let html = ''; for (let k = 0; k <= n; k++) html += `<div>${k === n ? v : Math.floor(rnd() * 10)}</div>`; s.innerHTML = html;
-        if (isStatic) { s.style.transform = `translateY(-${n * 172}px)`; return; }
-        s.style.transition = 'none'; s.style.transform = 'translateY(0)';
-        requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transition = `transform ${1.6 + i * .7}s cubic-bezier(.15,.85,.25,1)`; s.style.transform = `translateY(-${n * 172}px)`; }));
-      });
-      if (isStatic) { el.classList.add('jack'); return; }
-      sfx.ticks(2.2, 24);
-      el._t1 = setTimeout(() => { el.classList.add('jack'); beep(1046, .25, .12); [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 80 + k * 70)); setTimeout(() => sfx.cheer && sfx.cheer(1), 300); }, 2350);
-    } });
+    <div class="abs rcm"><div class="rcn"><b class="ab">${n}</b><span class="ab">/ 23 ROUNDS</span></div>
+      <div class="rcg">${Array.from({ length: 23 }, (_, k) => `<i>${k < n ? `<u style="animation-delay:${RCT.t0 + k * RCT.gap}ms"></u>` : ''}</i>`).join('')}</div></div>
+    <div class="abs rcl">${rows.map(([a, b], k) => `<div style="--n:${k}"><span>${a}</span><em>${b}</em></div>`).join('')}</div></div>`; },
+    play(el, isStatic) { if (isStatic) return;
+      const n = S.races, num = $('.rcn b', el), us = $$('.rcg u', el); let c = 0; num.style.minWidth = num.offsetWidth + 'px'; num.textContent = 0;
+      // 마지막 칸의 시계 하나로 숫자와 톡 소리를 맞춤
+      if (n) onAnim(us[n - 1], us.map((_, k) => RCT.t0 + k * RCT.gap), () => { num.textContent = Math.min(n, ++c); sfx.tick(.07); });
+      onAnim($('.rcl div', el), [RCT.t0 + n * RCT.gap + 350], () => { num.textContent = n; sfx.clear(); }); } });
   // 짧은 연결 장면: 작은 윗줄 + 큰 아랫줄... (터치 없이 바로 다음 장면으로)
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {

@@ -2202,3 +2202,18 @@ html.xiab .tml{bottom:160px}
 .slide.tzf.play .tzfv .fv1{animation-delay:2.05s,var(--tzo)}
 .slide.tzf.play .tzfv .fv2{animation-delay:2.75s,var(--tzo)}
 .slide.tzf.play .tzm.m1{animation-delay:2.90s,3.65s,4.85s}.slide.tzf.play .tzm.m2{animation-delay:3.12s,3.87s,4.85s}.slide.tzf.play .tzm.m3{animation-delay:3.34s,4.09s,4.85s}.slide.tzf.play .tzm.m4{animation-delay:3.56s,4.31s,4.85s}
+/* 본 레이스 수: 큰 숫자 + 23칸 + 기록 줄 */
+.rcm{left:22px;right:22px;top:160px}
+.rcn{display:flex;align-items:baseline;gap:10px}
+.rcn b{font-size:150px;line-height:1;letter-spacing:-.07em;margin-left:-6px}.rcn span{font-size:22px;letter-spacing:-.03em;white-space:nowrap}
+.rcg{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin-top:18px}
+.rcg i{aspect-ratio:1;border-radius:11px;background:rgba(17,17,17,.12);overflow:hidden}.rcg u{display:block;width:100%;height:100%;border-radius:inherit;background:var(--c1)}
+.rcl{left:22px;right:22px;bottom:calc(max(12px,env(safe-area-inset-bottom)) + 66px + var(--xb,0px))}
+.rcl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:11px 0;border-top:2px solid rgba(17,17,17,.16);white-space:nowrap}
+.rcl span{font-size:14.5px;font-weight:700;letter-spacing:-.035em}.rcl em{font-style:normal}.rcl b{font-size:21px;letter-spacing:-.02em}.rcl i{font-style:normal;font-size:14px;font-weight:800;margin:0 3px 0 2px}.rcl i:last-child{margin-right:0}
+.rcsm .rcm{top:142px}.rcsm .rcn b{font-size:126px}.rcsm .rcg{margin-top:12px}.rcsm .rcl div{padding:9px 0}
+.rcxs .rcm{top:134px}.rcxs .rcn b{font-size:88px}.rcxs .rcg{grid-template-columns:repeat(10,1fr);gap:5px;margin-top:8px}.rcxs .rcg i{border-radius:9px}.rcxs .rcl div{padding:6px 0}
+.slide.rcs.play:not(.still) .rcm{animation:trUp .6s cubic-bezier(.16,1,.3,1) .3s backwards}
+.slide.rcs.play:not(.still) .rcg u{animation-name:rcIn;animation-duration:.32s;animation-timing-function:cubic-bezier(.3,1.5,.5,1);animation-fill-mode:backwards}
+@keyframes rcIn{from{transform:scale(0)}}
+.slide.rcs.play:not(.still) .rcl div{animation:trUp .6s cubic-bezier(.16,1,.3,1) calc(var(--end) + var(--n) * 160ms) backwards}

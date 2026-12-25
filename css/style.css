@@ -2354,3 +2354,5 @@ html.xiab .dcbox{bottom:calc(174px + var(--xb))}
 .slide.outro .osum,.slide.outro .osum b{color:inherit}
 .slide.ovs .bradio{color:#fff} /* 장면 글씨가 어두운 팀(맥라렌·메르세데스 등)에서도 검은 패널 글씨는 흰색 */
 #story.lastsl{--hi:#111!important} /* 체커 무늬 위 흰 알약 안 아이콘은 늘 검정 */
+.noshadow,.noshadow *,.noshadow *::before,.noshadow *::after{box-shadow:none!important}
+.slide.ttl.noshadow .slw::before{border:4px solid var(--c2)!important;box-sizing:border-box}

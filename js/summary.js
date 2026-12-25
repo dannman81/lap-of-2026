@@ -29,7 +29,8 @@ function heroCard() {
   let lpx = 13; while (lpx > 9.5 && lines(lpx) > 2) lpx -= .5;
   const lvHTML = !live.length ? null : emW(one) * 14 <= LW ? null : `<div style="font-size:${lpx}px;line-height:16px;font-weight:900;letter-spacing:${ko ? 0 : '-.04em'};margin-top:3px">${items.map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</div>`;
   const cell = (a, b, two) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div>${two || `<div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.01em;margin-top:2px;white-space:nowrap">${esc(b)}</div>`}</div>`;
-  const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:50px;height:50px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'};box-shadow:0 0 0 2.5px ${ctOf(TEAMS[d.team])}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
+  // 테두리는 box-shadow로 그리지 말 것: 아이폰(사파리)에서 이미지로 저장하면 그림자가 엉뚱한 자리에 찍힘
+  const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:55px;height:55px;margin:-2.5px auto;padding:2.5px;box-sizing:border-box;border-radius:50%;background:${ctOf(TEAMS[d.team])}"><div style="width:50px;height:50px;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
   return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk}">
     <div class="abs" style="left:0;right:0;top:0;height:${H}px;background:${lt};color:${tx};overflow:hidden">
       <div class="abs ab" style="left:0;right:-4px;top:108px;text-align:${D.n > 9 ? 'center' : 'right'};font-size:225px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.22">${D.n}</div>
@@ -126,7 +127,10 @@ function stageHost() {
   host.innerHTML = ''; return host;
 }
 const waitImgs = el => Promise.all($$('img', el).map(i => i.complete && i.naturalWidth ? 0 : (i.decode ? i.decode().catch(() => 0) : new Promise(r => { i.onload = i.onerror = r; }))));
+// 아이폰 브라우저(사파리 엔진)는 이미지로 만들 때 box-shadow 위치가 틀어져서, 저장할 때만 그림자를 뺌
+const SAFARI = /AppleWebKit/.test(navigator.userAgent) && !/Chrome\//.test(navigator.userAgent);
 async function snap(node, ratio) {
+  if (SAFARI) node.classList.add('noshadow');
   const opt = { pixelRatio: ratio, width: 360, height: 640, cacheBust: false, fontEmbedCSS: await fontEmbed(node), skipAutoScale: true };
   await htmlToImage.toCanvas(node, opt).catch(() => 0); // iOS Safari는 첫 번째 렌더에서 이미지가 빠지는 경우가 있어 한 번 더 그림
   return htmlToImage.toCanvas(node, opt);

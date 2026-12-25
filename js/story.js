@@ -312,7 +312,7 @@ function buildSlides() {
     if (wd) onAnim(wd, [1850], () => { sfx.pop(); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .2, .06), 60 + k * 90)); });
     const go27 = () => { if (went) return false; went = true; clearTimeout(el._t1); $$('.scnext', el).forEach(b => b.remove());
       const pp = $('#story.spaused #pp'); if (pp) pp.click();
-      el.classList.add('go27'); el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
+      el.classList.add('go27'); const sv = el.closest('#story'); if (sv) { sv.style.setProperty('--hi', '#fff'); sv.classList.remove('w27h'); } el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
       sfx.whoosh(); el._t2 = setTimeout(() => { radioSfx(); setTimeout(() => { beep(392, .5, .06); beep(523, .5, .06); beep(784, .6, .07); }, 260); }, 3900 - SKIP);
       if (el._done) el._done(11000 - SKIP); return true; };
     el._next = go27;
@@ -559,6 +559,8 @@ window.renderStory = function () {
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
     $$('.petz', v).forEach(x => x.remove());
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
+    // 위쪽 아이콘 색: 장면 글씨색과 같은 흰색/검정
+    const cs = getComputedStyle(el); v.classList.toggle('w27h', el.classList.contains('w27')); v.style.setProperty('--hi', el.classList.contains('w27') ? cs.getPropertyValue('--on') : cs.getPropertyValue('--tzi') || cs.color);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack || sd.sel));
     v.classList.toggle('lastsl', idx === slides.length - 1);
     if (idx > 0) sfx.whoosh(); if (el.querySelector('.popin')) setTimeout(() => sfx.pop(), 250);
@@ -604,7 +606,7 @@ window.renderStory = function () {
   $('#sn', v).onclick = () => step() || (idx < slides.length - 1 ? show(idx + 1) : finish());
   $('#pp', v).onclick = () => pause(!paused);
   $('#x', v).onclick = finish;
-  const mu = $('#mu', v); const paintMu = () => { mu.textContent = S.mute ? '🔇' : '🔊'; }; paintMu(); mu.onclick = () => { S.mute = !S.mute; player.muted = S.mute; save(); paintMu(); };
+  const mu = $('#mu', v); const paintMu = () => { mu.innerHTML = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke-linejoin="round"/>${S.mute ? '<path d="M16 9.5l5 5M21 9.5l-5 5"/>' : '<path d="M15.5 9.5a3.6 3.6 0 0 1 0 5M18.3 7a7.2 7.2 0 0 1 0 10"/>'}</svg>`; }; paintMu(); mu.onclick = () => { S.mute = !S.mute; player.muted = S.mute; save(); paintMu(); };
   let sx = 0, sy = 0; v.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   v.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('canvas')) { dx < 0 ? (step() || (idx < slides.length - 1 && show(idx + 1))) : back(); } });
   const onKey = e => { if (S.step !== 'story') return removeEventListener('keydown', onKey); if (e.key === 'ArrowRight') $('#sn', v).click(); if (e.key === 'ArrowLeft') back(); if (e.key === ' ') pause(!paused); };

@@ -898,10 +898,10 @@ Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻',
   ok: () => !!S.msg.trim(),
   render(b) {
     const c = h(`<div class="wradio"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${L({ ko: '2027 시즌', en: '2027 season' })}</b><small>TEAM RADIO · ${L({ ko: '2027 개막전', en: '2027 OPENER' })}</small></div></div>${wave(16, 'var(--c1)').replace('class="wave"', 'class="wave" style="max-width:60px;color:var(--ink)"')}</div><div class="l"></div>
-      <textarea maxlength="120" style="font-size:${fitPx(S.msg, 18)}px" placeholder="${L({ ko: '예) 내년엔 첫 우승 가자!', en: 'e.g. First win next year, let’s go!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 120</div></div>`);
+      <textarea maxlength="120" style="font-size:${fitPx(S.msg, 18)}px" placeholder="${L({ ko: '예) 내년에도 같이 신나게 달리자!', en: 'e.g. Let’s race together again!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 120</div></div>`);
     b.appendChild(c);
     const ta = $('textarea', c); ta.oninput = () => { S.msg = ta.value; save(); ta.style.fontSize = fitPx(S.msg, 18) + 'px'; autoGrow(ta); $('#cnt', c).textContent = `${S.msg.length} / 120`; updateFoot(); }; requestAnimationFrame(() => autoGrow(ta));
-    const ex = h(`<div class="chips" style="margin-top:14px">${(S.lang === 'ko' ? ['첫 우승 가자!', '이번엔 직관 간다', '새벽 3시도 버틸게'] : ['First win, let’s go!', 'See you trackside', 'I’ll stay up till 3AM']).map(s => `<button class="chip">💡 ${esc(s)}</button>`).join('')}</div>`);
+    const ex = h(`<div class="chips" style="margin-top:14px">${(S.lang === 'ko' ? ['내년에도 달리자!', '서킷에서 만나!', '더 응원할게!'] : ['Let’s race again!', 'See you trackside', 'I’ll cheer louder!']).map(s => `<button class="chip">💡 ${esc(s)}</button>`).join('')}</div>`);
     $$('.chip', ex).forEach(x => x.onclick = () => { ta.value = x.textContent.replace('💡 ', ''); ta.oninput(); });
     b.appendChild(ex);
   },

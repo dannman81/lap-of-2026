@@ -2249,3 +2249,8 @@ html.xiab .tml{bottom:160px}
 html.xiab .slide:not(.still) .mstack{bottom:150px}
 /* 저장 미리보기의 노란 안내: 흰 글씨 규칙(.preview p)에 덮여 안 읽히던 것 */
 .preview .iabwarn p{font-size:12px;color:#111;text-align:left}
+/* 리캡 위쪽 이름·아이콘: 배경 반전(민트 위 빨강 등) 대신 장면마다 흰색/검정 */
+.shead{mix-blend-mode:normal;color:var(--hi,#fff)}
+#story.lastsl .shead>span{background:#fff;border-radius:99px}
+#story.lastsl .shead>span:first-child{padding:5px 9px}
+#story.w27h .shead>span:first-child{visibility:hidden} /* 비스듬한 판 경계에 걸려 안 읽힘 */

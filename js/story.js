@@ -34,7 +34,7 @@ function buildSlides() {
   const P = pal(), D = DRIVERS[S.driver], TM = TEAMS[S.team], ko = S.lang === 'ko';
   const out = [];
   // 만든 장면을 묶음으로 떼어 두었다가 맨 아래 ORDER 순서로 이어 붙임. 큰 연출(카드팩·긁기·슬롯)이 몰리지 않게 순서만 여기서 바꾸면 됨
-  // 묶음마다 배경색 하나(나연): 팀·드라이버 = 팀 컬러(c1), 레이스 = 보조색(c2), 순간 = c1, 슬롯머신 = c3, 마무리 = c1, 맨 끝 SEASON COMPLETE만 늘 흰색
+  // 묶음마다 배경색 하나(나연): 팀 = 팀 컬러(c1), 드라이버 = 어두운 팀 색(c3, 모자가 팀 컬러라 묻히지 않게), 레이스 = 보조색(c2), 순간 = c1, 슬롯머신 = c3, 마무리 = c1, 맨 끝 SEASON COMPLETE만 늘 흰색
   const part = {}, seal = k => { part[k] = out.splice(0); };
   // 0 인트로
   out.push({ dur: 4200, html: () => `<div class="slide" style="background:var(--c3)">
@@ -111,8 +111,8 @@ function buildSlides() {
     T5.forEach(c => { new Image().src = `assets/chars-left-w/${c}.webp?v=16`; });
   };
   const st = drvStats(S.driver);
-  out.push({ dur: 9600, play(el, isStatic) { if (isStatic) return; wireMini(el); if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide drv1" style="background:var(--c1);color:var(--on)"><div class="abs drvp"><div class="checker"></div></div>
-    ${deco.speed(26)}<div class="abs ab popin drvno">${D.n}</div>
+  out.push({ dur: 9600, play(el, isStatic) { if (isStatic) return; wireMini(el); if (S.driver === 'RUS') { const im = $('.drvch2 img', el); if (im) im.src = 'assets/chars-left-w/RUS-down.webp?v=16'; } playRig(el, S.driver); }, html: () => `<div class="slide drv1" style="background:var(--c3)">
+    ${deco.speed(26)}<div class="abs ab popin" style="right:-20px;top:90px;font-size:clamp(200px,64vw,280px);color:var(--ct);opacity:.95;line-height:.8">${D.n}</div>
     <div class="sl-title fadeup">${ko ? '그리고 마음속 1번은' : 'And your number one'}</div>
     <div class="abs fadeup d2 drvname" style="left:22px;top:360px"><div class="tw" style="font-weight:900;font-style:italic;font-size:${D.last.length > 8 ? "clamp(32px,10.6vw,44px)" : "clamp(34px,11.5vw,48px)"};line-height:.95">${esc(D.en.split(' ')[0].toUpperCase())}<br>${esc(D.last)}</div>
       ${D.fol ? `<div style="font-size:13px;font-weight:700;margin-top:10px;opacity:.8">${ko ? `${fmtFol(D.fol)} 명의 팔로워와 함께` : `with ${fmtFol(D.fol)} followers`}</div>` : ''}</div>

@@ -272,7 +272,21 @@ function buildSlides() {
       <div class="ab n">${i + 1}</div>
       <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div>
-      <div class="bp">${esc(raceStory(rn))}</div></div><i class="chev">⌄</i></div>`;
+      <div class="bp">${esc(raceStory(rn))}</div></div>${window.CIRCUITS && CIRCUITS[rn] ? `<svg class="bmini" viewBox="-4 -4 108 108" aria-hidden="true"><path d="${CIRCUITS[rn]}"/></svg>` : '<i class="chev">⌄</i>'}</div>`;
+  };
+  // 접힌 박스 아래 빈자리에서 캐릭터가 빼꼼 (박스를 누르면 내려가고 그 자리에 서킷이 그려짐)
+  const peekBest = (el, boxes) => {
+    const pk = $('.bpeek', el), im = $('img', pk), last = boxes[boxes.length - 1]; if (!pk || !last) return;
+    const fit = () => {
+      let top = .1; // 그림 위쪽 빈 여백 비율: 말풍선을 머리 바로 위에 붙이려고 잼
+      try { const c = document.createElement('canvas'); c.width = c.height = 60; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 60, 60); const d = x.getImageData(0, 0, 60, 60).data; let k = 3; while (k < d.length && d[k] < 60) k += 4; if (k < d.length) top = Math.floor(k / 240) / 60; } catch (e) {}
+      const room = el.clientHeight - last.parentElement.offsetTop - last.offsetTop - last.offsetHeight - 60, vis = .88 - top;
+      const w = Math.min(290, room / vis);
+      pk.classList.toggle('nochar', w < 130);
+      pk.style.setProperty('--pw', Math.round(w) + 'px'); pk.style.setProperty('--ph', Math.round(w < 130 ? Math.max(0, room - 4) : w * vis) + 'px');
+      pk.classList.add('ready');
+    };
+    if (im.complete && im.naturalWidth) fit(); else { im.onload = fit; im.onerror = () => pk.remove(); }
   };
   const wireBest = el => {
     const boxes = $$('.brx', el), circ = $$('.bcirc .bci', el), labs = $$('.bclabs .bci', el);
@@ -281,7 +295,7 @@ function buildSlides() {
     const lite = document.documentElement.classList.contains('iab');
     const setOn = i => boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); });
     // FLIP: 바뀌기 전후 위치·높이를 재서 부드럽게 이어 줌 (앱 안 브라우저는 transform·opacity만)
-    const flip = i => { const bf = boxes.map(b => b.getBoundingClientRect()); setOn(i); const af = boxes.map(b => b.getBoundingClientRect());
+    const flip = i => { const bf = boxes.map(b => b.getBoundingClientRect()); el.classList.add('bopened'); setOn(i); const af = boxes.map(b => b.getBoundingClientRect());
       boxes.forEach((b, k) => { const dy = bf[k].top - af[k].top, dh = Math.abs(bf[k].height - af[k].height) > 1;
         if (dh && !lite) { b.style.overflow = 'hidden'; const a = b.animate([{ height: bf[k].height + 'px', transform: `translateY(${dy}px)` }, { height: af[k].height + 'px', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); a.onfinish = a.oncancel = () => { b.style.overflow = ''; }; }
         else if (Math.abs(dy) > 1) b.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); });
@@ -289,9 +303,9 @@ function buildSlides() {
     const open = i => { flip(i); pickBg(i); };
     const ding = () => { sfx.whoosh(.05); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 160 + k * 80)); }; // 나연: 세 박스 모두 같은 높이, 살짝 낮게
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
-    setOn(-1); el.classList.add('bintro', 'bsel');
+    setOn(-1); el.classList.add('bintro', 'bsel'); peekBest(el, boxes);
     el._cts = boxes.map((b, i) => setTimeout(() => { sfx.pop(); [523, 659, 784].slice(i, i + 1).forEach(f => { beep(f, .22, .08); setTimeout(() => beep(f * 1.5, .26, .06), 90); }); }, 480 + i * 1000)); // 박스가 올라올 때마다 한 음씩 높게
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); el.classList.add('bopened'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 8400, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },
@@ -299,7 +313,7 @@ function buildSlides() {
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nmPos())}\nbest races`}</div>
-    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}<div class="bhint">${ko ? '👆 박스를 눌러 그날의 이야기를 확인해 보세요' : '👆 Tap a race to see how your day went'}</div></div>`}</div>` });
+    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
   if (S.live.length) out.push(liveSlide());
   const momBg = `<div class="abs" style="inset:0;background:radial-gradient(circle at 20% 25%,${P.c1}55,transparent 50%),radial-gradient(circle at 85% 80%,${P.c2 || P.c1}44,transparent 50%)"></div>`; // 순간들 연결 장면과 긁기 장면이 같은 배경을 씀

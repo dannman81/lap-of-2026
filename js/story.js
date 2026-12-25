@@ -370,7 +370,7 @@ function buildSlides() {
     <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
     <div class="sumg">
       <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
-      ${tile('', ko ? '올해의 칭호' : 'MY TITLE', `${mt.e} ${esc(titleName(mt))}`)}
+      ${tile('', ko ? '올해의 나는' : 'MY FAN TYPE', `${mt.e} ${esc(titleName(mt))}`)}
       ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
       ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
       ${tile('', ko ? '직관' : 'TRACKSIDE', S.live.length ? (ko ? `${S.live.length}경기 · ${esc(raceName(R(S.live[0])))}` : `${S.live.length} · ${esc(raceName(R(S.live[0])))}`) : (ko ? '소파에서 🛋' : 'Sofa 🛋'))}

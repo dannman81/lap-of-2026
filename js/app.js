@@ -566,7 +566,7 @@ function binary(key, a, b2) {
       c.onclick = () => { S[key] = o.v; save(); rerenderQ(); };
       b.appendChild(c);
     });
-    b.insertAdjacentHTML('beforeend', `<p class="sm" style="font-size:10px;color:var(--dim);margin-top:6px">${L({ ko: '고른 답으로 올해의 칭호를 찾아드려요', en: 'Your answers decide your 2026 title' })}</p>`);
+    b.insertAdjacentHTML('beforeend', `<p class="sm" style="font-size:10px;color:var(--dim);margin-top:6px">${L({ ko: '고른 답으로 올해의 팬 유형을 찾아드려요', en: 'Your answers decide your 2026 fan type' })}</p>`);
   };
 }
 Q.push({ ch: 1, title: { ko: '올해 나는\n어떤 팬이었나요?', en: 'What kind of fan\nwere you this year?' }, ok: () => !!S.status,

@@ -97,7 +97,7 @@ function titlesOverlay() {
     const cond = open || t.t < 3 ? c : t.t === 4 ? (ko ? '달성하면 열려요' : 'Unlock to reveal') : t.m ? t.m[ko ? 0 : 1] : q(c);
     return `<div class="tgc t${t.t}${open ? ' got' : ''}${t === main ? ' me' : ''}"><span class="tge${!open && t.t > 2 ? ' dark' : ''}">${!open && t.t === 4 ? '🔒' : t.e}</span><b>${esc(name)}</b><small>${esc(cond)}</small>${t === main ? `<i>${ko ? '대표' : '★'}</i>` : open ? '<i>✓</i>' : ''}</div>`;
   };
-  const o = h(`<div class="ftall tgall"><div class="fthead"><b>${ko ? '칭호 구경하기' : 'All titles'}<small> ${TITLES.filter(t => t.on()).length}/${TITLES.length}</small></b><button aria-label="close">✕</button></div>
+  const o = h(`<div class="ftall tgall"><div class="fthead"><b>${ko ? '팬 유형 구경하기' : 'All fan types'}<small> ${TITLES.filter(t => t.on()).length}/${TITLES.length}</small></b><button aria-label="close">✕</button></div>
     <p>${ko ? 'F1 섹터 기록처럼 옐로, 그린, 퍼플 순서로 어려워요.<br>퍼플과 히든은 조건이 숨어 있어요.' : 'Like F1 sector times: yellow, green, then purple.<br>Purple and hidden ones keep their secrets.'}</p>
     ${[4, 3, 2, 1].map(k => { const l = TITLES.filter(t => t.t === k); return `<h5 style="--tc:${TIERS[k].c}">${TIERS[k][ko ? 'ko' : 'en']}<span>${l.filter(t => t.on()).length}/${l.length}</span></h5><div class="tgg">${l.map(tile).join('')}</div>`; }).join('')}</div>`);
   o.onclick = e => e.stopPropagation();
@@ -105,7 +105,7 @@ function titlesOverlay() {
   (story || document.body).appendChild(o); sfx.pop();
 }
 
-const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('다른 칭호 구경하기 ›', 'See other titles ›')}</button>`;
+const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('다른 팬 유형 구경하기 ›', 'See other fan types ›')}</button>`;
 const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
@@ -119,7 +119,7 @@ window.titleSlide = () => {
   const shine = t.t > 3 ? '<u class="tth"></u>' : ''; // 히든이면 기계 몸통이 금색으로
   // 결과가 나오면 기계가 커짐(--mz = 다 큰 크기). 좁은 화면에서는 레버가 잘리지 않을 만큼만
   const mz = Math.min(innerHeight >= 700 ? 1.1 : 1, (Math.min(innerWidth, 430) / (innerHeight >= 700 ? 1 : innerHeight >= 640 ? .92 : .84) - 14) / 352);
-  const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
+  const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : 'What kind of fan', who2 = ko ? '어떤 팬...?' : `${S.name ? "was" : "were"} ${nmIn()}...?`;
   return { dur: RLHIT + 8500, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
       const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
@@ -139,7 +139,7 @@ window.titleSlide = () => {
     <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['var(--c1)', 'var(--c2)', '#fff'][i % 3]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
     ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
-    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b>${ko ? '칭호는...?' : 'title is...?'}</b></div>
+    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 44, 320)}px">${esc(who2)}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 200)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
@@ -155,7 +155,7 @@ window.titleMoreSlide = () => {
       $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 160], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
       titlesBtn(el); },
     html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3)${S.team === 'ferrari' ? ';--nc:var(--c2)' : ''};--end:${TM0 + n * gap + 1300}ms">
-    <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
+    <div class="tmh"><b>${tL('그리고 이런<br>팬이기도 해요', 'And you’re also<br>this kind of fan')}</b><span class="ab">+${n}</span></div>
     <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * gap}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };
 };

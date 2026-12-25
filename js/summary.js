@@ -28,9 +28,6 @@ function heroCard() {
   let lpx = 13; while (lpx > 9.5 && lines(lpx) > 2) lpx -= .5;
   const lvHTML = !live.length ? null : emW(one) * 14 <= LW ? null : `<div style="font-size:${lpx}px;line-height:16px;font-weight:900;letter-spacing:${ko ? 0 : '-.04em'};margin-top:3px">${items.map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</div>`;
   const lv = live.length ? one : (ko ? '내년엔 꼭 가자! 🛋' : 'Next year! 🛋');
-  // 시청 시간: 가장 가까운 반 시간으로. 하이라이트는 어림값이라 '약'
-  const mins = ft === 'FULL' ? fullMins() : watchMins(), hrs = Math.max(.5, Math.round(mins / 30) / 2), hl = isHL();
-  const seen = `<div style="display:flex;align-items:baseline;gap:6px;line-height:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px;white-space:nowrap"><span style="font-size:18px">${S.races}/23${ko ? '경기' : ''}</span>${S.races ? `<span style="font-size:13px;opacity:.8">${ko ? `${hl ? '약 ' : ''}${hrs}시간` : `${hl ? '~' : ''}${hrs} hrs`}</span>` : ''}</div>`;
   const cell = (a, b, two) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div>${two || `<div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.01em;margin-top:2px;white-space:nowrap">${esc(b)}</div>`}</div>`;
   const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:50px;height:50px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'};box-shadow:0 0 0 2.5px ${ctOf(TEAMS[d.team])}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
   return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk}">
@@ -41,10 +38,39 @@ function heroCard() {
       <div class="abs" style="left:19px;top:36px;height:62px;display:flex;align-items:center;gap:7px;font-size:${ws}px;font-weight:900;letter-spacing:-.06em;white-space:nowrap">${esc(wd)}<span style="font-size:${Math.max(28, ws * .76)}px;letter-spacing:0">${wordEmoji()}</span>${S.score ? `<span class="ab" style="font-size:19px;line-height:1;letter-spacing:0;padding:7px 9px 6px;border-radius:9px;background:${ik};color:${ik === P.c1 ? 'var(--on)' : '#111'}">${S.score}<span style="font-size:11px;opacity:.75">/10</span></span>` : ''}</div></div>
     <div class="abs" style="left:18px;right:18px;top:370px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px 12px">
-        ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${cell(ko ? '챙겨 본 경기' : 'Races watched', '', seen)}
+        ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${cell(ko ? '챙겨 본 경기' : 'Races watched', `${S.races} / 23${ko ? '경기' : ''}`)}
         ${cell(ko ? '베스트 레이스' : 'Best race', S.best.length ? raceName(R(S.best[0])) : '-')}${cell(`🎟 ${ko ? '직관' : 'Trackside'}${live.length ? (ko ? ` ${live.length}경기` : ` ${live.length}`) : ''}`, lv, lvHTML)}</div>
       <div style="font-size:11px;font-weight:700;opacity:.65;margin:14px 0 8px">${ko ? '올해의 드라이버 TOP 5' : 'My driver TOP 5'}</div>
       <div style="display:flex;justify-content:space-between">${S.top5.map(face).join('')}</div></div>
+    <div class="abs" style="left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;font:700 9.5px SM,PT;letter-spacing:.08em;opacity:.6"><span>LAP OF 2026</span><span>${esc(D.last)} ${D.n}</span></div></div></div>`;
+}
+
+/* 뒷면: 앞면에 없는 나머지 기록(시청 시간·새벽·베스트 3·순간·오버테이크·라디오·2027 무전) */
+function heroBack(light) {
+  const D = DRIVERS[S.driver], P = pal(), TM = TEAMS[S.team], ko = S.lang === 'ko', ik = inkOf(P), ft = fanType();
+  const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86);
+  const bg = light ? lt : dk, fg = light ? tx : '#fff', box = light ? 'rgba(255,255,255,.62)' : 'rgba(255,255,255,.09)', on = ik === P.c1 ? P.on : '#111';
+  // 시청 시간: 가장 가까운 반 시간으로. 하이라이트는 어림값이라 '약'
+  const mins = ft === 'FULL' ? fullMins() : watchMins(), hrs = Math.round(mins / 30) / 2, hl = isHL();
+  const hm = momentData('happy') || {}, sm = momentData('sad') || {}, ov = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
+  const rd = radioData() || {}, rdD = DRIVERS[rd.d] || D, q = rd.q || '';
+  const clamp = n => `display:-webkit-box;-webkit-line-clamp:${n};-webkit-box-orient:vertical;overflow:hidden`;
+  const lab = t => `<div style="font-size:10.5px;font-weight:700;opacity:.65;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</div>`;
+  const pan = (inner, st = '') => `<div style="border-radius:13px;background:${box};padding:9px 12px 10px;min-width:0;${st}">${inner}</div>`;
+  const stat = (t, n, u) => pan(`${lab(t)}<div style="font-size:19px;line-height:22px;font-weight:900;letter-spacing:-.02em;margin-top:2px;white-space:nowrap">${n}<span style="font-size:12px;margin-left:2px;opacity:.8">${u}</span></div>`, 'flex:1');
+  const best = S.best.map((n, i) => { const ln = raceLine(n).map(x => x.team ? `${esc(TM.en.toUpperCase())} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}`).join(' · '); return `<div style="display:flex;align-items:baseline;gap:8px;margin-top:5px;white-space:nowrap"><b class="ab" style="font-size:14px;width:12px">${i + 1}</b><b style="font-size:14px;font-weight:900;letter-spacing:-.01em">${esc(raceName(R(n)))}</b><span class="sm" style="margin-left:auto;font-size:9px;opacity:.7">${ln}</span></div>`; }).join('');
+  const mom = (t, m) => pan(`${lab(`${t} ${esc(m.when || '')}`)}<div style="font-size:12px;font-weight:800;line-height:16px;margin-top:3px;word-break:keep-all;${clamp(3)}">${esc(m.what || '')}</div>`, 'flex:1');
+  return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${bg};color:${fg}">
+    <div class="abs ab" style="right:-6px;top:-8px;font-size:120px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:${light ? .2 : .32}">${D.n}</div>
+    <div class="abs" style="left:18px;right:18px;top:18px;bottom:36px;display:flex;flex-direction:column;gap:8px">
+      <div style="margin:0 2px 4px"><div style="font-size:12px;font-weight:800;opacity:.75;white-space:nowrap">${ko ? `${esc(nm())}의` : esc(nmPos())}</div><div style="font-size:24px;font-weight:900;letter-spacing:-.03em;line-height:1.15">${ko ? '시즌 기록' : 'Season log'}</div></div>
+      <div style="display:flex;gap:8px">${stat(ko ? '⏱ 시청 시간' : '⏱ Watched', `${hl ? (ko ? '약 ' : '~') : ''}${hrs}`, ko ? '시간' : 'hrs')}${stat(ko ? '🌙 새벽 경기' : '🌙 Late nights', `${S.dawn}<span style="opacity:.55"> / ${DAWN.length}</span>`, ko ? '번' : '')}</div>
+      ${pan(lab(ko ? '🏆 베스트 레이스 TOP 3' : '🏆 Best races') + best)}
+      <div style="display:flex;gap:8px">${mom('😆', hm)}${mom('💔', sm)}</div>
+      ${pan(`${lab(`🏎 ${ko ? '올해의 오버테이크' : 'Overtake of the year'}`)}<div style="font-size:13px;font-weight:900;line-height:17px;margin-top:3px;letter-spacing:-.01em;${clamp(ov ? 1 : 2)}">${ov ? `${esc(DRIVERS[ov.d].last)} · ${esc(ko ? ov.tko : ov.ten)}` : esc(S.overtake ? S.overtake.text : '')}</div>`)}
+      ${pan(`${lab(`📻 ${esc(L(rd.who || { ko: '', en: '' }))}`)}<div style="font-size:${q.length > 90 ? 11 : 13}px;font-weight:900;line-height:1.3;margin-top:3px;${clamp(3)}">"${esc(q)}"</div>${ko && rd.ko ? `<div style="font-size:10.5px;font-weight:700;opacity:.75;line-height:1.35;margin-top:3px;${clamp(2)}">${esc(rd.ko)}</div>` : ''}`)}
+      <div style="flex:1;min-height:0;border-radius:13px;background:${ik};color:${on};padding:9px 12px 10px;display:flex;flex-direction:column"><div style="font-size:10.5px;font-weight:800;opacity:.85">${ko ? '2027 시즌에게' : 'To the 2027 season'}</div><div style="flex:1;min-height:0;display:flex;align-items:center;font-size:${(S.msg || '').length > 60 ? 11.5 : (S.msg || '').length > 28 ? 13.5 : 17}px;font-weight:900;line-height:1.3;word-break:keep-all;overflow:hidden">${esc(S.msg || '')}</div></div>
+    </div>
     <div class="abs" style="left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;font:700 9.5px SM,PT;letter-spacing:.08em;opacity:.6"><span>LAP OF 2026</span><span>${esc(D.last)} ${D.n}</span></div></div></div>`;
 }
 

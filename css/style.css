@@ -2313,3 +2313,11 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 @keyframes trLamp{0%{opacity:0;transform:translateX(-50%)}12%{opacity:.85}24%{opacity:.15}40%{opacity:.95}52%{opacity:.45}100%{opacity:1;transform:translateX(-50%)}}
 .slide.ttl .tmbase b{top:3px;height:28px;border-radius:14px} /* 불이 켜지기 전의 어두운 홈도 같은 크기로 */
 .rcl b.rcgp{font-size:17px;font-weight:900;letter-spacing:-.04em}
+/* 마음속 1번 장면 아래 2~5위: 앞뒤 버튼 사이에 작게(카드팩을 뺀 동안의 가벼운 언급) */
+.t5mini{left:62px;right:62px;bottom:calc(max(12px,env(safe-area-inset-bottom)) - 2px + var(--xb,0px));display:flex;justify-content:center;gap:clamp(12px,5vw,22px);transition-delay:1.7s!important}
+.t5mini div{width:44px;text-align:center}
+.t5mini i{display:block;position:relative;width:36px;height:36px;margin:0 auto;border-radius:50%;overflow:hidden}
+.t5mini img{position:absolute;left:-5px;top:-3px;width:46px;max-width:none}
+.t5mini span{display:block;margin-top:5px;font-size:10px;font-weight:800;line-height:1;white-space:nowrap}
+.t5mini b{margin-right:3px;color:var(--ct)}
+.slide.still .t5mini{bottom:20px}

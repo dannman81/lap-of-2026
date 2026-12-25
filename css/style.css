@@ -2312,49 +2312,47 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .slide.ttl.play:not(.still) .trp{animation:trLamp .6s linear calc(var(--hit) + 1s) both}
 @keyframes trLamp{0%{opacity:0;transform:translateX(-50%)}12%{opacity:.85}24%{opacity:.15}40%{opacity:.95}52%{opacity:.45}100%{opacity:1;transform:translateX(-50%)}}
 .slide.ttl .tmbase b{top:3px;height:28px;border-radius:14px} /* 불이 켜지기 전의 어두운 홈도 같은 크기로 */
-/* ---------- 팬 유형 대표 장면: 팀 컬러 + 큰 이름 + 아래 큰 원 ---------- */
-.fnt{left:22px;right:22px;top:106px}
-.fnn{font-weight:900;line-height:1.1;letter-spacing:-.06em}.fnn span{display:block;white-space:nowrap}
+/* ---------- 팬 유형 대표 장면: 팀 장면과 같은 문법. 팀 컬러 + 큰 이름 / 체커 띠 / 어두운 바닥 + 큰 숫자와 납작한 그림 ---------- */
+.fnt{left:22px;right:22px;top:108px}
+.fnn{font-weight:900;line-height:1.08;letter-spacing:-.06em}.fnn span{display:block;white-space:nowrap}
 .fnd{margin-top:14px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.03em}
-.fnc{left:50%;top:max(52%,336px);width:max(136vw,560px);max-width:600px;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:var(--c3)}
-.fnc i{position:absolute;inset:32px;border-radius:50%;border:16px solid var(--c2)}
-.fnb{left:0;right:0;top:calc(max(52%,336px) + 66px);text-align:center;color:#fff}
-.fne{font-size:92px;line-height:1.12}
-.fnk{margin-top:8px;font-size:46px;line-height:1.1;color:var(--ct,var(--c1))}.fnk small{font-size:21px;color:#fff;opacity:.72;margin-left:2px}
-.fnw{margin-top:7px;font-weight:800;letter-spacing:-.03em}.fnw i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;margin-right:6px;font:900 9px/1 PT;color:#151318;background:var(--dt);vertical-align:1px}
-@media (max-height:699px){.fnt{top:98px}.fnd{margin-top:9px;font-size:15px;line-height:1.42}.fnc{top:316px}.fnb{top:368px}.fne{font-size:68px}.fnk{font-size:38px;margin-top:4px}.fnw{margin-top:3px}}
-.slide.ftn.still .fnt{top:98px}.slide.ftn.still .fnc{top:316px;width:560px}.slide.ftn.still .fnb{top:372px}.slide.ftn.still .fne{font-size:78px}
-.slide.ftn:not(.play):not(.still) :is(.sl-title,.fnn span,.fnd,.fnc,.fnb>*,.ttbtn){opacity:0}
+.fnf{left:0;right:0;top:56%;bottom:0;background:var(--c3);color:#fff}
+.fnf .checker{position:absolute;left:0;right:0;top:-16px;height:16px;opacity:.85}
+.fnk{position:absolute;left:20px;top:44px;font-size:104px;line-height:.86;letter-spacing:-.06em;color:var(--ct,var(--c1));white-space:nowrap}.fnk small{font-size:24px;letter-spacing:-.03em;color:#fff;opacity:.72;margin-left:7px}
+.fnw{position:absolute;left:22px;top:150px;max-width:170px;font-weight:800;line-height:1.4;letter-spacing:-.03em;word-break:keep-all}
+.fng{right:-34px;top:calc(56% - 34px);width:250px;height:250px}.fng svg{display:block;width:100%;height:100%;overflow:visible}
+@media (max-height:699px){.fnt{top:100px}.fnd{margin-top:9px;font-size:15px;line-height:1.42}.fnk{top:30px;font-size:86px}.fnw{top:118px}.fng{width:205px;height:205px;top:calc(56% - 24px)}}
+.slide.ftn.still .fnk{top:36px;font-size:90px}.slide.ftn.still .fnw{top:128px}.slide.ftn.still .fng{width:215px;height:215px}
+.slide.ftn:not(.play):not(.still) :is(.sl-title,.fnn span,.fnd,.fnf,.fnk,.fnw,.fng,.ttbtn){opacity:0}
 .slide.ftn.play:not(.still) .sl-title{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
 .slide.ftn.play:not(.still) .fnn span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(.9s + var(--i) * .2s) backwards}
 .slide.ftn.play:not(.still) .fnd{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.5s backwards}
-.slide.ftn.play:not(.still) .fnc{animation:fncUp .95s cubic-bezier(.16,1,.3,1) 2.05s backwards}
-.slide.ftn.play:not(.still) .fne{animation:fnePop .55s cubic-bezier(.2,1.5,.4,1) 2.75s backwards}
-.slide.ftn.play:not(.still) .fnk{animation:trUp .6s cubic-bezier(.16,1,.3,1) 3.05s backwards}
-.slide.ftn.play:not(.still) .fnw{animation:trUp .6s cubic-bezier(.16,1,.3,1) 3.2s backwards}
+.slide.ftn.play:not(.still) .fnf{animation:fnfUp .8s cubic-bezier(.16,1,.3,1) 2.05s backwards}
+.slide.ftn.play:not(.still) .fnk{animation:trUp .6s cubic-bezier(.16,1,.3,1) 2.6s backwards}
+.slide.ftn.play:not(.still) .fnw{animation:trUp .6s cubic-bezier(.16,1,.3,1) 2.8s backwards}
+.slide.ftn.play:not(.still) .fng{animation:fnePop .6s cubic-bezier(.2,1.35,.4,1) 2.75s backwards;transform-origin:60% 100%}
 .slide.ftn.play:not(.still) .ttbtn{animation:bpkFade .5s ease 4s backwards}
-@keyframes fncUp{from{transform:translate(-50%,75%)}}
-@keyframes fnePop{from{opacity:0;transform:scale(.3)}}
-/* ---------- 순간 장면: 위 기쁨 / 아래 아픔 ---------- */
-.moh{left:0;right:0;height:50%}.mo1{top:0}.mo2{top:50%;background:var(--c3);color:#fff;overflow:hidden}
-.mop{position:absolute;inset:0}.mop span{position:absolute;right:-24px;bottom:-26px;font-size:150px;line-height:1.1}.mo2 .mop span{bottom:58px}
-.mop.hasph:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,10,14,.62),rgba(10,10,14,.2) 45%,rgba(10,10,14,.72))}.mop img{display:block;width:100%;height:100%;object-fit:cover}
-.mop.hasph+.mot{color:#fff}.mop.hasph+.mot :is(small,b){max-width:none}
-.mot{position:absolute;left:22px;right:22px;top:68px}.mo2 .mot{top:28px}
+@keyframes fnfUp{from{transform:translateY(calc(100% + 16px))}}
+@keyframes fnePop{from{opacity:0;transform:translateY(50px) scale(.6)}}
+/* ---------- 순간 장면: 위 기쁨 / 아래 아픔. 글은 늘 단색 위에, 사진은 어둡게 덮지 않고 그대로 ---------- */
+.moh{left:0;right:0;height:50%;display:flex;flex-direction:column;overflow:hidden}.mo1{top:0}.mo2{top:50%;background:var(--c3);color:#fff}
+.mot{flex:none;padding:68px 22px 0}.mo2 .mot{padding-top:26px}
 .mot h4{margin:0;font-size:clamp(21px,6.4vw,25px);font-weight:900;letter-spacing:-.04em;line-height:1.28}
-.mot small{display:block;margin-top:22px;font-size:15px;font-weight:800;letter-spacing:-.02em;opacity:.76}
-.mot b{display:block;max-width:240px;margin-top:5px;font-weight:900;letter-spacing:-.04em;line-height:1.36;word-break:keep-all;overflow-wrap:anywhere}
-@media (max-height:699px){.mop span{font-size:120px}.mo2 .mop span{bottom:64px}.mot small{margin-top:12px}.mo2 .mot{top:20px}}
+.mot small{display:block;margin-top:9px;font-size:13.5px;font-weight:800;letter-spacing:-.02em;opacity:.74}
+.mot b{display:block;margin-top:2px;font-weight:800;letter-spacing:-.04em;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.mop{position:relative;flex:1;min-height:0;margin-top:14px}
+.mop span{position:absolute;left:14px;bottom:-.12em;font-size:min(40vw,172px);line-height:.86;letter-spacing:-.06em;white-space:nowrap}
+.mo1 .mop span{color:var(--c3)}.mo2 .mop span{color:var(--ct,var(--c1));bottom:auto;top:.06em}
+.slide.mom.still .mop span{font-size:142px}
+@media (max-height:699px){.mop{margin-top:10px}.mop span{font-size:min(36vw,140px)}}
 .slide.mom:not(.play):not(.still) :is(.mop,.mot>*,.mo2){opacity:0}
 .slide.mom.play:not(.still) .mot>*{animation:trUp .75s cubic-bezier(.16,1,.3,1) var(--t,.3s) backwards}
-.slide.mom.play:not(.still) .mo1 small{--t:.8s}.slide.mom.play:not(.still) .mo1 b{--t:.95s}
-.slide.mom.play:not(.still) .mo1 .mop{animation:moPop .6s cubic-bezier(.2,1.3,.4,1) .9s backwards;transform-origin:100% 100%}
+.slide.mom.play:not(.still) .mo1 small{--t:.7s}.slide.mom.play:not(.still) .mo1 b{--t:.8s}
+.slide.mom.play:not(.still) .mop{animation:moIn .7s cubic-bezier(.16,1,.3,1) 1.1s backwards}
 .slide.mom.play:not(.still) .mo2{animation:moUp .8s cubic-bezier(.6,0,.15,1) 3.6s backwards}
-.slide.mom.play:not(.still) .mo2 h4{--t:4s}.slide.mom.play:not(.still) .mo2 small{--t:4.4s}.slide.mom.play:not(.still) .mo2 b{--t:4.55s}
-.slide.mom.play:not(.still) .mo2 .mop{animation:moPop .6s cubic-bezier(.2,1.3,.4,1) 4.4s backwards;transform-origin:100% 80%}
-.slide.mom.play:not(.still) .mop.hasph{animation-name:bpkFade}
-@keyframes moPop{from{opacity:0;transform:scale(.4)}}
+.slide.mom.play:not(.still) .mo2 h4{--t:4s}.slide.mom.play:not(.still) .mo2 small{--t:4.3s}.slide.mom.play:not(.still) .mo2 b{--t:4.4s}
+.slide.mom.play:not(.still) .mo2 .mop{animation-delay:4.7s}
+@keyframes moIn{from{opacity:0;transform:translateY(46px)}}
 @keyframes moUp{from{transform:translateY(100%)}}
-.slide.mom .mop.hasph{position:absolute}
-.moh.long .mop span{font-size:92px;right:-14px}
-.slide.mom.still .mop span{font-size:112px}.slide.mom.still .moh.long .mop span{font-size:84px}
+@media (max-height:699px){html.xiab .slide.ftn.solo .fnf{top:51%}html.xiab .slide.ftn.solo .fng{top:calc(51% - 24px)}}
+html.xiab .slide.ftn.solo .fnf{top:51%}html.xiab .slide.ftn.solo .fng{top:calc(51% - 34px)}

@@ -2024,7 +2024,7 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .trm .tmlv{left:142px;top:98px;width:28px;height:98px;overflow:visible}
 .tmlv:before{content:'';position:absolute;left:0;top:66px;width:20px;height:50px;border-radius:0 12px 12px 0;background:#7B7E88}
 .tmlv:after{content:'';position:absolute;left:14px;top:0;width:9px;height:92px;border-radius:5px;background:#DADCE1;transform-origin:50% 100%}
-.trm .tmbl{left:145px;top:80px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 29%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.35) 13%,transparent 42%),radial-gradient(circle at 50% 45%,transparent 52%,rgba(0,0,0,.28) 72%),var(--c1);box-shadow:0 0 0 3px #1B1920}
+.trm .tmbl{left:145px;top:80px;width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 29%,rgba(255,255,255,.95) 0 10%,rgba(255,255,255,.35) 13%,transparent 42%),radial-gradient(circle at 50% 45%,transparent 52%,rgba(0,0,0,.34) 74%),var(--c1);box-shadow:0 3px 9px rgba(0,0,0,.45)}
 .slm3{position:absolute;left:0;right:0;top:94px;display:flex;justify-content:center;gap:6px;transform:translateX(-10px)}
 .slw{position:relative;width:88px;height:150px;border-radius:13px;background:#fff;overflow:hidden}
 .slw:before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--tc);pointer-events:none}
@@ -2084,11 +2084,22 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.75s both}
 .slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.9s both,var(--thud)}
 .slide.ttl.play:not(.still) .slm3{animation:var(--thud)}
-.slide.ttl.play:not(.still) .tmw{animation:tmGrow .7s cubic-bezier(.3,1.5,.45,1) var(--hit) both}
-@keyframes tmGrow{from{transform:scale(calc(var(--mz) * .87))}}
+/* 도는 동안 덜덜, 다 맞으면 쾅: 커지며 좌우로 흔들 + 번쩍 + 사방으로 선 */
+.slide.ttl.play:not(.still) .tmw{animation:tmGrow .62s ease-out var(--hit) both,tmRat .09s linear 2.9s var(--rat),tmBang .62s ease-out var(--hit)}
+@keyframes tmGrow{0%{transform:scale(calc(var(--mz) * .87))}24%{transform:scale(calc(var(--mz) * 1.07))}50%{transform:scale(calc(var(--mz) * .975))}100%{transform:scale(var(--mz))}}
+@keyframes tmRat{0%{translate:0 0}25%{translate:1.6px -1px}50%{translate:-1.4px .8px}75%{translate:1px 1.2px}100%{translate:0 0}}
+@keyframes tmBang{0%{rotate:0deg}12%{rotate:-3deg}28%{rotate:2.6deg}44%{rotate:-1.7deg}60%{rotate:1deg}78%{rotate:-.4deg}100%{rotate:0deg}}
+.tmfl{position:absolute;left:50%;top:86px;width:294px;height:166px;margin-left:-157px;border-radius:20px;background:#fff;opacity:0;pointer-events:none}
+.slide.ttl.play:not(.still) .tmfl{animation:tmFl .4s ease-out var(--hit)}
+@keyframes tmFl{0%{opacity:.95}100%{opacity:0}}
+.tmsp{position:absolute;left:50%;top:176px}
+.tmsp s{position:absolute;left:-3px;top:-14px;width:6px;height:28px;border-radius:3px;background:#fff;opacity:0;transform:rotate(var(--a)) translateY(-130px)}
+.tmsp s:nth-child(even){background:var(--tc)}
+.slide.ttl.play:not(.still) .tmsp s{animation:tmSp .55s cubic-bezier(.1,.7,.3,1) calc(var(--hit) + 30ms)}
+@keyframes tmSp{0%{opacity:1;transform:rotate(var(--a)) translateY(-90px) scaleY(.6)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(-215px) scaleY(1.2)}}
 /* 한 칸 멈출 때마다 기계 전체가 살짝 덜컹 */
 .slide.ttl{--thud:tmThud .24s ease-out var(--s1),tmThud .24s ease-out var(--s2),tmThud .24s ease-out var(--s3)}
-@keyframes tmThud{30%{translate:0 5px}}
+@keyframes tmThud{30%{translate:0 9px}}
 .slide.ttl.tier4.play:not(.still) .tmbody{animation:trGlow .5s ease var(--hit) backwards}
 .slide.ttl.play:not(.still) .tmlv:after{animation:tmPull 1.15s linear 2.45s}
 .slide.ttl.play:not(.still) .tmbl{animation:tmBall 1.15s linear 2.45s}
@@ -2164,11 +2175,12 @@ html.xiab .tml{bottom:160px}
 @media (max-height:699px){.tmh{top:62px}.tmh b{font-size:27px}.tml{top:136px;bottom:76px}}
 .slide.tmore:not(.play):not(.still) :is(.tmr,.tmh){opacity:0}
 .slide.tmore.play:not(.still) .tmh{animation:ttPop .6s cubic-bezier(.2,1.3,.4,1) .2s both}
-.slide.tmore.play:not(.still) .tmr{animation:tmIn .8s cubic-bezier(.22,.9,.3,1) var(--d) both}
-.slide.tmore.play:not(.still) .ttbtn{animation:bpkFade .5s ease var(--end) backwards}
+.slide.tmore.play:not(.still) .tmr{animation:tmIn 1.05s cubic-bezier(.22,.9,.3,1) var(--d) both}
+.slide.tmore.play:not(.still) .ttbtn{animation:tmBtn 1.1s cubic-bezier(.22,.9,.3,1) var(--end) backwards}
+@keyframes tmBtn{from{opacity:0;transform:translateX(-50%) translateY(16px)}}
 .slide.tmore.play:not(.still) .tmh .ab{animation:bpkFade .3s ease .85s both}
-.slide.tmore.play:not(.still) .tmr small{animation:bpkFade .6s ease calc(var(--d) + 200ms) both}
-.slide.tmore.play:not(.still) .tmr em{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--d) + 280ms) both}
+.slide.tmore.play:not(.still) .tmr small{animation:bpkFade .6s ease calc(var(--d) + 300ms) both}
+.slide.tmore.play:not(.still) .tmr em{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--d) + 400ms) both}
 @keyframes tmIn{0%{opacity:0;transform:translateY(54px);filter:brightness(.25)}50%{opacity:1;filter:brightness(1.4)}100%{opacity:1;transform:none;filter:brightness(1)}}
 /* 모아서 볼까요?: 그림들이 가장자리에서 글씨 위 한 줄로 모임 */
 .tzge{position:absolute;left:50%;top:calc(50% - 96px);margin-left:-17px;width:34px;text-align:center;font-style:normal;font-size:30px;line-height:1.2;transform:translate(var(--tx),0)}

@@ -110,7 +110,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2900, gap: 110, reels: [[13, 1400], [19, 2100], [26, 2900]], ease: [.4, .05, .62, 1.1] };
+const RL = { t0: 2900, gap: 110, reels: [[16, 1400], [23, 2100], [31, 2900]], ease: [.4, .05, .62, 1.1] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 300;
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
@@ -121,18 +121,20 @@ window.titleSlide = () => {
   const mz = Math.min(innerHeight >= 700 ? 1.1 : 1, (Math.min(innerWidth, 430) / (innerHeight >= 700 ? 1 : innerHeight >= 640 ? .92 : .84) - 14) / 352);
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
   return { dur: RLHIT + 8600, play(el, isStatic) { if (isStatic) return;
-      // 도는 동안 타라라락, 한 칸씩 멈출 때 뙁 (갈수록 한 음씩 높게)
-      onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 500) / 95) }, (_, i) => RL.t0 + 260 + i * 95), () => sfx.tick(.028));
-      $$('.slw', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 60], () => { sfx.tick(.16); sfx.mallet([392, 494, 587][i], .11, i - 1); }));
-      onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.mallet(196, .08); }); // 레버 철컥
+      // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
+      const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
+      onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 350) / 90) }, (_, i) => RL.t0 + 200 + i * 90), () => { const f = run[rk++ % run.length]; sfx.blip(f, f * 1.12, .05, .017); });
+      $$('.slr', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 60], () => { sfx.tick(.18); sfx.blip([330, 392, 494][i], [660, 784, 988][i], .13, .045); }));
+      onAnim($('.tmfl', el), [RLHIT], () => { sfx.bang(); [523, 659, 784, 1047].forEach((f, i) => sfx.blip(f, f, i > 2 ? .2 : .07, .036, .07 + i * .075)); });
+      onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.blip(196, 98, .1, .06); }); // 레버 철컥
       onAnim($('.trp', el), [RLHIT + 500], () => sfx.pop());
       onAnim($('.ttn span', el), [RLHIT + 1100], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
       onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 50}ms`).join(';')}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb"${S.team === 'cadillac' ? ' style="background:var(--c2)"' : ''}>${t.t === 2 || t.t === 3 ? '<u class="tth"></u>' : ''}</div>
-    <div class="tmw" style="--mz:${mz.toFixed(3)}"><div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>
+    <div class="tmw" style="--mz:${mz.toFixed(3)};--rat:${Math.round((RLSTOP[2] - RL.t0) / 90)}"><div class="tmsp">${Array.from({ length: 16 }, (_, i) => `<s style="--a:${i * 22.5 + 11}deg"></s>`).join('')}</div><div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>
     <svg width="0" height="0" style="position:absolute"><filter id="slmb" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
-    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div>
+    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div><i class="tmfl"></i>
     <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#F6DB8C', '#C48A28', '#FFF4CC', '#E3B04B', '#fff', '#A87420'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
     ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
@@ -146,12 +148,12 @@ window.titleSlide = () => {
 // 한 줄 안에서도 그림·이름 → 조건 → 숫자 순서. +N은 줄이 뜰 때마다 하나씩 올라감
 const TM0 = 800;
 window.titleMoreSlide = () => {
-  const l = gotTitles().slice(1), n = l.length, gap = n > 6 ? 55 : 80; if (!n) return null;
+  const l = gotTitles().slice(1), n = l.length, gap = n > 6 ? 85 : 130; if (!n) return null;
   const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
-  return { dur: TM0 + n * gap + 4400 + n * 500, play(el, isStatic) { if (isStatic) return; const sum = $('.tmh .ab', el);
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 120], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
+  return { dur: TM0 + n * gap + 5200 + n * 500, play(el, isStatic) { if (isStatic) return; const sum = $('.tmh .ab', el);
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 160], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
       titlesBtn(el); },
-    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--end:${TM0 + n * gap + 700}ms">
+    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--end:${TM0 + n * gap + 1300}ms">
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
     <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * gap}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };

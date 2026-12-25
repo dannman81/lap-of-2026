@@ -116,17 +116,19 @@ window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
   const reel = (n, k) => `<span class="ab slq">?</span><span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : i === 0 ? '<b class="ab">?</b>' : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
+  const shine = t.t > 3 ? '<u class="tth"></u>' : ''; // 히든이면 기계 몸통이 금색으로
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
   return { dur: RLHIT + 8600, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 타라라락, 한 칸씩 멈출 때 뙁 (갈수록 한 음씩 높게)
       onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 500) / 95) }, (_, i) => RL.t0 + 260 + i * 95), () => sfx.tick(.028));
       $$('.slw', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 60], () => { sfx.tick(.16); sfx.mallet([392, 494, 587][i], .11, i - 1); }));
+      onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.mallet(196, .08); }); // 레버 철컥
       onAnim($('.trp', el), [RLHIT + 500], () => sfx.pop());
       onAnim($('.ttn span', el), [RLHIT + 1100], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
       onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
-    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
+    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 50}ms`).join(';')}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb"${S.team === 'cadillac' ? ' style="background:var(--c2)"' : ''}>${t.t === 2 || t.t === 3 ? '<u class="tth"></u>' : ''}</div>
-    <div class="trm">${t.t > 3 ? '<u class="tth"></u>' : ''}</div>
+    <div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmcap">${shine}<b class="ab">TITLE</b></i><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>
     <svg width="0" height="0" style="position:absolute"><filter id="slmb" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
     <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#F6DB8C', '#C48A28', '#FFF4CC', '#E3B04B', '#fff', '#A87420'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}

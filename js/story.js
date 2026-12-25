@@ -68,6 +68,7 @@ function buildSlides() {
   // 연결 장면(주제가 바뀔 때 한 번씩): 작은 윗줄 + 큰 아랫줄, 터치 없이 바로 다음 장면으로
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   seal('start');
+  tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
   // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
   // 칸이 채워지는 시각(ms): 빠르게 시작해 끝으로 갈수록 간격이 45 → 365ms로 벌어짐
   const rcTimes = n => { const t = [750]; for (let k = 1; k < n; k++) t.push(Math.round(t[k - 1] + 45 + 320 * Math.exp(-(n - 1 - k) / 3.2))); return t; };

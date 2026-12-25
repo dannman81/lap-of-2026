@@ -2285,3 +2285,8 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 @property --lgm{syntax:'<length>';inherits:false;initial-value:-60px}
 
 .lgglow{bottom:-340px}
+/* 최종 카드 유광(나연 12-25): 무지갯빛 없이 흰 빛만. 화면에서만 보이고 저장 사진에는 안 들어감 */
+.cgl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:8;background:linear-gradient(118deg,rgba(255,255,255,.27),rgba(255,255,255,.09) 24%,transparent 40%,transparent 78%,rgba(255,255,255,.09))}
+.cgl i{position:absolute;inset:0;background:#fff;opacity:0}
+.cgl b{position:absolute;top:-5%;bottom:-5%;left:0;width:42%;transform:translateX(-130%) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.16) 22%,rgba(255,255,255,.55) 46%,rgba(255,255,255,.55) 54%,rgba(255,255,255,.12) 74%,transparent)}
+#summary .cards{overflow:visible}#summary .sumtop{z-index:0}

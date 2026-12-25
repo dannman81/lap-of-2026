@@ -78,7 +78,7 @@ window.renderSummary = function () {
   const ko = S.lang === 'ko';
   const v = h(`<section class="view" id="summary">
     <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay recap'}</button><div class="sumhd"><b>${ko ? '나의 2026 최종 정리' : 'My 2026 wrap-up'}</b><small>${ko ? '리캡을 카드 한 장에 담았어요' : 'Your whole recap on one card'}</small></div><button id="home" aria-label="home">⌂</button></div>
-    <div class="cards"><div class="cardbox">${heroCard()}${heroBack()}</div></div>
+    <div class="cards"><div class="cardbox">${heroCard()}${heroBack()}<div class="cgl"><i></i><b></b></div></div></div>
     <button class="flipb" id="flip"></button>
     <div class="editbar"><span>✎ ${ko ? '수정' : 'Edit'}</span>${SUM_EDIT.map(([q, lb]) => `<button class="chip" data-q="${q}">${esc(L(lb))}</button>`).join('')}</div>
     <div class="qfoot" style="padding-top:10px"><button class="cta" id="toSave">${ko ? '저장하고 공유하기 ↓' : 'Save & share ↓'}</button></div></section>`);
@@ -86,11 +86,17 @@ window.renderSummary = function () {
   const box = $('.cards', v), cb = $('.cardbox', v), eb = $('.editbar', v);
   const fb = $('#flip', v), label = () => fb.textContent = cb.classList.contains('bk') ? (ko ? '↻ 앞면 보기' : '↻ See front') : (ko ? '↻ 뒷면 보기' : '↻ See back');
   // 한 번에 한 면만 보이게 반 바퀴씩 나눠 돌림(앱 안 브라우저에서 뒷면이 비쳐 보이는 문제 없음)
+  // 휙: 살짝 들리며 빠르게 넘어가 조금 더 돌았다가 제자리로. 옆으로 섰을 때 유광 면이 번쩍하고, 돌아온 면 위로 빛이 한 번 지나감
+  const gl = $('.cgl', v), shine = delay => gl.animate && $('b', gl).animate([{ transform: 'translateX(-130%) skewX(-18deg)' }, { transform: 'translateX(330%) skewX(-18deg)' }], { duration: 850, delay, easing: 'cubic-bezier(.3,.1,.3,1)' });
   let turning = false;
   const flip = async () => {
-    if (turning) return; turning = true; audioCtx(); sfx.whoosh();
-    const turn = (a, b, easing) => cb.animate ? cb.animate([{ transform: `perspective(1400px) rotateY(${a}deg)` }, { transform: `perspective(1400px) rotateY(${b}deg)` }], { duration: 210, easing }).finished.catch(() => 0) : 0;
-    await turn(0, 90, 'ease-in'); cb.classList.toggle('bk'); label(); await turn(-90, 0, 'ease-out'); turning = false;
+    if (turning) return; turning = true; audioCtx(); sfx.whoosh(.09);
+    const P = (y, s, z) => ({ transform: `perspective(1000px) scale(${s}) rotateY(${y}deg) rotateZ(${z}deg)` });
+    const turn = (kf, duration, easing) => cb.animate ? cb.animate(kf, { duration, easing }).finished.catch(() => 0) : 0;
+    const flash = (x, y, duration) => gl.animate && $('i', gl).animate([{ opacity: x }, { opacity: y }], { duration, easing: 'ease-in' });
+    flash(0, .5, 150); await turn([P(0, 1, 0), P(90, 1.05, -2)], 150, 'cubic-bezier(.5,0,.9,.6)');
+    cb.classList.toggle('bk'); label(); flash(.5, 0, 230); shine(60);
+    await turn([{ ...P(-90, 1.05, 2), easing: 'cubic-bezier(.1,.6,.3,1)' }, { ...P(14, 1.03, -.8), offset: .52, easing: 'ease-in-out' }, { ...P(-4, 1, 0), offset: .78, easing: 'ease-in-out' }, P(0, 1, 0)], 520, 'linear'); turning = false;
   };
   label(); fb.onclick = flip; $$('.scard', cb).forEach(c => c.onclick = flip); // 카드를 눌러도 뒤집힘(머리는 쓰다듬기)
   function fit() {
@@ -102,7 +108,7 @@ window.renderSummary = function () {
   $('#replay', v).onclick = () => { audioCtx(); sfx.rev(); go('story'); }; // 처음 시작할 때와 같은 소리
   $('#home', v).onclick = () => go('cover');
   $('#toSave', v).onclick = () => go('save');
-  fit(); playHero(v);
+  fit(); playHero(v); shine(700);
   if (window.ResizeObserver) new ResizeObserver(() => { if (v.isConnected) fit(); }).observe(box);
   const onR = () => { if (S.step !== 'summary') return removeEventListener('resize', onR); fit(); };
   addEventListener('resize', onR);

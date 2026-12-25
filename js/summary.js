@@ -24,10 +24,15 @@ function heroCard() {
   const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN;
   const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86); // tx: 아래쪽 색이 살짝 비치는 느낌의 글씨색(글자가 겹친 곳이 진해지지 않게 섞은 색)
   const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 54, S.score ? 188 : 240);
-  const live = S.live.slice().sort((a, b) => a - b), rn = n => ko ? R(n).ko : R(n).en;
-  let lv = ko ? '내년엔 꼭 가자! 🛋' : 'Next year! 🛋';
-  for (let k = Math.min(3, live.length); k > 0; k--) { lv = live.slice(0, k).map(rn).join(' · ') + (live.length > k ? (ko ? ` 외 ${live.length - k}` : ` +${live.length - k}`) : ''); if (emW(lv) * 14 <= 140) break; }
-  const cell = (a, b) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div><div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px;white-space:nowrap">${esc(b)}</div></div>`;
+  const live = S.live.slice().sort((a, b) => a - b), rn = n => ko ? R(n).ko : R(n).en.replace('-Catalunya', '');
+  // 직관 경기는 3개까지 이름을 다 보여줌: 한 줄에 안 들어가면 두 줄로, 그래도 길면 글자를 줄임
+  const LW = 142, lp = live.slice(0, 3).map(rn), more = live.length > 3 ? (ko ? ` 외 ${live.length - 3}` : ` +${live.length - 3}`) : '';
+  const items = lp.map((x, i) => x + (i < lp.length - 1 ? ' ·' : more)), one = items.join(' ');
+  const lines = px => items.reduce((n, x) => { const q = emW(x) * px * (ko ? 1 : .91); return n.w && n.w + q + px * .28 > LW ? { k: n.k + 1, w: q } : { k: n.k, w: n.w + (n.w ? px * .28 : 0) + q }; }, { k: 1, w: 0 }).k;
+  let lpx = 13; while (lpx > 9.5 && lines(lpx) > 2) lpx -= .5;
+  const lvHTML = !live.length ? null : emW(one) * 14 <= LW ? null : `<div style="font-size:${lpx}px;line-height:16px;font-weight:900;letter-spacing:-.04em;margin-top:3px">${items.map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</div>`;
+  const lv = live.length ? one : (ko ? '내년엔 꼭 가자! 🛋' : 'Next year! 🛋');
+  const cell = (a, b, two) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div>${two || `<div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px;white-space:nowrap">${esc(b)}</div>`}</div>`;
   const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:50px;height:50px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'};box-shadow:0 0 0 2.5px ${ctOf(TEAMS[d.team])}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
   return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk}">
     <div class="abs" style="left:0;right:0;top:0;height:354px;background:${lt};color:${tx};overflow:hidden">
@@ -38,7 +43,7 @@ function heroCard() {
     <div class="abs" style="left:18px;right:18px;top:370px">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px 12px">
         ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${cell(ko ? '챙겨 본 경기' : 'Races watched', `${S.races} / 23${ko ? '경기' : ''}`)}
-        ${cell(ko ? '베스트 레이스' : 'Best race', S.best.length ? raceName(R(S.best[0])) : '-')}${cell(`🎟 ${ko ? '직관' : 'Trackside'}${live.length ? (ko ? ` ${live.length}경기` : ` ${live.length}`) : ''}`, lv)}</div>
+        ${cell(ko ? '베스트 레이스' : 'Best race', S.best.length ? raceName(R(S.best[0])) : '-')}${cell(`🎟 ${ko ? '직관' : 'Trackside'}${live.length ? (ko ? ` ${live.length}경기` : ` ${live.length}`) : ''}`, lv, lvHTML)}</div>
       <div style="font-size:11px;font-weight:700;opacity:.65;margin:14px 0 8px">${ko ? '올해의 드라이버 TOP 5' : 'My driver TOP 5'}</div>
       <div style="display:flex;justify-content:space-between">${S.top5.map(face).join('')}</div></div>
     <div class="abs" style="left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;font:700 9.5px SM,PT;letter-spacing:.08em;opacity:.6"><span>LAP OF 2026</span><span>${esc(D.last)} ${D.n}</span></div></div></div>`;

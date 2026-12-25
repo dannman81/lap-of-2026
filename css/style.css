@@ -2281,7 +2281,7 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 /* 팬 유형 장면 글씨 크기를 다른 장면(제목 25px, 연결 멘트 28px)에 맞춤(나연 12-25) */
 .trq{top:352px}.trq small{font-size:15px;margin-bottom:6px}.trq b{font-size:28px;line-height:1.3;letter-spacing:-.04em}
 .tmh b{font-size:clamp(21px,6.4vw,25px);line-height:1.28;letter-spacing:-.04em}.tmh .ab{font-size:40px}
-/* 직관 장면(나연 12-25 "어색해"): 제목을 다른 장면 제목과 같은 크기로, 지구본이 전체 → 나라로 다가감 */
+/* 직관 장면(나연 12-25 "어색해"): 지구본이 전체 → 나라로 다가감 */
 @property --lgm{syntax:'<length>';inherits:false;initial-value:-60px}
-.lgtop{left:22px;right:22px}.lgh{font-size:clamp(21px,6.4vw,25px);line-height:1.28}
+
 .lgglow{bottom:-340px}

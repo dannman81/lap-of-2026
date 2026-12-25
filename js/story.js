@@ -550,44 +550,51 @@ async function playRig(el, code) {
     if (code === 'RUS' && gone < 850) { // 나오자마자 팔을 올리기 시작: 등장(0.9초)부터 움직이는 그림을 씀
       if (!still.isConnected) return;
       const ad = 1150 - gone; rig.classList.add('rise'); rig.style.setProperty('--rd', (900 - gone) + 'ms'); rig.style.setProperty('--ad', ad + 'ms');
-      still.replaceWith(rig); onAnim($('.armf', rig), snd.times.map(t => t + ad), snd.play); setTimeout(() => wirePet(el, rig), 1900); return;
+      still.replaceWith(rig); onAnim($('.armf', rig), snd.times.map(t => t + ad), snd.play); return;
     }
     // 멈춘 그림이 다 올라온 뒤(1.75초)에 바꿔야 이어져 보임
-    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); wirePet(el, rig); }, Math.max(0, 1800 - (performance.now() - t0)));
+    setTimeout(() => { if (!still.isConnected) return; still.replaceWith(rig); const hd = $('.head', rig); if (snd && hd) onAnim(hd, snd.times, snd.play, snd.once ? 0 : 9400); }, Math.max(0, 1800 - (performance.now() - t0)));
   } catch (e) { /* 멈춘 그림 유지 */ }
 }
 
-/* 쓰다듬기: 캐릭터를 만지면 하던 동작을 멈추고 눈을 감은 채 손가락을 따라 머리를 기울임. 만지는 동안 자동 넘김도 멈춤(노래는 계속) */
-function wirePet(el, rig) {
-  const v = el.closest('#story'), host = rig.closest('.drvch2'); if (!v || !host || !el.isConnected) return;
-  const ko = S.lang === 'ko', V = v.getBoundingClientRect(), un = xs => xs.map(x => x.getBoundingClientRect()).reduce((a, b) => ({ l: Math.min(a.l, b.left), t: Math.min(a.t, b.top), r: Math.max(a.r, b.right), b: Math.max(a.b, b.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
-  const all = un($$('img', rig)), hd = un($$('.head img', rig)), L0 = Math.max(all.l, V.left), R0 = Math.min(all.r, V.right), B0 = Math.min(all.b, host.getBoundingClientRect().bottom), cx = (hd.l + hd.r) / 2, hw = (hd.r - hd.l) / 2;
-  const z = h(`<div class="petz" style="left:${L0 - V.left}px;top:${all.t - V.top}px;width:${R0 - L0}px;height:${B0 - all.t}px"><div class="pethint" style="left:${cx - L0}px"><span>${ko ? '만져보세요 👋' : 'Pet me 👋'}</span></div></div>`);
-  v.appendChild(z);
-  // 긴 이름(베르스타펜 등)에 말풍선이 닿으면 오른쪽으로 비킴
-  const ht = $('.pethint', z), hb = ht.getBoundingClientRect(), nb = $('.drvname .tw', el).getBoundingClientRect(), w2 = ht.offsetWidth;
-  if (hb.top - 4 < nb.bottom && hb.bottom > nb.top && hb.left < nb.right + 8) { const sh = Math.max(0, Math.min(nb.right + 8 - hb.left, V.right - 8 - w2 / 2 - cx)); ht.style.marginLeft = sh + 'px'; ht.style.setProperty('--tail', -Math.min(sh, w2 / 2 - 18) + 'px'); }
-  let on = false, down = false, until = 0, t0 = 0, moved = 0, tgt = 0, pr = 0, dir = 0, cnt = 0, hold = false, back = 0;
-  const pp = $('#pp', v), here = () => el.isConnected && z.isConnected;
+/* 대표 카드 캐릭터: 요약 화면에서만 움직임(저장 이미지는 멈춘 그림). 못 읽으면 멈춘 그림 그대로 */
+async function playHero(v) {
+  const box = $('.heroch', v); if (!box) return;
+  try {
+    const r = await fetch(`assets/motion/${S.driver}.json?v=3`); if (!r.ok) return;
+    const rig = h(rigHTML(await r.json())); await Promise.all($$('img', rig).map(im => im.decode()));
+    if (!box.isConnected) return;
+    rig.style.setProperty('--ad', '-5s'); // RUS는 팔을 다 올린 자세(멈춘 그림과 같음)에서 시작
+    box.replaceChildren(rig); wirePet(box.closest('.cardbox'), rig);
+  } catch (e) { /* 멈춘 그림 유지 */ }
+}
+window.playHero = playHero;
+
+/* 쓰다듬기: 대표 카드 캐릭터의 머리를 만지면 하던 동작을 멈추고 눈을 감은 채 손가락을 따라 머리를 기울임. 머리 바깥은 그대로 카드 넘기기 */
+function wirePet(cb, rig) {
+  const ko = S.lang === 'ko', headBox = () => $$('.head img', rig).map(x => x.getBoundingClientRect()).reduce((a, b) => ({ l: Math.min(a.l, b.left), t: Math.min(a.t, b.top), r: Math.max(a.r, b.right), b: Math.max(a.b, b.bottom) }), { l: 1e9, t: 1e9, r: -1e9, b: -1e9 });
+  const V = cb.getBoundingClientRect(), hd = headBox(), pc = (x, d) => (x / d * 100).toFixed(2) + '%';
+  // 화면 크기가 바뀌어도 맞게 카드 대비 %로 둠. 말풍선은 한 단어 글씨(카드 위 112/640)를 가리지 않게 내림
+  const up = Math.min(6, hd.t - V.top - V.height * 112 / 640 - 30);
+  const z = h(`<div class="petz" style="left:${pc(hd.l - V.left, V.width)};top:${pc(hd.t - V.top, V.height)};width:${pc(hd.r - hd.l, V.width)};height:${pc(hd.b - hd.t, V.height)}"><div class="pethint" style="left:50%;bottom:calc(100% + ${up.toFixed(1)}px)"><span>${ko ? '만져보세요 👋' : 'Pet me 👋'}</span></div></div>`);
+  cb.appendChild(z);
+  let on = false, down = false, until = 0, t0 = 0, moved = 0, tgt = 0, pr = 0, dir = 0, cnt = 0, cx = 0, hw = 1;
   const stroke = () => { cnt++; sfx.rub(); if (cnt % 2) navigator.vibrate && navigator.vibrate(7);
-    const word = cnt % 3 === 2, p = h(`<b class="petfx${word ? ' w' : ''}" style="left:${cx - L0 + (Math.random() - .5) * hw * 1.5}px;top:${hd.t - all.t + 6 + Math.random() * 14}px;--dx:${((Math.random() - .5) * 36).toFixed(0)}px">${word ? (ko ? '복복' : 'pat pat') : '♥'}</b>`);
+    const word = cnt % 3 === 2, p = h(`<b class="petfx${word ? ' w' : ''}" style="left:${(50 + (Math.random() - .5) * 75).toFixed(1)}%;top:${(6 + Math.random() * 14).toFixed(0)}px;--dx:${((Math.random() - .5) * 36).toFixed(0)}px">${word ? (ko ? '복복' : 'pat pat') : '♥'}</b>`);
     p.onanimationend = () => p.remove(); z.appendChild(p); };
   const frame = t => {
-    if (!here()) return; const act = down || t < until;
+    if (!z.isConnected) return; const act = down || t < until;
     if (act && t - moved > 160) tgt = Math.sin((t - t0) / 105) * .85; // 가만히 대고 있거나 톡 누르기만 해도 복복
-    if (!act) { on = false; rig.classList.remove('pet'); rig.style.removeProperty('--pr'); pr = 0;
-      if (hold) back = setTimeout(() => { hold = false; if (here() && pp.textContent === '▶') pp.click(); }, 700); return; }
+    if (!act) { on = false; rig.classList.remove('pet'); rig.style.removeProperty('--pr'); pr = 0; return; }
     const o = pr; pr += (tgt - pr) * .28; const d = pr - o; rig.style.setProperty('--pr', pr.toFixed(3));
     if (Math.abs(d) > .012 && Math.sign(d) !== dir) { dir = Math.sign(d); stroke(); }
     requestAnimationFrame(frame); };
   const aim = e => { tgt = Math.max(-1, Math.min(1, (e.clientX - cx) / hw)); moved = performance.now(); };
-  z.addEventListener('pointerdown', e => { e.preventDefault(); try { z.setPointerCapture(e.pointerId); } catch (x) { /* 없어도 됨 */ } down = true; clearTimeout(back); z.classList.add('used');
-    t0 = performance.now(); aim(e); if (on) return; on = true; dir = 0; rig.classList.add('pet');
-    if (!hold && pp.textContent !== '▶') { hold = true; storyAutoPause(); }
-    requestAnimationFrame(frame); });
+  z.addEventListener('pointerdown', e => { e.preventDefault(); try { z.setPointerCapture(e.pointerId); } catch (x) { /* 없어도 됨 */ } down = true; z.classList.add('used');
+    const r = z.getBoundingClientRect(); cx = r.left + r.width / 2; hw = r.width / 2;
+    t0 = performance.now(); aim(e); if (on) return; on = true; dir = 0; rig.classList.add('pet'); requestAnimationFrame(frame); });
   z.addEventListener('pointermove', e => { if (down) aim(e); });
   ['pointerup', 'pointercancel'].forEach(k => z.addEventListener(k, () => { down = false; until = Math.max(performance.now() + 450, t0 + 1100); }));
-  ['touchstart', 'touchend', 'click'].forEach(k => z.addEventListener(k, e => e.stopPropagation(), { passive: true })); // 쓰다듬다가 다음 장면으로 넘어가지 않게
 }
 
 /* TOP5 카드: 지금 펼쳐진 카드 한 장만 움직임(assets/motion-r, 거울로 저장돼 있어 화면에서 다시 뒤집음). 그림은 미리 읽어 두고, 못 읽으면 멈춘 그림 그대로 */
@@ -659,7 +666,6 @@ window.renderStory = function () {
     if (!v.isConnected) return; // 닫힌 리캡에 남은 타이머가 노래를 다시 틀지 않게
     clear(); idx = Math.max(0, Math.min(slides.length - 1, i));
     segs.forEach((s, k) => { s.classList.toggle('d', k < idx); $('b', s).style.width = k < idx ? '100%' : '0'; });
-    $$('.petz', v).forEach(x => x.remove());
     const sd = slides[idx]; stage.innerHTML = ''; const el = h(sd.html()); stage.appendChild(el);
     v.classList.toggle('notap', !!(sd.scratch || sd.pack || sd.sel));
     v.classList.toggle('lastsl', idx === slides.length - 1);
@@ -696,7 +702,7 @@ window.renderStory = function () {
   // 화면을 나간 동안 위 막대의 시간도 멈춤 (넘김 타이머는 app.js awayTimers가 맡음)
   window.storyAway = out => { if (paused || !v.isConnected) return; if (out) { elapsed += performance.now() - start; cancelAnimationFrame(raf); } else { start = performance.now(); tickBar(); } };
   window.storyAutoPause = freeze => { if (!paused) pause(true, true, freeze); };
-  function finish() { clear(); go('summary'); }
+  function finish() { clear(); S.card = 0; go('summary'); } // 리캡이 끝나면 대표 카드부터
   const back = () => { const e = stage.firstElementChild; if (!(e && e._prev && e._prev())) show(idx - 1); };
   $('.tapzone.l', v).onclick = back;
   // 장면 안에 아직 남은 단계(2027)가 있으면 그것부터 보여줌

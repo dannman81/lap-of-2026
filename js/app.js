@@ -640,6 +640,9 @@ function globe(container, { selected, onTap, label, still, over }) {
     const c1 = getComputedStyle(app).getPropertyValue('--c1').trim();
     g.clearRect(0, 0, W, W);
     const R0 = W * 0.45 * zoom; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, R0, 0, 7); g.fill();
+    // 경계선만 은은하게: 테두리에서 가장 밝고 안팎으로 스르르 사라짐 (픽셀 뒤에 깔림)
+    const v = parseInt(c1.slice(1), 16), soft = [v >> 16, v >> 8 & 255, v & 255].map(x => Math.round(x + (255 - x) * .3)).join(), rim = g.createRadialGradient(W / 2, W / 2, R0 * .78, W / 2, W / 2, R0 * 1.1);
+    [[0, 0], [.4, .05], [.66, .18], [.7, .2], [.77, .11], [.88, .035], [1, 0]].forEach(([o, k]) => rim.addColorStop(o, `rgba(${soft},${k})`)); g.fillStyle = rim; g.beginPath(); g.arc(W / 2, W / 2, R0 * 1.1, 0, 7); g.fill();
     const s = Math.max(8, Math.round(W / 56));
     for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {
       const cx = x + s / 2, cy = y + s / 2, dd = Math.hypot(cx - W / 2, cy - W / 2); if (dd > R0) continue;

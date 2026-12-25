@@ -2312,28 +2312,35 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .slide.ttl.play:not(.still) .trp{animation:trLamp .6s linear calc(var(--hit) + 1s) both}
 @keyframes trLamp{0%{opacity:0;transform:translateX(-50%)}12%{opacity:.85}24%{opacity:.15}40%{opacity:.95}52%{opacity:.45}100%{opacity:1;transform:translateX(-50%)}}
 .slide.ttl .tmbase b{top:3px;height:28px;border-radius:14px} /* 불이 켜지기 전의 어두운 홈도 같은 크기로 */
-/* ---------- 팬 유형 대표 장면: 팀 장면과 같은 문법. 팀 컬러 + 큰 이름 / 체커 띠 / 어두운 바닥 + 큰 숫자와 납작한 그림 ---------- */
-.fnt{left:22px;right:22px;top:108px}
-.fnn{font-weight:900;line-height:1.08;letter-spacing:-.06em}.fnn span{display:block;white-space:nowrap}
-.fnd{margin-top:14px;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.03em}
-.fnf{left:0;right:0;top:56%;bottom:0;background:var(--c3);color:#fff}
-.fnf .checker{position:absolute;left:0;right:0;top:-16px;height:16px;opacity:.85}
-.fnk{position:absolute;left:20px;top:44px;font-size:104px;line-height:.86;letter-spacing:-.06em;color:var(--ct,var(--c1));white-space:nowrap}.fnk small{font-size:24px;letter-spacing:-.03em;color:#fff;opacity:.72;margin-left:7px}
-.fnw{position:absolute;left:22px;top:150px;max-width:170px;font-weight:800;line-height:1.4;letter-spacing:-.03em;word-break:keep-all}
-.fng{right:-34px;top:calc(56% - 34px);width:250px;height:250px}.fng svg{display:block;width:100%;height:100%;overflow:visible}
-@media (max-height:699px){.fnt{top:100px}.fnd{margin-top:9px;font-size:15px;line-height:1.42}.fnk{top:30px;font-size:86px}.fnw{top:118px}.fng{width:205px;height:205px;top:calc(56% - 24px)}}
-.slide.ftn.still .fnk{top:36px;font-size:90px}.slide.ftn.still .fnw{top:128px}.slide.ftn.still .fng{width:215px;height:215px}
-.slide.ftn:not(.play):not(.still) :is(.sl-title,.fnn span,.fnd,.fnf,.fnk,.fnw,.fng,.ttbtn){opacity:0}
+/* ---------- 팬 유형 대표 장면: 팀 장면과 같은 구성. 이모지 + 큰 영문 이름 / 체커 띠 / 검은 원과 고리 안에 숫자 ---------- */
+.fnd1{left:-80px;top:52%;width:520px;height:520px;border-radius:50%;background:var(--c3)}.fnd1.rg{background:none;border:22px solid var(--c2);transform:scale(.82)}
+.fnst{left:0;right:0;top:calc(52% - 30px);height:16px;opacity:.85}
+.fnt{left:22px;right:22px;top:112px}
+.fne{font-size:64px;line-height:1.1;height:72px}
+.fnn{margin-top:8px;line-height:.98;letter-spacing:-.035em}.fnn span{display:block;white-space:nowrap}
+.fnko{margin-top:9px;font-size:18px;font-weight:900;letter-spacing:-.04em}
+.fnc{left:0;right:0;top:calc(52% + 83px);text-align:center;color:#fff}
+.fnw{font-size:14px;font-weight:700;opacity:.8;letter-spacing:-.02em}
+.fnk{margin:0 0 3px;font-size:clamp(48px,16vw,64px);line-height:1.1;letter-spacing:-.05em;color:var(--ct,var(--c1))}.fnk small{font-family:AB,PT,sans-serif;font-weight:900;font-synthesis:none;margin-left:6px;font-size:23px;letter-spacing:-.02em;color:#fff;opacity:.7}
+.fnd{margin-top:8px;font-size:15px;font-weight:800;line-height:1.5;letter-spacing:-.03em}
+@media (max-height:699px){.fnt{top:98px}.fne{font-size:46px;height:52px}.fnn{margin-top:5px;zoom:.88}.fnko{margin-top:6px;font-size:16px}.fnc{top:calc(52% + 81px)}.fnw{font-size:13px}.fnk{font-size:48px;margin:0 0 1px}.fnd{font-size:14px}}
+.l3 .fne{font-size:52px;height:57px}.l3 .fnn{zoom:.9}
+@media (max-height:699px){.l3 .fne{font-size:38px;height:43px}.l3 .fnn{zoom:.74}}
+@media (max-height:610px){.fnt{top:95px}.fne,.l3 .fne{font-size:35px;height:39px}.fnn{zoom:.8}.l3 .fnn{zoom:.64}.fnko{margin-top:4px;font-size:15px}}
+.slide.ftn.still .fnt{top:104px}.slide.ftn.still .fne{font-size:46px;height:52px}.slide.ftn.still .fnn{zoom:.88;margin-top:4px}.slide.ftn.l3.still .fne{font-size:38px;height:43px}.slide.ftn.l3.still .fnn{zoom:.74}.slide.ftn.still .fnko{margin-top:6px;font-size:17px}.slide.ftn.still .fnk{font-size:56px}
+@media (max-height:799px){html.xiab .slide.ftn.solo:not(.still) .fnd{display:none}}
+.slide.ftn:not(.play):not(.still) :is(.sl-title,.fne,.fnn span,.fnko,.fnd1,.fnst,.fnc>*,.ttbtn){opacity:0}
 .slide.ftn.play:not(.still) .sl-title{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
-.slide.ftn.play:not(.still) .fnn span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(.9s + var(--i) * .2s) backwards}
-.slide.ftn.play:not(.still) .fnd{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.5s backwards}
-.slide.ftn.play:not(.still) .fnf{animation:fnfUp .8s cubic-bezier(.16,1,.3,1) 2.05s backwards}
-.slide.ftn.play:not(.still) .fnk{animation:trUp .6s cubic-bezier(.16,1,.3,1) 2.6s backwards}
-.slide.ftn.play:not(.still) .fnw{animation:trUp .6s cubic-bezier(.16,1,.3,1) 2.8s backwards}
-.slide.ftn.play:not(.still) .fng{animation:fnePop .6s cubic-bezier(.2,1.35,.4,1) 2.75s backwards;transform-origin:60% 100%}
-.slide.ftn.play:not(.still) .ttbtn{animation:bpkFade .5s ease 4s backwards}
-@keyframes fnfUp{from{transform:translateY(calc(100% + 16px))}}
-@keyframes fnePop{from{opacity:0;transform:translateY(50px) scale(.6)}}
+.slide.ftn.play:not(.still) .fne{animation:fnePop .55s cubic-bezier(.2,1.35,.4,1) .65s backwards;transform-origin:0 100%}
+.slide.ftn.play:not(.still) .fnn span{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(1.05s + var(--i) * .16s) backwards}
+.slide.ftn.play:not(.still) .fnko{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.6s backwards}
+.slide.ftn.play:not(.still) .fnst{animation:bpkFade .4s ease 1.9s backwards}
+.slide.ftn.play:not(.still) .fnd1{animation:fnUp .8s cubic-bezier(.16,1,.3,1) 1.9s backwards}.slide.ftn.play:not(.still) .fnd1.rg{animation:fnUpR .8s cubic-bezier(.16,1,.3,1) 2s backwards}
+.slide.ftn.play:not(.still) .fnc>*{animation:trUp .6s cubic-bezier(.16,1,.3,1) 2.45s backwards}.slide.ftn.play:not(.still) .fnc .fnk{animation-delay:2.6s}.slide.ftn.play:not(.still) .fnc .fnd{animation-delay:2.8s}
+.slide.ftn.play:not(.still) .ttbtn{animation:bpkFade .5s ease 3.8s backwards}
+@keyframes fnUp{from{transform:translateY(420px)}}
+@keyframes fnUpR{from{transform:translateY(420px) scale(.82)}}
+@keyframes fnePop{from{opacity:0;transform:translateY(30px) scale(.5)}}
 /* ---------- 순간 장면: 위 기쁨 / 아래 아픔. 글은 늘 단색 위에, 사진은 어둡게 덮지 않고 그대로 ---------- */
 .moh{left:0;right:0;height:50%;display:flex;flex-direction:column;overflow:hidden}.mo1{top:0}.mo2{top:50%;background:var(--c3);color:#fff}
 .mot{flex:none;padding:68px 22px 0}.mo2 .mot{padding-top:26px}
@@ -2352,6 +2359,4 @@ html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
 .slide.mom.play:not(.still) .mo2 .mop{animation-delay:4.7s}
 @keyframes moIn{from{opacity:0;transform:translateY(46px)}}
 @keyframes moUp{from{transform:translateY(100%)}}
-@media (max-height:699px){html.xiab .slide.ftn.solo .fnf{top:51%}html.xiab .slide.ftn.solo .fng{top:calc(51% - 24px)}}
-html.xiab .slide.ftn.solo .fnf{top:51%}html.xiab .slide.ftn.solo .fng{top:calc(51% - 34px)}
 .mo1,.mo1 .mop:not(.hasph){overflow:visible}.mo1 .mop svg{height:max(118%,120px)}

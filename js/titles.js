@@ -108,35 +108,32 @@ function titlesOverlay() {
 const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('다른 팬 유형 구경하기 ›', 'See other fan types ›')}</button>`;
 const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
 
-// 유형마다 붙는 납작한 그림: 이모지 대신 팀 보조색(a)·흰색·검정만 쓴 단순한 도형
-const FLAT = {
-  flag: `<g transform="rotate(9 60 280)"><path d="M40 34h16v256H40z" fill="#fff"/><path d="M56 34h200v160H56z" fill="#fff"/>${Array.from({ length: 20 }, (_, i) => i % 2 ? '' : `<path d="M${56 + (i % 5) * 40} ${34 + Math.floor(i / 5) * 40}h40v40h-40z" fill="var(--a)"/>`).join('')}</g>`,
-  moon: `<path d="M186 26a124 124 0 1 0 88 182A104 104 0 0 1 186 26z" fill="var(--a)"/><path d="M232 62l9 25 25 9-25 9-9 25-9-25-25-9 25-9zM196 142l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff"/>`,
-  ticket: `<g transform="rotate(-12 150 150)"><path d="M10 74h280v52a24 24 0 0 0 0 48v52H10v-52a24 24 0 0 0 0-48z" fill="var(--a)"/><path d="M206 74v152" stroke="#111" stroke-width="6" stroke-dasharray="10 10"/><path d="M108 104l14 32 35 3-27 23 8 34-30-18-30 18 8-34-27-23 35-3z" fill="#111"/></g>`,
-  globe: `<circle cx="150" cy="150" r="124" fill="var(--a)"/><path d="M150 26v248M26 150h248M46 88h208M46 212h208" stroke="#111" stroke-width="8" fill="none"/><ellipse cx="150" cy="150" rx="60" ry="124" stroke="#111" stroke-width="8" fill="none"/>`,
-  podium: `<path d="M14 164h88v116H14z" fill="#fff"/><path d="M198 192h88v88h-88z" fill="#fff"/><path d="M102 106h96v174h-96z" fill="var(--a)"/><path d="M150 14l13 28 31 4-23 21 6 31-27-15-27 15 6-31-23-21 31-4z" fill="var(--a)"/><path d="M162 140v72h-18v-52l-12 5v-15l18-10z" fill="#111"/>`,
-  heart: `<path d="M150 272L38 160a68 68 0 0 1 96-98l16 16 16-16a68 68 0 0 1 96 98z" fill="var(--a)"/>`,
-  gem: `<path d="M76 56h148l58 72-132 146L18 128z" fill="var(--a)"/><path d="M18 128h264M106 128l44 146 44-146M76 56l30 72 44-72 44 72 30-72" stroke="#111" stroke-width="7" stroke-linejoin="round" fill="none"/>`,
-  tv: `<path d="M20 52h260v170H20z" fill="#fff"/><path d="M36 68h228v138H36z" fill="#111"/><path d="M118 98l74 39-74 39z" fill="var(--a)"/><path d="M96 244h108v18H96z" fill="#fff"/>`,
-  star: `<path d="M150 16l40 86 94 11-70 64 19 93-83-47-83 47 19-93-70-64 94-11z" fill="var(--a)"/>`
-};
-const FLATOF = { '🏆': 'flag', '🏠': 'ticket', '🌐': 'globe', '🌏': 'globe', '✈️': 'ticket', '🌌': 'moon', '📅': 'flag', '🧚': 'podium', '💸': 'ticket', '🌙': 'moon', '🤝': 'heart', '💯': 'star', '🛋️': 'tv', '🙈': 'tv', '🎫': 'ticket', '✍️': 'star', '⏪': 'tv', '⏰': 'moon', '🍽️': 'star', '💎': 'gem', '👑': 'podium', '🥗': 'heart', '🔧': 'heart', '🔥': 'flag', '😴': 'moon', '⛏️': 'heart', '🌈': 'heart' };
+// 큰 영문 이름을 두 줄 또는 세 줄로 나눠, 폭 안에서 가장 크게 들어가는 쪽을 고름
+const abW = s => { const c = abW.c || (abW.c = document.createElement('canvas').getContext('2d')); c.font = '100px AB'; return c.measureText(s).width / 100 - s.length * .035; };
+const abFit = (lines, max, w) => Math.min(max, ...lines.map(x => Math.floor(w / abW(x))));
+function bigName(en) {
+  const two = en.map(x => x.toUpperCase()), ws = two.join(' ').split(/ |(?<=-)/); let best = [two, abFit(two, 58, 316)];
+  for (let i = 1; i < ws.length - 1; i++) for (let j = i + 1; j < ws.length; j++) {
+    const l = [ws.slice(0, i), ws.slice(i, j), ws.slice(j)].map(a => a.join(' ').replace(/- /g, '-')), f = abFit(l, 42, 316);
+    const wd = Math.max(...l.map(abW));
+    if (f > best[1] || (f === best[1] && best[2] && wd < best[2])) best = [l, f, wd]; // 같은 크기면 줄 길이가 고른 쪽
+  }
+  return best;
+}
 
-// 대표 유형: 팀 장면과 짝. 팀 컬러 바탕에 이름을 크게, 체커 띠 아래 어두운 바닥에 큰 숫자와 납작한 그림
+// 대표 유형: 팀 장면과 똑같은 구성. 이모지(로고 자리) + 큰 영문 이름 / 체커 띠 / 검은 원과 고리 안에 숫자
 window.titleSlide = () => {
-  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), name = ko ? t.ko : t.en, cond = tL(...t.c);
-  const fs = Math.min(...name.map(x => fitW(x, ko ? 66 : 54, 316)));
+  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), [lines, fs] = bigName(t.en);
   const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : `In 2026, ${S.name ? S.name + ' was' : 'you were'}`;
-  return { dur: 8500, play(el, isStatic) { titlesBtn(el); if (isStatic) return;
-      $$('.fnn span', el).forEach((x, i) => onAnim(x, [900 + i * 200], () => sfx.mallet([330, 440][i], .05)));
-      onAnim($('.fnf', el), [2050], () => sfx.whoosh(.05));
-      onAnim($('.fng', el), [2800], () => { sfx.pop(); sfx.clear(.045); }); },
-    html: () => `<div class="slide ftn t${t.t}${all.length > 1 ? '' : ' solo'}" style="background:var(--c1);color:var(--on);--a:var(--c2)">
+  return { dur: 8000, play(el, isStatic) { titlesBtn(el); if (isStatic) return;
+      onAnim($('.fne', el), [700], () => sfx.pop());
+      $$('.fnn span', el).forEach((x, i) => onAnim(x, [1100 + i * 160], () => sfx.mallet([330, 392, 440][i], .05)));
+      onAnim($('.fnk', el), [2650], () => sfx.clear(.045)); },
+    html: () => `<div class="slide ftn t${t.t}${all.length > 1 ? '' : ' solo'}${lines.length > 2 ? ' l3' : ''}" style="background:var(--c1);color:var(--on)">
+    <div class="abs fnd1"></div><div class="abs fnd1 rg"></div><div class="abs checker fnst"></div>
     <div class="sl-title">${esc(who)}</div>
-    <div class="abs fnt"><div class="fnn" style="font-size:${fs}px">${name.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>
-      <div class="fnd">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>
-    <div class="abs fnf"><div class="checker"></div><div class="fnk ab">${big}<small>${unit}</small></div><div class="fnw" style="font-size:15px">${esc(cond)}</div></div>
-    <div class="abs fng"><svg viewBox="0 0 300 300">${FLAT[FLATOF[t.e]] || FLAT.star}</svg></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+    <div class="abs fnt"><div class="fne">${t.e}</div><div class="fnn ab" style="font-size:${fs}px">${lines.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('')}</div>${ko ? `<div class="fnko">${esc(t.ko.join(' '))}</div>` : ''}</div>
+    <div class="abs fnc"><div class="fnk ab">${big}<small>${unit}</small></div><div class="fnw">${esc(tL(...t.c))}</div><div class="fnd">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
 // 나머지 칭호: 카드 펼치듯 촤라락. 어둡게 올라오며 한 줄씩 밝아짐. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음

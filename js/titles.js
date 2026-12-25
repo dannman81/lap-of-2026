@@ -115,7 +115,7 @@ const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTO
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
-  const reel = (n, k) => `<span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
+  const reel = (n, k) => `<span class="ab slq">?</span><span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : i === 0 ? '<b class="ab">?</b>' : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
   return { dur: RLHIT + 8600, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 타라라락, 한 칸씩 멈출 때 뙁 (갈수록 한 음씩 높게)
@@ -126,9 +126,10 @@ window.titleSlide = () => {
       onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb">${t.t > 1 ? '<u class="tth"></u>' : ''}</div>
-    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms">${reel(n, i)}</div></div>`).join('')}</div>
+    <svg width="0" height="0" style="position:absolute"><filter id="slmb" x="-5%" y="0" width="110%" height="100%"><feGaussianBlur stdDeviation="0 9"/></filter></svg>
+    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#F6DB8C', '#C48A28', '#FFF4CC', '#E3B04B', '#fff', '#A87420'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
-    ${t.t > 2 ? [[20, 82, 22], [80, 104, 26], [14, 262, 16], [86, 270, 18], [70, 66, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
+    ${t.t > 2 ? [[14, 44, 22], [84, 38, 26], [12, 306, 16], [88, 312, 18], [66, 46, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
     <em class="trp">${T[ko ? 'ko' : 'en']}</em>
     <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b>${ko ? '칭호는...?' : 'title is...?'}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>

@@ -2014,15 +2014,18 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 html.xiab .slide:not(.still) .ttbox{top:14px}
 @media (max-height:699px){.slide:not(.still) .ttbox{transform:scale(.92)}}
 @media (max-height:639px){.slide:not(.still) .ttbox{transform:scale(.84)}}
-.trb{position:absolute;left:-60px;right:-60px;top:114px;height:152px;background:var(--c1);transform:rotate(-6deg);overflow:hidden}
-.slm3{position:absolute;left:0;right:0;top:112px;display:flex;justify-content:center;gap:10px}
-.slw{position:relative;width:106px;height:156px;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.trb{position:absolute;left:50%;top:60px;width:370px;height:226px;margin-left:-185px;border-radius:32px;background:var(--c1);overflow:hidden}
+.slm3{position:absolute;left:0;right:0;top:74px;display:flex;justify-content:center;gap:10px}
+.slw{position:relative;width:108px;height:198px;border-radius:20px;background:#fff;overflow:hidden}
 .slw:before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--tc);pointer-events:none}
-.slw:after{content:'';position:absolute;inset:5px;border-radius:17px;background:linear-gradient(#fff 4%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,#fff 96%)}
-.slr{position:absolute;left:0;right:0;top:21px;transform:translateY(calc(var(--n) * -114px))}
-.slr span{display:grid;place-items:center;height:114px;font-size:68px;line-height:1}
+.slw:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(20,16,24,.5),rgba(20,16,24,.12) 18%,rgba(20,16,24,0) 32%,rgba(20,16,24,0) 68%,rgba(20,16,24,.12) 82%,rgba(20,16,24,.5))}
+.slr{position:absolute;left:0;right:0;top:51px;transform:translateY(calc(var(--n) * -96px))}
+.slb{position:absolute;left:0;right:0;top:0;filter:url(#slmb);opacity:0}
+.slr .slq{position:absolute;left:0;right:0;top:-96px}
+.slr span b{font-weight:400}
+.slr span{display:grid;place-items:center;height:96px;font-size:66px;line-height:1}
 .slr .ab{font-size:72px;color:#16141a}
-.trp{position:absolute;left:50%;top:252px;z-index:2;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
+.trp{position:absolute;left:50%;top:269px;z-index:2;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
 .tier3 .trp{color:#fff}
 .trq{position:absolute;left:0;right:0;top:346px;white-space:nowrap}
 .trq small,.trq b{display:block}
@@ -2038,8 +2041,8 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .ttw small{font:900 17px PT;letter-spacing:-.03em;opacity:.5;margin-left:2px}
 .ttw b{font-weight:900;letter-spacing:-.04em}
 /* 히든: 금속 느낌 금색(옐로와 구분) + 도는 빛살 + 금색 색종이 */
-.trray{position:absolute;left:50%;top:190px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(246,219,140,.24) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 52%);mask:radial-gradient(circle,#000 14%,transparent 52%)}
-.tier4 .slw{box-shadow:0 0 30px rgba(246,205,110,.45)}
+.trray{position:absolute;left:50%;top:173px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(246,219,140,.24) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 52%);mask:radial-gradient(circle,#000 14%,transparent 52%)}
+.tier4 .trb{box-shadow:0 0 36px rgba(246,205,110,.35)}
 .tier4 .slw:before{box-shadow:none;border:4px solid transparent;background:var(--gold) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 .tier4 .trp{color:#2a1b02;box-shadow:0 0 0 1px rgba(255,244,204,.7)}
 .tier4 .ttn{text-shadow:0 0 26px rgba(246,205,110,.45)}
@@ -2067,7 +2070,9 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .trq>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
 .slide.ttl.play:not(.still) .trq>:nth-child(2){animation-delay:.7s}
 .slide.ttl.play:not(.still) .trq>:nth-child(3){animation-delay:1.4s}
-.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 2s both}
+.slide.ttl.play:not(.still) .trb{animation:trUp .7s cubic-bezier(.16,1,.3,1) 2.05s both}
+.slide.ttl.play:not(.still) .sla{animation:slSharp var(--sp) linear var(--go) both}
+.slide.ttl.play:not(.still) .slb{animation:slBlur var(--sp) linear var(--go) both}
 .slide.ttl.play:not(.still) .slw{animation:trUp .6s cubic-bezier(.2,1.2,.4,1) calc(2.35s + var(--i) * .24s) backwards,slStop .34s ease-out calc(var(--stop) - 70ms),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
 .slide.ttl.play:not(.still) .slw:before{animation:bpkFade .3s ease var(--hit) backwards}
 .slide.ttl.play:not(.still) .slr{animation:slSpin var(--sp) cubic-bezier(.4,.05,.62,1.1) var(--go) backwards}
@@ -2077,8 +2082,9 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .ttw{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 3.3s) both}
 .slide.ttl.play:not(.still) .ttw b{animation:bpkFade .6s ease calc(var(--hit) + 3.9s) both}
 @keyframes trUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-@keyframes trInL{from{transform:rotate(-6deg) translateX(-105%)}to{transform:rotate(-6deg)}}
-@keyframes slSpin{from{transform:none}to{transform:translateY(calc(var(--n) * -114px))}}
+@keyframes slSpin{from{transform:none}to{transform:translateY(calc(var(--n) * -96px))}}
+@keyframes slSharp{0%,16%{opacity:1}26%,66%{opacity:0}78%,100%{opacity:1}}
+@keyframes slBlur{0%,12%{opacity:0}22%,68%{opacity:1}80%,100%{opacity:0}}
 @keyframes slStop{0%{transform:none}35%{transform:translateY(7px) scale(1.05)}100%{transform:none}}
 @keyframes slWin{0%{transform:none}40%{transform:translateY(-12px) scale(1.04)}100%{transform:none}}
 @keyframes ttGone{to{opacity:0}}

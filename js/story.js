@@ -151,7 +151,8 @@ function buildSlides() {
         if (dh && !lite) { b.style.overflow = 'hidden'; const a = b.animate([{ height: bf[k].height + 'px', transform: `translateY(${dy}px)` }, { height: af[k].height + 'px', transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); a.onfinish = a.oncancel = () => { b.style.overflow = ''; }; }
         else if (Math.abs(dy) > 1) b.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 440, easing: 'cubic-bezier(.3,.8,.3,1)' }); });
       const ob = boxes[i]; if (ob) { ob.classList.remove('reveal'); void ob.offsetWidth; ob.classList.add('reveal'); } };
-    const open = i => { flip(i); pickBg(i); };
+    // 처음 고를 때는 캐릭터가 사라지는 것만 보여주고, 서킷은 다음 경기를 고를 때부터 그림
+    const open = i => { const first = !el.classList.contains('bopened'); flip(i); pickBg(first ? -1 : i); };
     const ding = () => { sfx.whoosh(.05); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 160 + k * 80)); }; // 나연: 세 박스 모두 같은 높이, 살짝 낮게
     // 처음엔 모두 접힌 채로 차례로 올라오고(서킷도 이때 그려짐), 잠깐 쉰 뒤 1번이 펼쳐짐
     setOn(-1); el.classList.add('bintro', 'bsel'); peekBest(el, boxes);

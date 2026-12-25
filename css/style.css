@@ -2002,42 +2002,85 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .rig.arms.tpose :is(.armf,.armb){animation:none}
 .rig.arms.tpose .eye img{animation:rgOpen 9.4s linear infinite}.rig.arms.tpose .eye svg{animation:rgShut 9.4s linear infinite}
 
-/* 올해의 칭호 */
-.ttbox{position:absolute;left:0;right:0;top:clamp(-14px,calc((100vh - 600px) / 2 - 8px),76px);height:540px}
-.slide.still .ttbox{top:0}
-.ttpan{position:absolute;left:-40px;right:-40px;top:62px;height:330px;background:var(--c1);transform:rotate(-6deg)}
-.ttchk{position:absolute;left:-40px;right:-40px;top:391px;height:18px;background-size:18px 18px;transform:rotate(-6deg)}
-.tte{position:absolute;right:20px;top:78px;font-size:76px;line-height:1;transform:rotate(9deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.22))}
-.ttt{position:absolute;left:24px;right:12px;top:118px;color:var(--on)}
-.ttt .w1lab{font-size:15px;font-weight:800;letter-spacing:-.02em}
-.ttn{font-weight:900;line-height:1.04;letter-spacing:-.065em;margin-top:20px;white-space:nowrap;transform-origin:0 60%}
-.tts{font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-.02em;margin-top:16px}
-.ttw{position:absolute;left:50%;width:304px;margin-left:-152px;top:436px;min-height:74px;background:#fff;color:#151318;border-radius:20px;padding:12px 20px;transform:rotate(-2deg);display:flex;align-items:center;gap:14px;box-shadow:0 0 0 4px var(--tc),0 12px 26px rgba(0,0,0,.35)}
-.ttw .ab{font-size:44px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
-.ttw small{font:900 18px PT;letter-spacing:-.03em;opacity:.5;margin-left:3px}
-.ttw b{font-weight:900;line-height:1.3;letter-spacing:-.04em;white-space:nowrap}
-/* 등급별 빛: 그린 = 흰 빛 한 줄기, 퍼플 = 홀로그램, 히든 = 금빛 홀로그램 */
-.ttpan{overflow:hidden}.ttpan u{position:absolute;inset:0;pointer-events:none}
-.tier2 .tth{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-110%)}
-.tier3 .tth,.tier4 .tth,.tgc.t3.got:before,.tgc.t4.got:before{background:linear-gradient(115deg,rgba(255,0,128,0) 8%,rgba(255,80,160,.62) 22%,rgba(255,220,90,.55) 34%,rgba(90,255,170,.55) 46%,rgba(80,200,255,.62) 58%,rgba(170,110,255,.6) 70%,rgba(255,0,128,0) 86%);background-size:260% 260%;background-position:42% 42%}
-.tier3 .tth{opacity:.72}.tier4 .tth{opacity:.6}
-.tth2{background:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px) 0 0/14px 14px,radial-gradient(circle,rgba(255,255,255,.7) 0 .8px,transparent 1.4px) 7px 7px/14px 14px;opacity:.4;-webkit-mask:linear-gradient(115deg,transparent 25%,#000 55%,transparent 85%);mask:linear-gradient(115deg,transparent 25%,#000 55%,transparent 85%)}
-.tier4 .ttpan{background:linear-gradient(115deg,#FFE9A8,#F5C542 55%,#FFDf80)}.tier4 .ttt{color:#17130a}
-.slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.6s ease-in-out 2.3s infinite}
-.slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:ttHoloIn .8s ease 1.9s both,holoMove 5s ease-in-out infinite alternate}
-.slide.ttl.play:not(.still) .tth2{animation:bpkFade .8s ease 2s backwards}
+/* 올해의 칭호: 그림 룰렛이 돌다가 내 칭호에서 멈춤 */
+:root{--aur:linear-gradient(115deg,#3DFFC0,#38B6FF 32%,#8A5CFF 64%,#FF4FD8);--hol:linear-gradient(115deg,rgba(255,0,128,0) 8%,rgba(255,80,160,.62) 22%,rgba(255,220,90,.55) 34%,rgba(90,255,170,.55) 46%,rgba(80,200,255,.62) 58%,rgba(170,110,255,.6) 70%,rgba(255,0,128,0) 86%)}
+.ttbox{position:absolute;left:0;right:0;top:clamp(0px,calc((100vh - 640px) / 2 - 6px),70px);height:640px;color:#fff;text-align:center;transform-origin:50% 0}
+.slide.still .ttbox{top:4px;transform:scale(.94)}
+html.xiab .slide:not(.still) .ttbox{top:14px}
+@media (max-height:699px){.slide:not(.still) .ttbox{transform:scale(.92)}}
+@media (max-height:639px){.slide:not(.still) .ttbox{transform:scale(.84)}}
+.trb{position:absolute;left:-60px;right:-60px;top:138px;height:106px;background:var(--c1);transform:rotate(-6deg);overflow:hidden}
+.trr{position:absolute;left:50%;top:0;height:100%;display:flex;align-items:center;--w:86px;transform:translateX(calc(var(--to) * var(--w) - var(--w) / 2))}
+.trr span{flex:none;width:var(--w);text-align:center;font-size:50px;line-height:1}
+.trb .trr{opacity:.28}
+.trc{position:absolute;left:50%;top:92px;width:196px;height:196px;margin-left:-98px;border-radius:50%;background:var(--tc);box-shadow:0 16px 36px rgba(0,0,0,.42)}
+.trw{position:absolute;inset:9px;border-radius:50%;background:#fff;overflow:hidden}
+.trw .trr{--w:178px}.trw .trr span{font-size:108px}
+.trp{position:absolute;left:50%;top:270px;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
+.tier3 .trp{color:#fff}
+.trq{position:absolute;left:0;right:0;top:352px;font-weight:900;line-height:1.2;letter-spacing:-.055em;white-space:nowrap}
+.slide.still .trq{display:none}
+.ttn{position:absolute;left:0;right:0;top:336px;font-weight:900;line-height:1.04;letter-spacing:-.065em;white-space:nowrap}
+.tts{position:absolute;left:0;right:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.025em;color:rgba(255,255,255,.78)}
+.ttw{position:absolute;left:0;right:0}
+.ttw div{display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 24px;border-radius:20px;background:#fff;color:#151318;white-space:nowrap}
+.ttw .ab{font-size:36px;line-height:1;letter-spacing:-.03em}
+.ttw small{font:900 17px PT;letter-spacing:-.03em;opacity:.5;margin-left:2px}
+.ttw b{font-weight:900;letter-spacing:-.04em}
+/* 히든: 화면 전체 오로라 + 도는 빛살 + 색종이 */
+.traur{position:absolute;inset:0;overflow:hidden;background:#0b0722}
+.traur i{position:absolute;inset:-25%;background:radial-gradient(42% 26% at 24% 24%,rgba(61,255,192,.72),transparent 72%),radial-gradient(44% 30% at 80% 32%,rgba(138,92,255,.9),transparent 72%),radial-gradient(46% 26% at 26% 66%,rgba(56,182,255,.55),transparent 72%),radial-gradient(52% 26% at 74% 80%,rgba(255,79,216,.62),transparent 72%)}
+.trray{position:absolute;left:50%;top:190px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.2) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 52%);mask:radial-gradient(circle,#000 14%,transparent 52%)}
+.tier4 .trc:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#3DFFC0,#38B6FF,#8A5CFF,#FF4FD8,#FFE14D,#3DFFC0);box-shadow:0 0 46px rgba(150,120,255,.85)}
+.tier4 .trw{z-index:1}.trp{z-index:2}
+.tier4 .trp{color:#fff;box-shadow:0 0 0 3px #fff}
+.tier4 .ttn{text-shadow:0 0 26px rgba(170,130,255,.9),0 3px 10px rgba(10,5,40,.5)}.tier4 .tts{color:#fff}
+.trcf{position:absolute;left:50%;top:190px;width:9px;height:13px;margin:-6px;border-radius:2px;opacity:0;text-decoration:none}
+.slide.ttl.tier4.play:not(.still) .traur{animation:bpkFade .7s ease 3.7s both}
+.slide.ttl.tier4.play:not(.still) .traur i{animation:trAur 7s ease-in-out infinite alternate}
+.slide.ttl.tier4.play:not(.still) .trray{animation:bpkFade .6s ease 3.8s both,trSpin 40s linear infinite}
+.slide.ttl.tier4.play:not(.still) .trc:after{animation:ttHide .3s ease 3.75s backwards,trSpin 5s linear infinite}
+.slide.ttl.tier4.play:not(.still) .trcf{animation:trCf 2.1s cubic-bezier(.12,.75,.3,1) 3.85s both}
+@keyframes ttHide{from{opacity:0}}
+@keyframes trAur{from{transform:translate(-5%,-3%) rotate(-4deg)}to{transform:translate(6%,4%) rotate(6deg) scale(1.1)}}
+@keyframes trSpin{to{transform:rotate(360deg)}}
+@keyframes trCf{0%{opacity:0;transform:scale(.4)}8%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 90px)) rotate(var(--r))}}
+/* 등급별 빛: 그린 = 흰 빛 한 줄기, 퍼플 = 홀로그램, 히든 = 오로라 */
+.trb u{position:absolute;inset:0;pointer-events:none}
+.tier2 .tth{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);transform:translateX(-110%)}
+.tier3 .tth,.tgc.t3.got:before{background:var(--hol);background-size:260% 260%;background-position:42% 42%}
+.tier4 .tth{background:var(--aur);background-size:200% 200%}
+.slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.2s ease-in-out 4s infinite}
+.slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease 3.85s both,holoMove 5s ease-in-out infinite alternate}
+html.iab .slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease 3.85s both}
+html.iab .tgc:before{animation:none!important}
 @keyframes ttSweep{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
-@keyframes ttHoloIn{from{opacity:0}}
 .tts1{position:absolute;color:#fff;text-decoration:none;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.9)}
-.slide.ttl.play:not(.still) .tts1{animation:ttTw 1.9s ease-in-out calc(2.1s + var(--d)) infinite backwards}
+.slide.ttl.play:not(.still) .tts1{animation:ttTw 1.9s ease-in-out calc(4s + var(--d)) infinite backwards}
 @keyframes ttTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
-.ttw em{position:absolute;left:14px;top:-16px;font:900 13.5px PT;letter-spacing:-.02em;padding:6px 13px;border-radius:99px;background:var(--tc);color:#151318}
-.tier3 .ttw em{color:#fff}
+.slide.ttl:not(.play):not(.still) .ttbox{opacity:0}
+.slide.ttl.play:not(.still) .trb{animation:ttPan .55s cubic-bezier(.2,.9,.2,1) both}
+.slide.ttl.play:not(.still) .trr{animation:ttReel 3s var(--e) .7s both}
+.slide.ttl.play:not(.still) .trb .trr{animation:ttReel 3s var(--e) .7s both,ttDim .5s ease 3.8s both}
+.slide.ttl.play:not(.still) .trc{animation:ttPop .5s cubic-bezier(.2,1.4,.4,1) .3s backwards,ttRing .55s cubic-bezier(.3,1.5,.5,1) 3.75s backwards}
+.slide.ttl.play:not(.still) .trc:before{content:'';position:absolute;inset:0;border-radius:50%;background:#2b2733;animation:ttGone .3s ease 3.75s both}
+.slide.ttl.play:not(.still) .trp{animation:ttPill .4s cubic-bezier(.2,1.5,.4,1) 3.95s both}
+.slide.ttl.play:not(.still) .trq{animation:ttPop .5s cubic-bezier(.2,1.3,.4,1) .35s backwards,ttGone .28s ease 3.62s forwards}
+.slide.ttl.play:not(.still) .ttn{animation:ttPop .55s cubic-bezier(.2,1.4,.4,1) 3.9s both}
+.slide.ttl.play:not(.still) .tts{animation:bpkFade .5s ease 4.6s both}
+.slide.ttl.play:not(.still) .ttw{animation:ttPop .45s cubic-bezier(.2,1.3,.4,1) 5.2s both}
+@keyframes ttReel{from{transform:translateX(calc(var(--from) * var(--w) - var(--w) / 2))}to{transform:translateX(calc(var(--to) * var(--w) - var(--w) / 2))}}
+@keyframes ttDim{from{opacity:1}to{opacity:.28}}
+@keyframes ttRing{0%{transform:scale(.84)}100%{transform:none}}
+@keyframes ttGone{to{opacity:0}}
+@keyframes ttPill{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes ttPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes ttPan{from{transform:translateX(-110%) rotate(-6deg)}to{transform:rotate(-6deg)}}
+@keyframes bpkFade{from{opacity:0}to{opacity:1}}
 .ftallbtn.ttbtn{position:absolute;left:50%;right:auto;top:auto;bottom:32px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#151318;font-size:14px;font-weight:900;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .slide.play .ftallbtn.ttbtn{opacity:1}
-.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease 5.2s backwards}
+.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease 6s backwards}
 html.xiab .ftallbtn.ttbtn{bottom:104px}
-html.iab .slide.ttl.play:not(.still) .tth{animation:none}html.iab .slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.6s ease-in-out 2.3s infinite}html.iab .tgc:before{animation:none!important}
 /* 칭호 구경 창 */
 .tgall h5{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font-size:15px;font-weight:900;letter-spacing:-.03em}
 .tgall h5:before{content:'';width:11px;height:11px;border-radius:50%;background:var(--tc)}
@@ -2052,24 +2095,13 @@ html.iab .slide.ttl.play:not(.still) .tth{animation:none}html.iab .slide.ttl.tie
 .tgc:not(.got) b{opacity:.7}
 .tgc i{position:absolute;top:7px;right:7px;font:900 10.5px PT;border-radius:99px;padding:3px 6px;background:rgba(255,255,255,.2)}
 .tgc.got{background:rgba(255,255,255,.16)}
-.tgc.t1.got{box-shadow:inset 0 0 0 1.5px #FFD400}.tgc.t2.got{box-shadow:inset 0 0 0 1.5px #22D36B}.tgc.t3.got{background:#3A1D5C;box-shadow:inset 0 0 0 1.5px #B65CFF}.tgc.t4.got{background:#5A430C;box-shadow:inset 0 0 0 1.5px #F5C542}
-.tgc.t4:not(.got){background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(255,255,255,.04))}
+.tgc.t1.got{box-shadow:inset 0 0 0 1.5px #FFD400}.tgc.t2.got{box-shadow:inset 0 0 0 1.5px #22D36B}.tgc.t3.got{background:#3A1D5C;box-shadow:inset 0 0 0 1.5px #B65CFF}.tgc.t4.got{background:linear-gradient(#150d33,#150d33) padding-box,var(--aur) border-box;border:2px solid transparent;box-shadow:0 0 16px rgba(138,92,255,.55)}
+.tgc.t4:not(.got){background:linear-gradient(rgba(16,14,22,.82),rgba(16,14,22,.82)),var(--aur)}
+.tgc.t4.got:before{background:var(--aur);background-size:200% 200%}
 .tgc:is(.t3,.t4).got:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.6;animation:holoMove 5s ease-in-out infinite alternate}
+.tgc.t4.got:before{opacity:.5}
 .tgc.me i{background:var(--c1);color:var(--on)}
 @media (max-height:699px){.ftallbtn.ttbtn{bottom:22px}}
-.slide.ttl:not(.play):not(.still) :is(.ttn,.tts,.tte,.ttw){opacity:0}
-.slide.ttl.play:not(.still) .ttpan{animation:ttPan .6s cubic-bezier(.2,.9,.2,1) both}
-.slide.ttl.play:not(.still) .ttchk{animation:ttPan .6s cubic-bezier(.2,.9,.2,1) .12s both}
-.slide.ttl.play:not(.still) .ttn{animation:ttPop .6s cubic-bezier(.2,1.4,.4,1) 1.9s both}
-.slide.ttl.play:not(.still) .tte{animation:ttEmo .6s cubic-bezier(.2,1.5,.4,1) 2.15s both}
-.slide.ttl.play:not(.still) .tts{animation:bpkFade .5s ease 2.7s both}
-.slide.ttl.play:not(.still) .ttw{animation:ttStamp .4s cubic-bezier(.3,1.3,.5,1) 3.5s both}
-.slide.ttl.play:not(.still) .ttm{animation:bpkFade .6s ease 4.5s both}
-@keyframes ttPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes ttPan{from{transform:translateX(-110%) rotate(-6deg)}to{transform:rotate(-6deg)}}
-@keyframes ttEmo{from{opacity:0;transform:rotate(-30deg) scale(.2)}to{opacity:1;transform:rotate(9deg)}}
-@keyframes ttStamp{from{opacity:0;transform:rotate(-7deg) scale(1.35)}to{opacity:1;transform:rotate(-2deg)}}
-@keyframes bpkFade{from{opacity:0}to{opacity:1}}
 .tgall.ftall{background:rgba(10,9,13,.97)}
 /* 나머지 칭호: 촤라락 떴다가 빛이 한 줄씩 훑음 */
 .tmh{position:absolute;left:22px;right:22px;top:72px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
@@ -2078,13 +2110,13 @@ html.iab .slide.ttl.play:not(.still) .tth{animation:none}html.iab .slide.ttl.tie
 .tml{position:absolute;left:18px;right:18px;top:160px;bottom:92px;display:flex;flex-direction:column;justify-content:center;gap:9px}
 .tmr{position:relative;isolation:isolate;flex:0 1 78px;min-height:0;display:flex;align-items:center;gap:11px;padding:0 16px 0 13px;border-radius:18px;color:#fff;background:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.13)),var(--c3);box-shadow:inset 0 0 0 2px #FFD400}
 .tmr.t2{box-shadow:inset 0 0 0 2px #22D36B}
-.tmr.t3{background:#3A1D5C;box-shadow:inset 0 0 0 2px #B65CFF}.tmr.t4{background:#5A430C;box-shadow:inset 0 0 0 2px #F5C542}
-.tmr:is(.t3,.t4):before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.6;background:linear-gradient(115deg,rgba(255,0,128,0) 8%,rgba(255,80,160,.62) 22%,rgba(255,220,90,.55) 34%,rgba(90,255,170,.55) 46%,rgba(80,200,255,.62) 58%,rgba(170,110,255,.6) 70%,rgba(255,0,128,0) 86%);background-size:260% 260%;background-position:42% 42%}
+.tmr.t3{background:#3A1D5C;box-shadow:inset 0 0 0 2px #B65CFF}.tmr.t4{background:linear-gradient(#1d1930,#1d1930) padding-box,var(--aur) border-box;border:2px solid transparent;box-shadow:none}
+.tmr:is(.t3,.t4):before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:.6;background:var(--hol);background-size:260% 260%;background-position:42% 42%}
+.tmr.t4:before{background:var(--aur);opacity:.5}
 .tme{flex:none;width:44px;text-align:center;font-size:36px;line-height:1}
 .tmr>div{flex:1;min-width:0;white-space:nowrap}
 .tmr b,.tmr small{display:block}.tmr b{font-weight:900;letter-spacing:-.045em;line-height:1.2}
 .tmr small{font-weight:700;letter-spacing:-.02em;color:rgba(255,255,255,.82);margin-top:4px}.tmr small i{font-style:normal;font-weight:900;margin-right:4px}
-.ttw b small{display:block;font:800 12px PT;letter-spacing:-.03em;opacity:.6;margin:3px 0 0}
 .tmr em{flex:none;font-size:29px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .tmr em i{font:900 13px PT;letter-spacing:-.03em;opacity:.65;margin-left:2px}
 .tmore.dense .tml{gap:6px}.tmore.dense .tme{font-size:27px;width:36px}.tmore.dense .tmr{border-radius:14px}.tmore.dense .tmr small{margin-top:1px}.tmore.dense .tmr em{font-size:23px}

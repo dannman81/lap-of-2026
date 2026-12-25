@@ -2293,3 +2293,14 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 /* X 앱: 긴 이름(베르스타펜 등) 끝을 캐릭터가 가리지 않게 이름은 조금 위로, 캐릭터는 조금 작게 */
 html.xiab .slide:not(.still) .drvch2{height:clamp(145px,26.4vh,206px)}
 html.xiab .slide:not(.still) .drvname{top:clamp(276px,40vh,312px)!important}
+/* 본 레이스 수: 마지막 칸이 차면 숫자가 톡 커졌다 돌아오고, 빛이 칸들을 왼쪽 위에서 오른쪽 아래로 훑음 */
+.rcn b{transform-origin:0 82%}
+.rcg i{position:relative}.rcg i.on::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fff;opacity:0}
+.slide.rcs.play:not(.still) .rcn.hit b{animation:rcPop .52s cubic-bezier(.3,.7,.3,1) var(--rch) backwards}
+.slide.rcs.play:not(.still) .rcn.hit span{animation:rcNudge .52s cubic-bezier(.3,.7,.3,1) var(--rch) backwards}
+.slide.rcs.play:not(.still) .rcg i.on{animation:rcHop .42s ease-out calc(var(--rch) + 60ms + var(--w) * 42ms) backwards}
+.slide.rcs.play:not(.still) .rcg i.on::after{animation:rcFlash .42s ease-out calc(var(--rch) + 60ms + var(--w) * 42ms) backwards}
+@keyframes rcPop{0%{transform:none}32%{transform:scale(1.13)}68%{transform:scale(.985)}100%{transform:none}}
+@keyframes rcNudge{0%{transform:none}32%{transform:translateX(22px)}68%{transform:translateX(-2px)}100%{transform:none}}
+@keyframes rcHop{0%{transform:none}35%{transform:translateY(-5px) scale(1.07)}100%{transform:none}}
+@keyframes rcFlash{0%{opacity:0}30%{opacity:.6}100%{opacity:0}}

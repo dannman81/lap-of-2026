@@ -1977,3 +1977,23 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 @keyframes bpkDown{from{transform:none}to{transform:translateY(110%)}}
 @keyframes bpkSway{0%,100%{transform:none}50%{transform:rotate(1.6deg)}}
 @keyframes bpkSay{from{transform:translateX(-50%) scale(0)}to{transform:translateX(-50%) scale(1)}}
+
+/* 한 단어 장면: 질문 문구 → 단어 → 점수 순서로 */
+.w1lab span{display:inline-block;white-space:nowrap;transform-origin:0 0}
+.slide:not(.play):not(.still) .w1lab{opacity:0}
+.slide.play:not(.still) .w1lab span{animation:w1lab 1.8s cubic-bezier(.3,.8,.3,1) both}
+@keyframes w1lab{0%{opacity:0;transform:translateY(66px) scale(var(--ls,1.7))}20%,74%{opacity:1;transform:translateY(46px) scale(var(--ls,1.7))}100%{opacity:1;transform:none}}
+.slide.play:not(.still) .w1wd{animation-delay:1.85s}
+.slide.play .w1sc{transition-delay:2.5s}
+.slide.play .w1sc i b{animation-delay:2.7s}
+/* 마지막 장면과 카드 화면: 최종 정리 안내 */
+.slide.outro{--ob:max(44px,calc(env(safe-area-inset-bottom) + 24px))}html.xiab .slide.outro{--ob:100px}
+.osum{left:12px;right:12px;bottom:calc(var(--ob) + 62px);white-space:nowrap;text-align:center;font-size:13px;font-weight:600;line-height:1.5;color:#444}
+.osum b{font-weight:900;color:#111}
+.slide.play .osum{animation:oSub .5s 2.7s ease-out both}
+.slide.outro:not(.play) .osum{opacity:0}
+.sumtop{position:relative}
+.sumhd{position:absolute;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.sumhd b,.sumhd small{display:block;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 210px)}
+.sumhd b{font-size:13px}
+.sumhd small{font-size:10.5px;font-weight:600;opacity:.8;margin-top:2px}

@@ -158,7 +158,7 @@ function fanTypesOverlay(openK) {
 function nextPill(txt, fn) { const b = h(`<button class="t5hint scnext on">${txt}</button>`); b.onclick = e => { e.stopPropagation(); fn(); }; return b; }
 function emojiRain(e, n = 48) {
   let r = 7; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
-  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(1.1 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
+  return `<div class="erain">${Array.from({ length: n }, () => `<span style="left:${(rnd() * 96).toFixed(1)}%;font-size:${(20 + rnd() * 30).toFixed(0)}px;animation-delay:${(2.7 + rnd() * 1.1).toFixed(2)}s;animation-duration:${(1.2 + rnd() * .7).toFixed(2)}s;--rot:${(rnd() * 360 - 180).toFixed(0)}deg">${e}</span>`).join('')}</div>`;
 }
 
 /* ---------- 슬라이드 정의 ---------- */
@@ -450,6 +450,10 @@ function buildSlides() {
   out.push({ dur: 0, play(el, isStatic) { if (isStatic) return;
     // 2027은 버튼(또는 → )을 눌러야 올라옴. 2027 쪽 애니메이션은 원래 2.6초 뒤 시작이라, 누르는 순간 2.5초를 건너뜀
     const SKIP = 2500; let went = false;
+    // 질문 문구가 먼저 크게 → 제자리로 올라가면 → 단어가 팡 → 점수 → 이모지 비
+    const lb = $('.w1lab span', el), wd = $('.w1wd', el);
+    if (lb) lb.style.setProperty('--ls', Math.min(1.75, (el.clientWidth - 48) / lb.offsetWidth).toFixed(3));
+    if (wd) onAnim(wd, [1850], () => { sfx.pop(); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .2, .06), 60 + k * 90)); });
     const go27 = () => { if (went) return false; went = true; clearTimeout(el._t1); $$('.scnext', el).forEach(b => b.remove());
       const pp = $('#story.spaused #pp'); if (pp) pp.click();
       el.classList.add('go27'); el.getAnimations({ subtree: true }).forEach(a => { const n = a.effect && a.effect.target; if (n && n.closest('.y27pan,.msgbig')) a.currentTime = SKIP; });
@@ -461,12 +465,12 @@ function buildSlides() {
     if (drops.length) { const last = drops.reduce((a, b) => a.z > b.z ? a : b), hits = [];
       drops.map(o => ({ t: o.a + (o.z - o.a) * .92, x: o.x, w: (parseFloat(o.s.style.fontSize) - 20) / 30 })).sort((a, b) => a.t - b.t).forEach(o => { if (!hits.length || o.t - hits[hits.length - 1].t >= 100) hits.push(o); });
       onAnim(last.s, hits.map(o => o.t), k => sfx.ppok(hits[k].w, hits[k].x)); }
-    el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 3700);
+    el._t1 = setTimeout(() => { el.appendChild(nextPill(ko ? '2027로 넘어가기 ›' : 'On to 2027 ›', go27)); sfx.pop(); }, 5200);
   }, html: () => `<div class="slide w27" style="background:var(--c3)">
     <div class="abs" style="left:-40px;top:26px;width:calc(100% + 80px);height:220px;background:var(--c1);transform:rotate(-6deg)"></div>
-    <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="fadeup" style="font-size:14px;font-weight:800">${ko ? `${esc(nm())}의 2026을 한 단어로` : `${esc(nmPos())} 2026 in one word`}</div>
-      <div class="popin" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
-      ${S.score ? `<div class="scrow fadeup d3"><span>${ko ? '시즌 점수' : 'Season score'}</span><i><b style="--sc:${S.score * 10}%"></b></i><em class="ab">${S.score}<small>/10</small></em></div>` : ''}</div>
+    <div class="abs" style="left:24px;right:24px;top:62px;color:var(--on)"><div class="w1lab" style="font-size:14px;font-weight:800"><span>${ko ? `${esc(nm())}의 2026을 한 단어로 하면` : `${esc(nmPos())} 2026 in one word`}</span></div>
+      <div class="popin w1wd" style="font-size:clamp(40px,13vw,56px);font-weight:900;letter-spacing:-.06em;margin-top:10px;line-height:1.02;word-break:keep-all">${esc(wordFull())}</div>
+      ${S.score ? `<div class="scrow fadeup w1sc"><span>${ko ? '시즌 점수' : 'Season score'}</span><i><b style="--sc:${S.score * 10}%"></b></i><em class="ab">${S.score}<small>/10</small></em></div>` : ''}</div>
     <div class="abs y27pan" style="left:0;right:0;top:232px;bottom:0;background:#0B0B10;clip-path:polygon(0 26px,100% 0,100% 100%,0 100%)">
       <div class="abs" style="inset:0;background:radial-gradient(circle at 25% 30%,${P.c1}55,transparent 55%)"></div>
       <div class="abs y27in" style="left:22px;top:44px;font:700 11px SM,PT;letter-spacing:.16em;opacity:.8;animation-delay:3s">NEXT SEASON</div>
@@ -533,7 +537,8 @@ function buildSlides() {
     <div class="oflash"></div>
     ${(() => { let s2 = ''; const cols = [P.c1, P.c2, '#111', '#FFE14D', '#ff7aa8']; for (let i = 0; i < 70; i++) { const side = i % 2, ang = (side ? 200 + rnd() * 50 : -20 - rnd() * 50) * Math.PI / 180, d = 170 + rnd() * 240; s2 += `<i style="${side ? 'right' : 'left'}:-6px;background:${cols[i % cols.length]};--dx:${Math.round(Math.cos(ang) * d)}px;--dy:${Math.round(Math.sin(ang) * d)}px;--r:${Math.round(rnd() * 720 - 360)}deg;animation-delay:${(1.3 + rnd() * .35).toFixed(2)}s"></i>`; } return `<div class="oburst">${s2}</div>`; })()}
     <div class="abs" style="left:22px;top:50%"><div class="ab otitle" style="font-size:clamp(44px,14vw,58px)">${'SEASON'.split('').map((c, i) => `<span style="animation-delay:${(1.25 + i * .05).toFixed(2)}s">${c}</span>`).join('')}<br>${'COMPLETE'.split('').map((c, i) => `<span style="animation-delay:${(1.5 + i * .05).toFixed(2)}s">${c}</span>`).join('')}</div><div class="osub" style="font-size:15px;font-weight:800;margin-top:14px;line-height:1.5">${ko ? `${esc(nm())}의 2026 시즌,<br>체커기를 받았어요 🏁` : `${esc(nm())}'s 2026 season<br>takes the chequered flag 🏁`}</div></div>
-    <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:84px;height:52px;background:#111;color:#fff;z-index:40">${ko ? '나의 2026 카드 보기 →' : 'See my card →'}</button></div>` });
+    <div class="abs osum hint">${ko ? '이제 리캡을 <b>카드 한 장으로 최종 정리</b>해 드릴게요' : 'Last up: <b>your whole recap on one card</b>'}</div>
+    <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:var(--ob);height:52px;background:#111;color:#fff;z-index:40">${ko ? '최종 정리 카드 보기 →' : 'See my final card →'}</button></div>` });
   return out;
 }
 window.buildSlides = buildSlides;

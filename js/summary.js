@@ -77,7 +77,7 @@ function heroBack() {
 window.renderSummary = function () {
   const ko = S.lang === 'ko';
   const v = h(`<section class="view" id="summary">
-    <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay recap'}</button><b>${ko ? '나의 2026 카드' : 'My 2026 card'}</b><button id="home" aria-label="home">⌂</button></div>
+    <div class="sumtop"><button id="replay">▶ ${ko ? '리캡 다시 보기' : 'Replay recap'}</button><div class="sumhd"><b>${ko ? '나의 2026 최종 정리' : 'My 2026 wrap-up'}</b><small>${ko ? '리캡을 카드 한 장에 담았어요' : 'Your whole recap on one card'}</small></div><button id="home" aria-label="home">⌂</button></div>
     <div class="cards"><div class="cardbox">${heroCard()}${heroBack()}</div></div>
     <button class="flipb" id="flip"></button>
     <div class="editbar"><span>✎ ${ko ? '수정' : 'Edit'}</span>${SUM_EDIT.map(([q, lb]) => `<button class="chip" data-q="${q}">${esc(L(lb))}</button>`).join('')}</div>

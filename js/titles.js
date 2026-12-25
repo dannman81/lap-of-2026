@@ -108,43 +108,41 @@ function titlesOverlay() {
 const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('칭호 구경하기 ›', 'See all titles ›')}</button>`;
 const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
 
-// 대표 칭호: 칭호 그림이 촤르르 돌다가 내 것에서 멈추고 공개
-const RL = { lead: 4, steps: 26, t0: 700, dur: 3000, ease: [.16, .62, .12, 1] };
-// 그림이 한 칸 넘어갈 때마다 톡 (너무 촘촘한 앞부분은 솎아냄)
-const reelTicks = () => {
-  const [x1, y1, x2, y2] = RL.ease, bz = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3, out = []; let k = 1;
-  for (let u = 0; u <= 1; u += .001) if (bz(y1, y2, u) * RL.steps >= k - .5 && k <= RL.steps) { const t = RL.t0 + bz(x1, x2, u) * RL.dur; if (!out.length || t - out[out.length - 1] > 75) out.push(t); k++; }
-  return out;
-};
+// 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
+// 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
+const RL = { t0: 2700, gap: 110, reels: [[16, 1700], [22, 2400], [30, 3200]], ease: [.4, .05, .62, 1.1] };
+const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 260;
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 68 : 54, 310))), cond = tL(...t.c);
-  const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e), last = RL.lead + RL.steps;
-  const reel = Array.from({ length: last + 5 }, (_, i) => `<span>${i === last ? t.e : pool[i % pool.length]}</span>`).join('');
-  const who = ko ? `그래서, ${esc(nm())}의` : `So, ${esc(nmPos())}`;
-  return { dur: 10800, play(el, isStatic) { if (isStatic) return;
-      onAnim($('.trin', el), reelTicks(), () => sfx.tick(.05));
-      onAnim($('.ttn', el), [3950], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); }); titlesBtn(el); },
-    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--from:${-RL.lead};--to:${-last}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
-    <div class="trb"><div class="trr">${reel}</div>${t.t > 1 ? '<u class="tth"></u>' : ''}</div>
-    <div class="trc"><div class="trw"><div class="trr trin">${reel}</div></div></div>
+  const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
+  const reel = (n, k) => `<span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
+  const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
+  return { dur: 13000, play(el, isStatic) { if (isStatic) return;
+      // 도는 동안 타라라락, 한 칸씩 멈출 때 뙁 (갈수록 한 음씩 높게)
+      onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 500) / 95) }, (_, i) => RL.t0 + 260 + i * 95), () => sfx.tick(.028));
+      $$('.slw', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 60], () => { sfx.tick(.16); sfx.mallet([392, 494, 587][i], .11, i - 1); }));
+      onAnim($('.ttn', el), [RLHIT + 200], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); }); titlesBtn(el); },
+    html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
+    <div class="trb">${t.t > 1 ? '<u class="tth"></u>' : ''}</div>
+    <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms">${reel(n, i)}</div></div>`).join('')}</div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['#F6DB8C', '#C48A28', '#FFF4CC', '#E3B04B', '#fff', '#A87420'][i % 6]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
     ${t.t > 2 ? [[20, 82, 22], [80, 104, 26], [14, 262, 16], [86, 270, 18], [70, 66, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
     <em class="trp">${T[ko ? 'ko' : 'en']}</em>
-    <div class="trq" style="font-size:${fitW(who, 42, 330)}px">${who}<br><span style="font-size:${ko ? 42 : 36}px">${ko ? '2026 칭호는...???' : '2026 title is...???'}</span></div>
+    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b>${ko ? '칭호는...?' : 'title is...?'}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map(esc).join('<br>')}</div>
-    <div class="tts" style="top:${Math.round(336 + fs * 2.08 + 14)}px">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div>
-    <div class="ttw" style="top:${Math.round(336 + fs * 2.08 + 84)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 178)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+    <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div>
+    <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 178)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
 // 나머지 칭호: 카드 펼치듯 촤라락 뜬 뒤 빛이 한 줄씩 훑고 감. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
-const TM0 = 900, TMGAP = 110;
+const TM0 = 900, TMGAP = 95;
 window.titleMoreSlide = () => {
   const l = gotTitles().slice(1), n = l.length; if (!n) return null;
   const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
   return { dur: 5200 + n * 700, play(el, isStatic) { if (isStatic) return;
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 60], () => sfx.tick()));
-      onAnim($('.ttbtn', el), [TM0 + n * TMGAP + 500], () => { sfx.clear(); if (l[0].t > 2) sfx.shimmer(.012); }); titlesBtn(el); },
-    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">${deco.speed(26)}
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 160], () => sfx.tick(.05)));
+      onAnim($('.ttbtn', el), [TM0 + n * TMGAP + 700], () => { sfx.clear(); if (l[0].t > 2) sfx.shimmer(.012); }); titlesBtn(el); },
+    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
     <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };

@@ -2002,25 +2002,29 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .rig.arms.tpose :is(.armf,.armb){animation:none}
 .rig.arms.tpose .eye img{animation:rgOpen 9.4s linear infinite}.rig.arms.tpose .eye svg{animation:rgShut 9.4s linear infinite}
 
-/* 올해의 칭호: 그림 룰렛이 돌다가 내 칭호에서 멈춤 */
+/* 올해의 칭호: 슬롯머신 세 칸이 내 칭호 그림으로 맞춰짐 */
 :root{--gold:linear-gradient(125deg,#9A6516,#F6DB8C 20%,#C48A28 40%,#FFF4CC 54%,#B97C20 70%,#F1CC6C 86%,#94600F);--hol:linear-gradient(115deg,rgba(255,0,128,0) 8%,rgba(255,80,160,.62) 22%,rgba(255,220,90,.55) 34%,rgba(90,255,170,.55) 46%,rgba(80,200,255,.62) 58%,rgba(170,110,255,.6) 70%,rgba(255,0,128,0) 86%)}
 .ttbox{position:absolute;left:0;right:0;top:clamp(0px,calc((100vh - 640px) / 2 - 6px),70px);height:640px;color:#fff;text-align:center;transform-origin:50% 0}
 .slide.still .ttbox{top:4px;transform:scale(.94)}
 html.xiab .slide:not(.still) .ttbox{top:14px}
 @media (max-height:699px){.slide:not(.still) .ttbox{transform:scale(.92)}}
 @media (max-height:639px){.slide:not(.still) .ttbox{transform:scale(.84)}}
-.trb{position:absolute;left:-60px;right:-60px;top:138px;height:106px;background:var(--c1);transform:rotate(-6deg);overflow:hidden}
-.trr{position:absolute;left:50%;top:0;height:100%;display:flex;align-items:center;--w:86px;transform:translateX(calc(var(--to) * var(--w) - var(--w) / 2))}
-.trr span{flex:none;width:var(--w);text-align:center;font-size:50px;line-height:1}
-.trb .trr{opacity:.28}
-.trc{position:absolute;left:50%;top:92px;width:196px;height:196px;margin-left:-98px;border-radius:50%;background:var(--tc);box-shadow:0 16px 36px rgba(0,0,0,.42)}
-.trw{position:absolute;inset:5px;border-radius:50%;background:#fff;overflow:hidden}
-.trw .trr{--w:186px}.trw .trr span{font-size:108px}
-.trp{position:absolute;left:50%;top:270px;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
+.trb{position:absolute;left:-60px;right:-60px;top:114px;height:152px;background:var(--c1);transform:rotate(-6deg);overflow:hidden}
+.slm3{position:absolute;left:0;right:0;top:112px;display:flex;justify-content:center;gap:10px}
+.slw{position:relative;width:106px;height:156px;border-radius:22px;background:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.slw:before{content:'';position:absolute;inset:0;z-index:1;border-radius:inherit;box-shadow:inset 0 0 0 4px var(--tc);pointer-events:none}
+.slw:after{content:'';position:absolute;inset:5px;border-radius:17px;background:linear-gradient(#fff 4%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 74%,#fff 96%)}
+.slr{position:absolute;left:0;right:0;top:21px;transform:translateY(calc(var(--n) * -114px))}
+.slr span{display:grid;place-items:center;height:114px;font-size:68px;line-height:1}
+.slr .ab{font-size:72px;color:#16141a}
+.trp{position:absolute;left:50%;top:252px;z-index:2;transform:translateX(-50%);font:900 17px PT;letter-spacing:-.02em;padding:7px 18px;border-radius:99px;background:var(--tc);color:#151318}
 .tier3 .trp{color:#fff}
-.trq{position:absolute;left:0;right:0;top:352px;font-weight:900;line-height:1.2;letter-spacing:-.055em;white-space:nowrap}
+.trq{position:absolute;left:0;right:0;top:346px;white-space:nowrap}
+.trq small,.trq b{display:block}
+.trq small{font-size:19px;font-weight:800;letter-spacing:-.03em;opacity:.72;margin-bottom:7px}
+.trq b{font-size:44px;font-weight:900;line-height:1.16;letter-spacing:-.06em}
 .slide.still .trq{display:none}
-.ttn{position:absolute;left:0;right:0;top:336px;font-weight:900;line-height:1.04;letter-spacing:-.065em;white-space:nowrap}
+.ttn{position:absolute;left:0;right:0;top:338px;font-weight:900;line-height:1.04;letter-spacing:-.065em;white-space:nowrap}
 .tts{position:absolute;left:0;right:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.025em;color:rgba(255,255,255,.78)}
 .ttw{position:absolute;left:0;right:0}
 .ttw div{display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 24px;border-radius:20px;background:#fff;color:#151318;white-space:nowrap}
@@ -2029,15 +2033,13 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .ttw b{font-weight:900;letter-spacing:-.04em}
 /* 히든: 금속 느낌 금색(옐로와 구분) + 도는 빛살 + 금색 색종이 */
 .trray{position:absolute;left:50%;top:190px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;background:repeating-conic-gradient(rgba(246,219,140,.24) 0 7deg,transparent 7deg 18deg);-webkit-mask:radial-gradient(circle,#000 14%,transparent 52%);mask:radial-gradient(circle,#000 14%,transparent 52%)}
-.tier4 .trc:after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(#FFF4CC,#C48A28 12%,#8F5C10 22%,#F6DB8C 34%,#FFF4CC 42%,#B97C20 56%,#94600F 66%,#F6DB8C 78%,#C48A28 90%,#FFF4CC);box-shadow:0 0 34px rgba(246,205,110,.5)}
-.tier4 .trw{z-index:1}.trp{z-index:2}
+.tier4 .slw{box-shadow:0 0 30px rgba(246,205,110,.45)}
+.tier4 .slw:before{box-shadow:none;border:4px solid transparent;background:var(--gold) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
 .tier4 .trp{color:#2a1b02;box-shadow:0 0 0 1px rgba(255,244,204,.7)}
 .tier4 .ttn{text-shadow:0 0 26px rgba(246,205,110,.45)}
 .trcf{position:absolute;left:50%;top:190px;width:9px;height:13px;margin:-6px;border-radius:2px;opacity:0;text-decoration:none}
-.slide.ttl.tier4.play:not(.still) .trray{animation:bpkFade .6s ease 3.8s both,trSpin 40s linear infinite}
-.slide.ttl.tier4.play:not(.still) .trc:after{animation:ttHide .3s ease 3.75s backwards,trSpin 5s linear infinite}
-.slide.ttl.tier4.play:not(.still) .trcf{animation:trCf 2.1s cubic-bezier(.12,.75,.3,1) 3.85s both}
-@keyframes ttHide{from{opacity:0}}
+.slide.ttl.tier4.play:not(.still) .trray{animation:bpkFade .6s ease calc(var(--hit) + 50ms) both,trSpin 40s linear infinite}
+.slide.ttl.tier4.play:not(.still) .trcf{animation:trCf 2.1s cubic-bezier(.12,.75,.3,1) calc(var(--hit) + 100ms) both}
 @keyframes trSpin{to{transform:rotate(360deg)}}
 @keyframes trCf{0%{opacity:0;transform:scale(.4)}8%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 90px)) rotate(var(--r))}}
 /* 등급별 빛: 그린 = 흰 빛 한 줄기, 퍼플 = 홀로그램, 히든 = 금 */
@@ -2045,36 +2047,40 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .tier2 .tth{background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.6) 50%,transparent 60%);transform:translateX(-110%)}
 .tier3 .tth,.tgc.t3.got:before{background:var(--hol);background-size:260% 260%;background-position:42% 42%}
 .tier4 .tth{background:var(--gold);background-size:200% 200%}
-.slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.2s ease-in-out 4s infinite}
-.slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease 3.85s both,holoMove 5s ease-in-out infinite alternate}
-html.iab .slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease 3.85s both}
+.slide.ttl.tier2.play:not(.still) .tth{animation:ttSweep 3.2s ease-in-out calc(var(--hit) + 300ms) infinite}
+.slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease calc(var(--hit) + 100ms) both,holoMove 5s ease-in-out infinite alternate}
+html.iab .slide.ttl:is(.tier3,.tier4).play:not(.still) .tth{animation:bpkFade .6s ease calc(var(--hit) + 100ms) both}
 html.iab .tgc:before{animation:none!important}
 @keyframes ttSweep{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
 .tts1{position:absolute;color:#fff;text-decoration:none;line-height:1;text-shadow:0 0 8px rgba(255,255,255,.9)}
-.slide.ttl.play:not(.still) .tts1{animation:ttTw 1.9s ease-in-out calc(4s + var(--d)) infinite backwards}
+.slide.ttl.play:not(.still) .tts1{animation:ttTw 1.9s ease-in-out calc(var(--hit) + 300ms + var(--d)) infinite backwards}
 @keyframes ttTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 .slide.ttl:not(.play):not(.still) .ttbox{opacity:0}
-.slide.ttl.play:not(.still) .trb{animation:ttPan .55s cubic-bezier(.2,.9,.2,1) both}
-.slide.ttl.play:not(.still) .trr{animation:ttReel 3s var(--e) .7s both}
-.slide.ttl.play:not(.still) .trb .trr{animation:ttReel 3s var(--e) .7s both,ttDim .5s ease 3.8s both}
-.slide.ttl.play:not(.still) .trc{animation:ttPop .5s cubic-bezier(.2,1.4,.4,1) .3s backwards,ttRing .55s cubic-bezier(.3,1.5,.5,1) 3.75s backwards}
-.slide.ttl.play:not(.still) .trc:before{content:'';position:absolute;inset:0;border-radius:50%;background:#2b2733;animation:ttGone .3s ease 3.75s both}
-.slide.ttl.play:not(.still) .trp{animation:ttPill .4s cubic-bezier(.2,1.5,.4,1) 3.95s both}
-.slide.ttl.play:not(.still) .trq{animation:ttPop .5s cubic-bezier(.2,1.3,.4,1) .35s backwards,ttGone .28s ease 3.62s forwards}
-.slide.ttl.play:not(.still) .ttn{animation:ttPop .55s cubic-bezier(.2,1.4,.4,1) 3.9s both}
-.slide.ttl.play:not(.still) .tts{animation:bpkFade .5s ease 4.6s both}
-.slide.ttl.play:not(.still) .ttw{animation:ttPop .45s cubic-bezier(.2,1.3,.4,1) 5.2s both}
-@keyframes ttReel{from{transform:translateX(calc(var(--from) * var(--w) - var(--w) / 2))}to{transform:translateX(calc(var(--to) * var(--w) - var(--w) / 2))}}
-@keyframes ttDim{from{opacity:1}to{opacity:.28}}
-@keyframes ttRing{0%{transform:scale(.84)}100%{transform:none}}
+/* 1 글씨 한 줄씩 → 2 띠 → 3 물음표 세 칸 → 4 돌기(--go) → 5 뙁 뙁 뙁(--stop) → 6 공개(--hit) */
+.slide.ttl.play:not(.still) .trq{animation:ttGone .35s ease calc(var(--hit) - 120ms) forwards}
+.slide.ttl.play:not(.still) .trq>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) .15s backwards}
+.slide.ttl.play:not(.still) .trq>:nth-child(2){animation-delay:.45s}
+.slide.ttl.play:not(.still) .trq>:nth-child(3){animation-delay:.75s}
+.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.2s both}
+.slide.ttl.play:not(.still) .slw{animation:trUp .6s cubic-bezier(.2,1.2,.4,1) calc(1.55s + var(--i) * .16s) backwards,slStop .34s ease-out calc(var(--stop) - 70ms),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
+.slide.ttl.play:not(.still) .slw:before{animation:bpkFade .3s ease var(--hit) backwards}
+.slide.ttl.play:not(.still) .slr{animation:slSpin var(--sp) cubic-bezier(.4,.05,.62,1.1) var(--go) backwards}
+.slide.ttl.play:not(.still) .trp{animation:ttPill .45s cubic-bezier(.2,1.4,.4,1) calc(var(--hit) + 300ms) both}
+.slide.ttl.play:not(.still) .ttn{animation:ttPop .6s cubic-bezier(.2,1.3,.4,1) calc(var(--hit) + 200ms) both}
+.slide.ttl.play:not(.still) .tts{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 900ms) both}
+.slide.ttl.play:not(.still) .ttw{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 1500ms) both}
+@keyframes trUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes trInL{from{transform:rotate(-6deg) translateX(-105%)}to{transform:rotate(-6deg)}}
+@keyframes slSpin{from{transform:none}to{transform:translateY(calc(var(--n) * -114px))}}
+@keyframes slStop{0%{transform:none}35%{transform:translateY(7px) scale(1.05)}100%{transform:none}}
+@keyframes slWin{0%{transform:none}40%{transform:translateY(-12px) scale(1.04)}100%{transform:none}}
 @keyframes ttGone{to{opacity:0}}
 @keyframes ttPill{from{opacity:0;transform:translateX(-50%) scale(.3)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes ttPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes ttPan{from{transform:translateX(-110%) rotate(-6deg)}to{transform:rotate(-6deg)}}
 @keyframes bpkFade{from{opacity:0}to{opacity:1}}
 .ftallbtn.ttbtn{position:absolute;left:50%;right:auto;top:auto;bottom:32px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#151318;font-size:14px;font-weight:900;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .slide.play .ftallbtn.ttbtn{opacity:1}
-.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease 6s backwards}
+.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(var(--hit) + 2.2s) backwards}
 html.xiab .ftallbtn.ttbtn{bottom:104px}
 /* 칭호 구경 창 */
 .tgall h5{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font-size:15px;font-weight:900;letter-spacing:-.03em}
@@ -2120,10 +2126,9 @@ html.xiab .tml{bottom:160px}
 @media (max-height:699px){.tmh{top:62px}.tmh b{font-size:27px}.tml{top:136px;bottom:76px}}
 .slide.tmore:not(.play):not(.still) :is(.tmr,.tmh){opacity:0}
 .slide.tmore.play:not(.still) .tmh{animation:ttPop .6s cubic-bezier(.2,1.3,.4,1) .2s both}
-.slide.tmore.play:not(.still) .tml{perspective:700px}
-.slide.tmore.play:not(.still) .tmr{animation:tmIn .46s cubic-bezier(.2,1.25,.4,1) var(--d) both}
+.slide.tmore.play:not(.still) .tmr{animation:tmIn .95s cubic-bezier(.16,1,.3,1) var(--d) both}
 .tmr:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 70%) 150% 0/220% 100% no-repeat}
-.slide.tmore.play:not(.still) .tmr:after{animation:tmShine .75s ease calc(1500ms + (var(--d) - 900ms) * 2.4 + var(--n) * 110ms)}
+.slide.tmore.play:not(.still) .tmr:after{animation:tmShine .75s ease calc(1700ms + (var(--d) - 900ms) * 1.6 + var(--n) * 95ms)}
 @keyframes tmShine{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
-.slide.tmore.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(1400ms + var(--n) * 110ms) backwards}
-@keyframes tmIn{0%{opacity:0;transform:translateY(-34px) rotateX(-75deg);transform-origin:50% 0}40%{opacity:1}100%{opacity:1;transform:none;transform-origin:50% 0}}
+.slide.tmore.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(1600ms + var(--n) * 95ms) backwards}
+@keyframes tmIn{from{opacity:0;transform:translateY(130px) scale(.94)}45%{opacity:1}to{opacity:1;transform:none}}

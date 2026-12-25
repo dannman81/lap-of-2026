@@ -86,7 +86,7 @@ function buildSlides() {
     const t0 = performance.now(), R = await loadRig(c); if (!R) { rigs[c] = null; return; }
     const rig = h(rigHTML(R)); if (c === 'RUS') rig.classList.add('tpose');
     try { await Promise.all($$('img', rig).map(im => im.decode())); } catch (e) { return; }
-    setTimeout(() => { if (holder.isConnected) $('img', holder).replaceWith(rig); }, Math.max(0, 720 - (performance.now() - t0)));
+    setTimeout(() => { if (holder.isConnected) $('img', holder).replaceWith(rig); }, Math.max(0, 960 - (performance.now() - t0)));
   };
   const openCard = i0 => {
     const v = $('#story'), pp = $('#pp', v), was = pp.textContent === '▶'; if (!was) storyAutoPause(true);
@@ -96,7 +96,7 @@ function buildSlides() {
     const pick = i => {
       $$('.t5mini button', o).forEach((b, k) => b.classList.toggle('on', k === i));
       const c = T5[i], d = DRIVERS[c], tm = TEAMS[d.team], q = drvStats(c), bl = (ko ? window.DRV_BLURB : window.DRV_BLURB_EN || {})?.[c] || '';
-      box.innerHTML = `<div class="dpch"><img src="assets/chars-left-w/${c}.webp?v=16" alt=""></div><div class="dpb" style="background:${tm.c1};color:${tm.on}">
+      box.innerHTML = `<div class="dpch"><div class="dppop"><img src="assets/chars-left-w/${c}.webp?v=16" alt=""></div></div><div class="dpb" style="background:${tm.c1};color:${tm.on}">
         <div class="dph"><b class="ab">${i + 1}</b><div><small>${esc(L(tm))} · No.${d.n}</small><strong>${esc(ko ? d.ko : d.en)}</strong></div></div>
         <div class="dpc"><span>P${q.pos} · ${q.pts}${ko ? '점' : ' pts'}</span><span>${ko ? '우승' : 'Wins'} ${q.w}</span><span>${ko ? '포디움' : 'Podiums'} ${q.pod}</span></div>
         ${bl ? `<div class="dpt">${storyParas(bl).map(x => `<p>${esc(x)}</p>`).join('')}</div>` : ''}</div>`;
@@ -238,7 +238,7 @@ function buildSlides() {
   // if (S.live.length) out.push(liveSlide());
   seal('races');
   // 올해의 팬 유형 (js/titles.js): 한 해를 다 돌아본 뒤의 결론
-  tzc(ko ? `그래서, 2026년의 ${esc(josa(nm(), '은', '는'))}` : 'So, what kind of fan', ko ? '어떤 팬' : `${S.name ? 'was' : 'were'} ${esc(nmIn())}`, 'var(--c3)', '#fff', 'tzy', tzCrowd, '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>?');
+  tzc(ko ? `그래서, 2026년의 ${esc(josa(nm(), '은', '는'))}` : 'So, what kind of fan', ko ? '어떤 팬' : `${S.name ? 'was' : 'were'} ${esc(nmIn())}`, 'var(--c3)', '#fff', 'tzy', tzAsk, '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>?');
   out.push(titleSlide());
   { const more = titleMoreSlide(); if (more) out.push(more); }
   seal('type');

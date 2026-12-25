@@ -118,13 +118,15 @@ const josa = (w, a, b) => { if (w === '나' && b === '가') return '내가'; con
 function theme(k) {
   const p = (k && TEAMS[k]) || NEUTRAL;
   const st = app.style;
-  st.setProperty('--c1', p.c1); st.setProperty('--ink', inkOf(p)); st.setProperty('--c2', p.c2); st.setProperty('--c3', p.c3); st.setProperty('--on', p.on);
+  st.setProperty('--c1', p.c1); st.setProperty('--ink', inkOf(p)); st.setProperty('--ct', ctOf(p)); st.setProperty('--c2', p.c2); st.setProperty('--c3', p.c3); st.setProperty('--on', p.on);
   $('meta[name=theme-color]').setAttribute('content', p.c3);
 }
 const pal = () => TEAMS[S.team] || NEUTRAL;
 // 흰 바탕 위에 쓸 팀 색: c1이 너무 밝으면(캐딜락) c2로
 function inkOf(p) { const h = (p.c1 || '#888').replace('#', ''), n = parseInt(h.length === 3 ? h.replace(/./g, '$&$&') : h, 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255 > .72 ? p.c2 : p.c1; }
 window.inkOf = inkOf;
+// 어두운 바탕 위에 쓸 팀 색 글자: c1이 배경에 묻히는 팀(레드불)은 data.js의 ct로
+const ctOf = p => p.ct || p.c1;
 
 /* ---------- 도우미 ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -197,7 +199,9 @@ const fullEligible = () => S.races === 23 && S.dawn === DAWN.length;
 // 시청 시간: 2026 그랑프리 23경기 우승자 기록 평균(F1 공식 결과, 약 98.6분) × 본 경기 수
 // FULL은 연습주행(일반 17주말 × 3세션 + 스프린트 6주말 × 1세션, 세션당 60분)과 스프린트 6번(약 30분씩)을 더함
 const RACE_AVG_MIN = 98.6 + 60, PRACTICE_MIN = (17 * 3 + 6) * 60, SPRINT_MIN = 6 * (30 + 45); // 퀄리 60분 포함, 스프린트는 스프린트 퀄리 약 45분 포함
-function watchMins() { return Math.round((S.races || 0) * RACE_AVG_MIN); }
+// 하이라이트로 본 사람은 주말당 약 15분(레이스 약 8분 + 퀄리 약 7분)으로 어림. 전부 챙겨 본 히든 유형(FULL)은 원래대로
+const HL_MIN = 15, isHL = () => S.watch === 'H' && fanType() !== 'FULL';
+function watchMins() { return Math.round((S.races || 0) * (isHL() ? HL_MIN : RACE_AVG_MIN)); }
 function fullMins() { return watchMins() + PRACTICE_MIN + SPRINT_MIN; }
 const fmtHM = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return ko ? `${h0}시간${mm ? ` ${mm}분` : ''}` : `${h0}h${mm ? ` ${mm}m` : ''}`; };
 const hmHTML = m => { const ko = S.lang === 'ko', h0 = Math.floor(m / 60), mm = m % 60; return `<b class="ab">${h0}</b><i>${ko ? '시간' : 'h'}</i>${mm ? ` <b class="ab">${mm}</b><i>${ko ? '분' : 'm'}</i>` : ''}`; };
@@ -544,7 +548,7 @@ function driverCard(code, opts = {}) {
   const d = DRIVERS[code], on = opts.on, tm = TEAMS[d.team];
   const c = h(`<button class="dcard ${opts.big ? 'big' : ''} ${on ? 'on' : ''} ${opts.taken ? 'taken' : ''}" style="${on ? '' : `border-left:4px solid ${tm.c1}`}">
     <div class="tw" style="position:static;font-size:10px;opacity:.7">${esc(tm.en.toUpperCase())}</div>
-    <div class="ab" style="${on ? '' : `color:${opts.big ? 'var(--c1)' : '#fff'}`}">${d.n}</div>
+    <div class="ab" style="${on ? '' : `color:${opts.big ? 'var(--ct)' : '#fff'}`}">${d.n}</div>
     <div class="tw">${esc(d.last)}</div>${d.note ? `<small>${esc(L(d.note))}</small>` : ''}
     ${opts.rank ? `<i class="rank">#${opts.rank}</i>` : on && !opts.rank ? '<i class="check">✓</i>' : ''}</button>`);
   return c;
@@ -804,7 +808,7 @@ Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of 
     customHint(b);
     OVERTAKES.forEach((o, i) => {
       const d = DRIVERS[o.d], on = S.overtake && S.overtake.id === o.id;
-      const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : TEAMS[d.team].c1}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b><em class="od">${esc(S.lang === 'ko' ? o.dko : o.den)}</em></span></button>`);
+      const el = h(`<button class="opt ${on ? 'on' : ''}"><span class="ab" style="opacity:1;width:auto;font-size:20px;color:${on ? 'inherit' : ctOf(TEAMS[d.team])}">${d.n}</span><span class="t"><small>${esc(L(o))}${o.winner ? ' 🏆' : ''}</small><b>${esc(d.last)} · ${esc(S.lang === 'ko' ? o.tko : o.ten)}</b><em class="od">${esc(S.lang === 'ko' ? o.dko : o.den)}</em></span></button>`);
       el.onclick = () => { S.overtake = { id: o.id }; save(); rerenderQ(); };
       b.appendChild(el);
     });
@@ -816,7 +820,7 @@ Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of 
 
 function radioCard(r, opts = {}) {
   const d = DRIVERS[r.d], tm = TEAMS[d.team], col = ['ferrari', 'redbull', 'cadillac'].includes(d.team);
-  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${tm.c1}">${esc(d.last)}</span> RADIO</span>${wave(30, tm.c1)}<span class="rnum" style="color:${tm.c1}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""${d.team === 'ferrari' ? ' class="lgsm"' : ''}></div>
+  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${ctOf(tm)}">${esc(d.last)}</span> RADIO</span>${wave(30, ctOf(tm))}<span class="rnum" style="color:${ctOf(tm)}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""${d.team === 'ferrari' ? ' class="lgsm"' : ''}></div>
     <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
 }
 Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' }, sub: { ko: '올해 팬들 사이에서 가장 화제가 됐던 팀 라디오를 모아봤어요', en: 'The team radio messages fans talked about most this year' },
@@ -863,7 +867,7 @@ Q.push({ ch: 4, title: { ko: '올해의 드라이버 TOP 5', en: 'Your driver TO
       for (let i = 0; i < 5; i++) {
         const c = S.top5[i];
         if (c) { const d = DRIVERS[c], tm = TEAMS[d.team]; const el = h(`<button class="t5slot f" style="background:${tm.c1};color:${tm.on}"><div class="sm">#${i + 1}${i === 0 ? ' 🔒' : ''}</div><div class="ab">${d.n}</div><div class="tw">${esc(d.last)}</div></button>`); if (i) el.onclick = () => { S.top5.splice(i, 1); save(); draw(); updateFoot(); }; sl.appendChild(el); }
-        else sl.appendChild(h(`<div class="t5slot"><div class="sm" style="color:var(--c1)">#${i + 1}</div><div class="plus">＋</div></div>`));
+        else sl.appendChild(h(`<div class="t5slot"><div class="sm" style="color:var(--ct)">#${i + 1}</div><div class="plus">＋</div></div>`));
       }
       grid.innerHTML = '';
       Object.keys(DRIVERS).sort((a, b2) => DRIVERS[a].pos - DRIVERS[b2].pos).forEach(c => {
@@ -904,7 +908,7 @@ Q.push({ ch: 5, title: { ko: '나의 2026,\n점수와 한 단어로!', en: 'Your
 Q.push({ ch: 5, title: { ko: '2027 시즌에게\n무전 한 줄 보내기 📻', en: 'Send one radio message\nto the 2027 season 📻' }, sub: { ko: '리캡 마지막에 팀 라디오 카드로 나와요', en: 'It closes your recap as a radio card' },
   ok: () => !!S.msg.trim(),
   render(b) {
-    const c = h(`<div class="wradio"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${L({ ko: '2027 시즌', en: '2027 season' })}</b><small>TEAM RADIO · ${L({ ko: '2027 개막전', en: '2027 OPENER' })}</small></div></div>${wave(16, 'var(--c1)').replace('class="wave"', 'class="wave" style="max-width:60px;color:var(--c1)"')}</div><div class="l"></div>
+    const c = h(`<div class="wradio"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${L({ ko: '2027 시즌', en: '2027 season' })}</b><small>TEAM RADIO · ${L({ ko: '2027 개막전', en: '2027 OPENER' })}</small></div></div>${wave(16, 'var(--c1)').replace('class="wave"', 'class="wave" style="max-width:60px;color:var(--ink)"')}</div><div class="l"></div>
       <textarea maxlength="120" style="font-size:${fitPx(S.msg, 18)}px" placeholder="${L({ ko: '예) 내년엔 첫 우승 가자!', en: 'e.g. First win next year, let’s go!' })}">${esc(S.msg)}</textarea><div class="sm" style="text-align:right;padding:0 14px 10px;font-size:9px;color:#999" id="cnt">${S.msg.length} / 120</div></div>`);
     b.appendChild(c);
     const ta = $('textarea', c); ta.oninput = () => { S.msg = ta.value; save(); ta.style.fontSize = fitPx(S.msg, 18) + 'px'; autoGrow(ta); $('#cnt', c).textContent = `${S.msg.length} / 120`; updateFoot(); }; requestAnimationFrame(() => autoGrow(ta));
@@ -951,7 +955,7 @@ function renderReady() {
     <div class="abs" style="right:-90px;bottom:120px;width:280px;height:280px;border-radius:50%;background:var(--c1)"></div>
     <div class="abs" style="left:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;border:24px solid var(--c2)"></div>
     <div style="flex:1"></div>
-    <div class="ab fadeup" style="font-size:clamp(40px,12.4vw,54px);padding:0 22px;position:relative">CHEQUERED<br><span style="color:var(--c1)">FLAG!</span> 🏁</div>
+    <div class="ab fadeup" style="font-size:clamp(40px,12.4vw,54px);padding:0 22px;position:relative">CHEQUERED<br><span style="color:var(--ct)">FLAG!</span> 🏁</div>
     <div class="fadeup d1" style="padding:16px 22px 0;font-size:22px;font-weight:900;letter-spacing:-.04em;line-height:1.35;position:relative">${ko ? `${esc(nm())}, 드디어 다 했어요!<br>이제 나의 2026을 돌아볼까요?` : `That's every question, ${esc(nm())}!<br>Ready to look back on your 2026?`}</div>
     <div class="fadeup d2" style="padding:10px 22px 0;font-size:13.5px;color:var(--dim);font-weight:600;position:relative">${ko ? (hasMusic ? '소리를 켜고 보면 더 좋아요 🔊' : '화면을 탭하면 넘어가요 · 언제든 뒤로 갈 수 있어요') : (hasMusic ? 'Turn your sound on 🔊' : 'Tap to move on · go back anytime')}</div>
     <div style="flex:1.2"></div>

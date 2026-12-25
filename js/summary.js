@@ -16,8 +16,8 @@ const emW = t => [...String(t)].reduce((n, c) => n + (/[ .,·'!:]/.test(c) ? .28
 const fitW = (t, max, w) => Math.min(max, Math.floor(w / Math.max(.1, emW(t)) * 10) / 10);
 
 /* 위는 연한 팀 색 + 캐릭터, 아래는 어두운 팀 색 + 핵심 기록 */
-function heroCard(min) {
-  const H = min ? 444 : 398, cs = min ? 330 : 300; // 위 칸 높이, 캐릭터 크기
+function heroCard() {
+  const H = 398, cs = 300; // 위 칸 높이, 캐릭터 크기
   const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN;
   const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86); // tx: 아래쪽 색이 살짝 비치는 느낌의 글씨색(글자가 겹친 곳이 진해지지 않게 섞은 색)
   const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 54, S.score ? 188 : 240);
@@ -28,18 +28,17 @@ function heroCard(min) {
   const lines = px => items.reduce((n, x) => { const q = emW(x) * px * (ko ? 1 : .91); return n.w && n.w + q + px * .28 > LW ? { k: n.k + 1, w: q } : { k: n.k, w: n.w + (n.w ? px * .28 : 0) + q }; }, { k: 1, w: 0 }).k;
   let lpx = 13; while (lpx > 9.5 && lines(lpx) > 2) lpx -= .5;
   const lvHTML = !live.length ? null : emW(one) * 14 <= LW ? null : `<div style="font-size:${lpx}px;line-height:16px;font-weight:900;letter-spacing:${ko ? 0 : '-.04em'};margin-top:3px">${items.map(x => `<span style="white-space:nowrap">${esc(x)}</span>`).join(' ')}</div>`;
-  const lv = live.length ? one : (ko ? '내년엔 꼭 가자! 🛋' : 'Next year! 🛋');
   const cell = (a, b, two) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div>${two || `<div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.01em;margin-top:2px;white-space:nowrap">${esc(b)}</div>`}</div>`;
   const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:50px;height:50px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'};box-shadow:0 0 0 2.5px ${ctOf(TEAMS[d.team])}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
   return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk}">
     <div class="abs" style="left:0;right:0;top:0;height:${H}px;background:${lt};color:${tx};overflow:hidden">
-      <div class="abs ab" style="left:0;right:-4px;top:${min ? 118 : 108}px;text-align:${D.n > 9 ? 'center' : 'right'};font-size:${min ? 235 : 225}px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.22">${D.n}</div>
+      <div class="abs ab" style="left:0;right:-4px;top:108px;text-align:${D.n > 9 ? 'center' : 'right'};font-size:225px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.22">${D.n}</div>
       <div class="heroch abs" style="left:${166 - cs / 2}px;top:${H + 4 - cs}px;width:${cs}px;height:${cs}px"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt="" style="width:100%;height:100%;display:block"></div>
       <div class="abs" style="left:20px;right:20px;top:18px;font-size:14px;font-weight:800;white-space:nowrap">${ko ? `${esc(nm())}의 2026은` : `${esc(nmPos())} 2026 was`}</div>
       <div class="abs" style="left:19px;top:36px;height:62px;display:flex;align-items:center;gap:7px;font-size:${ws}px;font-weight:900;letter-spacing:-.06em;white-space:nowrap">${esc(wd)}<span style="font-size:${Math.max(28, ws * .76)}px;letter-spacing:0">${wordEmoji()}</span>${S.score ? `<span class="ab" style="font-size:19px;line-height:1;letter-spacing:0;padding:7px 9px 6px;border-radius:9px;background:${ik};color:${ik === P.c1 ? 'var(--on)' : '#111'}">${S.score}<span style="font-size:11px;opacity:.75">/10</span></span>` : ''}</div></div>
     <div class="abs" style="left:18px;right:18px;top:${H + 15}px">
-      ${min ? '' : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px">
-        ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${cell(`🎟 ${ko ? '직관' : 'Trackside'}${live.length ? (ko ? ` ${live.length}경기` : ` ${live.length}`) : ''}`, lv, lvHTML)}</div>`}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:13px">
+        ${cell(`${ko ? '나의 팬 유형' : 'My fan type'} ${ft || ''}`, L(F))}${live.length ? cell(`🎟 ${ko ? `직관 ${live.length}경기` : `Trackside ${live.length}`}`, one, lvHTML) : cell(ko ? '🏆 베스트 레이스' : '🏆 Best race', S.best.length ? raceName(R(S.best[0])).replace('-Catalunya', '') : '-')}</div>
       <div style="font-size:11px;font-weight:700;opacity:.65;margin-bottom:8px">${ko ? '올해의 드라이버 TOP 5' : 'My driver TOP 5'}</div>
       <div style="display:flex;justify-content:space-between">${S.top5.map(face).join('')}</div></div>
     <div class="abs" style="left:20px;right:20px;bottom:12px;display:flex;justify-content:space-between;font:700 9.5px SM,PT;letter-spacing:.08em;opacity:.6"><span>LAP OF 2026</span><span>${esc(D.last)} ${D.n}</span></div></div></div>`;

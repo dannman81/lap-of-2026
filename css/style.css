@@ -2226,3 +2226,11 @@ html.xiab .tml{bottom:160px}
 .bpeek.bup :is(i,img){--dn:calc(100% + var(--lift))}
 @keyframes bpkUp{from{transform:translateY(var(--dn,110%))}to{transform:none}}
 @keyframes bpkDown{from{transform:none}to{transform:translateY(var(--dn,110%))}}
+/* 경기를 고르면 캐릭터가 먼저 살짝 떴다가 원 아래로 쏙 내려가고, 빈 원이 슈욱 줄어듦 */
+.slide.bopened .bpeek img{animation:bpkDrop .34s ease-in both}
+.slide.bopened .bpeek.bup img{animation-name:bpkDropIn}
+.slide.bopened .bpeek i{animation:bpkShrink .3s cubic-bezier(.5,-.35,.8,.5) .26s both}
+@keyframes bpkDrop{0%{transform:none}28%{transform:translateY(-4%)}100%{transform:translateY(110%)}}
+@keyframes bpkDropIn{0%{transform:none;clip-path:circle(calc(var(--pw) * .57) at 50% calc(100% - var(--pw) * .57))}28%{transform:translateY(-4%);clip-path:circle(calc(var(--pw) * .57) at 50% calc(104% - var(--pw) * .57))}100%{transform:translateY(110%);clip-path:circle(calc(var(--pw) * .57) at 50% calc(-10% - var(--pw) * .57))}}
+@keyframes bpkShrink{from{transform:none}to{transform:scale(0)}}
+.slide.bopened .blist{z-index:3}

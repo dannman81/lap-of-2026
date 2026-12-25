@@ -320,7 +320,7 @@ function buildSlides() {
   out.push({ dur: 0, radio: true, html: () => `<div class="slide ovs" style="background:${ovT.c3 || '#111'}">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 80% 18%,${ovT.c1}33,transparent 55%)"></div>
     <div class="sl-title fadeup" style="top:62px">${ko ? '올해의 오버테이크 🏎' : 'Overtake of the year 🏎'}</div>
-    <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}">
+    <div class="abs ovc popin" style="--tc:${ovT.c1};--to:${ovT.on}${ovD.team === 'cadillac' ? ';--trk:.18' : ''}">
       ${ov ? `<div class="ovtag">${esc(L(ov))}${ov.winner ? ' 🏆' : ''}</div>` : `<div class="ovtag">${ko ? '내가 기억하는 추월' : 'From my memory'}</div>`}
       <div class="ab ovbig">${ov ? ovD.n : '»'}</div>
       <div class="ovtrack"><i></i></div>

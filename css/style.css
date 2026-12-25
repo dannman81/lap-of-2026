@@ -1954,6 +1954,5 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .slide.bsel.bintro.play:not(.still) .brx:nth-child(3){animation:lateOn .01s linear 2.45s backwards}
 .scrs.play:not(.still) .scratch.s2:first-child:not(.revealed){animation:scrIn .7s cubic-bezier(.2,.8,.2,1) .75s backwards,lateOn .01s linear .75s backwards}
 
-/* 오버테이크: 추월하는 차가 팀 색, 추월당하는 차는 회색. 팀 색 카드에 묻히지 않게 길은 아스팔트 색 */
-.ovc .ovtrack{background:#3b3d47}
-.ovc .ovtrack i{opacity:.55}
+/* 오버테이크: 추월하는 차가 팀 색, 추월당하는 차는 회색. 길은 카드 색이 비치는 어두운 톤 */
+.ovc .ovtrack{background:rgba(0,0,0,var(--trk,.32))}

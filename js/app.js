@@ -627,51 +627,27 @@ const isLand = (lon, lat) => { const m = landMask(); let x = Math.floor((lon + 1
 // 글자가 길어지면 글씨 크기를 줄여서 카드 안에 다 들어가게
 function fitPx(txt, base) { const n = (txt || '').length; return n <= 30 ? base : n <= 60 ? base - 2 : n <= 90 ? base - 4 : base - 5; }
 function autoGrow(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 2 + 'px'; }
-// 지구본 타일: 화면이 아니라 지구 표면에 붙은 칸이라 돌리면 같이 돌고, 가장자리로 갈수록 납작해짐. 칸마다 가운데와 네 모서리의 단위 벡터를 저장
-const TILES = {};
-function globeTiles(step) {
-  if (TILES[step]) return TILES[step];
-  const land = [], sea = [], rad = Math.PI / 180, vec = (lon, lat) => { const c = Math.cos(lat * rad); return [c * Math.cos(lon * rad), c * Math.sin(lon * rad), Math.sin(lat * rad)]; };
-  const rows = Math.round(180 / step), dy = 180 / rows;
-  for (let r = 0; r < rows; r++) { // 한 줄의 칸 수는 몇 줄씩 같게 두어 세로줄이 반듯하게 맞음
-    const lat = -90 + (r + .5) * dy, n = Math.max(3, Math.round(360 / dy * Math.pow(.8, Math.round(Math.log(Math.cos(lat * rad)) / Math.log(.8))))), dx = 360 / n;
-    for (let k = 0; k < n; k++) {
-      const lon = -180 + (k + .5) * dx; let hit = 0;
-      for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (isLand(lon + a * dx * .33, lat + b * dy * .33)) hit++;
-      if (hit >= 4) { const x = dx * .465, y = dy * .465; land.push([...vec(lon, lat), ...vec(lon - x, lat - y), ...vec(lon + x, lat - y), ...vec(lon + x, lat + y), ...vec(lon - x, lat + y)]); }
-      else if (!hit) sea.push(vec(lon, lat));
-    }
-  }
-  return TILES[step] = { land, sea };
-}
-// 납작한 단색 픽셀 지구본. 칸이 땅과 함께 돌고 가장자리에서 넘어감 (빛·그림자·솟은 땅은 나연이 뺌)
-function paintGlobe(g, W, R0, rot, c1, zoom) {
-  const { land, sea } = globeTiles(zoom < 1.5 ? 2.3 : zoom < 2.3 ? 1.6 : 1.2), m = W / 2, rad = Math.PI / 180, l = -rot[0] * rad, p = -rot[1] * rad;
-  const sl = Math.sin(l), cl = Math.cos(l), sp = Math.sin(p), cp = Math.cos(p), pad = R0 * .05, u = Math.max(1, W / 750);
-  const X = (v, i) => m + (cl * v[i + 1] - sl * v[i]) * R0, Y = (v, i) => m - (cp * v[i + 2] - sp * (cl * v[i] + sl * v[i + 1])) * R0, Z = v => sp * v[2] + cp * (cl * v[0] + sl * v[1]);
-  const seen = (x, y) => x > -pad && y > -pad && x < W + pad && y < W + pad;
-  g.globalAlpha = 1; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(m, m, R0, 0, 7); g.fill();
-  g.fillStyle = '#fff'; g.globalAlpha = .16;
-  for (const v of sea) { if (Z(v) < .05) continue; const x = X(v, 0), y = Y(v, 0); if (seen(x, y)) g.fillRect(x - u, y - u, 2 * u, 2 * u); }
-  g.fillStyle = c1;
-  for (const v of land) {
-    const z = Z(v); if (z < .02 || !seen(X(v, 0), Y(v, 0))) continue;
-    g.globalAlpha = .5 + .5 * Math.cos(Math.sqrt(1 - Math.min(1, z * z)) * 1.2);
-    g.beginPath(); g.moveTo(X(v, 3), Y(v, 3)); for (let i = 6; i < 15; i += 3) g.lineTo(X(v, i), Y(v, i)); g.closePath(); g.fill();
-  }
-  g.globalAlpha = 1;
-}
 function globe(container, { selected, onTap, label, still, over }) {
   const wrap = h('<div class="globewrap"><canvas></canvas>' + (still ? '' : '<div class="gzoom"><button data-z="1" aria-label="zoom in">+</button><button data-z="-1" aria-label="zoom out">−</button></div>') + '</div>'); container.appendChild(wrap);
   if (still) wrap.classList.add('still');
   const cv = $('canvas', wrap), g = cv.getContext('2d');
   let rot = [-10, -25], W = 0, P, tip = null, zoom = 1;
   const ZMAX = 3;
-  const size = () => { W = Math.min(1200, Math.round(wrap.offsetWidth * (devicePixelRatio || 1))); cv.width = cv.height = W; };
+  const size = () => { W = Math.round(wrap.offsetWidth * (devicePixelRatio || 1)); cv.width = cv.height = W; };
   const proj = () => d3.geoOrthographic().rotate(rot).scale(W * 0.45 * zoom).translate([W / 2, W / 2]).clipAngle(90);
   function draw() {
     if (!W) size(); P = proj();
-    g.clearRect(0, 0, W, W); paintGlobe(g, W, W * 0.45 * zoom, rot, getComputedStyle(app).getPropertyValue('--c1').trim(), zoom);
+    const c1 = getComputedStyle(app).getPropertyValue('--c1').trim();
+    g.clearRect(0, 0, W, W);
+    const R0 = W * 0.45 * zoom; g.fillStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.arc(W / 2, W / 2, R0, 0, 7); g.fill();
+    const s = Math.max(8, Math.round(W / 56));
+    for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) {
+      const cx = x + s / 2, cy = y + s / 2, dd = Math.hypot(cx - W / 2, cy - W / 2); if (dd > R0) continue;
+      const ll = P.invert([cx, cy]); if (!ll) continue;
+      if (isLand(ll[0], ll[1])) { g.globalAlpha = .5 + .5 * Math.cos(dd / R0 * 1.2); g.fillStyle = c1; g.fillRect(x + 1, y + 1, s - 2, s - 2); }
+      else { g.globalAlpha = .16; g.fillStyle = '#fff'; g.fillRect(cx - 1, cy - 1, 2, 2); }
+    }
+    g.globalAlpha = 1;
     const sel = selected();
     if (!over) RACES.forEach(r => {
       if (d3.geoDistance([r.lon, r.lat], [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return;
@@ -729,7 +705,7 @@ function globe(container, { selected, onTap, label, still, over }) {
   function stillApi() {
     let spinId = 0; // 도는 중에 다른 곳으로 넘기면 앞의 회전은 그만둠
     return { draw, set(lon, lat) { spinId++; rot = [-lon, -lat]; draw(); }, spinTo(rn, ms = 1800, cont, noTip) { const id = ++spinId;
-      const r = R(rn), to = [-r.lon, -r.lat], from = cont ? rot.slice() : [to[0] + 150, to[1] + 14]; if (cont) { while (to[0] - from[0] > 180) to[0] -= 360; while (to[0] - from[0] < -180) to[0] += 360; } rot = from.slice(); let t0 = null; tip && tip.remove();
+      const r = R(rn), to = [-r.lon, -r.lat], from = cont ? rot.slice() : [to[0] + 70, to[1] + 8]; if (cont) { while (to[0] - from[0] > 180) to[0] -= 360; while (to[0] - from[0] < -180) to[0] += 360; } rot = from.slice(); let t0 = null; tip && tip.remove();
       const step = t => { if (id !== spinId) return; if (t0 == null) t0 = t; const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
         rot = [from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e]; draw(); if (k < 1) requestAnimationFrame(step); else if (!noTip) showTip(r); };
       document.fonts.load('13px AB').then(() => requestAnimationFrame(step), () => requestAnimationFrame(step));

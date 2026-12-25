@@ -20,7 +20,7 @@ const wDrv = () => ['P' + DRIVERS[S.driver].pos, '', tL(DRIVERS[S.driver].ko, DR
    c: 조건, m: 가린 조건(없으면 숫자만 ?로 가림), d: 두 줄 설명, w: 이유 */
 const TITLES = [
   { t: 4, g: 'full', e: '🏆', ko: ['풀 레이스', '디스턴스'], en: ['Full Race', 'Distance'], on: () => fanType() === 'FULL',
-    c: ['전 경기, 새벽 경기, 연습주행까지 전부', 'Every single session'], dko: ['연습주행부터 체커기까지', '한 바퀴도 놓치지 않았어요'], den: ['From FP1 to the flag,', 'you never missed a lap'], w: wRaces('2026 시즌 전 경기', 'every race of 2026') },
+    c: ['모든 경기 + 연습주행까지', 'Every single session'], dko: ['연습주행부터 체커기까지', '한 바퀴도 놓치지 않았어요'], den: ['From FP1 to the flag,', 'you never missed a lap'], w: wRaces('2026 시즌 전 경기', 'every race of 2026') },
   { t: 4, g: 'live', e: '🏠', ko: ['서킷이', '본가인 사람'], en: ['Lives at', 'the Circuit'], on: () => S.live.length >= 10,
     c: ['직관 10경기 이상', 'Trackside at 10+ races'], dko: ['집보다 그랜드스탠드에서', '보낸 주말이 더 많았어요'], den: ['More weekends in the stands', 'than on the sofa'], w: wLive },
   { t: 4, g: 'zone', e: '🌐', ko: ['시차', '없는 사람'], en: ['No Such Thing', 'as Jet Lag'], on: () => S.dawn >= DAWN.length && S.live.length >= 3,
@@ -113,7 +113,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 const RL = { t0: 2700, gap: 110, reels: [[16, 1700], [22, 2400], [30, 3200]], ease: [.4, .05, .62, 1.1] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 260;
 window.titleSlide = () => {
-  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 68 : 54, 310))), cond = tL(...t.c);
+  const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
   const reel = (n, k) => `<span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
@@ -134,14 +134,14 @@ window.titleSlide = () => {
     <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 178)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
-// 나머지 칭호: 카드 펼치듯 촤라락 뜬 뒤 빛이 한 줄씩 훑고 감. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
-const TM0 = 900, TMGAP = 95;
+// 나머지 칭호: 카드 펼치듯 촤라락. 어둡게 올라오며 한 줄씩 밝아짐. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
+const TM0 = 900, TMGAP = 120;
 window.titleMoreSlide = () => {
   const l = gotTitles().slice(1), n = l.length; if (!n) return null;
   const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
   return { dur: 5200 + n * 700, play(el, isStatic) { if (isStatic) return;
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 160], () => sfx.tick(.05)));
-      onAnim($('.ttbtn', el), [TM0 + n * TMGAP + 700], () => { sfx.clear(); if (l[0].t > 2) sfx.shimmer(.012); }); titlesBtn(el); },
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 220], () => { if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
+      titlesBtn(el); },
     html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
     <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>

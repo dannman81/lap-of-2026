@@ -2109,7 +2109,7 @@ html.xiab .ftallbtn.ttbtn{bottom:104px}
 .tgc.me i{background:var(--c1);color:var(--on)}
 @media (max-height:699px){.ftallbtn.ttbtn{bottom:22px}}
 .tgall.ftall{background:rgba(10,9,13,.97)}
-/* 나머지 칭호: 촤라락 떴다가 빛이 한 줄씩 훑음 */
+/* 나머지 칭호: 어둡게 올라오며 한 줄씩 밝아짐 */
 .tmh{position:absolute;left:22px;right:22px;top:72px;display:flex;align-items:flex-end;justify-content:space-between;color:#fff}
 .tmh b{font-size:31px;font-weight:900;line-height:1.12;letter-spacing:-.055em}
 .tmh .ab{font-size:52px;line-height:.9;letter-spacing:-.04em;color:var(--ct,var(--c1))}
@@ -2131,9 +2131,6 @@ html.xiab .tml{bottom:160px}
 @media (max-height:699px){.tmh{top:62px}.tmh b{font-size:27px}.tml{top:136px;bottom:76px}}
 .slide.tmore:not(.play):not(.still) :is(.tmr,.tmh){opacity:0}
 .slide.tmore.play:not(.still) .tmh{animation:ttPop .6s cubic-bezier(.2,1.3,.4,1) .2s both}
-.slide.tmore.play:not(.still) .tmr{animation:tmIn .95s cubic-bezier(.16,1,.3,1) var(--d) both}
-.tmr:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.34) 50%,transparent 70%) 150% 0/220% 100% no-repeat}
-.slide.tmore.play:not(.still) .tmr:after{animation:tmShine .75s ease calc(1700ms + (var(--d) - 900ms) * 1.6 + var(--n) * 95ms)}
-@keyframes tmShine{0%{opacity:1;background-position:150% 0}100%{opacity:1;background-position:-60% 0}}
-.slide.tmore.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(1600ms + var(--n) * 95ms) backwards}
-@keyframes tmIn{from{opacity:0;transform:translateY(130px) scale(.94)}45%{opacity:1}to{opacity:1;transform:none}}
+.slide.tmore.play:not(.still) .tmr{animation:tmIn 1.25s cubic-bezier(.22,.9,.3,1) var(--d) both}
+.slide.tmore.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(1900ms + var(--n) * 120ms) backwards}
+@keyframes tmIn{0%{opacity:0;transform:translateY(54px);filter:brightness(.25)}50%{opacity:1;filter:brightness(1.4)}100%{opacity:1;transform:none;filter:brightness(1)}}

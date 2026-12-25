@@ -134,7 +134,7 @@ function buildSlides() {
     const fit = () => {
       let top = .1; // 그림 위쪽 빈 여백 비율: 말풍선을 머리 바로 위에 붙이려고 잼
       try { const c = document.createElement('canvas'); c.width = c.height = 60; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 60, 60); const d = x.getImageData(0, 0, 60, 60).data; let k = 3; while (k < d.length && d[k] < 60) k += 4; if (k < d.length) top = Math.floor(k / 240) / 60; } catch (e) {}
-      const room = el.clientHeight - last.parentElement.offsetTop - last.offsetTop - last.offsetHeight - 60, vis = .88 - top;
+      const room = el.clientHeight - last.parentElement.offsetTop - last.offsetTop - last.offsetHeight - 72, vis = .88 - top;
       const w = Math.min(290, room / vis);
       pk.classList.toggle('nochar', w < 130);
       pk.style.setProperty('--pw', Math.round(w) + 'px'); pk.style.setProperty('--ph', Math.round(w < 130 ? Math.max(0, room - 4) : w * vis) + 'px');
@@ -167,7 +167,7 @@ function buildSlides() {
     <div class="bcirc">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><svg viewBox="-4 -4 108 108"><path pathLength="1" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s" d="${CIRCUITS[rn]}"/></svg></div>` : '').join('')}</div>
     <div class="bclabs">${S.best.map((rn, i) => window.CIRCUITS && CIRCUITS[rn] ? `<div class="bci${i === S.best.length - 1 ? ' last' : ''}" data-rn="${rn}" style="animation-delay:${(.9 + i * 1.4).toFixed(2)}s"><b class="ab">${i + 1}</b><span>${esc(R(rn).venue)}</span></div>` : '').join('')}</div>
     <div class="sl-title fadeup">${ko ? `${esc(nm())}의\n베스트 레이스 TOP 3` : `${esc(nmPos())}\nbest races`}</div>
-    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
+    ${window.VIDEO_MODE ? `<div class="abs" style="left:14px;right:14px;top:150px">${S.best.map((rn, i) => raceRow(rn, i, i === 0)).join('')}</div>` : `<div class="blist">${S.best.map((rn, i) => raceBox(rn, i)).join('')}</div><div class="bpeek" aria-hidden="true" style="--db:${DRV_BG[S.driver] || '#FFF3D6'}"><i></i><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt=""><span>${ko ? '어떤 경기부터 볼까요? 👆' : 'Which race first? 👆'}</span></div>`}</div>` });
   // 6 직관 (큰 지구본, js/live-globe.js)
   if (S.live.length) out.push(liveSlide());
   // 6-2 올해의 칭호 (js/titles.js): 앞에서 본 레이스 기록의 결론
@@ -334,9 +334,6 @@ function buildSlides() {
         <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + inkOf(P) + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
         <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
     <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${(S.msg || '').split(' ').map((wd, k) => `<span class="mw" style="animation-delay:${(4.15 + k * .09).toFixed(2)}s">${esc(wd)}</span>`).join(' ')}</b></div><i class="mring"></i></div>${emojiRain(wordEmoji())}</div>` });
-  // 나연: 전체 정리로 들어가기 전에 한마디. 지나온 이야기 그림들이 가운데로 모임 (배경은 다음 장면과 같게)
-  tzc(ko ? '여기까지의 이야기' : 'That was your season.', ko ? '모아서 볼까요?' : 'Shall we put it together?', '#0B0B10', '#fff', 'tzg', { dur: 3700, dots: false, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
-    ${[['🏁', -170, -190], ['😆', -110, -270], [myTitle().e, -30, -230], ['💔', 40, -280], ['🏎️', 120, -240], ['📻', 170, -180]].map(([e, x, y], i) => `<i class="tzge" style="--x:${x}px;--y:${y}px;--tx:${(i - 2.5) * 44}px;--d:${(.5 + i * .12).toFixed(2)}s">${e}</i>`).join('')}` });
   // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
   // 한눈에: 아래 버튼과 겹치면 먼저 여백을 줄이고, 그래도 넘치면 칸 전체를 살짝 작게
   const fitGlance = el => { const g = $('.sumg', el), btn = $('#sn'); if (!g || !btn) return;
@@ -350,11 +347,11 @@ function buildSlides() {
     const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
     while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
     big.forEach((b, i) => { const a = b.getBoundingClientRect(), z = to[i].getBoundingClientRect(); b.style.setProperty('--fx', (z.left - a.left).toFixed(1) + 'px'); b.style.setProperty('--fy', (z.top - a.top).toFixed(1) + 'px'); b.style.setProperty('--fs', (z.width / a.width).toFixed(4)); });
-    // 소리는 짧고 깔끔하게: 칸마다 같은 높이의 작은 "톡", 다 뜨면 맑은 화음 한 번 (제목은 소리 없음)
+    // 소리: 칸마다 같은 높이의 작은 "톡", 다 뜨고 빛이 훑을 때 화려하게 차르르릉 (제목은 소리 없음)
     const ts = $$('.sumg .fadeup', el).map(x => parseFloat(x.style.transitionDelay) * 1000), fin = Math.max(...ts) + 550;
     el.style.setProperty('--fin', fin + 'ms');
     el._cts = ts.map(t => setTimeout(() => sfx.tick(), t + 90));
-    el._cts.push(setTimeout(() => oneShine(el), fin - 200)); el._t1 = setTimeout(() => sfx.clear(), fin); }, html: () => {
+    el._cts.push(setTimeout(() => oneShine(el), fin - 200)); el._t1 = setTimeout(() => sfx.gala(), fin + 120); }, html: () => {
     const mt = myTitle();
     const hm = momentData('happy') || {}, sm = momentData('sad') || {};
     const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
@@ -367,7 +364,7 @@ function buildSlides() {
     return `<div class="slide" style="background:#0B0B10">
     <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
     <div class="abs glh" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span></div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px"><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div></div>
-    <div class="abs glbig"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div>
+    <div class="abs glbig"><div class="glem">${[['🏁', -170, -190], ['😆', -110, -270], [mt.e, -30, -230], ['💔', 40, -280], ['🏎️', 120, -240], ['📻', 170, -180]].map(([e, x, y], i) => `<i style="--x:${x}px;--y:${y}px;--tx:${(i - 2.5) * 44}px;--i:${i}">${e}</i>`).join('')}</div><span>${ko ? '여기까지의 이야기, 모아서 볼까요?' : 'Your whole season, all in one place'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div>
     <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
     <div class="sumg">
       <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>

@@ -1880,11 +1880,11 @@ html.xiab .scrs .hint{bottom:112px!important}
 /* 나연: 한눈에 — 제목이 분리 장면처럼 크게 떴다가(1.7초) 제자리로 올라가고, 그 뒤 칸이 차례로 */
 .glbig{inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none}
 .glbig span{display:block;white-space:nowrap;transform-origin:0 0;opacity:0}
-.glbig span:nth-child(1){font-size:17px;font-weight:800}
-.glbig span:nth-child(2){font-size:clamp(38px,12vw,54px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
+.glbig span:nth-of-type(1){font-size:17px;font-weight:800}
+.glbig span:nth-of-type(2){font-size:clamp(38px,12vw,54px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
 .slide.play .glbig span{animation:glSoft 1s cubic-bezier(.2,.7,.2,1) .3s forwards,glFly .85s cubic-bezier(.6,0,.2,1) 3s forwards,glOut .12s linear 3.85s forwards}
 @keyframes glSoft{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.slide.play .glbig span:nth-child(2){animation-delay:.95s,3s,3.85s}
+.slide.play .glbig span:nth-of-type(2){animation-delay:.95s,3s,3.85s}
 @keyframes glFly{from{opacity:1;transform:none}to{opacity:1;transform:translate(var(--fx),var(--fy)) scale(var(--fs))}}
 @keyframes glOut{from{opacity:1}to{opacity:0}}
 .glh span{display:inline-block}
@@ -1970,12 +1970,15 @@ html.xiab .lgme.one{bottom:calc(50px + var(--xb))}
 .bpeek{position:absolute;left:0;right:0;bottom:0;height:100%;overflow:hidden;pointer-events:none;visibility:hidden}
 .slide.bsel .bpeek.ready{visibility:visible}
 .bpeek img{position:absolute;left:50%;bottom:calc(var(--pw) * -.12);width:var(--pw);height:var(--pw);margin-left:calc(var(--pw) / -2);transform:translateY(110%);transform-origin:50% 100%}
-.bpeek.nochar img{display:none}
-.bpeek span{position:absolute;left:50%;bottom:calc(var(--ph) + 12px);transform:translateX(-50%) scale(0);transform-origin:50% 120%;background:#fff;color:#222;font:800 13px PT;letter-spacing:-.01em;padding:8px 13px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.bpeek.nochar :is(img,i){display:none}
+/* 모자와 배경이 같은 팀 컬러라 묻힘 → 뒤에 그 드라이버의 카드 배경색 원 */
+.bpeek i{position:absolute;left:50%;bottom:calc(var(--ph) + 14px - var(--pw) * 1.14);width:calc(var(--pw) * 1.14);height:calc(var(--pw) * 1.14);margin-left:calc(var(--pw) * -.57);border-radius:50%;background:var(--db);transform:translateY(110%)}
+.bpeek span{position:absolute;left:50%;bottom:calc(var(--ph) + 24px);transform:translateX(-50%) scale(0);transform-origin:50% 120%;background:#fff;color:#222;font:800 13px PT;letter-spacing:-.01em;padding:8px 13px;border-radius:99px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.12)}
 .bpeek span::after{content:'';position:absolute;left:50%;bottom:-4px;width:9px;height:9px;margin-left:-4.5px;background:#fff;border-radius:2px;transform:rotate(45deg)}
 .slide.bsel.play:not(.bopened) .bpeek.ready img{animation:bpkUp .6s cubic-bezier(.3,1.35,.5,1) 1.35s both,bpkSway 3.2s ease-in-out 2.15s infinite}
 .slide.bsel.play:not(.bopened) .bpeek.ready span{animation:bpkSay .35s cubic-bezier(.3,1.5,.5,1) 1.85s both}
-.slide.bopened .bpeek img{animation:bpkDown .32s ease-in both}
+.slide.bsel.play:not(.bopened) .bpeek.ready i{animation:bpkUp .6s cubic-bezier(.3,1.2,.5,1) 1.25s both}
+.slide.bopened .bpeek :is(img,i){animation:bpkDown .32s ease-in both}
 .slide.bopened .bpeek span{display:none}
 @keyframes bpkUp{from{transform:translateY(110%)}to{transform:none}}
 @keyframes bpkDown{from{transform:none}to{transform:translateY(110%)}}
@@ -2182,11 +2185,10 @@ html.xiab .tml{bottom:160px}
 .slide.tmore.play:not(.still) .tmr small{animation:bpkFade .6s ease calc(var(--d) + 300ms) both}
 .slide.tmore.play:not(.still) .tmr em{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--d) + 400ms) both}
 @keyframes tmIn{0%{opacity:0;transform:translateY(54px);filter:brightness(.25)}50%{opacity:1;filter:brightness(1.4)}100%{opacity:1;transform:none;filter:brightness(1)}}
-/* 모아서 볼까요?: 그림들이 가장자리에서 글씨 위 한 줄로 모임 */
-.tzge{position:absolute;left:50%;top:calc(50% - 96px);margin-left:-17px;width:34px;text-align:center;font-style:normal;font-size:30px;line-height:1.2;transform:translate(var(--tx),0)}
-.slide.tzg:not(.play) .tzge{opacity:0}
-.slide.tzg.play:not(.still) .tzge{animation:tzGather 1.3s cubic-bezier(.3,.9,.25,1) var(--d) both}
+/* 한눈에 제목: 이야기 그림들이 글씨 위로 모였다가, 제목이 올라갈 때 아래 칸 속으로 쏙 들어감 */
+.glem{position:relative;width:100%;height:40px;margin-bottom:12px}
+.glem i{position:absolute;left:50%;top:0;margin-left:-17px;width:34px;text-align:center;font-style:normal;font-size:30px;line-height:1.2;opacity:0}
+.slide.play .glem i{animation:tzGather 1.2s cubic-bezier(.3,.9,.25,1) calc(.2s + var(--i) * .1s) forwards,glDrop .7s cubic-bezier(.6,0,.6,1) calc(2.95s + var(--i) * .05s) forwards}
 @keyframes tzGather{0%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5)}30%{opacity:1}100%{opacity:1;transform:translate(var(--tx),0)}}
-.slide.tzg.play .tzfv .fv1{animation:fvin .5s ease .2s both,tzOut .45s ease 3.1s forwards}
-.slide.tzg.play .tzfv .fv2{animation:fvin .6s cubic-bezier(.2,1.3,.4,1) .9s both,tzOut .45s ease 3.1s forwards}
-.slide.tzg.play:not(.still) .tzge{animation:tzGather 1.3s cubic-bezier(.3,.9,.25,1) var(--d) both,tzOut .45s ease 3.1s forwards}
+@keyframes glDrop{0%{opacity:1;transform:translate(var(--tx),0)}70%{opacity:1}100%{opacity:0;transform:translate(calc(var(--tx) * 1.3),190px) scale(.5)}}
+.slide.play .glbig span:nth-of-type(1){animation:glSoft .9s cubic-bezier(.2,.7,.2,1) .35s forwards,glOut .35s ease 2.95s forwards}

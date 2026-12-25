@@ -1599,8 +1599,7 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 .slide.tzc .tzfv{color:var(--tzi,#fff)!important}
 .slide.tzc.play .tzfv .fv1{animation:fvin .6s ease .2s both,tzOut .4s ease var(--tzo,2.75s) forwards}
 .slide.tzc.play .tzfv .fv2{animation:fvin .7s cubic-bezier(.2,1.3,.4,1) .95s both,tzOut .4s ease var(--tzo,2.75s) forwards} /* 나연: 두 줄 멘트는 천천히 한 줄씩 */
-.slide.tzf{--tzo:2.45s}
-.slide.tzf .tzfv{z-index:6}
+.slide.tzc .tzfv{z-index:6}
 
 /* 베스트 레이스 등장: 박스가 펼쳐질 때 칩 → 글 순서로 스르륵 */
 .blist .brx.on.reveal .bc{animation:bpIn .35s ease .12s both}
@@ -2042,11 +2041,6 @@ html.xiab .slide:not(.still) .ttbox{top:14px}
 .trp:before{content:'';position:absolute;left:12px;right:12px;top:4px;height:9px;border-radius:9px;background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,0))}
 .tier1 .trp{--pe:#B08F00}.tier3 .trp{--pe:#7A32B8}.tier4 .trp{--pe:#7A4E0C}
 .tier3 .trp{color:#fff}
-.trq{position:absolute;left:0;right:0;top:346px;white-space:nowrap}
-.trq small,.trq b{display:block}
-.trq small{font-size:19px;font-weight:800;letter-spacing:-.03em;opacity:.72;margin-bottom:7px}
-.trq b{font-size:44px;font-weight:900;line-height:1.16;letter-spacing:-.06em}
-.slide.still .trq{display:none}
 .ttn span,.tts span{display:inline-block}
 .ttn{position:absolute;left:0;right:0;top:338px;font-weight:900;line-height:1.04;letter-spacing:-.065em;white-space:nowrap}
 .tts{position:absolute;left:0;right:0;font-size:17px;font-weight:700;line-height:1.45;letter-spacing:-.025em;color:rgba(255,255,255,.78)}
@@ -2081,11 +2075,8 @@ html.iab .tgc:before{animation:none!important}
 @keyframes ttTw{0%,100%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1)}}
 .slide.ttl:not(.play):not(.still) .ttbox{opacity:0}
 /* 1 글씨 한 줄씩 → 2 띠 → 3 물음표 세 칸 → 4 돌기(--go) → 5 뙁 뙁 뙁(--stop) → 6 공개(--hit) */
-.slide.ttl.play:not(.still) .trq{animation:ttGone .18s ease var(--hit) forwards}
-.slide.ttl.play:not(.still) .trq>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
-.slide.ttl.play:not(.still) .trq>b{animation-delay:.95s}
-.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.75s both}
-.slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s both,var(--thud)}
+.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) .1s both}
+.slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s both,var(--thud)}
 .slide.ttl.play:not(.still) .slm3{animation:var(--thud)}
 /* 도는 동안 덜덜, 다 맞으면 쾅: 커지며 좌우로 흔들 + 번쩍 + 사방으로 선 */
 .slide.ttl.play:not(.still) .tmw{animation:tmGrow 1.5s cubic-bezier(.3,.1,.2,1) var(--hit) both,tmRat .09s linear var(--t0) var(--rat),tmBang .62s ease-out var(--hit)}
@@ -2111,7 +2102,7 @@ html.iab .tgc:before{animation:none!important}
 @keyframes trGlow{from{box-shadow:inset 0 3px 0 rgba(255,255,255,.6)}}
 .slide.ttl.play:not(.still) .sla{animation:slSharp var(--sp) linear var(--go) both}
 .slide.ttl.play:not(.still) .slb{animation:slBlur var(--sp) linear var(--go) both}
-.slide.ttl.play:not(.still) .slw{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s backwards,slStop .2s ease-out var(--stop),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
+.slide.ttl.play:not(.still) .slw{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards,slStop .2s ease-out var(--stop),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
 .slide.ttl.play:not(.still) .slw:before{animation:bpkFade .08s ease var(--hit) backwards}
 .slide.ttl.play:not(.still) .slr{animation:slSpin var(--sp) var(--e) var(--go) backwards}
 .slide.ttl.play:not(.still) .trp{animation:ttPill .45s cubic-bezier(.2,1.4,.4,1) calc(var(--hit) + 1s) both}
@@ -2196,8 +2187,8 @@ html.xiab .tml{bottom:160px}
 .lgme.one.mid{bottom:auto!important}
 .lgme.one b{font-size:18px}.lgme.one small{font-size:12px}
 /* 나연: "다음으로..."가 먼저 떴다 사라진 뒤 울고 웃었던 → 나머지는 전부 1.5초 뒤로 */
-.slide.tzf{--tzo:2.95s}
-.slide.tzf.play .tzm.m1{animation-delay:1.1s,1.75s,2.95s}.slide.tzf.play .tzm.m2{animation-delay:1.25s,1.9s,2.95s}.slide.tzf.play .tzm.m3{animation-delay:1.4s,2.05s,2.95s}.slide.tzf.play .tzm.m4{animation-delay:1.55s,2.2s,2.95s}
+.slide.tzc{--tzo:2.95s}
+.slide.tzc.play .tzm.m1{animation-delay:1.1s,1.75s,2.95s}.slide.tzc.play .tzm.m2{animation-delay:1.25s,1.9s,2.95s}.slide.tzc.play .tzm.m3{animation-delay:1.4s,2.05s,2.95s}.slide.tzc.play .tzm.m4{animation-delay:1.55s,2.2s,2.95s}
 /* 본 레이스 수: 큰 숫자 + 23칸 + 기록 줄 */
 .rcm{left:22px;right:22px;top:160px}
 .rcn{display:flex;align-items:baseline;gap:10px}
@@ -2275,7 +2266,6 @@ html.xiab .slide:not(.still) .mstack{bottom:150px}
 .tmore .tmr small i{width:11px;height:11px;font-size:7px;margin-right:5px}
 .tgall .tgc.got:not(.me) i{font-size:8.5px;padding:2px 4.5px}
 /* 팬 유형 장면 글씨 크기를 다른 장면(제목 25px, 연결 멘트 28px)에 맞춤(나연 12-25) */
-.trq{top:352px}.trq small{font-size:15px;margin-bottom:6px}.trq b{font-size:28px;line-height:1.3;letter-spacing:-.04em}
 .tmh b{font-size:clamp(21px,6.4vw,25px);line-height:1.28;letter-spacing:-.04em}.tmh .ab{font-size:40px}
 /* 직관 장면(나연 12-25 "어색해"): 지구본이 전체 → 나라로 다가감 */
 @property --lgm{syntax:'<length>';inherits:false;initial-value:-60px}
@@ -2367,3 +2357,15 @@ html.xiab .dcbox{bottom:calc(174px + var(--xb))}
 .radios .rsub{padding:9px 11px 11px;border-top:1px solid rgba(255,255,255,.12)}
 .radios .rsub p{margin:0 0 5px;font-size:12px;font-weight:800;line-height:1.38;letter-spacing:-.02em;word-break:keep-all}
 .radios .rsub small{display:block;font-size:10.5px;font-weight:600;line-height:1.35;color:rgba(255,255,255,.55);word-break:keep-all}
+/* 연결 장면 카드: 네 장면이 같은 틀, 물음표 카드는 슬롯머신과 같은 글꼴 */
+.tzy .tzm span{color:#fff;top:50px}
+.tzy .tzm.m1 span{color:var(--on)}
+.tzm .lab i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}
+@media (max-height:719px){.slide:not(.still) .tzm{width:106px;height:122px}.slide:not(.still) .tzm span{top:40px;font-size:40px}
+.tzm.m1{top:calc(50% - 226px)}.tzm.m2{top:calc(50% - 196px)}.tzm.m3{top:calc(50% + 74px)}.tzm.m4{top:calc(50% + 92px)}}
+/* 슬롯머신은 화면 가운데서 돌다가, 결과가 나오면 위로 올라가며 아래에 글이 나옴 */
+.slide.ttl{--sd:max(0px,calc(50vh - 235px))}
+@media (max-height:699px){.slide.ttl{--sd:max(0px,calc(50vh - 170px))}}
+html.xiab .slide.ttl{--sd:max(0px,calc(50vh - 200px))}
+.slide.ttl.play:not(.still) .ttbox{animation:ttRise .9s cubic-bezier(.3,.1,.2,1) calc(var(--hit) + .45s) backwards}
+@keyframes ttRise{from{translate:0 var(--sd)}to{translate:0 0}}

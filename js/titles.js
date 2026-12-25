@@ -108,9 +108,9 @@ function titlesOverlay() {
 const TTBTN = () => `<button class="ftallbtn ttbtn">${tL('다른 팬 유형 구경하기 ›', 'See other fan types ›')}</button>`;
 const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e.stopPropagation(); titlesOverlay(); }; };
 
-// 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
+// 대표 칭호: 슬롯머신(질문은 앞의 연결 장면에서). 화면 가운데에 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2700, gap: 0, reels: [[24, 1900], [35, 2900], [48, 4100]], ease: [.3, 0, .6, .9] };
+const RL = { t0: 1150, gap: 0, reels: [[24, 1900], [35, 2900], [48, 4100]], ease: [.3, 0, .6, .9] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 한 칸씩 1초 남짓 사이를 두고 느려지다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 46 : 39, 300))), cond = tL(...t.c);
@@ -119,7 +119,6 @@ window.titleSlide = () => {
   const shine = t.t > 3 ? '<u class="tth"></u>' : ''; // 히든이면 기계 몸통이 금색으로
   // 결과가 나오면 기계가 커짐(--mz = 다 큰 크기). 좁은 화면에서는 레버가 잘리지 않을 만큼만
   const mz = Math.min(innerHeight >= 700 ? 1.1 : 1, (Math.min(innerWidth, 430) / (innerHeight >= 700 ? 1 : innerHeight >= 640 ? .92 : .84) - 14) / 352);
-  const who = ko ? `2026년의 ${josa(nm(), '은', '는')}` : 'What kind of fan', who2 = ko ? '어떤 팬...?' : `${S.name ? "was" : "were"} ${nmIn()}...?`;
   return { dur: RLHIT + 8500, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
       const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
@@ -138,7 +137,6 @@ window.titleSlide = () => {
     <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms"><div class="sla">${reel(n, i)}</div><div class="slb">${reel(n, i)}</div></div></div>`).join('')}</div><i class="tmfl"></i>
     <em class="trp">${T[ko ? 'ko' : 'en']}</em></div>
     ${t.t > 3 ? Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 6.283 + (i % 3) * .2, d = 150 + (i * 53) % 130; return `<s class="trcf" style="--x:${Math.round(Math.cos(a) * d)}px;--y:${Math.round(Math.sin(a) * d * 1.15)}px;--r:${(i * 97) % 720 - 360}deg;background:${['var(--c1)', 'var(--c2)', '#fff'][i % 3]};${i % 4 ? '' : 'border-radius:50%;'}"></s>`; }).join('') : ''}
-    <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 28, 320)}px">${esc(who)}</b><b style="font-size:${fitW(who2, 28, 320)}px">${esc(who2)}</b></div>
     <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
     <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 200)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };

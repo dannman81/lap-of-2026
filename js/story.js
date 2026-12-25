@@ -122,9 +122,10 @@ function buildSlides() {
     ${miniRow('abs fadeup')}
     <button class="abs t5try hint">${ko ? '눌러서 자세히 보기 👆' : 'Tap for their season 👆'}</button></div>` });
   // 연결 장면(주제가 바뀔 때 한 번씩): 작은 윗줄 + 큰 아랫줄, 터치 없이 바로 다음 장면으로
-  const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
+  // 연결 장면은 모두 같은 틀: 가운데 두 줄 + 다음에 볼 것을 담은 기울어진 카드 네 장(cards: [그림, 이름])
+  const tzc = (l1, l2, bg, ink, cls, cards = [], tail = '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>') => out.push({ dur: 3500, tz: true, html: () => `<div class="slide tz tzc ${cls}" style="background:${bg};--tzi:${ink}">${cards.map(([e, t], i) => `<div class="tzm m${i + 1}"><div class="lab">${e.length > 1 ? e + ' ' : ''}${t}</div><span${e.length > 1 ? '' : ' class="ab"'}>${e}</span></div>`).join('')}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${tail}</div></div></div>` });
   seal('start');
-  tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
+  tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', ko ? [['📺', '본 레이스'], ['🏆', '베스트 TOP 3'], ['🌙', '새벽 경기'], ['🌍', '그랑프리']] : [['📺', 'Races'], ['🏆', 'Best TOP 3'], ['🌙', 'Late nights'], ['🌍', 'Grands Prix']], '');
   // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
   // 칸이 채워지는 시각(ms): 빠르게 시작해 끝으로 갈수록 간격이 45 → 365ms로 벌어짐
   const rcTimes = n => { const t = [750]; for (let k = 1; k < n; k++) t.push(Math.round(t[k - 1] + 45 + 320 * Math.exp(-(n - 1 - k) / 3.2))); return t; };
@@ -237,10 +238,11 @@ function buildSlides() {
   // if (S.live.length) out.push(liveSlide());
   seal('races');
   // 올해의 팬 유형 (js/titles.js): 한 해를 다 돌아본 뒤의 결론
+  tzc(ko ? `그래서, 2026년의 ${esc(josa(nm(), '은', '는'))}` : 'So, what kind of fan', ko ? '어떤 팬' : `${S.name ? 'was' : 'were'} ${esc(nmIn())}`, 'var(--c3)', '#fff', 'tzy', (ko ? ['옐로', '그린', '퍼플', '히든'] : ['Yellow', 'Green', 'Purple', 'Hidden']).map((x, i) => ['?', `<i style="background:${TIERS[i + 1].c}"></i>${x}`]), '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>?');
   out.push(titleSlide());
   { const more = titleMoreSlide(); if (more) out.push(more); }
   seal('type');
-  tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', 'var(--c1)', 'var(--on)', 'tzf', { dur: 3500, inner: `${[['m1', '😆', ko ? '기뻤던 순간' : 'Happy'], ['m2', '💔', ko ? '아팠던 순간' : 'Sad'], ['m3', '🏎', ko ? '오버테이크' : 'Overtake'], ['m4', '📻', ko ? '팀 라디오' : 'Team radio']].map(([c, e, t]) => `<div class="tzm ${c}"><div class="lab">${e} ${t}</div><span>${e}</span></div>`).join('')}` });
+  tzc(ko ? '울고 웃었던' : 'The laughs and the tears,', ko ? '잊을 수 없는 그 순간들' : 'those unforgettable moments', 'var(--c1)', 'var(--on)', 'tzf', ko ? [['😆', '기뻤던 순간'], ['💔', '아팠던 순간'], ['🏎', '오버테이크'], ['📻', '팀 라디오']] : [['😆', 'Happy'], ['💔', 'Sad'], ['🏎', 'Overtake'], ['📻', 'Team radio']]);
   // 7 기쁜 + 슬픈 순간 (긁으면 다음 카드가 올라옴)
   const mCard = (k, em, lab) => { const m = momentData(k) || {}; return `<div class="scratch s2" data-k="${k}"><div class="lab">${lab}</div><div class="ph" data-photo="${k}">${em}</div><div class="tx"><small>${esc(m.when || '')}</small><b>${esc(m.what || '')}</b></div><canvas></canvas></div>`; };
   out.push({ dur: 0, scratch: true, html: () => `<div class="slide scrs" style="background:var(--c1);color:var(--on)">
@@ -344,7 +346,7 @@ function buildSlides() {
       el._low = setTimeout(lower, V ? 900 : 1500);
     } });
   seal('pack');
-  tzc(ko ? '마지막으로' : 'And finally,', ko ? '2026 시즌을 마무리하며' : 'wrapping up your 2026 season', 'var(--c1)', 'var(--on)', 'tzw');
+  tzc(ko ? '마지막으로' : 'And finally,', ko ? '2026 시즌을 마무리하며' : 'wrapping up your 2026 season', 'var(--c1)', 'var(--on)', 'tzw', ko ? [['💬', '올해의 한 단어'], ['💌', '2027에게'], ['🏁', '체커기'], ['🎁', '최종 카드']] : [['💬', 'One word'], ['💌', 'To 2027'], ['🏁', 'The flag'], ['🎁', 'Final card']]);
   // 10 한 단어(2026) → 2027 무전: 한 장면 안에서 2027 패널이 확 올라옴
   const w = wordText();
   out.push({ dur: 0, play(el, isStatic) { if (isStatic) return;

@@ -734,7 +734,7 @@ Q.push({ ch: 2, title: { ko: '직관 간 경기가 있나요?', en: 'Did you go 
 function momentQ(key, emoji) {
   return (b) => {
     const cur = S[key] || {};
-    let tab = cur.src || 'D';
+    let tab = cur.src === 'T' ? 'T' : 'D'; // 직접 입력('C')은 탭이 아니라 아래 칸
     const chips = h(`<div class="chips"><button class="chip" data-s="T">${esc(L(TEAMS[S.team]))}</button><button class="chip" data-s="D">${DRIVERS[S.driver].n} ${esc(DRIVERS[S.driver].last)}</button></div>`);
     b.appendChild(chips);
     const list = h('<div></div>'); b.appendChild(list);

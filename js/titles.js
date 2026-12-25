@@ -110,18 +110,20 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2700, gap: 110, reels: [[16, 1700], [22, 2400], [30, 3200]], ease: [.4, .05, .62, 1.1] };
-const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 260;
+const RL = { t0: 3500, gap: 110, reels: [[13, 1400], [19, 2100], [26, 2900]], ease: [.4, .05, .62, 1.1] };
+const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 300;
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
   const T = TIERS[t.t], pool = TITLES.filter(x => x.t < 4 && x !== t).map((x, i, a) => a[(i * 7) % a.length].e);
   const reel = (n, k) => `<span class="ab">?</span>${Array.from({ length: n + 1 }, (_, i) => `<span>${i === n - 1 ? t.e : pool[(i * 5 + k * 7) % pool.length]}</span>`).join('')}`;
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
-  return { dur: 13000, play(el, isStatic) { if (isStatic) return;
+  return { dur: RLHIT + 8600, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 타라라락, 한 칸씩 멈출 때 뙁 (갈수록 한 음씩 높게)
       onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 500) / 95) }, (_, i) => RL.t0 + 260 + i * 95), () => sfx.tick(.028));
       $$('.slw', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 60], () => { sfx.tick(.16); sfx.mallet([392, 494, 587][i], .11, i - 1); }));
-      onAnim($('.ttn', el), [RLHIT + 200], () => { sfx.pop(); sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); }); titlesBtn(el); },
+      onAnim($('.trp', el), [RLHIT + 500], () => sfx.pop());
+      onAnim($('.ttn span', el), [RLHIT + 1100], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
+      onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb">${t.t > 1 ? '<u class="tth"></u>' : ''}</div>
     <div class="slm3">${RL.reels.map(([n, d], i) => `<div class="slw" style="--i:${i};--stop:${RLSTOP[i]}ms"><div class="slr" style="--n:${n};--sp:${d}ms;--go:${RL.t0 + i * RL.gap}ms">${reel(n, i)}</div></div>`).join('')}</div>
@@ -129,21 +131,22 @@ window.titleSlide = () => {
     ${t.t > 2 ? [[20, 82, 22], [80, 104, 26], [14, 262, 16], [86, 270, 18], [70, 66, 14], ...(t.t > 3 ? [[8, 150, 20], [93, 190, 16], [32, 40, 16], [10, 420, 18], [91, 400, 22], [7, 560, 14], [94, 520, 14]] : [])].map(([x, y, z], i) => `<s class="tts1" style="left:${x}%;top:${y}px;font-size:${z}px;--d:${(i * .37).toFixed(2)}s">✦</s>`).join('') : ''}
     <em class="trp">${T[ko ? 'ko' : 'en']}</em>
     <div class="trq"><small>${ko ? '그래서,' : 'So,'}</small><b style="font-size:${fitW(who, 44, 320)}px">${esc(who)}</b><b>${ko ? '칭호는...?' : 'title is...?'}</b></div>
-    <div class="ttn" style="font-size:${fs}px">${nm2.map(esc).join('<br>')}</div>
-    <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map(esc).join('<br>')}</div>
-    <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 178)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
+    <div class="ttn" style="font-size:${fs}px">${nm2.map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
+    <div class="tts" style="top:${Math.round(338 + fs * 2.08 + 12)}px">${(ko ? t.dko : t.den).map((x, i) => `<span style="--i:${i}">${esc(x)}</span>`).join('<br>')}</div>
+    <div class="ttw" style="top:${Math.round(338 + fs * 2.08 + 80)}px"><div><span class="ab">${big}<small>${unit}</small></span><b style="font-size:${fitW(cond, 17, 200)}px">✓ ${esc(cond)}</b></div></div></div>${all.length > 1 ? '' : TTBTN()}</div>` };
 };
 
 // 나머지 칭호: 카드 펼치듯 촤라락. 어둡게 올라오며 한 줄씩 밝아짐. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
-const TM0 = 900, TMGAP = 120;
+// 한 줄 안에서도 그림·이름 → 조건 → 숫자 순서. +N은 줄이 뜰 때마다 하나씩 올라감
+const TM0 = 1100;
 window.titleMoreSlide = () => {
-  const l = gotTitles().slice(1), n = l.length; if (!n) return null;
+  const l = gotTitles().slice(1), n = l.length, gap = n > 6 ? 260 : 380; if (!n) return null;
   const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
-  return { dur: 5200 + n * 700, play(el, isStatic) { if (isStatic) return;
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * TMGAP + 220], () => { if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
+  return { dur: TM0 + n * gap + 3600 + n * 350, play(el, isStatic) { if (isStatic) return; const sum = $('.tmh .ab', el);
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 200], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
       titlesBtn(el); },
-    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--n:${n}">
+    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--end:${TM0 + n * gap + 900}ms">
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
-    <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * TMGAP}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
+    <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * gap}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };
 };

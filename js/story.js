@@ -334,6 +334,9 @@ function buildSlides() {
         <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + inkOf(P) + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
         <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
     <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${(S.msg || '').split(' ').map((wd, k) => `<span class="mw" style="animation-delay:${(4.15 + k * .09).toFixed(2)}s">${esc(wd)}</span>`).join(' ')}</b></div><i class="mring"></i></div>${emojiRain(wordEmoji())}</div>` });
+  // 나연: 전체 정리로 들어가기 전에 한마디. 지나온 이야기 그림들이 가운데로 모임 (배경은 다음 장면과 같게)
+  tzc(ko ? '여기까지의 이야기' : 'That was your season.', ko ? '모아서 볼까요?' : 'Shall we put it together?', '#0B0B10', '#fff', 'tzg', { dur: 3700, dots: false, inner: `<div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
+    ${[['🏁', -170, -190], ['😆', -110, -270], [myTitle().e, -30, -230], ['💔', 40, -280], ['🏎️', 120, -240], ['📻', 170, -180]].map(([e, x, y], i) => `<i class="tzge" style="--x:${x}px;--y:${y}px;--tx:${(i - 2.5) * 44}px;--d:${(.5 + i * .12).toFixed(2)}s">${e}</i>`).join('')}` });
   // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
   // 한눈에: 아래 버튼과 겹치면 먼저 여백을 줄이고, 그래도 넘치면 칸 전체를 살짝 작게
   const fitGlance = el => { const g = $('.sumg', el), btn = $('#sn'); if (!g || !btn) return;

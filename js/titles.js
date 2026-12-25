@@ -52,7 +52,7 @@ const TITLES = [
   { t: 2, g: 'live', e: '🎫', ko: ['서킷 공기', '마셔 본 사람'], en: ['Been There,', 'Heard That'], on: () => S.live.length >= 1,
     c: ['직관 1경기 이상', 'Trackside at 1+ race'], dko: ['그 소리와 그 냄새는', '가 본 사람만 알아요'], den: ['That sound, that smell:', 'you had to be there'], w: wLive },
   { t: 2, g: 'write', e: '✍️', ko: ['나만의', '명장면 작가'], en: ['Moment', 'Writer'], on: () => ['happy', 'sad'].some(k => S[k] && S[k].src === 'C' && S[k].text),
-    c: ['기쁜·슬픈 순간을 직접 적기', 'Write your own moment'], m: ['순간을 ??? 적기', 'Write ??? moment'], dko: ['남이 고른 명장면 말고', '내 장면을 직접 적었어요'], den: ['No ready-made highlights,', 'you wrote your own'], w: () => { const n = ['happy', 'sad'].filter(k => S[k] && S[k].src === 'C' && S[k].text).length; return [n, tL('장면', n > 1 ? 'moments' : 'moment'), tL('직접 적은 순간', 'in your own words')]; } },
+    c: ['기쁜·슬픈 순간을 직접 적기', 'Write your own moment'], dko: ['남이 고른 명장면 말고', '내 장면을 직접 적었어요'], den: ['No ready-made highlights,', 'you wrote your own'], w: () => { const n = ['happy', 'sad'].filter(k => S[k] && S[k].src === 'C' && S[k].text).length; return [n, tL('장면', n > 1 ? 'moments' : 'moment'), tL('직접 적은 순간', 'in your own words')]; } },
 
   { t: 1, g: 'rewind', e: '⏪', ko: ['우승 장면', '무한 재생'], en: ['Win on', 'Repeat'], on: () => S.best.some(n => tPos(n) === 1),
     c: ['베스트 레이스에 내 드라이버 우승 경기 넣기', 'Their win in your best races'], dko: ['그 우승은 몇 번을 봐도', '처음처럼 좋아요'], den: ['That win never gets old,', 'however many replays'], w: () => tRaces(S.best.filter(n => tPos(n) === 1)) },
@@ -84,7 +84,7 @@ const myTitle = () => gotTitles()[0];
 const titleName = t => (S.lang === 'ko' ? t.ko : t.en).join(' ');
 
 /* 칭호 구경 창: 받은 것은 전부 공개. 못 받은 것은 어려울수록 숨김
-   옐로 = 다 보임, 그린 = 숫자만 ?, 퍼플 = 이름 일부와 그림도 가림, 히든 = 전부 비밀 */
+   옐로·그린 = 다 보임, 퍼플 = 이름 일부와 그림도 가림, 히든 = 전부 비밀 */
 function titlesOverlay() {
   const ko = S.lang === 'ko', got = gotTitles(), story = $('#story'), pp = $('#pp'), wasPaused = !pp || pp.textContent === '▶';
   const main = got[0], q = x => x.replace(/\d+/g, '?');
@@ -94,11 +94,11 @@ function titlesOverlay() {
     // 같은 묶음의 더 높은 칭호를 받았으면 낮은 것도 이룬 셈이라 공개
     const have = got.includes(t), open = have || t.on(), c = t.c[ko ? 0 : 1], nm1 = ko ? t.ko : t.en;
     const name = open || t.t < 3 ? titleName(t) : t.t === 3 ? `${nm1[0].split(' ')[0]} ???` : '?????';
-    const cond = open || t.t === 1 ? c : t.t === 4 ? (ko ? '달성하면 열려요' : 'Unlock to reveal') : t.m ? t.m[ko ? 0 : 1] : q(c);
+    const cond = open || t.t < 3 ? c : t.t === 4 ? (ko ? '달성하면 열려요' : 'Unlock to reveal') : t.m ? t.m[ko ? 0 : 1] : q(c);
     return `<div class="tgc t${t.t}${open ? ' got' : ''}${t === main ? ' me' : ''}"><span class="tge${!open && t.t > 2 ? ' dark' : ''}">${!open && t.t === 4 ? '🔒' : t.e}</span><b>${esc(name)}</b><small>${esc(cond)}</small>${t === main ? `<i>${ko ? '대표' : '★'}</i>` : open ? '<i>✓</i>' : ''}</div>`;
   };
   const o = h(`<div class="ftall tgall"><div class="fthead"><b>${ko ? '칭호 구경하기' : 'All titles'}<small> ${TITLES.filter(t => t.on()).length}/${TITLES.length}</small></b><button aria-label="close">✕</button></div>
-    <p>${ko ? 'F1 섹터 기록처럼 옐로, 그린, 퍼플 순서로 어려워요.<br>어려운 칭호일수록 조건이 숨어 있어요.' : 'Like F1 sector times: yellow, green, then purple.<br>The harder the title, the less we tell you.'}</p>
+    <p>${ko ? 'F1 섹터 기록처럼 옐로, 그린, 퍼플 순서로 어려워요.<br>퍼플과 히든은 조건이 숨어 있어요.' : 'Like F1 sector times: yellow, green, then purple.<br>Purple and hidden ones keep their secrets.'}</p>
     ${[4, 3, 2, 1].map(k => { const l = TITLES.filter(t => t.t === k); return `<h5 style="--tc:${TIERS[k].c}">${TIERS[k][ko ? 'ko' : 'en']}<span>${l.filter(t => t.on()).length}/${l.length}</span></h5><div class="tgg">${l.map(tile).join('')}</div>`; }).join('')}</div>`);
   o.onclick = e => e.stopPropagation();
   $('.fthead button', o).onclick = () => { o.remove(); if (story) story.classList.remove('notap'); if (!wasPaused) pp.click(); };

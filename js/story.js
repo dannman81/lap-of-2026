@@ -64,7 +64,6 @@ function buildSlides() {
       ${[['P' + st.pos, ko ? '최종 순위' : 'Final'], [st.pts, ko ? '포인트' : 'Points'], [st.w, ko ? '우승' : 'Wins'], [st.pod, ko ? '포디움' : 'Podiums']].map(([a, b]) => `<div class="drvst" style="background:color-mix(in srgb,var(--c3),#fff 9%);border-radius:12px;padding:10px 0"><div class="ab" style="font-size:22px;color:var(--ct)">${a}</div><div style="font-size:10px;font-weight:700;opacity:.7;margin-top:4px">${b}</div></div>`).join('')}</div></div>` });
   // 연결 장면(주제가 바뀔 때 한 번씩): 작은 윗줄 + 큰 아랫줄, 터치 없이 바로 다음 장면으로
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
-  tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
   // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
   // 칸이 채워지는 시각(ms): 빠르게 시작해 끝으로 갈수록 간격이 45 → 365ms로 벌어짐
   const rcTimes = n => { const t = [750]; for (let k = 1; k < n; k++) t.push(Math.round(t[k - 1] + 45 + 320 * Math.exp(-(n - 1 - k) / 3.2))); return t; };
@@ -239,7 +238,6 @@ function buildSlides() {
         <div class="tkname"><small>${esc(d.en.split(' ')[0].toUpperCase())}</small><b>${esc(d.last)}</b></div></div>
         <div class="tkst"><div><b class="ab">P${s2.pos}</b><small>${ko ? '최종 순위' : 'FINAL'}</small></div><div><b class="ab">${s2.pts}</b><small>PTS</small></div><div><b class="ab">${s2.w}</b><small>${ko ? '우승' : 'WINS'}</small></div><div><b class="ab">${s2.pod}</b><small>${ko ? '포디움' : 'PODIUMS'}</small></div></div>
         ${bl ? `<p class="tkbl">${esc(bl)}</p>` : ''}</div></div></div>`; };
-  tzc(ko ? '그리고' : 'And now', ko ? '올해 내 마음속 TOP 5는' : 'your top 5 drivers of the year', '#0B0B10', '#fff', 'tzk');
   out.push({ dur: 0, pack: true, html: () => `<div class="slide t5s${window.VIDEO_MODE || innerHeight < 720 ? ' t5m' : ''}" style="background:#0B0B10">
     <div class="abs t5bg" style="inset:0;background:radial-gradient(circle at 50% 40%,${P.c1}55,transparent 60%)"></div>
     <div class="abs t5dark"></div>
@@ -337,52 +335,6 @@ function buildSlides() {
         <div class="wradio" style="box-shadow:0 14px 30px rgba(0,0,0,.4)"><div class="h"><div><div class="ic">📻</div><div><b>${esc(nm())} → ${ko ? '2027 시즌' : '2027 season'}</b><small>TEAM RADIO · ${ko ? '2027 개막전' : '2027 OPENER'}</small></div></div>${wave(16, P.c1).replace('class="wave"', 'class="wave" style="max-width:60px;color:' + inkOf(P) + '"')}</div><div class="l"></div><div class="m" style="font-size:${fitPx(S.msg, 17)}px">${esc(S.msg)}</div></div>
         <div style="text-align:center;font-size:12.5px;font-weight:700;opacity:.7;margin-top:12px">${ko ? 'Copy that. 2027에 만나요 🏁' : 'Copy that. See you in 2027 🏁'}</div></div></div>
     <div class="msgbig"><div><small>📻 ${esc(nm())} → 2027</small><b style="font-size:${(S.msg || '').length <= 20 ? 48 : (S.msg || '').length <= 50 ? 38 : (S.msg || '').length <= 90 ? 30 : 25}px">${(S.msg || '').split(' ').map((wd, k) => `<span class="mw" style="animation-delay:${(4.15 + k * .09).toFixed(2)}s">${esc(wd)}</span>`).join(' ')}</b></div><i class="mring"></i></div>${emojiRain(wordEmoji())}</div>` });
-  // 11 한눈에 보는 나의 2026 (엔딩 직전 전체 요약)
-  // 한눈에: 아래 버튼과 겹치면 먼저 여백을 줄이고, 그래도 넘치면 칸 전체를 살짝 작게
-  const fitGlance = el => { const g = $('.sumg', el), btn = $('#sn'); if (!g || !btn) return;
-    const room = () => btn.getBoundingClientRect().top - 8 - g.getBoundingClientRect().top;
-    if (g.offsetHeight > room()) el.classList.add('gtight');
-    const sc = room() / g.offsetHeight; if (sc < 1) { g.style.transformOrigin = '50% 0'; g.style.transform = `scale(${Math.max(.72, sc).toFixed(3)})`; } };
-  // 반짝임: 칸마다 전체 크기의 같은 빛을 두고 칸 위치만큼 당겨, 큰 판 하나를 한 번에 훑는 것처럼 보이게
-  const oneShine = el => { const g = $('.sumg', el); if (!g) return; g.style.setProperty('--gw', g.offsetWidth + 'px'); g.style.setProperty('--gh', g.offsetHeight + 'px'); $$('.st', g).forEach(x => { x.style.setProperty('--gx', -x.offsetLeft + 'px'); x.style.setProperty('--gy', -x.offsetTop + 'px'); }); };
-  out.push({ dur: 13500, play(el, isStatic) { fitGlance(el); oneShine(el); if (isStatic) return;
-    // 큰 제목 두 줄이 각각 제목 자리로 줄어들며 날아가게, 옮길 거리와 배율을 재 둠
-    const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
-    while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
-    big.forEach((b, i) => { const a = b.getBoundingClientRect(), z = to[i].getBoundingClientRect(); b.style.setProperty('--fx', (z.left - a.left).toFixed(1) + 'px'); b.style.setProperty('--fy', (z.top - a.top).toFixed(1) + 'px'); b.style.setProperty('--fs', (z.width / a.width).toFixed(4)); });
-    // 소리: 칸마다 같은 높이의 작은 "톡", 다 뜨고 빛이 훑을 때 종소리 띠리리링 (제목은 소리 없음)
-    const ts = $$('.sumg .fadeup', el).map(x => parseFloat(x.style.transitionDelay) * 1000), fin = Math.max(...ts) + 550;
-    el.style.setProperty('--fin', fin + 'ms');
-    el._cts = ts.map(t => setTimeout(() => sfx.tick(), t + 90));
-    el._cts.push(setTimeout(() => oneShine(el), fin - 200)); el._t1 = setTimeout(() => sfx.gala(), fin + 120); }, html: () => {
-    const mt = myTitle();
-    const hm = momentData('happy') || {}, sm = momentData('sad') || {};
-    const ov2 = S.overtake && S.overtake.id ? OVERTAKES.find(o => o.id === S.overtake.id) : null;
-    const rd2 = radioData() || {}, rd2D = DRIVERS[rd2.d] || D;
-    const b1 = S.best && S.best.length ? raceName(R(S.best[0])) : '-';
-    const wt = wordFull();
-    const wts = wt + (S.score ? ` · ${S.score}/10` : '');
-    let k = 0; const dl = () => `style="transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"`;
-    const tile = (cls, lab, val, extra = '') => `<div class="st fadeup ${cls}" ${dl()}${extra}><small>${lab}</small><b>${val}</b></div>`;
-    return `<div class="slide" style="background:#0B0B10">
-    <div class="abs" style="inset:0;background:radial-gradient(circle at 85% 8%,${P.c1}66,transparent 45%),radial-gradient(circle at 0% 100%,${P.c2}44,transparent 50%)"></div>
-    <div class="abs glh" style="left:18px;right:18px;top:clamp(56px,calc(50% - 298px),122px)"><div class="clab" style="opacity:.7"><span>${ko ? '한눈에 보는' : 'AT A GLANCE'}</span></div><div style="font-size:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px"><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div></div>
-    <div class="abs glbig"><div class="glem">${[['🏁', -170, -190], ['😆', -110, -270], [mt.e, -30, -230], ['💔', 40, -280], ['🏎️', 120, -240], ['📻', 170, -180]].map(([e, x, y], i) => `<i style="--x:${x}px;--y:${y}px;--tx:${(i - 2.5) * 44}px;--i:${i}">${e}</i>`).join('')}</div><span>${ko ? '여기까지의 이야기, 모아서 볼까요?' : 'Your whole season, all in one place'}</span><span>${ko ? `${esc(nm())}의 2026 🏁` : `${esc(nmPos())} 2026 🏁`}</span></div>
-    <div class="gbg"><i style="background:${P.c1}"></i><i style="background:${P.c2 || P.c1}"></i><i style="background:#FFE14D"></i><b></b></div>
-    <div class="sumg">
-      <div class="st w fadeup" style="background:var(--c1);color:var(--on);display:flex;align-items:center;gap:10px;transition-delay:${(3.75 + (k++) * .22).toFixed(2)}s"><span class="ab" style="font-size:30px;line-height:.85">${D.n}</span><div style="min-width:0"><small>${esc(TM.en.toUpperCase())}</small><b class="tw" style="font-style:italic;font-size:15px;-webkit-line-clamp:1;padding-right:6px">${esc(D.en.toUpperCase())}</b></div></div>
-      ${tile('', ko ? '올해의 나는' : 'MY FAN TYPE', `${mt.e} ${esc(titleName(mt))}`)}
-      ${tile('', ko ? '본 경기 · 새벽' : 'RACES · LATE', ko ? `${S.races}/23경기 · 새벽 ${S.dawn}번 · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}` : `${S.races}/23 · ${S.dawn} nights · ${fmtHM(fanType() === 'FULL' ? fullMins() : watchMins())}`)}
-      ${tile('', ko ? '베스트 레이스' : 'BEST RACE', esc(b1))}
-      ${tile('', ko ? '직관' : 'TRACKSIDE', S.live.length ? (ko ? `${S.live.length}경기 · ${esc(raceName(R(S.live[0])))}` : `${S.live.length} · ${esc(raceName(R(S.live[0])))}`) : (ko ? '소파에서 🛋' : 'Sofa 🛋'))}
-      ${tile('', ko ? '😆 기쁜 순간' : '😆 HAPPY', esc(hm.what || ''))}
-      ${tile('', ko ? '💔 슬픈 순간' : '💔 SAD', esc(sm.what || ''))}
-      ${tile('w', ko ? '🏎 오버테이크' : '🏎 OVERTAKE', ov2 ? `${esc(DRIVERS[ov2.d].last)} · ${esc(ko ? ov2.tko : ov2.ten)}` : esc((S.overtake && S.overtake.text) || ''))}
-      ${tile('w rad', `📻 ${esc(rd2D.last)} RADIO`, `"${esc(rd2.q || '')}"${ko && rd2.ko ? `<em class="rko">${esc(rd2.ko)}</em>` : ''}`)}
-      <div class="st fadeup" ${dl()}><small>TOP 5</small><div style="display:flex;gap:3px;margin-top:5px">${(S.top5 || []).map(c => { const d2 = DRIVERS[c], t2 = TEAMS[d2.team]; return `<span class="ab" style="flex:1;text-align:center;border-radius:5px;background:${t2.c1};color:${t2.on};font-size:12px;padding:4px 0">${d2.n}</span>`; }).join('')}</div></div>
-      ${tile('', ko ? '한 단어 · 점수' : 'WORD · SCORE', esc(wts))}
-      ${tile('w', '📻 → 2027', esc(S.msg || ''), '')}
-    </div></div>`; } });
   // 14 아웃트로
   out.push({ dur: 0, outro: true, play(el, isStatic) {
       if (isStatic) return;

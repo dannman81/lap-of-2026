@@ -1915,7 +1915,7 @@ html.xiab .scrs .hint{bottom:112px!important}
 .lgme.one{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--xb,0px));padding:7px 14px 8px}
 .lgme.one small{font-size:11px}.lgme.one b{font-size:15px}
 
-/* 나연: 대표 카드 캐릭터 쓰다듬기 */
+/* 나연: 대표 카드와 "마음속 1번" 캐릭터 쓰다듬기 */
 .petz{position:absolute;z-index:21;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .pethint{position:absolute;transform:translateX(-50%);pointer-events:none;transition:opacity .25s}
 .pethint span{position:relative;display:block;padding:6px 11px;border-radius:99px;background:#fff;color:var(--tx,#121214);box-shadow:0 3px 10px rgba(0,0,0,.12);font-size:12px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;animation:petIn .45s cubic-bezier(.2,1.6,.4,1) .35s both,petBob 1.5s ease-in-out .9s infinite}
@@ -1925,6 +1925,7 @@ html.xiab .scrs .hint{bottom:112px!important}
 @keyframes petBob{50%{transform:translateY(-4px)}}
 .petfx{position:absolute;font-size:19px;line-height:1;color:#FF4F86;pointer-events:none;animation:petUp 1s ease-out both}
 .petfx.w{font-size:13px;font-weight:900;color:#111;letter-spacing:-.03em;white-space:nowrap}
+.petz.pst .petfx.w{color:#fff}
 @keyframes petUp{0%{opacity:0;transform:translate(-50%,6px) scale(.4)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-54px) scale(1)}}
 .rig :is(.head,.ear,.pom,.tail,.all){transition:rotate .4s ease-out,translate .3s ease-out,scale .3s ease-out}
 .rig.pet *{animation-play-state:paused!important}

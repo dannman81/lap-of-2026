@@ -1627,8 +1627,11 @@ html.iab .slide.bsel .bcirc .bci.sel path{animation:bciFade .6s ease .1s both!im
 /* 나연: 오버테이크 장면도 차례로 — 제목 → 빈 트랙 카드 → 차가 추월하며 번호·라벨 → 이름 → 설명 → 라디오 버튼(4초쯤) */
 .slide.ovs.play .ovc{animation:ovIn .6s cubic-bezier(.2,.8,.3,1) .45s backwards}
 @keyframes ovIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-.slide.ovs.play .ovcar.them{animation:ovThem .95s 1.05s linear both}
-.slide.ovs.play .ovcar.me{animation:ovMe .8s 1.2s cubic-bezier(.45,.1,.6,.95) both}
+/* 앞차: 카드 안에 멈춰 있다가 갑자기 출발하면 툭 걸려 보여서, 화면 밖에서부터 같은 속도로 계속 달려 들어옴 (1.05초 뒤의 위치·속도는 전과 같음) */
+.slide.ovs.play .ovcar.them{animation:ovThem2 1.39s .61s linear both}
+@keyframes ovThem2{from{opacity:1;transform:translate3d(-40%,0,0)}to{opacity:1;transform:translate3d(105%,0,0)}}
+.slide.ovs.play .ovcar.me{animation:ovMe2 .8s 1.2s cubic-bezier(.45,.1,.6,.95) both}
+@keyframes ovMe2{from{opacity:1;transform:translate3d(-44%,0,0)}to{opacity:1;transform:translate3d(150%,0,0)}}
 .slide.ovs.play .ovbig{animation:ovPop .5s cubic-bezier(.2,1.4,.4,1) 1.95s backwards}
 @keyframes ovPop{from{opacity:0;transform:scale(.6)}to{opacity:.92;transform:none}}
 .slide.ovs.play .ovtag{animation:ovFade .45s ease 2.2s backwards}

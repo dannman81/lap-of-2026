@@ -355,7 +355,8 @@ function buildSlides() {
     <div class="abs osum hint">${ko ? '이제 리캡을 <b>카드 한 장으로 최종 정리</b>해 드릴게요' : 'Last up: <b>your whole recap on one card</b>'}</div>
     <button class="cta abs fadeup d2" id="toSum" style="left:22px;right:22px;bottom:var(--ob);height:52px;background:#111;color:#fff;z-index:40">${ko ? '최종 정리 카드 보기 →' : 'See my final card →'}</button></div>` });
   seal('end');
-  const ORDER = ['start', 'pack', 'races', 'moments', 'type', 'end'];
+  // 카드팩('pack')은 나연 요청으로 잠시 뺌: 되살리려면 'start' 뒤에 'pack'을 넣고 app.js TOP 5 질문의 버튼 글자도 되돌리기
+  const ORDER = ['start', 'races', 'moments', 'type', 'end'];
   return ORDER.flatMap(k => part[k]);
 }
 window.buildSlides = buildSlides;

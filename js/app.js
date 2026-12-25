@@ -870,8 +870,8 @@ Q.push({ ch: 4, title: { ko: '올해의 드라이버 TOP 5', en: 'Your driver TO
       });
     }
     draw();
-  },
-  cta: () => S.top5.length === 5 ? L({ ko: '카드팩 만들기 🎴', en: 'Make my card pack 🎴' }) : null
+  }
+  // 카드팩 장면을 되살리면 함께: cta: () => S.top5.length === 5 ? L({ ko: '카드팩 만들기 🎴', en: 'Make my card pack 🎴' }) : null
 });
 
 Q.push({ ch: 5, title: { ko: '나의 2026,\n점수와 한 단어로!', en: 'Your 2026:\na score and one word' },

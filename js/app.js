@@ -807,10 +807,12 @@ Q.push({ ch: 3, title: { ko: '올해의 오버테이크 🏎', en: 'Overtake of 
   }
 });
 
+// 리캡의 라디오 패널과 같은 모양: 번호 | 이름·RADIO | 팀 컬러 줄 | 대사 | 해석. 두 줄로 나란히 놓음
 function radioCard(r, opts = {}) {
-  const d = DRIVERS[r.d], tm = TEAMS[d.team], col = ['ferrari', 'redbull', 'cadillac'].includes(d.team);
-  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rname"><span style="color:${ctOf(tm)}">${esc(d.last)}</span> RADIO</span>${wave(30, ctOf(tm))}<span class="rnum" style="color:${ctOf(tm)}">${d.n}</span><img src="assets/logos/${col ? d.team : tm.logo}.png" alt=""${d.team === 'ferrari' ? ' class="lgsm"' : ''}></div>
-    <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b>"${esc(r.q)}"</b><span>${S.lang === 'ko' ? `"${esc(r.ko)}" · ` : ''}${esc(L(r.who))}</span></div></button>`);
+  const d = DRIVERS[r.d], tm = TEAMS[d.team], ct = ctOf(tm), ko = S.lang === 'ko', len = r.q.length;
+  return h(`<button class="radio ${opts.on ? 'on' : ''}"><div class="rhead"><span class="rnum" style="color:${ct}">${d.n}</span><span class="rname"><span style="color:${ct};font-size:${d.last.length > 9 ? 17 : d.last.length > 7 ? 19 : 22}px">${esc(d.last)}</span><br>RADIO</span></div>
+    <div class="rline" style="background:${tm.c1}"></div><div class="rq"><b style="font-size:${len > 90 ? 14 : len > 55 ? 15.5 : 18}px">"${esc(r.q)}"</b></div>
+    <div class="rsub">${ko && r.ko ? `<p>"${esc(r.ko)}"</p>` : ''}<small>${esc(L(r.who))}</small></div></button>`);
 }
 Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of the year 📻' }, sub: { ko: '올해 팬들 사이에서 가장 화제가 됐던 팀 라디오를 모아봤어요', en: 'The team radio messages fans talked about most this year' },
   ok: () => !!S.radio && (S.radio.id ? RADIOS.some(r => r.id === S.radio.id) : !!(S.radio.text && S.radio.d && S.radio.gp)),
@@ -818,7 +820,7 @@ Q.push({ ch: 3, title: { ko: '올해의 팀 라디오 📻', en: 'Team radio of 
     let cat = 'all';
     customHint(b);
     const chips = h(`<div class="chips">${[['all', { ko: `전체 ${RADIOS.length}`, en: `All ${RADIOS.length}` }], ['joy', { ko: '감동', en: 'Joy' }], ['fun', { ko: '웃김', en: 'Funny' }], ['rage', { ko: '분노', en: 'Rage' }]].map(([k, l]) => `<button class="chip" data-c="${k}">${L(l)}</button>`).join('')}</div>`);
-    b.appendChild(chips); const list = h('<div></div>'); b.appendChild(list);
+    b.appendChild(chips); const list = h('<div class="radios"></div>'); b.appendChild(list);
     const cr = S.radio && !S.radio.id ? S.radio : {};
     const cu = h(`<div class="custom ${cr.text || cr.d ? 'on' : ''}"><h4>✎ ${t('custom')}</h4><p style="font-size:11.5px;color:var(--dim);margin-top:4px;font-weight:600">${L({ ko: '세 가지를 다 채우면 라디오 카드로 만들어줘요', en: 'Fill all three to make your radio card' })}</p>
       <div class="rcustom"><label>${L({ ko: '① 누구의 무전인가요?', en: '① Whose radio?' })}</label><div class="rdrv"></div>

@@ -22,14 +22,15 @@ const fitW = (t, max, w) => Math.min(max, Math.floor(w / Math.max(.1, emW(t)) * 
 /* 대표 카드: 한 장만 공유해도 되는 카드. 위는 연한 팀 색 + 캐릭터, 아래는 어두운 팀 색 + 핵심 기록 */
 function heroCard() {
   const D = DRIVERS[S.driver], P = pal(), ko = S.lang === 'ko', ik = inkOf(P), ft = fanType(), F = FAN_TYPES[ft] || FAN_TYPES.LRAN;
+  const dk = mixHex(ik, '#0D0E13', .26), lt = mixHex(ik, '#FFFFFF', .2), tx = mixHex(dk, lt, .86); // tx: 아래쪽 색이 살짝 비치는 느낌의 글씨색(글자가 겹친 곳이 진해지지 않게 섞은 색)
   const w = wordText(), wd = w ? L(w) : ((S.word && S.word.text) || ''), ws = fitW(wd, 54, S.score ? 188 : 240);
   const live = S.live.slice().sort((a, b) => a - b), rn = n => ko ? R(n).ko : R(n).en;
   let lv = ko ? '내년엔 꼭 가자! 🛋' : 'Next year! 🛋';
   for (let k = Math.min(3, live.length); k > 0; k--) { lv = live.slice(0, k).map(rn).join(' · ') + (live.length > k ? (ko ? ` 외 ${live.length - k}` : ` +${live.length - k}`) : ''); if (emW(lv) * 14 <= 140) break; }
   const cell = (a, b) => `<div style="min-width:0"><div style="font-size:11px;font-weight:700;opacity:.65;white-space:nowrap">${a}</div><div style="font-size:${fitW(b, 18, 140)}px;line-height:22px;font-weight:900;letter-spacing:-.04em;margin-top:2px;white-space:nowrap">${esc(b)}</div></div>`;
   const face = c => { const d = DRIVERS[c]; return `<div style="width:56px;text-align:center"><div style="width:50px;height:50px;margin:0 auto;border-radius:50%;overflow:hidden;position:relative;background:${(window.DRV_BG || {})[c] || '#eee'};box-shadow:0 0 0 2.5px ${ctOf(TEAMS[d.team])}"><img src="assets/chars-cut-w/${c}.webp?v=16" alt="" style="position:absolute;left:-7px;top:-4px;width:64px;height:64px;max-width:none"></div><div class="tw" style="font-weight:900;font-style:italic;font-size:${d.last.length > 8 ? 8 : 9.5}px;line-height:1.2;margin-top:6px;white-space:nowrap">${esc(d.last)}</div></div>`; };
-  return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${mixHex(ik, '#0D0E13', .26)}">
-    <div class="abs" style="left:0;right:0;top:0;height:354px;background:${mixHex(ik, '#FFFFFF', .2)};color:#111;overflow:hidden">
+  return `<div class="scard hero" style="background:${ik}"><div class="abs" style="left:14px;right:14px;top:14px;bottom:14px;border-radius:22px;overflow:hidden;background:${dk}">
+    <div class="abs" style="left:0;right:0;top:0;height:354px;background:${lt};color:${tx};overflow:hidden">
       <div class="abs ab" style="left:0;right:-4px;top:102px;text-align:${D.n > 9 ? 'center' : 'right'};font-size:215px;line-height:.8;letter-spacing:-.05em;color:${ik};opacity:.22">${D.n}</div>
       <div class="heroch abs" style="left:33px;top:92px;width:266px;height:266px"><img src="assets/chars-left-w/${S.driver}.webp?v=16" alt="" style="width:100%;height:100%;display:block"></div>
       <div class="abs" style="left:20px;right:20px;top:18px;font-size:14px;font-weight:800;white-space:nowrap">${ko ? `${esc(nm())}의 2026은` : `${esc(nmPos())} 2026 was`}</div>

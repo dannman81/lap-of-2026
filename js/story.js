@@ -92,6 +92,10 @@ function buildSlides() {
       ${desc ? `<div class="bd">${esc(desc)}</div>` : ''}
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div></div></div>`;
   };
+  // 줄글을 문장 단위로 나눠 문단으로: 짧은 문장은 옆 문장과 한 문단에
+  const storyParas = t => { const min = ko ? 40 : 75, out = [];
+    String(t).split(/(?<=[.!?])\s+/).forEach(x => { const k = out.length - 1; if (k >= 0 && (out[k].length < min || x.length < min / 2)) out[k] += ' ' + x; else out.push(x); });
+    return out; };
   // 펼친 박스 줄글: 팀 이야기(있으면) + 고른 드라이버 순위 한 문장, 없으면 기존 한 줄 설명
   const raceStory = rn => {
     const SRC = ko ? window.RSTORY : window.RSTORY_EN, st = SRC && SRC[rn] && SRC[rn][S.team];
@@ -121,7 +125,7 @@ function buildSlides() {
       <div class="ab n">${i + 1}</div>
       <div class="bt"><div class="bm">R${String(rn).padStart(2, '0')} · ${esc(r.venue)} · ${r.date}</div><div class="bn">${esc(raceName(r))}</div>
       <div class="bc">${ln.map(x => `<span class="${x.team ? 'tm' : 'dr'}">${x.team ? `${esc(L(TM))} +${x.pts}` : `${esc(x.who)} ${esc(x.p)}${x.pts ? ` +${x.pts}` : ''}`}</span>`).join('')}</div>
-      <div class="bp">${esc(raceStory(rn))}</div></div>${window.CIRCUITS && CIRCUITS[rn] ? `<svg class="bmini" viewBox="-4 -4 108 108" aria-hidden="true"><path d="${CIRCUITS[rn]}"/></svg>` : '<i class="chev">⌄</i>'}</div>`;
+      <div class="bp">${storyParas(raceStory(rn)).map(x => `<p>${esc(x)}</p>`).join('')}</div></div>${window.CIRCUITS && CIRCUITS[rn] ? `<svg class="bmini" viewBox="-4 -4 108 108" aria-hidden="true"><path d="${CIRCUITS[rn]}"/></svg>` : '<i class="chev">⌄</i>'}</div>`;
   };
   // 접힌 박스 아래 빈자리에서 캐릭터가 빼꼼 (박스를 누르면 내려가고 그 자리에 서킷이 그려짐)
   const peekBest = (el, boxes) => {
@@ -143,6 +147,10 @@ function buildSlides() {
     const boxes = $$('.brx', el);
     const lite = document.documentElement.classList.contains('iab');
     const setOn = i => boxes.forEach((b, k) => { b.classList.toggle('on', k === i); b.classList.toggle('big', k === i); });
+    // 글씨 크기: 15px부터, 세 박스 중 가장 긴 글을 펼쳐도 한 화면에 들어오는 크기로 똑같이 (13px로도 넘치면 목록을 밀어서 봄)
+    const list = $('.blist', el), fitText = () => { el.classList.add('bopened');
+      for (const px of [15, 14.5, 14, 13.5, 13]) { el.style.setProperty('--bpf', px + 'px'); if (boxes.every((b, i) => { setOn(i); return list.scrollHeight <= list.clientHeight + 1; })) break; }
+      el.classList.remove('bopened'); setOn(-1); };
     // FLIP: 바뀌기 전후 위치·높이를 재서 부드럽게 이어 줌 (앱 안 브라우저는 transform·opacity만)
     const flip = i => { const bf = boxes.map(b => b.getBoundingClientRect()); el.classList.add('bopened'); setOn(i); const af = boxes.map(b => b.getBoundingClientRect());
       boxes.forEach((b, k) => { const dy = bf[k].top - af[k].top, dh = Math.abs(bf[k].height - af[k].height) > 1;
@@ -152,9 +160,9 @@ function buildSlides() {
     const open = flip;
     const ding = () => { sfx.whoosh(.05); [523, 784].forEach((f, k) => setTimeout(() => beep(f, .16, .08), 160 + k * 80)); }; // 나연: 세 박스 모두 같은 높이, 살짝 낮게
     // 처음엔 모두 접힌 채로 차례로 올라오고, 누른 경기만 펼쳐짐
-    setOn(-1); el.classList.add('bintro', 'bsel'); peekBest(el, boxes);
+    el.classList.add('bsel'); fitText(); el.classList.add('bintro'); peekBest(el, boxes);
     el._cts = boxes.map((b, i) => setTimeout(() => { if (!i) sfx.rub(.035); sfx.mallet([523, 659, 784][i], .07, i - 1); }, 480 + i * 190)); // 박스가 올라올 때마다 한 음씩 높게
-    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); } });
+    boxes.forEach((b, i) => b.onclick = e => { e.stopPropagation(); (el._cts || []).forEach(clearTimeout); el.classList.remove('bintro'); if (window.storyAutoPause) storyAutoPause(); if (!b.classList.contains('on')) { ding(); open(i); setTimeout(() => b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 470); } });
     el.onclick = e => { if (e.target.closest('.brx,button')) return; const rc = el.getBoundingClientRect(), x = (e.clientX - rc.left) / rc.width; if (x < 1 / 3) $('#sp').click(); else if (x > 2 / 3) $('#sn').click(); };
   };
   out.push({ dur: 8400, sel: !window.VIDEO_MODE, play(el, isStatic) { if (isStatic) return; if (!window.VIDEO_MODE) return wireBest(el); el._cts = S.best.map((rn, i) => setTimeout(() => { sfx.whoosh(.035); [660, 990].forEach((f, k) => setTimeout(() => beep(f + i * 110, .12, .05), 260 + k * 80)); }, (.9 + i * 1.4) * 1000)); },

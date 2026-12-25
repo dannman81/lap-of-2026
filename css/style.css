@@ -2234,3 +2234,6 @@ html.xiab .tml{bottom:160px}
 @keyframes bpkDropIn{0%{transform:none;clip-path:circle(calc(var(--pw) * .57) at 50% calc(100% - var(--pw) * .57))}28%{transform:translateY(-4%);clip-path:circle(calc(var(--pw) * .57) at 50% calc(104% - var(--pw) * .57))}100%{transform:translateY(110%);clip-path:circle(calc(var(--pw) * .57) at 50% calc(-10% - var(--pw) * .57))}}
 @keyframes bpkShrink{from{transform:none}to{transform:scale(0)}}
 .slide.bopened .blist{z-index:3}
+/* 베스트 레이스 줄글: 문단 나누기 + 화면에 맞는 가장 큰 글씨 */
+.slide.bsel .blist .brx.on .bp{font-size:var(--bpf,14px);line-height:1.56;margin-top:11px;letter-spacing:-.015em}
+.bp p{margin:0;text-wrap:pretty}.bp p+p{margin-top:.62em}

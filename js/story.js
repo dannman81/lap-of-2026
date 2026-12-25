@@ -66,22 +66,23 @@ function buildSlides() {
   const tzc = (l1, l2, bg, ink, cls, o = {}) => out.push({ dur: o.dur || 3200, tz: true, html: () => `<div class="slide tz tzc ${cls || ''}" style="background:${bg};--tzi:${ink}">${o.inner || ''}<div class="fvtext tzfv"><div class="fv1">${l1}</div><div class="fv2">${l2}${o.dots === false ? '' : '<span class="fvdots"><b>.</b><b>.</b><b>.</b></span>'}</div></div></div>` });
   tzc(ko ? '이제' : 'Now', ko ? '올해의 레이스를 돌아볼까요?' : 'let’s look back at your races', 'var(--c2)', '#111', 'tzr', { dots: false });
   // 4 본 레이스 수: 숫자가 올라가는 동안 23칸이 팀 메인색으로 하나씩 채워지고, 다 차면 기록이 한 줄씩
-  const RCT = { t0: 750, gap: 90 };
-  out.push({ dur: 7800, html: () => {
-    const H = window.VIDEO_MODE ? 700 : innerHeight - (document.documentElement.classList.contains('xiab') ? 48 : 0), n = S.races, end = RCT.t0 + n * RCT.gap + 350;
+  // 칸이 채워지는 시각(ms): 빠르게 시작해 끝으로 갈수록 간격이 45 → 365ms로 벌어짐
+  const rcTimes = n => { const t = [750]; for (let k = 1; k < n; k++) t.push(Math.round(t[k - 1] + 45 + 320 * Math.exp(-(n - 1 - k) / 3.2))); return t; };
+  out.push({ dur: 8200, html: () => {
+    const H = window.VIDEO_MODE ? 700 : innerHeight - (document.documentElement.classList.contains('xiab') ? 48 : 0), n = S.races, ts = rcTimes(n), end = (n ? ts[n - 1] : 750) + 550;
     const rows = [[ko ? '함께한 시즌' : 'Of the season', `<b class="ab">${Math.round(n / 23 * 100)}</b><i>%</i>`], [ko ? '새벽 경기' : 'Late-night races', `<b class="ab">${S.dawn}</b><i>/ ${DAWN.length}${ko ? '번' : ''}</i>`],
       [isHL() ? (ko ? '하이라이트 시청 시간 (약)' : 'Highlights (approx.)') : ko ? '레이스 + 퀄리파잉 시청 시간' : 'Races + qualifying', hmHTML(watchMins())]];
     if (fanType() === 'FULL') rows.push([ko ? '연습주행·스프린트까지' : 'With practice & sprints', hmHTML(fullMins())]);
     return `<div class="slide rcs${H < (rows.length > 3 ? 670 : 640) ? ' rcxs' : H < 740 ? ' rcsm' : ''}" style="background:var(--c2);color:#111;--end:${end}ms">
     <div class="sl-title fadeup">${ko ? `올해 ${esc(josa(nm(), '이', '가'))}\n챙겨 본 레이스는` : `Races ${esc(nmIn())}\nwatched this year`}</div>
     <div class="abs rcm"><div class="rcn"><b class="ab">${n}</b><span class="ab">/ 23 ROUNDS</span></div>
-      <div class="rcg">${Array.from({ length: 23 }, (_, k) => `<i>${k < n ? `<u style="animation-delay:${RCT.t0 + k * RCT.gap}ms"></u>` : ''}</i>`).join('')}</div></div>
+      <div class="rcg">${Array.from({ length: 23 }, (_, k) => `<i>${k < n ? `<u style="animation-delay:${ts[k]}ms"></u>` : ''}</i>`).join('')}</div></div>
     <div class="abs rcl">${rows.map(([a, b], k) => `<div style="--n:${k}"><span>${a}</span><em>${b}</em></div>`).join('')}</div></div>`; },
     play(el, isStatic) { if (isStatic) return;
       const n = S.races, num = $('.rcn b', el), us = $$('.rcg u', el); let c = 0; num.style.minWidth = num.offsetWidth + 'px'; num.textContent = 0;
       // 마지막 칸의 시계 하나로 숫자와 톡 소리를 맞춤
-      if (n) onAnim(us[n - 1], us.map((_, k) => RCT.t0 + k * RCT.gap), () => { num.textContent = Math.min(n, ++c); sfx.tick(.07); });
-      onAnim($('.rcl div', el), [RCT.t0 + n * RCT.gap + 350], () => { num.textContent = n; sfx.clear(); }); } });
+      if (n) onAnim(us[n - 1], rcTimes(n), () => { num.textContent = Math.min(n, ++c); sfx.tick(.07); });
+      onAnim($('.rcl div', el), [parseFloat(el.style.getPropertyValue('--end'))], () => { num.textContent = n; sfx.clear(); }); } });
   // 짧은 연결 장면: 작은 윗줄 + 큰 아랫줄... (터치 없이 바로 다음 장면으로)
   // 5 베스트 레이스 (선택한 팀·드라이버의 그 경기 이야기)
   const raceRow = (rn, i, big) => {

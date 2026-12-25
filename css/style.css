@@ -1597,8 +1597,8 @@ html.iab .blist .brx.on,html.xiab .blist .brx.on{background:rgba(12,10,14,.81)}
 
 /* 연결 장면 4개 통일: 같은 글자 크기·간격·속도, 글자색은 --tzi, 사라지는 시점은 장면 길이에 맞춤(--tzo) */
 .slide.tzc .tzfv{color:var(--tzi,#fff)!important}
-.slide.tzc.play .tzfv .fv1{animation:fvin .4s ease .1s both,tzOut .35s ease var(--tzo,1.8s) forwards}
-.slide.tzc.play .tzfv .fv2{animation:fvin .5s cubic-bezier(.2,1.3,.4,1) .4s both,tzOut .35s ease var(--tzo,1.8s) forwards}
+.slide.tzc.play .tzfv .fv1{animation:fvin .6s ease .2s both,tzOut .4s ease var(--tzo,2.75s) forwards}
+.slide.tzc.play .tzfv .fv2{animation:fvin .7s cubic-bezier(.2,1.3,.4,1) .95s both,tzOut .4s ease var(--tzo,2.75s) forwards} /* 나연: 두 줄 멘트는 천천히 한 줄씩 */
 .slide.tzf{--tzo:2.45s}
 .slide.tzf .tzfv{z-index:6}
 
@@ -1884,7 +1884,7 @@ html.xiab .scrs .hint{bottom:112px!important}
 .glbig span:nth-of-type(2){font-size:clamp(38px,12vw,54px);font-weight:900;letter-spacing:-.04em;line-height:1.25}
 .slide.play .glbig span{animation:glSoft 1s cubic-bezier(.2,.7,.2,1) .3s forwards,glFly .85s cubic-bezier(.6,0,.2,1) 3s forwards,glOut .12s linear 3.85s forwards}
 @keyframes glSoft{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.slide.play .glbig span:nth-of-type(2){animation-delay:.95s,3s,3.85s}
+.slide.play .glbig span:nth-of-type(2){animation-delay:1.2s,3s,3.85s}
 @keyframes glFly{from{opacity:1;transform:none}to{opacity:1;transform:translate(var(--fx),var(--fy)) scale(var(--fs))}}
 @keyframes glOut{from{opacity:1}to{opacity:0}}
 .glh span{display:inline-block}
@@ -2083,9 +2083,9 @@ html.iab .tgc:before{animation:none!important}
 /* 1 글씨 한 줄씩 → 2 띠 → 3 물음표 세 칸 → 4 돌기(--go) → 5 뙁 뙁 뙁(--stop) → 6 공개(--hit) */
 .slide.ttl.play:not(.still) .trq{animation:ttGone .18s ease var(--hit) forwards}
 .slide.ttl.play:not(.still) .trq>*{animation:trUp .7s cubic-bezier(.16,1,.3,1) .2s backwards}
-.slide.ttl.play:not(.still) .trq>b{animation-delay:.75s}
-.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.45s both}
-.slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.55s both,var(--thud)}
+.slide.ttl.play:not(.still) .trq>b{animation-delay:.95s}
+.slide.ttl.play:not(.still) .trb{animation:trInL .9s cubic-bezier(.16,1,.3,1) 1.75s both}
+.slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s both,var(--thud)}
 .slide.ttl.play:not(.still) .slm3{animation:var(--thud)}
 /* 도는 동안 덜덜, 다 맞으면 쾅: 커지며 좌우로 흔들 + 번쩍 + 사방으로 선 */
 .slide.ttl.play:not(.still) .tmw{animation:tmGrow .62s ease-out var(--hit) both,tmRat .09s linear var(--t0) var(--rat),tmBang .62s ease-out var(--hit)}
@@ -2111,7 +2111,7 @@ html.iab .tgc:before{animation:none!important}
 @keyframes trGlow{from{box-shadow:inset 0 3px 0 rgba(255,255,255,.6)}}
 .slide.ttl.play:not(.still) .sla{animation:slSharp var(--sp) linear var(--go) both}
 .slide.ttl.play:not(.still) .slb{animation:slBlur var(--sp) linear var(--go) both}
-.slide.ttl.play:not(.still) .slw{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.55s backwards,slStop .2s ease-out var(--stop),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
+.slide.ttl.play:not(.still) .slw{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s backwards,slStop .2s ease-out var(--stop),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
 .slide.ttl.play:not(.still) .slw:before{animation:bpkFade .08s ease var(--hit) backwards}
 .slide.ttl.play:not(.still) .slr{animation:slSpin var(--sp) var(--e) var(--go) backwards}
 .slide.ttl.play:not(.still) .trp{animation:ttPill .45s cubic-bezier(.2,1.4,.4,1) calc(var(--hit) + 380ms) both}
@@ -2197,8 +2197,8 @@ html.xiab .tml{bottom:160px}
 .lgme.one b{font-size:18px}.lgme.one small{font-size:12px}
 /* 나연: "다음으로..."가 먼저 떴다 사라진 뒤 울고 웃었던 → 나머지는 전부 1.5초 뒤로 */
 .tzpre{position:absolute;left:0;right:0;top:50%;margin-top:-20px;text-align:center;font-size:28px;font-weight:900;letter-spacing:-.04em;line-height:40px;color:#fff;opacity:0;z-index:6}
-.slide.tzf.play .tzpre{animation:fvin .45s ease .15s both,tzOut .3s ease 1.25s forwards}
-.slide.tzf{--tzo:3.95s}
-.slide.tzf.play .tzfv .fv1{animation-delay:1.6s,var(--tzo)}
-.slide.tzf.play .tzfv .fv2{animation-delay:1.9s,var(--tzo)}
-.slide.tzf.play .tzm.m1{animation-delay:1.85s,2.6s,3.9s}.slide.tzf.play .tzm.m2{animation-delay:2.05s,2.8s,3.9s}.slide.tzf.play .tzm.m3{animation-delay:2.25s,3s,3.9s}.slide.tzf.play .tzm.m4{animation-delay:2.45s,3.2s,3.9s}
+.slide.tzf.play .tzpre{animation:fvin .6s ease .2s both,tzOut .35s ease 1.6s forwards}
+.slide.tzf{--tzo:4.9s}
+.slide.tzf.play .tzfv .fv1{animation-delay:2.05s,var(--tzo)}
+.slide.tzf.play .tzfv .fv2{animation-delay:2.75s,var(--tzo)}
+.slide.tzf.play .tzm.m1{animation-delay:2.90s,3.65s,4.85s}.slide.tzf.play .tzm.m2{animation-delay:3.12s,3.87s,4.85s}.slide.tzf.play .tzm.m3{animation-delay:3.34s,4.09s,4.85s}.slide.tzf.play .tzm.m4{animation-delay:3.56s,4.31s,4.85s}

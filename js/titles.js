@@ -110,7 +110,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 2400, gap: 0, reels: [[14, 1150], [18, 1370], [22, 1590]], ease: [.4, 0, .85, .9] };
+const RL = { t0: 2700, gap: 0, reels: [[27, 2050], [31, 2330], [35, 2610]], ease: [.4, 0, .85, .9] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2]; // 끝까지 빠르게 돌다 탁 멈추고, 마지막 칸이 멈추는 바로 그 순간 공개
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);

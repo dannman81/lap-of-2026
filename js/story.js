@@ -347,7 +347,7 @@ function buildSlides() {
     const big = $$('.glbig span', el), to = $$('.glh span', el), W = el.clientWidth - 44; let fs = parseFloat(getComputedStyle(big[1]).fontSize);
     while (big[1].offsetWidth > W && fs > 24) big[1].style.fontSize = --fs + 'px';
     big.forEach((b, i) => { const a = b.getBoundingClientRect(), z = to[i].getBoundingClientRect(); b.style.setProperty('--fx', (z.left - a.left).toFixed(1) + 'px'); b.style.setProperty('--fy', (z.top - a.top).toFixed(1) + 'px'); b.style.setProperty('--fs', (z.width / a.width).toFixed(4)); });
-    // 소리: 칸마다 같은 높이의 작은 "톡", 다 뜨고 빛이 훑을 때 화려하게 차르르릉 (제목은 소리 없음)
+    // 소리: 칸마다 같은 높이의 작은 "톡", 다 뜨고 빛이 훑을 때 종소리 띠리리링 (제목은 소리 없음)
     const ts = $$('.sumg .fadeup', el).map(x => parseFloat(x.style.transitionDelay) * 1000), fin = Math.max(...ts) + 550;
     el.style.setProperty('--fin', fin + 'ms');
     el._cts = ts.map(t => setTimeout(() => sfx.tick(), t + 90));

@@ -43,11 +43,11 @@
         // 글 아래 남는 자리에 핀이 오도록 지구본 가운데를 맞춤
         const place2 = () => {
           const low = Math.max(...blocks.filter(b => !b.classList.contains('lgall')).map(b => b.offsetTop + b.offsetHeight)) + $('.lgbs', el).offsetTop + $('.lgtop', el).offsetTop;
-          const cy = n > 1 ? Math.min(vh - 92 - xb, Math.max(vh * .79, low + 118)) : Math.min(vh - 66 - xb, Math.max(vh * .79, low + 170)), d = Math.min(vw * 1.39, 612);
+          const cy = n > 1 ? Math.min(vh - 92 - xb, Math.max(vh * .79, low + 118)) : Math.min(vh - 112 - xb, Math.max(vh * .78, low + 118)), d = Math.min(vw * 1.39, 612);
           Object.assign(box.style, { width: d + 'px', height: d + 'px', left: (vw - d) / 2 + 'px', top: cy - d / 2 + 'px' });
           const m0 = low - (cy - d / 2), mk = `linear-gradient(transparent ${m0 - 34}px,#000 ${m0 + 44}px)`; box.style.webkitMaskImage = mk; box.style.maskImage = mk; // 글 뒤로는 지구본이 흐려짐
           // 한 경기뿐이면 총평 스티커를 글과 핀 사이 빈자리에 (자리가 모자라면 맨 아래)
-          if (n < 2) { const st = $('.lgme', el), gap = cy - 80 - low - st.offsetHeight; if (gap > 10) { st.classList.add('mid'); st.style.top = Math.round(low + 6 + (cy - 80 - low - st.offsetHeight) / 2) + 'px'; } }
+          if (n < 2) { const st = $('.lgme', el); st.classList.add('mid'); st.style.top = Math.round(cy + 32 + Math.max(0, vh - xb - 12 - cy - 32 - st.offsetHeight) * .45) + 'px'; } // 총평 스티커는 핀 아래
           pin.style.left = vw / 2 + 'px'; pin.style.top = cy + 'px'; glow.style.background = `radial-gradient(circle at 50% ${cy}px,color-mix(in srgb,var(--c1) 36%,transparent),transparent ${d * .62}px)`;
         };
         place2();

@@ -120,16 +120,16 @@ window.titleSlide = () => {
   // 결과가 나오면 기계가 커짐(--mz = 다 큰 크기). 좁은 화면에서는 레버가 잘리지 않을 만큼만
   const mz = Math.min(innerHeight >= 700 ? 1.1 : 1, (Math.min(innerWidth, 430) / (innerHeight >= 700 ? 1 : innerHeight >= 640 ? .92 : .84) - 14) / 352);
   const who = ko ? `${nm()}의 2026` : `${nmPos()} 2026`;
-  return { dur: RLHIT + 7800, play(el, isStatic) { if (isStatic) return;
+  return { dur: RLHIT + 8500, play(el, isStatic) { if (isStatic) return;
       // 도는 동안 뾰뵤뵤뵤, 한 칸씩 멈출 때 뿅 (갈수록 높게), 다 맞으면 쾅 + 빠라밤
       const run = [330, 392, 440, 523, 440, 392]; let rk = 0;
       onAnim($$('.slr', el)[2], Array.from({ length: Math.floor((RLSTOP[2] - RL.t0 - 250) / 80) }, (_, i) => RL.t0 + 120 + i * 80), () => { const f = run[rk++ % run.length]; sfx.blip(f, f * 1.12, .05, .017); });
       $$('.slr', el).forEach((w, i) => onAnim(w, [RLSTOP[i] - 20], () => { sfx.tick(.18); sfx.blip([330, 392, 494][i], [660, 784, 988][i], .13, .045); }));
       onAnim($('.tmfl', el), [RLHIT - 20], () => { sfx.bang(); [523, 659, 784, 1047].forEach((f, i) => sfx.blip(f, f, i > 2 ? .2 : .07, .036, .07 + i * .075)); });
       onAnim($('.tmbl', el), [RL.t0 - 40], () => { sfx.tick(.16); sfx.blip(196, 98, .1, .06); }); // 레버 철컥
-      onAnim($('.trp', el), [RLHIT + 380], () => sfx.pop());
-      onAnim($('.ttn span', el), [RLHIT + 800], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
-      onAnim($('.ttw', el), [RLHIT + 2600], () => sfx.tick(.06)); titlesBtn(el); },
+      onAnim($('.trp', el), [RLHIT + 1000], () => sfx.pop());
+      onAnim($('.ttn span', el), [RLHIT + 1500], () => { sfx.clear(); if (t.t > 2) sfx.shimmer(t.t > 3 ? .03 : .02); });
+      onAnim($('.ttw', el), [RLHIT + 3300], () => sfx.tick(.06)); titlesBtn(el); },
     html: () => `<div class="slide ttl tier${t.t}" style="background:var(--c3);--tc:${T.c};--e:cubic-bezier(${RL.ease});--hit:${RLHIT}ms;--t0:${RL.t0}ms;${RLSTOP.map((x, i) => `--s${i + 1}:${x - 10}ms`).join(';')}"><div class="ttbox">${t.t > 3 ? '<div class="trray"></div>' : ''}
     <div class="trb"${S.team === 'cadillac' ? ' style="background:var(--c2)"' : ''}>${t.t === 2 || t.t === 3 ? '<u class="tth"></u>' : ''}</div>
     <div class="tmw" style="--mz:${mz.toFixed(3)};--rat:${Math.round((RLSTOP[2] - RL.t0) / 90)}"><div class="tmsp">${Array.from({ length: 16 }, (_, i) => `<s style="--a:${i * 22.5 + 11}deg"></s>`).join('')}</div><div class="trm"><s class="tmlv"></s><s class="tmbl"></s><i class="tmbody">${shine}</i><i class="tmpan"></i><i class="tmbase">${shine}<b></b></i></div>

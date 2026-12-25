@@ -2088,8 +2088,8 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .trm{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s both,var(--thud)}
 .slide.ttl.play:not(.still) .slm3{animation:var(--thud)}
 /* 도는 동안 덜덜, 다 맞으면 쾅: 커지며 좌우로 흔들 + 번쩍 + 사방으로 선 */
-.slide.ttl.play:not(.still) .tmw{animation:tmGrow .62s ease-out var(--hit) both,tmRat .09s linear var(--t0) var(--rat),tmBang .62s ease-out var(--hit)}
-@keyframes tmGrow{0%{transform:scale(calc(var(--mz) * .87))}14%{transform:scale(calc(var(--mz) * 1.07))}50%{transform:scale(calc(var(--mz) * .975))}100%{transform:scale(var(--mz))}}
+.slide.ttl.play:not(.still) .tmw{animation:tmGrow 1.5s cubic-bezier(.3,.1,.2,1) var(--hit) both,tmRat .09s linear var(--t0) var(--rat),tmBang .62s ease-out var(--hit)}
+@keyframes tmGrow{0%{transform:scale(calc(var(--mz) * .87))}100%{transform:scale(var(--mz))}}
 @keyframes tmRat{0%{translate:0 0}25%{translate:1.6px -1px}50%{translate:-1.4px .8px}75%{translate:1px 1.2px}100%{translate:0 0}}
 @keyframes tmBang{0%{rotate:0deg}8%{rotate:-3deg}28%{rotate:2.6deg}44%{rotate:-1.7deg}60%{rotate:1deg}78%{rotate:-.4deg}100%{rotate:0deg}}
 .tmfl{position:absolute;left:50%;top:86px;width:294px;height:166px;margin-left:-157px;border-radius:20px;background:#fff;opacity:0;pointer-events:none}
@@ -2114,11 +2114,11 @@ html.iab .tgc:before{animation:none!important}
 .slide.ttl.play:not(.still) .slw{animation:trUp .7s cubic-bezier(.16,1,.3,1) 1.85s backwards,slStop .2s ease-out var(--stop),slWin .6s cubic-bezier(.3,1.3,.5,1) calc(var(--hit) + var(--i) * 70ms)}
 .slide.ttl.play:not(.still) .slw:before{animation:bpkFade .08s ease var(--hit) backwards}
 .slide.ttl.play:not(.still) .slr{animation:slSpin var(--sp) var(--e) var(--go) backwards}
-.slide.ttl.play:not(.still) .trp{animation:ttPill .45s cubic-bezier(.2,1.4,.4,1) calc(var(--hit) + 380ms) both}
-.slide.ttl.play:not(.still) .ttn span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--hit) + .8s + var(--i) * .25s) both}
-.slide.ttl.play:not(.still) .tts span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 1.6s + var(--i) * .3s) both}
-.slide.ttl.play:not(.still) .ttw{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 2.6s) both}
-.slide.ttl.play:not(.still) .ttw b{animation:bpkFade .6s ease calc(var(--hit) + 3s) both}
+.slide.ttl.play:not(.still) .trp{animation:ttPill .45s cubic-bezier(.2,1.4,.4,1) calc(var(--hit) + 1s) both}
+.slide.ttl.play:not(.still) .ttn span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 1.5s + var(--i) * .25s) both}
+.slide.ttl.play:not(.still) .tts span{animation:trUp .8s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 2.3s + var(--i) * .3s) both}
+.slide.ttl.play:not(.still) .ttw{animation:trUp .7s cubic-bezier(.16,1,.3,1) calc(var(--hit) + 3.3s) both}
+.slide.ttl.play:not(.still) .ttw b{animation:bpkFade .6s ease calc(var(--hit) + 3.7s) both}
 @keyframes trUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes trInL{from{transform:rotate(-7deg) translateX(-105%)}to{transform:rotate(-7deg)}}
 @keyframes slSpin{from{transform:none}to{transform:translateY(calc(var(--n) * -82px))}}
@@ -2132,7 +2132,7 @@ html.iab .tgc:before{animation:none!important}
 @keyframes bpkFade{from{opacity:0}to{opacity:1}}
 .ftallbtn.ttbtn{position:absolute;left:50%;right:auto;top:auto;bottom:32px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#151318;font-size:14px;font-weight:900;letter-spacing:-.03em;text-decoration:none;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.3)}
 .slide.play .ftallbtn.ttbtn{opacity:1}
-.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(var(--hit) + 3.7s) backwards}
+.slide.ttl.play:not(.still) .ttbtn{animation:bpkFade .5s ease calc(var(--hit) + 4.4s) backwards}
 html.xiab .ftallbtn.ttbtn{bottom:104px}
 /* 칭호 구경 창 */
 .tgall h5{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font-size:15px;font-weight:900;letter-spacing:-.03em}

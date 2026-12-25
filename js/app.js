@@ -243,6 +243,16 @@ function beep(freq = 880, dur = 0.12, vol = 0.12, dest) {
 }
 
 /* ---------- 효과음 (전부 코드로 생성, 파일 없음) ---------- */
+const shineKit = (ctx, dest, t0) => {
+  // 방 울림을 직접 만들어 소리 끝이 뚝 끊기지 않고 부드럽게 퍼지게
+  const out = ctx.createGain(), wet = ctx.createGain(), cv = ctx.createConvolver(), len = ctx.sampleRate * 1.6 | 0, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); let y = 0; for (let i = 0; i < len; i++) { y += .35 * (Math.random() * 2 - 1 - y); d[i] = y * Math.pow(1 - i / len, 3.2); } }
+  cv.buffer = ir; wet.gain.value = .5; out.connect(dest); out.connect(cv).connect(wet).connect(dest);
+  // 종: 배음이 먼저 사라지는 둥근 종소리
+  const bell = (t, f, v, d) => { const o = ctx.createOscillator(), m = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain(), s = t0 + t; o.frequency.value = f; m.frequency.value = f * 2; mg.gain.setValueAtTime(f * 1.1, s); mg.gain.exponentialRampToValueAtTime(f * .02, s + d * .4); m.connect(mg).connect(o.frequency); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + .005); g.gain.exponentialRampToValueAtTime(.0001, s + d); o.connect(g).connect(out); [o, m].forEach(x => { x.start(s); x.stop(s + d + .02); }); };
+  const synth = (t, f, v, a, d, type, c0, c1) => { const o = ctx.createOscillator(), o2 = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), s = t0 + t; o.type = o2.type = type; o.frequency.value = f; o2.frequency.value = f; o2.detune.value = 9; lp.type = 'lowpass'; lp.frequency.setValueAtTime(c0, s); lp.frequency.exponentialRampToValueAtTime(c1, s + a); lp.frequency.exponentialRampToValueAtTime(c0, s + a + d); g.gain.setValueAtTime(0, s); g.gain.linearRampToValueAtTime(v, s + a); g.gain.exponentialRampToValueAtTime(.0001, s + a + d); o.connect(lp); o2.connect(lp); lp.connect(g).connect(out); [o, o2].forEach(x => { x.start(s); x.stop(s + a + d + .02); }); };
+  return { bell, synth, out };
+};
 const sfx = (() => {
   const ok = () => actx && !S.mute && !document.hidden;
   const noise = (len) => { const ctx = audioCtx(), b = ctx.createBuffer(1, Math.max(1, ctx.sampleRate * len | 0), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const n = ctx.createBufferSource(); n.buffer = b; return n; };
@@ -335,13 +345,8 @@ const sfx = (() => {
     blip(f0, f1 = f0, len = .06, vol = .05, wait = 0) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime + wait, o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(); o.type = 'square'; lp.type = 'lowpass'; lp.frequency.value = 2600; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + len * .8); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .004); g.gain.setValueAtTime(vol, t0 + len * .5); g.gain.exponentialRampToValueAtTime(.0001, t0 + len); o.connect(lp).connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + len + .01); },
     // 쾅: 세 칸이 맞는 순간
     bang(vol = .3) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain(), n = noise(.22), lp = ctx.createBiquadFilter(), g2 = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(210, t0); o.frequency.exponentialRampToValueAtTime(58, t0 + .16); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + .34); o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + .35); lp.type = 'lowpass'; lp.frequency.setValueAtTime(1800, t0); lp.frequency.exponentialRampToValueAtTime(300, t0 + .18); g2.gain.setValueAtTime(vol * .5, t0); g2.gain.exponentialRampToValueAtTime(.0001, t0 + .2); n.connect(lp).connect(g2).connect(ctx.destination); n.start(t0); n.stop(t0 + .22); },
-    // 차르르릉: 한눈에 칸 전체를 빛이 훑을 때. 하프처럼 쭉 올라가며 반짝이고, 끝에서 넓은 화음으로 활짝
-    gala(vol = .055) { if (!ok()) return; const ctx = audioCtx(), t0 = ctx.currentTime, out = ctx.createGain(), dl = ctx.createDelay(.5), fb = ctx.createGain(), wet = ctx.createGain(); out.connect(ctx.destination); out.connect(dl); dl.delayTime.value = .17; fb.gain.value = .32; wet.gain.value = .35; dl.connect(fb).connect(dl); dl.connect(wet).connect(ctx.destination);
-      const ping = (f, t, v, len, pan) => { const p = ctx.createStereoPanner ? ctx.createStereoPanner() : ctx.createGain(); if (p.pan) p.pan.value = pan; p.connect(out); [[1, 1, 1], [2.01, .28, .55], [3.98, .07, .25]].forEach(([m, k, l]) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * k, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + len * l); o.connect(g).connect(p); o.start(t); o.stop(t + len * l + .02); }); };
-      const run = [262, 330, 392, 440, 523, 659, 784, 880, 1047, 1319, 1568]; run.forEach((f, i) => ping(f, t0 + i * .062, vol * (1 - i * .045), .55, -.6 + i * .12));
-      const n = noise(.9), bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = .9; bp.frequency.setValueAtTime(900, t0); bp.frequency.exponentialRampToValueAtTime(5200, t0 + .72); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol * .55, t0 + .6); g.gain.linearRampToValueAtTime(0, t0 + .88); n.connect(bp).connect(g).connect(ctx.destination); n.start(t0); n.stop(t0 + .9);
-      const t1 = t0 + .74; [[131, .9], [262, .9], [392, .8], [523, .8], [659, .7], [784, .55], [1047, .35]].forEach(([f, v], k) => ping(f, t1 + k * .012, vol * v, 2, (k % 2 ? .35 : -.35)));
-      [1568, 2093, 1760, 2349].forEach((f, k) => ping(f, t1 + .16 + k * .11, vol * .16, .4, k % 2 ? .5 : -.5)); setTimeout(() => out.disconnect(), 4500); },
+    // 띠리리링: 한눈에 칸 전체를 빛이 훑을 때. 종 네 음이 짧게 올라가고 화음 한 번으로 은은하게 퍼짐
+    gala() { if (!ok()) return; const ctx = audioCtx(), k = shineKit(ctx, ctx.destination, ctx.currentTime + .01); [392, 523, 659, 784].forEach((f, i) => k.bell(i * .075, f, .075, .9)); [[262, .07], [392, .05], [523, .06], [659, .05], [1047, .03]].forEach(([f, v]) => k.bell(.32, f, v, 2)); setTimeout(() => k.out.disconnect(), 4500); },
     chime() { if (!ok()) return; [784, 1046, 1318].forEach((fq, k) => setTimeout(() => beep(fq, .25, .07), k * 90)); }
   };
 })();

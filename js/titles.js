@@ -110,7 +110,7 @@ const titlesBtn = el => { const b = $('.ttbtn', el); if (b) b.onclick = e => { e
 
 // 대표 칭호: 슬롯머신. 글씨 → 물음표 세 칸 → 돌기 → 뙁 뙁 뙁 내 칭호 그림 세 개가 한 줄로 → 공개
 // 칸마다 [도는 칸 수, 멈추는 데 걸리는 시간]. 시간은 css의 --go(도는 시작)와 --hit(공개) 기준
-const RL = { t0: 3500, gap: 110, reels: [[13, 1400], [19, 2100], [26, 2900]], ease: [.4, .05, .62, 1.1] };
+const RL = { t0: 2900, gap: 110, reels: [[13, 1400], [19, 2100], [26, 2900]], ease: [.4, .05, .62, 1.1] };
 const RLSTOP = RL.reels.map(([, d], i) => RL.t0 + i * RL.gap + d), RLHIT = RLSTOP[2] + 300;
 window.titleSlide = () => {
   const ko = S.lang === 'ko', all = gotTitles(), t = all[0], [big, unit] = t.w(), nm2 = ko ? t.ko : t.en, fs = Math.min(...nm2.map(x => fitW(x, ko ? 54 : 44, 300))), cond = tL(...t.c);
@@ -140,14 +140,14 @@ window.titleSlide = () => {
 
 // 나머지 칭호: 카드 펼치듯 촤라락. 어둡게 올라오며 한 줄씩 밝아짐. 줄마다 달성 조건을 적음. 대표 하나뿐이면 장면 없음
 // 한 줄 안에서도 그림·이름 → 조건 → 숫자 순서. +N은 줄이 뜰 때마다 하나씩 올라감
-const TM0 = 1100;
+const TM0 = 800;
 window.titleMoreSlide = () => {
-  const l = gotTitles().slice(1), n = l.length, gap = n > 6 ? 260 : 380; if (!n) return null;
+  const l = gotTitles().slice(1), n = l.length, gap = n > 6 ? 55 : 80; if (!n) return null;
   const room = Math.min(innerWidth, 430) - (n > 6 ? 170 : n < 5 ? 194 : 182);
-  return { dur: TM0 + n * gap + 3600 + n * 350, play(el, isStatic) { if (isStatic) return; const sum = $('.tmh .ab', el);
-      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 200], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
+  return { dur: TM0 + n * gap + 4400 + n * 500, play(el, isStatic) { if (isStatic) return; const sum = $('.tmh .ab', el);
+      $$('.tmr', el).forEach((r, i) => onAnim(r, [TM0 + i * gap + 120], () => { sum.textContent = '+' + (i + 1); if (!i) sfx.rub(.035); sfx.mallet([262, 294, 330, 392, 440, 523, 587, 659, 698, 784, 880][n > 6 ? i : i + 1], .034, (i / n - .5)); }));
       titlesBtn(el); },
-    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--end:${TM0 + n * gap + 900}ms">
+    html: () => `<div class="slide tmore${n > 9 ? ' dense tight' : n > 6 ? ' dense' : n < 5 ? ' roomy' : ''}" style="background:var(--c3);--end:${TM0 + n * gap + 700}ms">
     <div class="tmh"><b>${tL('그리고 이것도<br>달성했어요', 'And you also<br>earned these')}</b><span class="ab">+${n}</span></div>
     <div class="tml">${l.map((t, i) => { const [big, unit] = t.w(), nm1 = titleName(t), cond = tL(...t.c); return `<div class="tmr t${t.t}" style="--d:${TM0 + i * gap}ms"><span class="tme">${t.e}</span><div><b style="font-size:${fitW(nm1, n > 9 ? 14 : n > 6 ? 16 : n < 5 ? 21 : 19, room)}px">${esc(nm1)}</b><small style="font-size:${fitW(cond, n > 9 ? 10.5 : n > 6 ? 11.5 : 13, room - 14)}px"><i>✓</i>${esc(cond)}</small></div><em class="ab">${big}<i>${unit}</i></em></div>`; }).join('')}</div>
     ${TTBTN()}</div>` };
